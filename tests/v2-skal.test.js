@@ -2,7 +2,7 @@
    sw.js cachar allt som laddas, v2-delen är orörd och lagringsformatet för hiitrun2 ligger fast. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { FILER } from '../js/bibliotek.js';
 
@@ -16,16 +16,21 @@ const importer = [...html.matchAll(/from '(\.\/js\/[^']+)'/g)].map(m => m[1]);
 /* De två rader K2 lägger till; resten av index.html ska vara v2 (61d5924). */
 const DIAG_RAD = '  <p class="sub" id="diag" style="opacity:.55;font-size:11px;margin:20px 0 0">Bibliotek: läser …</p>';
 const DIAG_SKRIPT = '<script type="module" src="js/diagnos.js"></script>';
+/* K3: exportknappen och migreringsknappen, direkt efter diagnosraden. */
+const K3_RAD = '  <div id="k3" style="display:flex;gap:8px;margin:10px 0 0"><button class="pill ghost" id="k3Export">Exportera data</button><button class="pill ghost" id="k3Migrera" disabled>Migrera v2-data</button></div>';
+const TILLAGG = [DIAG_RAD, K3_RAD, DIAG_SKRIPT];
 
 test('index.html: v2-skriptet och diagnosskriptet, båda moduler', () => {
   assert.deepStrictEqual(html.match(/<script[^>]*>/g), ['<script type="module">', '<script type="module" src="js/diagnos.js">']);
 });
 
-test('v2-vyn är orörd: index.html utan de två nya raderna = 61d5924', () => {
+test('v2-vyn är orörd: index.html utan de tre nya raderna = 61d5924', () => {
   const rader = html.split('\n');
   assert.equal(rader.filter(r => r === DIAG_RAD).length, 1, 'diagnosraden');
   assert.equal(rader.filter(r => r === DIAG_SKRIPT).length, 1, 'diagnosskriptet');
-  const v2 = rader.filter(r => r !== DIAG_RAD && r !== DIAG_SKRIPT).join('\n');
+  assert.equal(rader.filter(r => r === K3_RAD).length, 1, 'K3-knapparna');
+  assert.equal(rader.indexOf(K3_RAD), rader.indexOf(DIAG_RAD) + 1, 'K3-knapparna direkt efter diagnosraden');
+  const v2 = rader.filter(r => !TILLAGG.includes(r)).join('\n');
   assert.equal(createHash('sha256').update(v2, 'utf8').digest('hex'), '780016d494bcbbd4ba975607e3c6937ffbf86bb0fb741efec8010d1355f7e1a1');
 });
 
@@ -42,9 +47,10 @@ test('alla moduler som laddas, även indirekt, står i sw.js FILES', () => {
     sedda.add(f);
     assert.ok(filer.includes(f), `${f} saknas i FILES`);
     const kod = las(f.slice(2));
-    for (const [, imp] of kod.matchAll(/from '(\.{1,2}\/[^']+)'/g)) ko.push('./' + new URL(imp, new URL(f, 'http://x/')).pathname.slice(1));
+    for (const [, imp] of kod.matchAll(/(?:\bfrom |\bimport\()'(\.{1,2}\/[^']+)'/g)) ko.push('./' + new URL(imp, new URL(f, 'http://x/')).pathname.slice(1));
   }
-  assert.ok(sedda.size >= 7, [...sedda].join(', '));
+  assert.ok(sedda.size >= 10, [...sedda].join(', '));
+  for (const f of ['./js/k3.js', './js/lagring.js', './js/migrering.js']) assert.ok(sedda.has(f), `${f} laddas inte`);
 });
 
 test('datafilerna som biblioteket hämtar står i sw.js FILES', () => {
@@ -85,7 +91,17 @@ test('lagringsformatet för hiitrun2 är oförändrat', () => {
   assert.ok(html.includes("JSON.parse(store.get('hiitrun2'))"));
 });
 
-test('CACHE är höjd till minst hiitrun-v5 (K2)', () => {
+test('CACHE är höjd till minst hiitrun-v6 (K3)', () => {
   const v = +(sw.match(/^const CACHE = 'hiitrun-v(\d+)';$/m) || [])[1];
-  assert.ok(v >= 5, `CACHE-version ${v}`);
+  assert.ok(v >= 6, `CACHE-version ${v}`);
+});
+
+test('ingen fil i js/ skriver till eller raderar localStorage', () => {
+  const jsfiler = readdirSync(new URL('js/', rot), { recursive: true }).filter(f => f.endsWith('.js'));
+  assert.ok(jsfiler.length >= 10);
+  for (const f of jsfiler) {
+    const kod = las(`js/${f.split(String.fromCharCode(92)).join('/')}`);
+    for (const forbjudet of ['setItem', 'removeItem', 'localStorage.clear', 'sessionStorage'])
+      assert.ok(!kod.includes(forbjudet), `${f}: ${forbjudet}`);
+  }
 });

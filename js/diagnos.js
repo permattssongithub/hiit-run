@@ -1,10 +1,83 @@
-/* Diagnosraden i byggvyn: visar hur biblioteket lästes in. Eget skript, skilt från v2,
-   så att ett fel här aldrig påverkar v2-vyn. */
+/* Diagnosraden i byggvyn plus K3:s två knappar (Exportera data, Migrera v2-data).
+   Eget skript, skilt från v2: alla fel fångas här och visas på raden, så att v2-vyn aldrig
+   påverkas. hiitrun2 läses bara (getItem) och skrivs eller raderas aldrig. */
 import { laddaBibliotek, diagnosText } from './bibliotek.js';
 
-const rad = document.getElementById('diag');
-if (rad) {
-  laddaBibliotek()
-    .then(r => { rad.textContent = diagnosText(r); })
-    .catch(() => { rad.textContent = 'Bibliotek: kunde inte läsas'; });
+/* Webbläsarens delning: delningsbladet ("Spara i Filer"), annars nedladdning + fråga. */
+function webbDela(env) {
+  return async fil => {
+    const f = new env.File([fil.text], fil.namn, { type: 'application/json' });
+    if (env.navigator?.canShare?.({ files: [f] })) {
+      try { await env.navigator.share({ files: [f], title: fil.namn }); return true; } catch (e) { if (e?.name === 'AbortError') return false; }
+    }
+    const url = env.URL.createObjectURL(f);
+    const a = env.document.createElement('a');
+    a.href = url; a.download = fil.namn;
+    env.document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => env.URL.revokeObjectURL(url), 30000);
+    return env.confirm(`Sparades ${fil.namn}? Tryck OK först när filen finns i Filer.`);
+  };
 }
+
+export async function starta(env = globalThis) {
+  const rad = env.document?.getElementById('diag');
+  if (!rad) return;
+  const exportKnapp = env.document.getElementById('k3Export');
+  const migreraKnapp = env.document.getElementById('k3Migrera');
+  const hamta = u => env.fetch(u);
+  const lasKalla = () => { try { return env.localStorage.getItem('hiitrun2'); } catch { return null; } };
+  const dela = env.dela ?? webbDela(env);
+
+  let bibText;
+  try { bibText = diagnosText(await laddaBibliotek(hamta)); } catch { bibText = 'Bibliotek: kunde inte läsas'; }
+  let k3 = null, lagring = null, lagringText = '', egnaText = 'Egna pass: kunde inte läsas';
+  const visa = () => { rad.textContent = [bibText, egnaText, lagringText].filter(Boolean).join(' · '); };
+  const satt = (knapp, aktiv) => { if (knapp) { knapp.disabled = !aktiv; knapp.style.opacity = aktiv ? '' : '.4'; } };
+  satt(migreraKnapp, false);
+
+  try {
+    k3 = await import('./k3.js');
+    const { oppna, begarBestandig } = await import('./lagring.js');
+    const b = await begarBestandig(env.navigator);
+    lagringText = b === true ? 'Lagring: beständig' : b === false ? 'Lagring: ej beständig' : '';
+    try { lagring = await oppna(env.indexedDB); } catch { lagring = null; }
+  } catch { k3 = null; }
+
+  const uppdatera = async () => {
+    satt(migreraKnapp, false);
+    if (k3 && lagring) {
+      try {
+        const s = await k3.status({ lasKalla, lagring });
+        egnaText = k3.statusText(s);
+        satt(migreraKnapp, s.kanMigrera);
+      } catch { egnaText = 'Egna pass: kunde inte läsas'; }
+    }
+    visa();
+  };
+  await uppdatera();
+
+  if (exportKnapp) exportKnapp.onclick = async () => {
+    try {
+      if (!k3) throw new Error('exportmodulen kunde inte laddas');
+      await k3.exportera({ lasKalla, lagring, dela });
+    } catch (e) { env.alert?.(`Exporten misslyckades: ${e?.message ?? e}`); }
+    await uppdatera();
+  };
+
+  if (migreraKnapp) migreraKnapp.onclick = async () => {
+    if (!env.confirm('Migrera v2-data till två egna pass? hiitrun2 lämnas orörd.')) return;
+    try {
+      const [schema, ovningar] = await Promise.all(['pass/schema.json', 'pass/ovningar.json'].map(async u => {
+        const s = await hamta(u);
+        if (!s.ok) throw new Error(`${u}: HTTP ${s.status}`);
+        return s.json();
+      }));
+      const r = await k3.korMigrering({ lasKalla, lagring, schema, ovningar });
+      const notiser = r.rapport.map(x => `• ${x.plats}: ${x.text}`).join('\n');
+      env.alert?.(r.status === 'migrerad' ? `Migrerat.${notiser ? `\n\n${notiser}` : ''}` : `Ingen migrering (${r.status}).`);
+    } catch (e) { env.alert?.(`Migreringen misslyckades: ${e?.message ?? e}`); }
+    await uppdatera();
+  };
+}
+
+if (globalThis.document) starta().catch(() => {});
