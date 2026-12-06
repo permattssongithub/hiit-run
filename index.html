@@ -277,42 +277,10 @@ input:focus,select:focus{outline:none}
   <button class="start" id="again">Tillbaka</button>
 </section>
 
-<script>
-/* ===================== Data ===================== */
-const BANK = [
-  ['Goblet squats','ben'], ['Weighted lunges','ben'], ['Jump squats','ben'],
-  ['Sandbag lunges','ben'], ['Box step-ups','ben'], ['Wall balls','ben'],
-  ['Gorilla rows','drag'], ['Bent-over rows','drag'], ['Renegade rows','drag'],
-  ['Kettlebell swings','drag'], ['Deadlifts','drag'], ['Upright rows','drag'],
-  ['Push-ups','tryck'], ['Thrusters','tryck'], ['Push press','tryck'],
-  ['Dips','tryck'], ['Pike push-ups','tryck'],
-  ['Burpee box jumps','helkropp'], ['Burpees','helkropp'], ['Devil\u2019s press','helkropp'],
-  ['Man makers','helkropp'], ['Box jumps','helkropp'],
-  ['Sit-ups','core'], ['Russian twists','core'], ['Mountain climbers','core'],
-  ['Plank shoulder taps','core'], ['Hollow rocks','core'], ['V-ups','core'],
-];
-const REPS = {ben:[10,12,15,20], drag:[12,15,20,25], tryck:[10,12,15,20], helkropp:[8,10,12], core:[15,20,25,30]};
-const PAIRS = [['ben','drag'],['ben','helkropp'],['drag','tryck'],['helkropp','core'],['ben','core'],['drag','helkropp'],['tryck','core']];
-const pick = a => a[Math.floor(Math.random()*a.length)];
-
-const EQUIP = ['Kroppsvikt','Kettlebell','Hantlar','Viktskiva','Skivstång','Sandsäck','Slamball','Medicinboll','Annat'];
-const SHORT = {'Kroppsvikt':'BW','Kettlebell':'KB','Hantlar':'DB','Viktskiva':'WP','Skivstång':'BB','Sandsäck':'SB','Slamball':'SL','Medicinboll':'MB','Annat':''};
-
-/* Deadly Dozen – de tolv Labours i ordning, med tävlingsvikter herr/dam */
-const DD = [
-  ['Farmers carry','Kettlebell',240,'m',   2,24,  2,16],
-  ['Marklyft','Kettlebell',        60,'reps',1,32, 1,24],
-  ['Lunges','Hantlar',             60,'m',   2,12.5,2,7.5],
-  ['Snatch (alt.)','Hantlar',      60,'reps',1,15, 1,9],
-  ['Burpee broad jump','Kroppsvikt',60,'m',  0,0,  0,0],
-  ['Goblet squat','Kettlebell',    60,'reps',1,16, 1,12],
-  ['Front carry','Viktskiva',     240,'m',   1,25, 1,20],
-  ['Push press','Hantlar',         60,'reps',2,12.5,2,6],
-  ['Bear crawl','Kroppsvikt',     120,'m',   0,0,  0,0],
-  ['Clean & press','Viktskiva',    60,'reps',1,15, 1,10],
-  ['Overhead carry','Viktskiva',  180,'m',   1,15, 1,10],
-  ['Devil press','Hantlar',        20,'reps',2,10, 2,5],
-];
+<script type="module">
+/* ===================== Data & ren logik (js/v2) ===================== */
+import { EQUIP } from './js/v2/data.js';
+import { randomBlock, esc, fmt, normCfg, ddStations, specOf, buildPhases, logRow } from './js/v2/logik.js';
 
 /* ===================== Lagring ===================== */
 const mem = {};
@@ -329,19 +297,13 @@ let scfg = {warm:5, journey:'Löpning', dist:400, div:'m'};
 let stations = [];
 
 /* ===================== Byggare: HIIT&Run ===================== */
-function randomBlock(){
-  const [a,b] = pick(PAIRS);
-  const ex = c => { const o = pick(BANK.filter(x=>x[1]===c)); return {reps:pick(REPS[c]), name:o[0]}; };
-  const one = ex(a), two = ex(b);
-  return two.name === one.name ? randomBlock() : [one, two];
-}
 function readCfg(){
-  cfg = {
-    warm:  Math.max(0, +$('#cfgWarm').value  || 0),
-    laps:  Math.min(10, Math.max(1, +$('#cfgLaps').value || 1)),
-    amrap: Math.max(1, +$('#cfgAmrap').value || 4),
-    dist:  Math.max(0, +$('#cfgDist').value  || 0),
-  };
+  cfg = normCfg({
+    warm:  $('#cfgWarm').value,
+    laps:  $('#cfgLaps').value,
+    amrap: $('#cfgAmrap').value,
+    dist:  $('#cfgDist').value,
+  });
 }
 function syncBlockCount(){
   readCfg();
@@ -373,16 +335,8 @@ function renderBlocks(){
     wrap.appendChild(el);
   });
 }
-const esc = s => String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
 /* ===================== Byggare: Stationer ===================== */
-function ddStations(){
-  const f = scfg.div === 'f';
-  return DD.map(r => ({
-    name:r[0], equip:r[1], work:r[2], unit:r[3],
-    qty: f ? r[6] : r[4], kg: f ? r[7] : r[5]
-  }));
-}
 function renderStations(){
   const wrap = $('#stations'); wrap.innerHTML = '';
   stations.forEach((s,i)=>{
@@ -433,16 +387,6 @@ function readScfg(){
   scfg.dist    = Math.max(0, +$('#sDist').value || 0);
   scfg.div     = $('#sDiv').value;
 }
-function specOf(s){
-  const bits = [];
-  bits.push(`${s.work} ${s.unit}`);
-  if(s.equip === 'Kroppsvikt') bits.push('Kroppsvikt');
-  else{
-    if(s.kg) bits.push(`${s.qty||1} \u00d7 ${s.kg} kg`);
-    bits.push(SHORT[s.equip] ? `${s.equip}` : s.equip);
-  }
-  return bits.join(' \u00b7 ');
-}
 
 /* ===================== Flikar & lagring ===================== */
 function setMode(m){
@@ -473,7 +417,7 @@ function load(){
     }
   }catch(e){}
   if(!blocks.length) blocks = [randomBlock(),randomBlock(),randomBlock(),randomBlock()];
-  if(!stations.length) stations = ddStations();
+  if(!stations.length) stations = ddStations(scfg.div);
   $('#cfgWarm').value=cfg.warm; $('#cfgLaps').value=cfg.laps;
   $('#cfgAmrap').value=cfg.amrap; $('#cfgDist').value=cfg.dist;
   $('#sWarm').value=scfg.warm; $('#sJourney').value=scfg.journey;
@@ -490,15 +434,15 @@ load(); setMode(mode); syncBlockCount(); renderBlocks(); renderStations();
 $('#sDiv').onchange = () => {
   readScfg();
   if(confirm('Växla till ' + (scfg.div==='f'?'damvikter':'herrvikter') + ' och återställa stationerna till Deadly Dozen?')){
-    stations = ddStations();
+    stations = ddStations(scfg.div);
   }
   renderStations(); save();
 };
-$('#shuffle').onclick = () => { syncBlockCount(); blocks = blocks.map(randomBlock); renderBlocks(); save(); beep(660,.05); };
+$('#shuffle').onclick = () => { syncBlockCount(); blocks = blocks.map(() => randomBlock()); renderBlocks(); save(); beep(660,.05); };
 $('#addSt').onclick = () => { stations.push({name:'',equip:'Kroppsvikt',work:20,unit:'reps',qty:0,kg:0}); renderStations(); save(); };
 $('#loadDD').onclick = () => {
   if(stations.length && !confirm('Ersätt stationerna med Deadly Dozen?')) return;
-  readScfg(); stations = ddStations();
+  readScfg(); stations = ddStations(scfg.div);
   $('#sJourney').value = 'Löpning'; $('#sDist').value = 400; readScfg();
   renderStations(); save(); beep(660,.05);
 };
@@ -526,24 +470,7 @@ async function keepAwake(on){
 /* ===================== Passmotorn ===================== */
 let phases = [], idx = 0, t = 0, paused = false, tick = null, rounds = [], log = [], total = 0;
 const COLOR = {warm:'var(--warm)', amrap:'var(--amrap)', run:'var(--run)', journey:'var(--run)', labour:'var(--amrap)'};
-const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 
-function buildPhases(){
-  phases = [];
-  if(mode === 'hiit'){
-    if(cfg.warm > 0) phases.push({type:'warm', dur:cfg.warm*60});
-    for(let i=0;i<cfg.laps;i++){
-      phases.push({type:'amrap', dur:cfg.amrap*60, block:i});
-      if(cfg.dist > 0) phases.push({type:'run', block:i});
-    }
-  } else {
-    if(scfg.warm > 0) phases.push({type:'warm', dur:scfg.warm*60});
-    stations.forEach((s,i)=>{
-      if(scfg.journey && scfg.dist > 0) phases.push({type:'journey', st:i});
-      phases.push({type:'labour', st:i});
-    });
-  }
-}
 function renderTrack(){
   $('#track').innerHTML = phases.map((p,i)=>
     `<i class="${(p.type==='run'||p.type==='journey')?'run ':''}${i<idx?'done':i===idx?'now':''}"></i>`).join('');
@@ -622,11 +549,8 @@ function step(){
   draw();
 }
 function closePhase(){
-  const p = phases[idx];
-  if(p.type === 'run')     log.push({label:`Löpning ${p.block+1} \u00b7 ${cfg.dist} m`, val:fmt(t), j:true});
-  if(p.type === 'amrap')   log.push({label:`Block ${p.block+1}`, val:`${rounds[p.block]||0} varv`});
-  if(p.type === 'journey') log.push({label:`Journey ${p.st+1} \u00b7 ${scfg.dist} m`, val:fmt(t), j:true});
-  if(p.type === 'labour')  log.push({label:`${p.st+1}. ${stations[p.st].name || 'Station'}`, val:fmt(t)});
+  const r = logRow(phases[idx], t, {cfg, scfg, stations, rounds});
+  if(r) log.push(r);
 }
 function finish(){
   clearInterval(tick); tick = null; keepAwake(false);
@@ -639,7 +563,7 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.t
 $('#go').onclick = () => {
   readCfg(); readScfg(); save();
   if(mode === 'stations' && !stations.length){ alert('Lägg till minst en station.'); return; }
-  buildPhases();
+  phases = buildPhases({mode, cfg, scfg, stations});
   rounds = []; log = []; total = 0;
   show('run'); keepAwake(true); beep(880,.2);
   enter(0);
