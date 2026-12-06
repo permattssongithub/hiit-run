@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hiit-run/pass/schema.json",
+  "title": "HIIT&Run – passbibliotek, schema 1",
+  "description": "Alla värden i SI: meter, sekunder, kilogram. Tempo i sekunder per km (löpning) eller per 500 m (erg).",
+  "type": "object",
+  "required": ["schema", "pass"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "pass": { "type": "array", "items": { "$ref": "#/$defs/pass" } }
+  },
+  "$defs": {
+    "pass": {
+      "type": "object",
+      "required": ["id", "namn", "segment"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+        "namn": { "type": "string", "minLength": 1 },
+        "taggar": { "type": "array", "items": { "type": "string", "pattern": "^[a-zåäö0-9-]+$" }, "uniqueItems": true },
+        "partner": { "type": "boolean", "default": false },
+        "timecap_s": { "type": "integer", "minimum": 1 },
+        "kalla": { "type": "string" },
+        "not": { "type": "string" },
+        "segment": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/segment" } }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": ["typ", "ovningar"],
+      "additionalProperties": false,
+      "properties": {
+        "typ": {
+          "enum": ["fortime", "amrap", "emom", "intervall"],
+          "description": "fortime: listan i ordning, varv gånger, klockan räknar upp. amrap: listan om och om igen under tid_s (saknas tid_s = tills man ger upp). emom: varje övning är en lucka på intervall_s sekunder, cykeln upprepas varv gånger. intervall: tidsstyrd sekvens (övningar i s/min) blandat med distans, varv gånger."
+        },
+        "namn": { "type": "string" },
+        "varv": { "type": "integer", "minimum": 1, "default": 1 },
+        "tid_s": { "type": "integer", "minimum": 1 },
+        "intervall_s": { "type": "integer", "minimum": 1 },
+        "timecap_s": { "type": "integer", "minimum": 1 },
+        "vila_efter_s": { "type": "integer", "minimum": 1 },
+        "resultat": { "enum": ["tid", "varv", "summa", "ingen"] },
+        "ovningar": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ovning" } }
+      },
+      "allOf": [
+        { "if": { "properties": { "typ": { "const": "emom" } } }, "then": { "required": ["intervall_s"] } }
+      ]
+    },
+    "ovning": {
+      "type": "object",
+      "required": ["id", "enhet"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Nyckel i ovningar.json." },
+        "namn": { "type": "string", "description": "Visningsnamn om passet vill avvika från övningslistan." },
+        "mangd": {
+          "description": "Tal = samma varje varv. Lista = stege, ett värde per varv (längd = varv). {start, okning} = öppen stege (AMRAP utan tak).",
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "array", "minItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+            { "type": "object", "required": ["start", "okning"], "additionalProperties": false,
+              "properties": { "start": { "type": "number", "exclusiveMinimum": 0 }, "okning": { "type": "number" } } }
+          ]
+        },
+        "enhet": {
+          "enum": ["reps", "m", "kcal", "s", "max", "partner"],
+          "description": "max = så mycket som möjligt resten av luckan/tiden. partner = pågår tills partnern är klar med sin del."
+        },
+        "per_sida": { "type": "boolean", "description": "Mängden gäller per arm/ben." },
+        "antal": { "enum": [1, 2], "description": "Antal redskap (1 eller 2 hantlar/kettlebells)." },
+        "kg": {
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "object", "additionalProperties": false, "minProperties": 1,
+              "properties": { "herr": { "type": "number", "exclusiveMinimum": 0 }, "dam": { "type": "number", "exclusiveMinimum": 0 } } }
+          ]
+        },
+        "alternativ": { "type": "array", "items": { "type": "string" }, "description": "Övnings-id som får ersätta denna (t.ex. rodd i stället för skierg)." },
+        "tempo_s": {
+          "description": "Måltempo. Löpning: s/km. Erg: s/500 m. Tal eller [snabbast, långsammast].",
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }
+          ]
+        },
+        "not": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "enhet": { "enum": ["reps", "m", "kcal", "s"] } } }, "then": { "required": ["mangd"] } },
+        { "if": { "properties": { "enhet": { "enum": ["max", "partner"] } } }, "then": { "not": { "required": ["mangd"] } } }
+      ]
+    }
+  }
+}

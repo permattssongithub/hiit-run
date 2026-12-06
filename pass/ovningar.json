@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "ovningar": [
+    {
+      "id": "lopning",
+      "namn": "Löpning",
+      "alias": [
+        "run",
+        "running",
+        "springa",
+        "jogg"
+      ],
+      "typ": "kondition"
+    },
+    {
+      "id": "rodd",
+      "namn": "Rodd",
+      "alias": [
+        "row",
+        "rower",
+        "rowerg",
+        "roddmaskin",
+        "concept2 row"
+      ],
+      "typ": "erg"
+    },
+    {
+      "id": "skierg",
+      "namn": "SkiErg",
+      "alias": [
+        "ski",
+        "ski erg",
+        "skidmaskin",
+        "stakmaskin"
+      ],
+      "typ": "erg"
+    },
+    {
+      "id": "cykel",
+      "namn": "Cykel",
+      "alias": [
+        "bike",
+        "bikeerg",
+        "echo bike",
+        "assault bike",
+        "airbike",
+        "air bike",
+        "luftcykel"
+      ],
+      "typ": "erg"
+    },
+    {
+      "id": "vila",
+      "namn": "Vila",
+      "alias": [
+        "rest"
+      ],
+      "typ": "vila"
+    },
+    {
+      "id": "wall-balls",
+      "namn": "Wall balls",
+      "alias": [
+        "wb",
+        "wall ball",
+        "wallballs",
+        "wall ball shots",
+        "medicinboll"
+      ],
+      "typ": "helkropp"
+    },
+    {
+      "id": "wall-ball-squats",
+      "namn": "Wall ball squats",
+      "alias": [
+        "wb squats",
+        "boll-knäböj"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "burpees",
+      "namn": "Burpees",
+      "alias": [
+        "burpee"
+      ],
+      "typ": "helkropp"
+    },
+    {
+      "id": "burpee-broad-jumps",
+      "namn": "Burpee broad jumps",
+      "alias": [
+        "bbj",
+        "burpee broad jump",
+        "burpee längdhopp"
+      ],
+      "typ": "helkropp"
+    },
+    {
+      "id": "box-jumps",
+      "namn": "Box jumps",
+      "alias": [
+        "box jump",
+        "låda",
+        "lådhopp"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "push-ups",
+      "namn": "Armhävningar",
+      "alias": [
+        "push-ups",
+        "push ups",
+        "pushups",
+        "press ups"
+      ],
+      "typ": "tryck"
+    },
+    {
+      "id": "hrpu",
+      "namn": "Hand release push-ups",
+      "alias": [
+        "hrpu",
+        "hrp",
+        "hand release",
+        "armhävningar med handlyft"
+      ],
+      "typ": "tryck"
+    },
+    {
+      "id": "air-squats",
+      "namn": "Knäböj (kroppsvikt)",
+      "alias": [
+        "squats",
+        "air squats",
+        "knäböj",
+        "bodyweight squats"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "jumping-squats",
+      "namn": "Jumping squats",
+      "alias": [
+        "squat jumps",
+        "hoppknäböj",
+        "upphopp"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "jumping-lunges",
+      "namn": "Jumping lunges",
+      "alias": [
+        "hoppande utfall",
+        "utfallshopp"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "sit-ups",
+      "namn": "Sit-ups",
+      "alias": [
+        "situps",
+        "sit ups",
+        "situps",
+        "magövning"
+      ],
+      "typ": "core"
+    },
+    {
+      "id": "lunges",
+      "namn": "Utfall",
+      "alias": [
+        "lunges",
+        "walking lunges",
+        "utfallssteg",
+        "gående utfall"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "sandbag-lunges",
+      "namn": "Sandsäcksutfall",
+      "alias": [
+        "sandbag lunges",
+        "sandbag walking lunge",
+        "utfall sandsäck",
+        "sandsäck"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "sled-push",
+      "namn": "Släde – push",
+      "alias": [
+        "sled push",
+        "släde",
+        "slädpush",
+        "sledpush"
+      ],
+      "typ": "ben"
+    },
+    {
+      "id": "sled-pull",
+      "namn": "Släde – pull",
+      "alias": [
+        "sled pull",
+        "släde",
+        "slädpull",
+        "rope pull"
+      ],
+      "typ": "drag"
+    },
+    {
+      "id": "db-deadlift",
+      "namn": "Marklyft hantlar",
+      "alias": [
+        "db deadlift",
+        "dumbbell deadlift",
+        "marklyft",
+        "deadlift"
+      ],
+      "typ": "drag"
+    },
+    {
+      "id": "db-push-press",
+      "namn": "Push press hantel",
+      "alias": [
+        "db push press",
+        "push press",
+        "hantelpress"
+      ],
+      "typ": "tryck"
+    },
+    {
+      "id": "db-snatch",
+      "namn": "Ryck hantel",
+      "alias": [
+        "db snatch",
+        "dumbbell snatch",
+        "snatch",
+        "ryck"
+      ],
+      "typ": "helkropp"
+    }
+  ]
+}

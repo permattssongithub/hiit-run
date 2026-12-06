@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "pass": [
+    {
+      "id": "no-way-out",
+      "namn": "No way out",
+      "taggar": ["hyrox", "stege", "kroppsvikt"],
+      "timecap_s": 3600,
+      "segment": [
+        { "typ": "fortime", "varv": 4, "resultat": "tid", "ovningar": [
+          { "id": "wall-balls", "mangd": [100, 75, 50, 25], "enhet": "reps" },
+          { "id": "push-ups", "mangd": [100, 75, 50, 25], "enhet": "reps" },
+          { "id": "air-squats", "mangd": [100, 75, 50, 25], "enhet": "reps" },
+          { "id": "rodd", "mangd": 1000, "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "nelson",
+      "namn": "Nelson",
+      "taggar": ["hyrox", "emom"],
+      "segment": [
+        { "typ": "emom", "intervall_s": 60, "varv": 6, "resultat": "ingen", "ovningar": [
+          { "id": "wall-balls", "mangd": 15, "enhet": "reps", "kg": { "herr": 9, "dam": 6 } },
+          { "id": "burpee-broad-jumps", "mangd": 10, "enhet": "reps" },
+          { "id": "skierg", "mangd": 15, "enhet": "kcal" },
+          { "id": "lunges", "mangd": 20, "enhet": "reps" },
+          { "id": "vila", "mangd": 60, "enhet": "s" }
+        ] }
+      ]
+    },
+    {
+      "id": "amrap-45-erg",
+      "namn": "AMRAP 45 – wall balls och erg",
+      "taggar": ["hyrox", "amrap", "erg"],
+      "segment": [
+        { "typ": "amrap", "tid_s": 2700, "resultat": "varv", "ovningar": [
+          { "id": "wall-balls", "mangd": 25, "enhet": "reps" },
+          { "id": "rodd", "mangd": 1000, "enhet": "m" },
+          { "id": "burpees", "mangd": 25, "enhet": "reps" },
+          { "id": "skierg", "mangd": 1000, "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "0-equipment-1000",
+      "namn": "0 equipment = 0 excuse (1000 m)",
+      "taggar": ["hyrox", "kroppsvikt", "löpning"],
+      "timecap_s": 3600,
+      "segment": [
+        { "typ": "fortime", "resultat": "tid", "ovningar": [
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "burpees", "mangd": 100, "enhet": "reps" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "jumping-squats", "mangd": 100, "enhet": "reps" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "hrpu", "mangd": 100, "enhet": "reps" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "jumping-lunges", "mangd": 100, "enhet": "reps" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "sit-ups", "mangd": 100, "enhet": "reps" }
+        ] }
+      ]
+    },
+    {
+      "id": "andre",
+      "namn": "André",
+      "taggar": ["hyrox", "stege", "erg"],
+      "timecap_s": 2400,
+      "segment": [
+        { "typ": "fortime", "varv": 5, "resultat": "tid", "ovningar": [
+          { "id": "rodd", "mangd": [1000, 800, 600, 400, 200], "enhet": "m" },
+          { "id": "burpees", "mangd": [50, 40, 30, 20, 10], "enhet": "reps" }
+        ] }
+      ]
+    },
+    {
+      "id": "rodd-30-min-intervaller",
+      "namn": "Roddintervaller 30 min",
+      "taggar": ["erg", "intervall", "rodd"],
+      "segment": [
+        { "typ": "intervall", "namn": "Aerob kraft", "varv": 5, "resultat": "ingen", "ovningar": [
+          { "id": "rodd", "mangd": 90, "enhet": "s", "tempo_s": [112, 115] },
+          { "id": "rodd", "namn": "Lätt rodd", "mangd": 30, "enhet": "s", "tempo_s": [135, 145] }
+        ] },
+        { "typ": "intervall", "namn": "Tröskel", "varv": 5, "resultat": "ingen", "ovningar": [
+          { "id": "rodd", "mangd": 75, "enhet": "s", "tempo_s": [105, 108] },
+          { "id": "rodd", "namn": "Lätt rodd", "mangd": 45, "enhet": "s", "tempo_s": [135, 145] }
+        ] },
+        { "typ": "intervall", "namn": "VO2max", "varv": 10, "resultat": "ingen", "ovningar": [
+          { "id": "rodd", "namn": "Hård rodd", "mangd": 30, "enhet": "s", "tempo_s": [95, 100] },
+          { "id": "rodd", "namn": "Lätt rodd", "mangd": 30, "enhet": "s", "tempo_s": [140, 150] }
+        ] }
+      ]
+    },
+    {
+      "id": "wallballs-until-death",
+      "namn": "Wall balls until death",
+      "taggar": ["hyrox", "amrap", "stege", "löpning"],
+      "not": "Öka 2 wall balls per varv tills du inte klarar varvet.",
+      "segment": [
+        { "typ": "amrap", "resultat": "varv", "ovningar": [
+          { "id": "wall-balls", "mangd": { "start": 10, "okning": 2 }, "enhet": "reps" },
+          { "id": "lopning", "mangd": 200, "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "partner-wod-2-rundor",
+      "namn": "Partner WOD – 2 rundor",
+      "taggar": ["partner", "rodd"],
+      "partner": true,
+      "not": "Partnerna växlar: den ena gör stationen, den andra ror tills stationen är klar. B börjar med rodd.",
+      "segment": [
+        { "typ": "fortime", "varv": 2, "resultat": "tid", "ovningar": [
+          { "id": "burpees", "mangd": 50, "enhet": "reps" },
+          { "id": "rodd", "enhet": "partner" },
+          { "id": "hrpu", "mangd": 50, "enhet": "reps" },
+          { "id": "rodd", "enhet": "partner" },
+          { "id": "box-jumps", "mangd": 50, "enhet": "reps" },
+          { "id": "rodd", "enhet": "partner" },
+          { "id": "wall-balls", "mangd": 50, "enhet": "reps" },
+          { "id": "rodd", "enhet": "partner" }
+        ] }
+      ]
+    },
+    {
+      "id": "hyrox-2025",
+      "namn": "Hyrox 2025",
+      "taggar": ["hyrox", "löpning", "släde"],
+      "segment": [
+        { "typ": "fortime", "resultat": "tid", "ovningar": [
+          { "id": "lopning", "mangd": 2025, "enhet": "m" },
+          { "id": "lunges", "mangd": 20, "enhet": "m" },
+          { "id": "sled-push", "mangd": 20, "enhet": "m" },
+          { "id": "sled-pull", "mangd": 20, "enhet": "m" },
+          { "id": "burpee-broad-jumps", "mangd": 25, "enhet": "reps" },
+          { "id": "wall-ball-squats", "mangd": 25, "enhet": "reps" },
+          { "id": "wall-balls", "mangd": 25, "enhet": "reps" },
+          { "id": "lopning", "mangd": 2025, "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "nordic-tva-block",
+      "namn": "Hyrox Nordic – två block",
+      "taggar": ["hyrox", "amrap", "hantlar", "släde"],
+      "segment": [
+        { "typ": "fortime", "namn": "Block 1", "varv": 3, "timecap_s": 1500, "resultat": "tid", "ovningar": [
+          { "id": "sandbag-lunges", "mangd": 60, "enhet": "m" },
+          { "id": "db-deadlift", "mangd": 20, "enhet": "reps", "antal": 2 },
+          { "id": "sled-pull", "mangd": 60, "enhet": "m" },
+          { "id": "vila", "mangd": 180, "enhet": "s" }
+        ] },
+        { "typ": "amrap", "namn": "Block 2", "tid_s": 900, "resultat": "varv", "ovningar": [
+          { "id": "db-push-press", "mangd": 5, "enhet": "reps", "per_sida": true, "antal": 1 },
+          { "id": "db-snatch", "mangd": 5, "enhet": "reps", "per_sida": true, "antal": 1 },
+          { "id": "wall-balls", "mangd": 40, "enhet": "reps" }
+        ] }
+      ]
+    }
+  ]
+}
