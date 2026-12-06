@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "ovningar": [
+    { "id": "thrusters", "namn": "Thrusters", "alias": ["thruster", "frontböj med press"], "typ": "helkropp" },
+    { "id": "kb-swings", "namn": "Kettlebell swings", "alias": ["kb swings", "kettlebell swing", "american kb swings", "kettlebellsving"], "typ": "drag" },
+    { "id": "farmers-carry", "namn": "Farmers carry", "alias": ["farmers walk", "farmer carry", "bondgång", "kb carry"], "typ": "helkropp" },
+    { "id": "push-press", "namn": "Push press", "alias": ["pushpress", "stötpress"], "typ": "tryck" },
+    { "id": "back-squat", "namn": "Knäböj skivstång", "alias": ["back squats", "back squat", "knäböj", "squat"], "typ": "ben" },
+    { "id": "reverse-lunges", "namn": "Bakåtutfall", "alias": ["reverse lunges", "reverse lunge", "utfall bakåt", "lunges"], "typ": "ben" },
+    { "id": "hang-clean-press", "namn": "Hang clean & press", "alias": ["hang clean and press", "clean and press", "frivändning med press"], "typ": "helkropp" },
+    { "id": "hang-clean-jerk", "namn": "Hang clean & jerk", "alias": ["hang clean and jerk", "clean and jerk", "stöt"], "typ": "helkropp" },
+    { "id": "devil-press", "namn": "Devil press", "alias": ["devils press", "devil's press", "djävulspress"], "typ": "helkropp" }
+  ]
+}

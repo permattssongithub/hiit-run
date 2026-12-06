@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "pass": [
+    {
+      "id": "fast-and-furious",
+      "namn": "Fast & Furious",
+      "taggar": ["hyrox", "löpning", "rundor"],
+      "timecap_s": 1800,
+      "segment": [
+        { "typ": "fortime", "varv": 2, "resultat": "tid", "ovningar": [
+          { "id": "lopning", "mangd": 200, "enhet": "m" },
+          { "id": "thrusters", "mangd": 40, "enhet": "reps", "kg": 10 },
+          { "id": "lopning", "mangd": 200, "enhet": "m" },
+          { "id": "push-ups", "mangd": 40, "enhet": "reps" },
+          { "id": "lopning", "mangd": 200, "enhet": "m" },
+          { "id": "kb-swings", "mangd": 40, "enhet": "reps", "kg": 20 },
+          { "id": "lopning", "mangd": 200, "enhet": "m" },
+          { "id": "air-squats", "mangd": 40, "enhet": "reps" },
+          { "id": "lopning", "mangd": 200, "enhet": "m" },
+          { "id": "burpees", "mangd": 40, "enhet": "reps" }
+        ] }
+      ]
+    },
+    {
+      "id": "bodyweight-hyrox",
+      "namn": "Bodyweight Hyrox",
+      "taggar": ["hyrox", "kroppsvikt", "löpning"],
+      "timecap_s": 3300,
+      "segment": [
+        { "typ": "fortime", "resultat": "tid", "ovningar": [
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "burpee-broad-jumps", "mangd": 50, "enhet": "m" },
+          { "id": "vila", "mangd": 150, "enhet": "s" },
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "lunges", "namn": "Gående utfall", "mangd": 50, "enhet": "m" },
+          { "id": "vila", "mangd": 150, "enhet": "s" },
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "air-squats", "mangd": 50, "enhet": "reps" },
+          { "id": "vila", "mangd": 150, "enhet": "s" },
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "push-ups", "mangd": 50, "enhet": "reps" },
+          { "id": "vila", "mangd": 150, "enhet": "s" },
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "sit-ups", "mangd": 50, "enhet": "reps" },
+          { "id": "vila", "mangd": 150, "enhet": "s" }
+        ] }
+      ]
+    },
+    {
+      "id": "rodd-och-ski-5-rundor",
+      "namn": "Rodd och SkiErg – 2 × 5 rundor",
+      "taggar": ["hyrox", "erg", "rundor"],
+      "timecap_s": 2700,
+      "segment": [
+        { "typ": "fortime", "namn": "Del 1 – rodd", "varv": 5, "resultat": "tid", "ovningar": [
+          { "id": "rodd", "mangd": 400, "enhet": "m" },
+          { "id": "burpees", "mangd": 10, "enhet": "reps" },
+          { "id": "wall-balls", "mangd": 10, "enhet": "reps" },
+          { "id": "vila", "mangd": 90, "enhet": "s" }
+        ] },
+        { "typ": "fortime", "namn": "Del 2 – SkiErg", "varv": 5, "resultat": "tid", "ovningar": [
+          { "id": "skierg", "mangd": 400, "enhet": "m" },
+          { "id": "burpees", "mangd": 10, "enhet": "reps" },
+          { "id": "wall-balls", "mangd": 10, "enhet": "reps" },
+          { "id": "vila", "mangd": 90, "enhet": "s" }
+        ] }
+      ]
+    },
+    {
+      "id": "the-death-10k",
+      "namn": "The Death – 10 km",
+      "taggar": ["hyrox", "löpning", "pyramid", "kroppsvikt"],
+      "not": "Före varje löpning: 10 burpees to plate, 15 utfall, 10 armhävningar.",
+      "segment": [
+        { "typ": "fortime", "varv": 9, "resultat": "tid", "ovningar": [
+          { "id": "burpees", "namn": "Burpees to plate", "mangd": 10, "enhet": "reps" },
+          { "id": "lunges", "mangd": 15, "enhet": "reps" },
+          { "id": "push-ups", "mangd": 10, "enhet": "reps" },
+          { "id": "lopning", "mangd": [400, 800, 1200, 1600, 2000, 1600, 1200, 800, 400], "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "finish-line-focus",
+      "namn": "Finish line focus",
+      "taggar": ["hyrox", "löpning", "rundor"],
+      "segment": [
+        { "typ": "fortime", "varv": 2, "resultat": "tid", "ovningar": [
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "farmers-carry", "mangd": 100, "enhet": "m" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "lunges", "mangd": 50, "enhet": "m" },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "wall-balls", "mangd": 50, "enhet": "reps" }
+        ] }
+      ]
+    },
+    {
+      "id": "lopband-600-400-200",
+      "namn": "Löpband 600-400-200",
+      "taggar": ["löpning", "intervall"],
+      "not": "Löpband med 1 % lutning. Snabbt, snabbare, sprint.",
+      "segment": [
+        { "typ": "intervall", "varv": 6, "resultat": "ingen", "ovningar": [
+          { "id": "lopning", "namn": "Snabbt", "mangd": 600, "enhet": "m" },
+          { "id": "vila", "mangd": 90, "enhet": "s" },
+          { "id": "lopning", "namn": "Snabbare", "mangd": 400, "enhet": "m" },
+          { "id": "vila", "mangd": 90, "enhet": "s" },
+          { "id": "lopning", "namn": "Sprint", "mangd": 200, "enhet": "m" },
+          { "id": "lopning", "namn": "Lätt jogg", "mangd": 180, "enhet": "s" }
+        ] }
+      ]
+    },
+    {
+      "id": "amrap-35-run-bbj-row",
+      "namn": "AMRAP 35 – löpning, BBJ, rodd",
+      "taggar": ["hyrox", "amrap", "löpning", "erg"],
+      "segment": [
+        { "typ": "amrap", "tid_s": 2100, "resultat": "varv", "ovningar": [
+          { "id": "lopning", "mangd": 800, "enhet": "m" },
+          { "id": "burpee-broad-jumps", "mangd": 25, "enhet": "m" },
+          { "id": "rodd", "mangd": 300, "enhet": "m" }
+        ] }
+      ]
+    },
+    {
+      "id": "ram-session",
+      "namn": "RAM session – 6 × 5 min",
+      "taggar": ["erg", "rodd", "styrka"],
+      "not": "Ingen vila: efter 5 min direkt tillbaka till roddmaskinen.",
+      "segment": [
+        { "typ": "amrap", "namn": "1 – Push press", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "push-press", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "2 – Knäböj", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "back-squat", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "3 – Bakåtutfall", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "reverse-lunges", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "4 – Thrusters", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "thrusters", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "5 – Hang clean & press", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "hang-clean-press", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "6 – Devil press", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "rodd", "mangd": 800, "enhet": "m" }, { "id": "devil-press", "enhet": "max" } ] }
+      ]
+    },
+    {
+      "id": "survive-55",
+      "namn": "Survive 55",
+      "taggar": ["erg", "max", "uthållighet"],
+      "not": "Max kalorier på ergometrarna, max antal wall balls.",
+      "segment": [
+        { "typ": "amrap", "namn": "20 min max kcal SkiErg", "tid_s": 1200, "resultat": "summa", "ovningar": [
+          { "id": "skierg", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "10 min max kcal Echo bike", "tid_s": 600, "resultat": "summa", "ovningar": [
+          { "id": "cykel", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "20 min max kcal löpband (Air runner)", "tid_s": 1200, "resultat": "summa", "ovningar": [
+          { "id": "lopning", "enhet": "max" } ] },
+        { "typ": "amrap", "namn": "5 min max wall balls", "tid_s": 300, "resultat": "summa", "ovningar": [
+          { "id": "wall-balls", "enhet": "max" } ] }
+      ]
+    },
+    {
+      "id": "8-rundor-rodd-lopning-db",
+      "namn": "8 rundor – rodd, löpning, hantlar",
+      "taggar": ["erg", "löpning", "hantlar", "rundor"],
+      "segment": [
+        { "typ": "fortime", "varv": 8, "resultat": "tid", "ovningar": [
+          { "id": "rodd", "mangd": 1000, "enhet": "m" },
+          { "id": "lunges", "namn": "Utfall med hantlar", "mangd": 20, "enhet": "reps", "antal": 2, "kg": 16 },
+          { "id": "lopning", "mangd": 1000, "enhet": "m" },
+          { "id": "hang-clean-jerk", "mangd": 20, "enhet": "reps", "antal": 2, "kg": 16 }
+        ] }
+      ]
+    }
+  ]
+}
