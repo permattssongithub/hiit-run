@@ -1,0 +1,18 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": []
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment",
+   "schema:minItems"
+  ]
+ ]
+}

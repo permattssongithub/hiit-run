@@ -1,0 +1,33 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "varv": 3,
+      "ovningar": [
+       {
+        "id": "burpees",
+        "mangd": [
+         10,
+         20
+        ],
+        "enhet": "reps"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/ovningar/0",
+   "stege-langd"
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "partner": "ja",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "rodd",
+        "enhet": "partner"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/partner",
+   "schema:type"
+  ],
+  [
+   "pass/0/segment/0/ovningar/0",
+   "partner-utan-flagga"
+  ]
+ ]
+}

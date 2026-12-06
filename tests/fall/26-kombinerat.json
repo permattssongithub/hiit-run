@@ -1,0 +1,41 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "X",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "varv": 3,
+      "ovningar": [
+       {
+        "id": "flyga",
+        "mangd": [
+         1,
+         2
+        ],
+        "enhet": "m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/id",
+   "schema:pattern"
+  ],
+  [
+   "pass/0/segment/0/ovningar/0",
+   "okand-ovning"
+  ],
+  [
+   "pass/0/segment/0/ovningar/0",
+   "stege-langd"
+  ]
+ ]
+}

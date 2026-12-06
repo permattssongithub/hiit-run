@@ -1,0 +1,29 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "emom",
+      "ovningar": [
+       {
+        "id": "lopning",
+        "mangd": 400,
+        "enhet": "m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0",
+   "schema:required"
+  ]
+ ]
+}

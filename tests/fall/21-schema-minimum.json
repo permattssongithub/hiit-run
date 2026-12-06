@@ -1,0 +1,30 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "varv": 0,
+      "ovningar": [
+       {
+        "id": "lopning",
+        "mangd": 400,
+        "enhet": "m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/varv",
+   "schema:minimum"
+  ]
+ ]
+}

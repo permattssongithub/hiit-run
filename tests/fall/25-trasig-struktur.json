@@ -1,0 +1,23 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   "inte ett pass",
+   {
+    "id": "b2",
+    "namn": "A",
+    "segment": "x"
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0",
+   "schema:type"
+  ],
+  [
+   "pass/1/segment",
+   "schema:type"
+  ]
+ ]
+}

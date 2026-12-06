@@ -1,0 +1,17 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A"
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0",
+   "schema:required"
+  ]
+ ]
+}

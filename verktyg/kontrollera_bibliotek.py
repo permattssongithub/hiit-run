@@ -1,54 +1,98 @@
 """Kontrollerar pass/bibliotek.json mot schema.json och mot reglerna som schemat inte kan uttrycka.
 
 Körs från repots rot:  python verktyg/kontrollera_bibliotek.py
-Kod 0 = inga fel. Kod 1 = fel (listas).
+Kod 0 = inga fel. Kod 1 = fel (listas som "FEL <sokvag> <kod>: <text>").
+
+Varje fel har sokvag (JSON-väg med "/", index från 0), kod och text. Schemafel har
+kod "schema:<nyckelord>". Samma regler och koder finns i js/kontroll.js; facit för
+båda är tests/fall/*.json. Reglerna tål trasig struktur (den fångas av schemat).
 """
 import json
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 from jsonschema import Draft202012Validator
 
 ROT = Path(__file__).resolve().parent.parent / "pass"
 
 
+class Fel(NamedTuple):
+    sokvag: str
+    kod: str
+    text: str
+
+    def __str__(self):
+        return f"{self.sokvag} {self.kod}: {self.text}"
+
+
+def _lista(x):
+    return x if isinstance(x, list) else []
+
+
+def _objekt(x):
+    return x if isinstance(x, dict) else {}
+
+
+def _heltal(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
 def kontrollera(bibliotek, schema, ovningar):
-    fel = [f"schema: {'/'.join(map(str, e.absolute_path))}: {e.message}"
+    fel = [Fel("/".join(map(str, e.absolute_path)), f"schema:{e.validator}", e.message)
            for e in Draft202012Validator(schema).iter_errors(bibliotek)]
-    kanda = {o["id"] for o in ovningar["ovningar"]}
-    if len(kanda) != len(ovningar["ovningar"]):
-        fel.append("ovningar.json: dubbla id")
+
+    kanda = set()
+    for i, o in enumerate(_lista(_objekt(ovningar).get("ovningar"))):
+        oid = _objekt(o).get("id")
+        if isinstance(oid, str):
+            if oid in kanda:
+                fel.append(Fel(f"ovningar/{i}", "ovningar-dubbelt-id", f"övnings-id '{oid}' förekommer två gånger"))
+            kanda.add(oid)
+
     sedda = set()
-    for p in bibliotek.get("pass", []):
-        pid = p.get("id", "?")
-        if pid in sedda:
-            fel.append(f"{pid}: id förekommer två gånger")
-        sedda.add(pid)
-        for si, seg in enumerate(p.get("segment", []), 1):
-            varv = seg.get("varv", 1)
-            for oi, ov in enumerate(seg.get("ovningar", []), 1):
-                plats = f"{pid} segment {si} övning {oi}"
-                if ov.get("id") not in kanda:
-                    fel.append(f"{plats}: okänd övning '{ov.get('id')}'")
+    for pi, p in enumerate(_lista(_objekt(bibliotek).get("pass"))):
+        if not isinstance(p, dict):
+            continue
+        pid = p.get("id")
+        if isinstance(pid, str):
+            if pid in sedda:
+                fel.append(Fel(f"pass/{pi}", "pass-dubbelt-id", f"pass-id '{pid}' förekommer två gånger"))
+            sedda.add(pid)
+        namn = pid if isinstance(pid, str) else f"pass {pi + 1}"
+        for si, seg in enumerate(_lista(p.get("segment"))):
+            if not isinstance(seg, dict):
+                continue
+            varv = seg.get("varv") if _heltal(seg.get("varv")) else 1
+            ovs = [o for o in _lista(seg.get("ovningar")) if isinstance(o, dict)]
+            for oi, ov in enumerate(_lista(seg.get("ovningar"))):
+                if not isinstance(ov, dict):
+                    continue
+                vag = f"pass/{pi}/segment/{si}/ovningar/{oi}"
+                plats = f"{namn} segment {si + 1} övning {oi + 1}"
+                oid = ov.get("id")
+                if not (isinstance(oid, str) and oid in kanda):
+                    fel.append(Fel(vag, "okand-ovning", f"{plats}: okänd övning {oid!r}"))
                 m = ov.get("mangd")
                 if isinstance(m, list) and len(m) != varv:
-                    fel.append(f"{plats}: stegen har {len(m)} värden men segmentet har {varv} varv")
+                    fel.append(Fel(vag, "stege-langd", f"{plats}: stegen har {len(m)} värden men segmentet har {varv} varv"))
                 if isinstance(m, dict) and seg.get("typ") != "amrap":
-                    fel.append(f"{plats}: öppen stege är bara tillåten i amrap")
-                if ov.get("enhet") == "partner" and not p.get("partner"):
-                    fel.append(f"{plats}: enhet partner i ett pass utan partner: true")
-            if seg.get("typ") == "intervall" and not any(o.get("enhet") == "s" for o in seg["ovningar"]):
-                fel.append(f"{pid} segment {si}: intervall utan någon tidsstyrd övning")
+                    fel.append(Fel(vag, "oppen-stege-ej-amrap", f"{plats}: öppen stege är bara tillåten i amrap"))
+                if ov.get("enhet") == "partner" and p.get("partner") is not True:
+                    fel.append(Fel(vag, "partner-utan-flagga", f"{plats}: enhet partner i ett pass utan partner: true"))
+            if seg.get("typ") == "intervall" and not any(o.get("enhet") == "s" for o in ovs):
+                fel.append(Fel(f"pass/{pi}/segment/{si}", "intervall-utan-tid",
+                               f"{namn} segment {si + 1}: intervall utan någon tidsstyrd övning"))
     return fel
 
 
 def main():
-    las = lambda n: json.loads((ROT / n).read_text(encoding="utf-8"))
-    fel = kontrollera(las("bibliotek.json"), las("schema.json"), las("ovningar.json"))
-    antal = len(las("bibliotek.json").get("pass", []))
+    las = lambda n: json.loads((ROT / n).read_text(encoding="utf-8"))  # noqa: E731
+    bibliotek = las("bibliotek.json")
+    fel = kontrollera(bibliotek, las("schema.json"), las("ovningar.json"))
     for f in fel:
         print("FEL", f)
-    print(f"{antal} pass, {len(fel)} fel")
+    print(f"{len(_lista(_objekt(bibliotek).get('pass')))} pass, {len(fel)} fel")
     return 1 if fel else 0
 
 

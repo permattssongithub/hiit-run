@@ -1,0 +1,32 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "burpees",
+        "mangd": {
+         "start": 10,
+         "okning": 2
+        },
+        "enhet": "reps"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/ovningar/0",
+   "oppen-stege-ej-amrap"
+  ]
+ ]
+}
