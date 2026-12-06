@@ -240,6 +240,7 @@ input:focus,select:focus{outline:none}
     <div id="stations"></div>
   </div>
 
+  <p class="sub" id="diag" style="opacity:.55;font-size:11px;margin:20px 0 0">Bibliotek: läser …</p>
   <div class="startbar"><button class="start" id="go">Starta passet</button></div>
 </section>
 
@@ -586,5 +587,6 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
+<script type="module" src="js/diagnos.js"></script>
 </body>
 </html>

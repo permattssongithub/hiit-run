@@ -1,12 +1,20 @@
 /* HIIT&Run – service worker.
    Höj siffran i CACHE varje gång en fil ändras, och lägg nya filer i FILES,
    annars ligger den gamla versionen kvar i telefonen. */
-const CACHE = 'hiitrun-v4';
+const CACHE = 'hiitrun-v5';
 const FILES = [
   './',
   './index.html',
   './js/v2/data.js',
   './js/v2/logik.js',
+  './js/schema.js',
+  './js/kontroll.js',
+  './js/ovningar.js',
+  './js/bibliotek.js',
+  './js/diagnos.js',
+  './pass/schema.json',
+  './pass/ovningar.json',
+  './pass/bibliotek.json',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
