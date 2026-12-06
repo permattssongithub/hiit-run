@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kontrollera_bibliotek import kontrollera  # noqa: E402
+from kontrollera_bibliotek import kontrollera, normalisera  # noqa: E402
 
 ROT = Path(__file__).resolve().parent.parent
 las = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731
@@ -24,7 +24,7 @@ def par(fel):
 
 class Fallsamling(unittest.TestCase):
     def test_fallsamlingen_finns(self):
-        self.assertGreaterEqual(len(FALL), 27)
+        self.assertGreaterEqual(len(FALL), 48)
 
     def test_alla_fall(self):
         for f in FALL:
@@ -38,6 +38,13 @@ class Fallsamling(unittest.TestCase):
         for f in kontrollera(c["bibliotek"], SCHEMA, OVNINGAR):
             self.assertTrue(f.text)
             self.assertTrue(str(f).startswith(f"{f.sokvag} {f.kod}: "))
+
+    def test_normalisering(self):
+        fall = las(ROT / "tests" / "normalisering.json")["fall"]
+        self.assertGreaterEqual(len(fall), 13)
+        for in_, ut in fall:
+            with self.subTest(text=in_):
+                self.assertEqual(normalisera(in_), ut)
 
     def test_riktiga_filerna(self):
         b = las(ROT / "pass" / "bibliotek.json")

@@ -10,7 +10,8 @@
         "springa",
         "jogg"
       ],
-      "typ": "kondition"
+      "typ": "kondition",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "rodd",
@@ -22,7 +23,8 @@
         "roddmaskin",
         "concept2 row"
       ],
-      "typ": "erg"
+      "typ": "erg",
+      "redskap": "Maskin"
     },
     {
       "id": "skierg",
@@ -33,7 +35,8 @@
         "skidmaskin",
         "stakmaskin"
       ],
-      "typ": "erg"
+      "typ": "erg",
+      "redskap": "Maskin"
     },
     {
       "id": "cykel",
@@ -47,7 +50,8 @@
         "air bike",
         "luftcykel"
       ],
-      "typ": "erg"
+      "typ": "erg",
+      "redskap": "Maskin"
     },
     {
       "id": "vila",
@@ -55,7 +59,8 @@
       "alias": [
         "rest"
       ],
-      "typ": "vila"
+      "typ": "vila",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "wall-balls",
@@ -67,7 +72,8 @@
         "wall ball shots",
         "medicinboll"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Medicinboll"
     },
     {
       "id": "wall-ball-squats",
@@ -76,7 +82,8 @@
         "wb squats",
         "boll-knäböj"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Medicinboll"
     },
     {
       "id": "burpees",
@@ -84,7 +91,8 @@
       "alias": [
         "burpee"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "burpee-broad-jumps",
@@ -94,7 +102,8 @@
         "burpee broad jump",
         "burpee längdhopp"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "box-jumps",
@@ -104,18 +113,19 @@
         "låda",
         "lådhopp"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Annat"
     },
     {
       "id": "push-ups",
       "namn": "Armhävningar",
       "alias": [
         "push-ups",
-        "push ups",
         "pushups",
         "press ups"
       ],
-      "typ": "tryck"
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "hrpu",
@@ -126,7 +136,8 @@
         "hand release",
         "armhävningar med handlyft"
       ],
-      "typ": "tryck"
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "air-squats",
@@ -137,7 +148,8 @@
         "knäböj",
         "bodyweight squats"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "jumping-squats",
@@ -145,9 +157,11 @@
       "alias": [
         "squat jumps",
         "hoppknäböj",
-        "upphopp"
+        "upphopp",
+        "jump squats"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "jumping-lunges",
@@ -156,18 +170,19 @@
         "hoppande utfall",
         "utfallshopp"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "sit-ups",
       "namn": "Sit-ups",
       "alias": [
-        "situps",
         "sit ups",
         "situps",
         "magövning"
       ],
-      "typ": "core"
+      "typ": "core",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "lunges",
@@ -176,9 +191,11 @@
         "lunges",
         "walking lunges",
         "utfallssteg",
-        "gående utfall"
+        "gående utfall",
+        "weighted lunges"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "sandbag-lunges",
@@ -189,50 +206,50 @@
         "utfall sandsäck",
         "sandsäck"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Sandsäck"
     },
     {
       "id": "sled-push",
       "namn": "Släde – push",
       "alias": [
         "sled push",
-        "släde",
         "slädpush",
         "sledpush"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Släde"
     },
     {
       "id": "sled-pull",
       "namn": "Släde – pull",
       "alias": [
         "sled pull",
-        "släde",
         "slädpull",
         "rope pull"
       ],
-      "typ": "drag"
+      "typ": "drag",
+      "redskap": "Släde"
     },
     {
       "id": "db-deadlift",
       "namn": "Marklyft hantlar",
       "alias": [
         "db deadlift",
-        "dumbbell deadlift",
-        "marklyft",
-        "deadlift"
+        "dumbbell deadlift"
       ],
-      "typ": "drag"
+      "typ": "drag",
+      "redskap": "Hantlar"
     },
     {
       "id": "db-push-press",
       "namn": "Push press hantel",
       "alias": [
         "db push press",
-        "push press",
         "hantelpress"
       ],
-      "typ": "tryck"
+      "typ": "tryck",
+      "redskap": "Hantlar"
     },
     {
       "id": "db-snatch",
@@ -241,9 +258,11 @@
         "db snatch",
         "dumbbell snatch",
         "snatch",
-        "ryck"
+        "ryck",
+        "snatch alt"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Hantlar"
     },
     {
       "id": "thrusters",
@@ -252,7 +271,8 @@
         "thruster",
         "frontböj med press"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Hantlar"
     },
     {
       "id": "kb-swings",
@@ -263,7 +283,8 @@
         "american kb swings",
         "kettlebellsving"
       ],
-      "typ": "drag"
+      "typ": "drag",
+      "redskap": "Kettlebell"
     },
     {
       "id": "farmers-carry",
@@ -274,7 +295,8 @@
         "bondgång",
         "kb carry"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Kettlebell"
     },
     {
       "id": "push-press",
@@ -283,7 +305,8 @@
         "pushpress",
         "stötpress"
       ],
-      "typ": "tryck"
+      "typ": "tryck",
+      "redskap": "Skivstång"
     },
     {
       "id": "back-squat",
@@ -291,10 +314,10 @@
       "alias": [
         "back squats",
         "back squat",
-        "knäböj",
         "squat"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Skivstång"
     },
     {
       "id": "reverse-lunges",
@@ -302,20 +325,20 @@
       "alias": [
         "reverse lunges",
         "reverse lunge",
-        "utfall bakåt",
-        "lunges"
+        "utfall bakåt"
       ],
-      "typ": "ben"
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     },
     {
       "id": "hang-clean-press",
       "namn": "Hang clean & press",
       "alias": [
         "hang clean and press",
-        "clean and press",
         "frivändning med press"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Hantlar"
     },
     {
       "id": "hang-clean-jerk",
@@ -325,17 +348,236 @@
         "clean and jerk",
         "stöt"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Hantlar"
     },
     {
       "id": "devil-press",
       "namn": "Devil press",
       "alias": [
         "devils press",
-        "devil's press",
         "djävulspress"
       ],
-      "typ": "helkropp"
+      "typ": "helkropp",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "uppvarmning",
+      "namn": "Uppvärmning",
+      "alias": [
+        "warm up",
+        "warmup",
+        "uppvärmning"
+      ],
+      "typ": "uppvarmning",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "egen",
+      "namn": "Egen övning",
+      "alias": [],
+      "typ": "egen",
+      "redskap": "Annat"
+    },
+    {
+      "id": "goblet-squat",
+      "namn": "Goblet squat",
+      "alias": [
+        "goblet squats",
+        "bägarknäböj"
+      ],
+      "typ": "ben",
+      "redskap": "Kettlebell"
+    },
+    {
+      "id": "box-step-ups",
+      "namn": "Step-ups på låda",
+      "alias": [
+        "box step-ups",
+        "step ups",
+        "uppkliv"
+      ],
+      "typ": "ben",
+      "redskap": "Annat"
+    },
+    {
+      "id": "gorilla-rows",
+      "namn": "Gorillarodd",
+      "alias": [
+        "gorilla rows",
+        "gorilla row"
+      ],
+      "typ": "drag",
+      "redskap": "Kettlebell"
+    },
+    {
+      "id": "bent-over-rows",
+      "namn": "Framåtböjd rodd",
+      "alias": [
+        "bent-over rows",
+        "bent over row",
+        "bb row"
+      ],
+      "typ": "drag",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "renegade-rows",
+      "namn": "Renegade rows",
+      "alias": [
+        "renegade row",
+        "plankrodd"
+      ],
+      "typ": "drag",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "upright-rows",
+      "namn": "Upprätt rodd",
+      "alias": [
+        "upright rows",
+        "upright row"
+      ],
+      "typ": "drag",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "marklyft",
+      "namn": "Marklyft",
+      "alias": [
+        "deadlift",
+        "deadlifts"
+      ],
+      "typ": "drag",
+      "redskap": "Skivstång"
+    },
+    {
+      "id": "dips",
+      "namn": "Dips",
+      "alias": [
+        "dip",
+        "triceps dips"
+      ],
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "pike-push-ups",
+      "namn": "Pike-armhävningar",
+      "alias": [
+        "pike push-ups",
+        "pike pushups"
+      ],
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "burpee-box-jumps",
+      "namn": "Burpee box jumps",
+      "alias": [
+        "burpee box jump",
+        "burpee lådhopp"
+      ],
+      "typ": "helkropp",
+      "redskap": "Annat"
+    },
+    {
+      "id": "man-makers",
+      "namn": "Man makers",
+      "alias": [
+        "man maker"
+      ],
+      "typ": "helkropp",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "clean-press",
+      "namn": "Clean & press",
+      "alias": [
+        "clean and press"
+      ],
+      "typ": "helkropp",
+      "redskap": "Viktskiva"
+    },
+    {
+      "id": "russian-twists",
+      "namn": "Ryska vridningar",
+      "alias": [
+        "russian twists",
+        "russian twist"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "mountain-climbers",
+      "namn": "Bergsklättrare",
+      "alias": [
+        "mountain climbers",
+        "mountain climber"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "plank-shoulder-taps",
+      "namn": "Planka med axelklapp",
+      "alias": [
+        "plank shoulder taps",
+        "shoulder taps"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "hollow-rocks",
+      "namn": "Hollow rocks",
+      "alias": [
+        "hollow rock",
+        "gungande båt"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "v-ups",
+      "namn": "Fällkniv",
+      "alias": [
+        "v-ups",
+        "jackknife"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "front-carry",
+      "namn": "Frontbärning",
+      "alias": [
+        "front carry",
+        "front rack carry"
+      ],
+      "typ": "helkropp",
+      "redskap": "Viktskiva"
+    },
+    {
+      "id": "bear-crawl",
+      "namn": "Björngång",
+      "alias": [
+        "bear crawl",
+        "björnkrypning"
+      ],
+      "typ": "helkropp",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "overhead-carry",
+      "namn": "Bärning över huvudet",
+      "alias": [
+        "overhead carry",
+        "overhead walk"
+      ],
+      "typ": "helkropp",
+      "redskap": "Viktskiva"
     }
   ]
 }

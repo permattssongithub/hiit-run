@@ -1,0 +1,52 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "lopning",
+        "mangd": 400,
+        "enhet": "m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ovningar": {
+  "schema": 1,
+  "ovningar": [
+   {
+    "id": "lopning",
+    "namn": "Löpning",
+    "alias": [
+     "run"
+    ],
+    "typ": "kondition",
+    "redskap": "Kroppsvikt"
+   },
+   {
+    "id": "rodd",
+    "namn": "Rodd",
+    "alias": [
+     "löpning"
+    ],
+    "typ": "erg",
+    "redskap": "Maskin"
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "ovningar/1",
+   "alias-krock"
+  ]
+ ]
+}

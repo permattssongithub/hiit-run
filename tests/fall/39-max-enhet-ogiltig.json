@@ -1,0 +1,30 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "amrap",
+      "tid_s": 300,
+      "ovningar": [
+       {
+        "id": "wall-balls",
+        "enhet": "max",
+        "max_enhet": "s"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/ovningar/0/max_enhet",
+   "schema:enum"
+  ]
+ ]
+}

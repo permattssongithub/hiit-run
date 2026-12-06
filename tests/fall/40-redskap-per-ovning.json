@@ -1,0 +1,27 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "lunges",
+        "mangd": 20,
+        "enhet": "reps",
+        "redskap": "Hantlar",
+        "antal": 2,
+        "kg": 16
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": []
+}

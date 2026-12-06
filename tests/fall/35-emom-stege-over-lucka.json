@@ -1,0 +1,34 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "emom",
+      "intervall_s": 60,
+      "varv": 2,
+      "ovningar": [
+       {
+        "id": "vila",
+        "mangd": [
+         30,
+         70
+        ],
+        "enhet": "s"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/ovningar/0",
+   "emom-s-over-lucka"
+  ]
+ ]
+}

@@ -26,14 +26,18 @@
    {
     "id": "lopning",
     "namn": "Löpning",
-    "alias": [],
-    "typ": "kondition"
+    "alias": [
+     "run"
+    ],
+    "typ": "kondition",
+    "redskap": "Kroppsvikt"
    },
    {
     "id": "lopning",
     "namn": "Löpning igen",
     "alias": [],
-    "typ": "kondition"
+    "typ": "kondition",
+    "redskap": "Kroppsvikt"
    }
   ]
  },
@@ -41,6 +45,10 @@
   [
    "ovningar/1",
    "ovningar-dubbelt-id"
+  ],
+  [
+   "ovningar/1",
+   "alias-krock"
   ]
  ]
 }

@@ -1,0 +1,36 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "amrap",
+      "ovningar": [
+       {
+        "id": "burpees",
+        "mangd": {
+         "start": 10,
+         "okning": 0
+        },
+        "enhet": "reps"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "pass/0/segment/0/ovningar/0/mangd",
+   "schema:oneOf"
+  ],
+  [
+   "pass/0/segment/0/ovningar/0",
+   "okning-ej-positiv"
+  ]
+ ]
+}

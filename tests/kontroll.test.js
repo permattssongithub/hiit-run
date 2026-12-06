@@ -13,7 +13,7 @@ const par = fel => fel.map(f => `${f.sokvag}|${f.kod}`).sort();
 
 const filer = readdirSync(katalog).filter(f => f.endsWith('.json')).sort();
 
-test('fallsamlingen finns', () => assert.ok(filer.length >= 27, `${filer.length} fall`));
+test('fallsamlingen finns', () => assert.ok(filer.length >= 48, `${filer.length} fall`));
 
 for (const f of filer) {
   test(`fall ${f}`, () => {

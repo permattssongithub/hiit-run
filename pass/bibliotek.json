@@ -996,7 +996,8 @@
             },
             {
               "id": "push-press",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         },
@@ -1013,7 +1014,8 @@
             },
             {
               "id": "back-squat",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         },
@@ -1030,7 +1032,8 @@
             },
             {
               "id": "reverse-lunges",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         },
@@ -1047,7 +1050,8 @@
             },
             {
               "id": "thrusters",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         },
@@ -1064,7 +1068,8 @@
             },
             {
               "id": "hang-clean-press",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         },
@@ -1081,7 +1086,8 @@
             },
             {
               "id": "devil-press",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         }
@@ -1105,7 +1111,8 @@
           "ovningar": [
             {
               "id": "skierg",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "kcal"
             }
           ]
         },
@@ -1117,7 +1124,8 @@
           "ovningar": [
             {
               "id": "cykel",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "kcal"
             }
           ]
         },
@@ -1129,7 +1137,8 @@
           "ovningar": [
             {
               "id": "lopning",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "kcal"
             }
           ]
         },
@@ -1141,7 +1150,8 @@
           "ovningar": [
             {
               "id": "wall-balls",
-              "enhet": "max"
+              "enhet": "max",
+              "max_enhet": "reps"
             }
           ]
         }

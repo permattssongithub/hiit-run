@@ -1,0 +1,53 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "lopning",
+        "mangd": 400,
+        "enhet": "m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ovningar": {
+  "schema": 1,
+  "ovningar": [
+   {
+    "id": "lopning",
+    "namn": "Löpning",
+    "alias": [
+     "run"
+    ],
+    "typ": "kondition",
+    "redskap": "Kroppsvikt"
+   },
+   {
+    "id": "push-ups",
+    "namn": "Armhävningar",
+    "alias": [
+     "push-ups",
+     "push ups"
+    ],
+    "typ": "tryck",
+    "redskap": "Kroppsvikt"
+   }
+  ]
+ },
+ "vantat": [
+  [
+   "ovningar/1/alias/1",
+   "alias-dubbelt"
+  ]
+ ]
+}

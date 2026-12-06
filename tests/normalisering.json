@@ -1,0 +1,18 @@
+{
+  "beskrivning": "Gemensamma fall för normalisering (js/ovningar.js och verktyg/kontrollera_bibliotek.py): gemener, diakritik bort, apostrof bort, allt annat än a-z0-9 blir ett mellanslag, inga mellanslag i kanterna.",
+  "fall": [
+    ["Löpning", "lopning"],
+    ["Devil’s press", "devils press"],
+    ["devil's press", "devils press"],
+    ["Clean & press", "clean press"],
+    ["Push-ups", "push ups"],
+    ["Snatch (alt.)", "snatch alt"],
+    ["  Släde – push ", "slade push"],
+    ["Knäböj", "knaboj"],
+    ["ÅÄÖ åäö", "aao aao"],
+    ["Échauffement", "echauffement"],
+    ["Concept2 Row", "concept2 row"],
+    ["", ""],
+    ["&", ""]
+  ]
+}

@@ -33,7 +33,7 @@
       "properties": {
         "typ": {
           "enum": ["fortime", "amrap", "emom", "intervall"],
-          "description": "fortime: listan i ordning, varv gånger, klockan räknar upp. amrap: listan om och om igen under tid_s (saknas tid_s = tills man ger upp). emom: varje övning är en lucka på intervall_s sekunder, cykeln upprepas varv gånger. intervall: tidsstyrd sekvens (övningar i s/min) blandat med distans, varv gånger."
+          "description": "fortime: listan i ordning, varv gånger, klockan räknar upp. amrap: listan om och om igen under tid_s (saknas tid_s = tills man ger upp). emom: varje övning är en lucka på intervall_s sekunder, cykeln upprepas varv gånger. intervall: tidsstyrd sekvens (övningar i s) blandat med distans, varv gånger."
         },
         "namn": { "type": "string" },
         "varv": { "type": "integer", "minimum": 1, "default": 1 },
@@ -61,13 +61,15 @@
             { "type": "number", "exclusiveMinimum": 0 },
             { "type": "array", "minItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
             { "type": "object", "required": ["start", "okning"], "additionalProperties": false,
-              "properties": { "start": { "type": "number", "exclusiveMinimum": 0 }, "okning": { "type": "number" } } }
+              "properties": { "start": { "type": "number", "exclusiveMinimum": 0 }, "okning": { "type": "number", "exclusiveMinimum": 0 } } }
           ]
         },
         "enhet": {
           "enum": ["reps", "m", "kcal", "s", "max", "partner"],
           "description": "max = så mycket som möjligt resten av luckan/tiden. partner = pågår tills partnern är klar med sin del."
         },
+        "max_enhet": { "enum": ["reps", "m", "kcal"], "description": "Vad som räknas när enhet är max. Krävs då, och får bara finnas då." },
+        "redskap": { "$ref": "#/$defs/redskap", "description": "Ersätter övningens standardredskap i ovningar.json." },
         "per_sida": { "type": "boolean", "description": "Mängden gäller per arm/ben." },
         "antal": { "enum": [1, 2], "description": "Antal redskap (1 eller 2 hantlar/kettlebells)." },
         "kg": {
@@ -79,7 +81,7 @@
         },
         "alternativ": { "type": "array", "items": { "type": "string" }, "description": "Övnings-id som får ersätta denna (t.ex. rodd i stället för skierg)." },
         "tempo_s": {
-          "description": "Måltempo. Löpning: s/km. Erg: s/500 m. Tal eller [snabbast, långsammast].",
+          "description": "Måltempo, tal eller [snabbast, långsammast]. Enheten följer övningens typ i ovningar.json: kondition (löpning) s/km, erg s/500 m.",
           "oneOf": [
             { "type": "number", "exclusiveMinimum": 0 },
             { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }
@@ -89,8 +91,14 @@
       },
       "allOf": [
         { "if": { "properties": { "enhet": { "enum": ["reps", "m", "kcal", "s"] } } }, "then": { "required": ["mangd"] } },
-        { "if": { "properties": { "enhet": { "enum": ["max", "partner"] } } }, "then": { "not": { "required": ["mangd"] } } }
+        { "if": { "properties": { "enhet": { "enum": ["max", "partner"] } } }, "then": { "not": { "required": ["mangd"] } } },
+        { "if": { "required": ["enhet"], "properties": { "enhet": { "const": "max" } } }, "then": { "required": ["max_enhet"] } },
+        { "if": { "required": ["enhet"], "properties": { "enhet": { "not": { "const": "max" } } } }, "then": { "not": { "required": ["max_enhet"] } } },
+        { "if": { "required": ["id"], "properties": { "id": { "const": "egen" } } }, "then": { "required": ["namn"] } }
       ]
+    },
+    "redskap": {
+      "enum": ["Kroppsvikt", "Kettlebell", "Hantlar", "Viktskiva", "Skivstång", "Sandsäck", "Slamball", "Medicinboll", "Annat", "Släde", "Maskin"]
     }
   }
 }

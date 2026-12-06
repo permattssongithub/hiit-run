@@ -12,7 +12,8 @@
        {
         "id": "lopning",
         "mangd": 5,
-        "enhet": "max"
+        "enhet": "max",
+        "max_enhet": "kcal"
        }
       ]
      }
