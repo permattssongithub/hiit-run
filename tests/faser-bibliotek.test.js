@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bygg } from '../js/faser.js';
+import { bygg, starta, hantera, resultat } from '../js/faser.js';
 
 const frys = o => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.values(o).forEach(frys); Object.freeze(o); } return o; };
 const bib = frys(JSON.parse(readFileSync(new URL('../pass/bibliotek.json', import.meta.url), 'utf8')));
@@ -36,4 +36,42 @@ test('nelson: 1 emom × 6 varv × 5 rader = 30 luckor à 60 s, kg herr 9 / dam 6
   assert.deepStrictEqual(herr.map(f => [f.varv, f.rad, f.typ, f.dur_s, f.ovningar[0].id]),
     [0, 1, 2, 3, 4, 5].flatMap(v => id.map((x, r) => [v, r, 'lucka', 60, x])));
   assert.deepStrictEqual([herr[0].ovningar[0].kg, dam[0].ovningar[0].kg, herr[5].ovningar[0].kg], [9, 6, 9]);
+});
+
+/* Simulerad körning: tick var 5:e sekund, Klar på varje fas; en öppen amrap får Klar på alla
+   övningar (ett varv) och sedan segmentKlar; ett summa-segment får en summa. */
+function korTillSlut(faser, timecap_s) {
+  let s = starta(faser, 0, { timecap_s }), t = 0;
+  for (let steg = 0; steg < 20000 && !s.klart; steg++) {
+    t += 5;
+    s = hantera(s, { typ: 'tick', t });
+    if (s.klart) break;
+    const f = s.faser[s.idx];
+    if (f.resultat === 'summa' && !(f.seg in s.summa)) s = hantera(s, { typ: 'summa', varde: 10 + f.seg });
+    if (f.typ === 'amrap' && f.dur_s === undefined) {
+      for (let i = 0; i < f.ovningar.length; i++) s = hantera(s, { typ: 'klar', t });
+      s = hantera(s, { typ: 'segmentKlar', t });
+    } else s = hantera(s, { typ: 'klar', t });
+  }
+  return s;
+}
+
+test('varje pass körs till slut i maskinen med simulerade tick och Klar, herr och dam', () => {
+  for (const p of bib.pass) for (const kon of ['herr', 'dam']) {
+    const fall = `${p.id} ${kon}`;
+    const { faser, timecap_s } = bygg(p, { kon });
+    const s = korTillSlut(faser, timecap_s);
+    assert.equal(s.klart, true, fall);
+    assert.deepStrictEqual(s.logg.map(l => l.nr), faser.map(f => f.nr), `${fall}: varje fas loggad en gång, i ordning`);
+    assert.ok(s.logg.every(l => ['klar', 'tid', 'segmentKlar'].includes(l.avslut)), `${fall}: avslut`);
+    const r = resultat(s);
+    assert.equal(r.segment.length, p.segment.length, `${fall}: ett resultat per segment`);
+    r.segment.forEach((x, i) => {
+      assert.equal(x.seg, i, fall);
+      if (x.resultat === 'tid') assert.ok(x.tid_s > 0, `${fall} seg ${i} tid`);
+      if (x.resultat === 'varv') assert.ok(x.varv >= 1, `${fall} seg ${i} varv`);
+      if (x.resultat === 'summa') assert.equal(x.summa, 10 + i, `${fall} seg ${i} summa`);
+    });
+    assert.ok(r.total_s > 0 && (timecap_s === undefined || r.total_s < timecap_s), fall);
+  }
 });
