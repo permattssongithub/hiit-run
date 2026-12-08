@@ -37,6 +37,7 @@ export function bygg(pass, val = {}) {
   const ny = (f) => faser.push({ nr: faser.length, ...f });
   (pass.segment ?? []).forEach((s, seg) => {
     const gem = { seg, segTyp: s.typ, segNamn: s.namn, resultat: s.resultat ?? STANDARDRESULTAT[s.typ] };
+    if (s.timecap_s !== undefined) gem.segCap_s = s.timecap_s;
     const varvAv = s.typ === 'amrap' ? null : (s.varv ?? 1);
     const ovs = s.ovningar ?? [];
     if (s.typ === 'amrap') {
@@ -62,7 +63,9 @@ export function bygg(pass, val = {}) {
     }
     if (s.vila_efter_s !== undefined) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', dur_s: Math.ceil(s.vila_efter_s), ovningar: [] });
   });
-  return fel.length ? { faser: [], fel } : { faser, fel };
+  const ut = fel.length ? { faser: [], fel } : { faser, fel };
+  if (pass.timecap_s !== undefined) ut.timecap_s = pass.timecap_s;
+  return ut;
 }
 
 /* Passmotorn, del 2: tillståndsmaskinen. Ren: tid (sekunder, monoton) kommer in med varje
@@ -76,15 +79,24 @@ const giltigTid = t => typeof t === 'number' && Number.isFinite(t);
 
 function gaIn(s, idx) {
   const f = s.faser[idx];
-  return { ...s, idx, fasTid: 0, klart: !f, amrap: f?.typ === 'amrap' ? { varv: 0, ovningar: 0 } : null, utford: false };
+  const sammaSeg = f && s.faser[s.idx] && f.seg === s.faser[s.idx].seg && idx !== s.idx;
+  return { ...s, idx, fasTid: 0, segTid: sammaSeg ? s.segTid : 0, klart: !f, amrap: f?.typ === 'amrap' ? { varv: 0, ovningar: 0 } : null, utford: false };
 }
 
-function stang(s, avslut) {
+function stang(s, avslut, nasta = s.idx + 1) {
   const f = s.faser[s.idx];
   const post = { nr: f.nr, seg: f.seg, typ: f.typ, varv: f.varv, rad: f.rad, tid_s: s.fasTid, avslut };
   if (f.typ === 'amrap') post.amrap = { ...s.amrap };
   if (f.typ === 'lucka') post.utford = s.utford;
-  return gaIn({ ...s, logg: [...s.logg, post] }, s.idx + 1);
+  return gaIn({ ...s, logg: [...s.logg, post] }, nasta);
+}
+
+/* Segmentets timecap: resten av segmentet hoppas över, men segmentets vila_efter_s körs. */
+function kapaSegment(s) {
+  const seg = s.faser[s.idx].seg;
+  let nasta = s.idx + 1;
+  while (nasta < s.faser.length && s.faser[nasta].seg === seg && s.faser[nasta].typ !== 'vila') nasta++;
+  return stang(s, 'cap', nasta);
 }
 
 /* Låter tiden gå fram till t: fyller nedräkningar och byter fas så många gånger som behövs. */
@@ -94,20 +106,25 @@ function framTill(s, t) {
   s = { ...s, senast: t };
   while (delta > 0 && !s.klart) {
     const f = s.faser[s.idx];
-    const rest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;
-    if (delta >= rest) {
-      s = stang({ ...s, fasTid: f.dur_s, total: s.total + rest }, 'tid');
-      delta -= rest;
-    } else {
-      s = { ...s, fasTid: s.fasTid + delta, total: s.total + delta };
-      delta = 0;
-    }
+    const vila = f.typ === 'vila';
+    const fasRest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;
+    const segRest = !vila && f.segCap_s !== undefined ? f.segCap_s - s.segTid : Infinity;
+    const passRest = s.passCap_s !== undefined ? s.passCap_s - s.total : Infinity;
+    const rest = Math.min(fasRest, segRest, passRest);
+    const steg = Math.min(delta, rest);
+    s = { ...s, fasTid: s.fasTid + steg, total: s.total + steg, segTid: s.segTid + (vila ? 0 : steg) };
+    delta -= steg;
+    if (steg < rest) break;
+    if (rest === passRest) s = { ...stang(s, 'cap'), klart: true };
+    else if (rest === segRest) s = kapaSegment(s);
+    else s = stang(s, 'tid');
   }
   return s;
 }
 
-export function starta(faser, t) {
-  return gaIn({ faser, idx: 0, fasTid: 0, total: 0, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false }, 0);
+/** opt.timecap_s = passets timecap (bygg() lämnar den i sitt utdata). */
+export function starta(faser, t, { timecap_s } = {}) {
+  return gaIn({ faser, idx: 0, fasTid: 0, segTid: 0, total: 0, passCap_s: timecap_s, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false }, 0);
 }
 
 export function hantera(s, h) {
@@ -152,6 +169,7 @@ export function resultat(s) {
     if (f.resultat === 'tid') r.tid_s = poster.filter(l => l.typ !== 'vila').reduce((a, l) => a + l.tid_s, 0);
     if (f.resultat === 'varv') Object.assign(r, poster.findLast(l => l.amrap)?.amrap ?? { varv: 0, ovningar: 0 });
     if (f.resultat === 'summa') r.summa = s.summa[f.seg] ?? null;
+    if (poster.some(l => l.avslut === 'cap')) r.cap = true;
     segment.push(r);
   }
   return { total_s: s.total, segment };
