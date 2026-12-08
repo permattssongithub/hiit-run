@@ -31,7 +31,20 @@ function rad(ov, varv, val, { stege = true } = {}) {
   return ut;
 }
 
-/** → {faser, fel}. val = {kon: 'herr'|'dam', tempo: {övnings-id: tempo}}. Vid fel är faser tom. */
+/* Alternativval: val.alternativ = {"seg/rad": övnings-id}. Ett tillåtet byte ger nytt id och
+   ursprung = det gamla; namn och tempo_s hörde till det gamla och följer inte med. */
+function valjAlternativ(o, seg, r, val, fel) {
+  const id = val.alternativ?.[`${seg}/${r}`];
+  if (id === undefined || id === o.id) return o;
+  if (!(o.alternativ ?? []).includes(id)) {
+    fel.push({ kod: 'otillatet-alternativ', seg, rad: r, text: `segment ${seg + 1}, rad ${r + 1}: ${id} är inte ett tillåtet alternativ till ${o.id}` });
+    return o;
+  }
+  const { namn, tempo_s, ...rest } = o;
+  return { ...rest, id, ursprung: o.id };
+}
+
+/** → {faser, fel}. val = {kon: 'herr'|'dam', tempo: {övnings-id: tempo}, alternativ: {"seg/rad": id}}. Vid fel är faser tom. */
 export function bygg(pass, val = {}) {
   const faser = [], fel = [];
   const ny = (f) => faser.push({ nr: faser.length, ...f });
@@ -39,7 +52,7 @@ export function bygg(pass, val = {}) {
     const gem = { seg, segTyp: s.typ, segNamn: s.namn, resultat: s.resultat ?? STANDARDRESULTAT[s.typ] };
     if (s.timecap_s !== undefined) gem.segCap_s = s.timecap_s;
     const varvAv = s.typ === 'amrap' ? null : (s.varv ?? 1);
-    const ovs = s.ovningar ?? [];
+    const ovs = (s.ovningar ?? []).map((o, r) => valjAlternativ(o, seg, r, val, fel));
     if (s.typ === 'amrap') {
       const f = { ...gem, varv: 0, varvAv, rad: null, typ: 'amrap', ovningar: ovs.map(o => rad(o, 0, val, { stege: false })) };
       if (s.tid_s !== undefined) f.dur_s = Math.ceil(s.tid_s);
@@ -63,6 +76,10 @@ export function bygg(pass, val = {}) {
     }
     if (s.vila_efter_s !== undefined) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', dur_s: Math.ceil(s.vila_efter_s), ovningar: [] });
   });
+  for (const nyckel of Object.keys(val.alternativ ?? {})) {
+    const [seg, r] = nyckel.split('/').map(Number);
+    if (!pass.segment?.[seg]?.ovningar?.[r]) fel.push({ kod: 'otillatet-alternativ', seg, rad: r, text: `segment ${seg + 1}, rad ${r + 1}: finns inte` });
+  }
   const ut = fel.length ? { faser: [], fel } : { faser, fel };
   if (pass.timecap_s !== undefined) ut.timecap_s = pass.timecap_s;
   return ut;
