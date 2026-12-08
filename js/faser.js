@@ -64,3 +64,95 @@ export function bygg(pass, val = {}) {
   });
   return fel.length ? { faser: [], fel } : { faser, fel };
 }
+
+/* Passmotorn, del 2: tillståndsmaskinen. Ren: tid (sekunder, monoton) kommer in med varje
+   händelse, och förfluten tid räknas ur skillnaden mellan händelserna (D9). Tid bakåt flyttar
+   inte klockan; pausad tid räknas inte. hantera() returnerar ett nytt tillstånd. Händelser:
+   tick, klar, hoppa, varv, segmentKlar, summa, paus, fortsatt, avsluta.
+   D10: i amrap stegar klar en övning (klar på sista ger varv+1), varv ger varv+1, och båda
+   nollställer övningarna vid nytt varv; amrap avslutas av tiden, hoppa eller segmentKlar. */
+
+const giltigTid = t => typeof t === 'number' && Number.isFinite(t);
+
+function gaIn(s, idx) {
+  const f = s.faser[idx];
+  return { ...s, idx, fasTid: 0, klart: !f, amrap: f?.typ === 'amrap' ? { varv: 0, ovningar: 0 } : null, utford: false };
+}
+
+function stang(s, avslut) {
+  const f = s.faser[s.idx];
+  const post = { nr: f.nr, seg: f.seg, typ: f.typ, varv: f.varv, rad: f.rad, tid_s: s.fasTid, avslut };
+  if (f.typ === 'amrap') post.amrap = { ...s.amrap };
+  if (f.typ === 'lucka') post.utford = s.utford;
+  return gaIn({ ...s, logg: [...s.logg, post] }, s.idx + 1);
+}
+
+/* Låter tiden gå fram till t: fyller nedräkningar och byter fas så många gånger som behövs. */
+function framTill(s, t) {
+  if (t <= s.senast) return s;
+  let delta = s.pausad ? 0 : t - s.senast;
+  s = { ...s, senast: t };
+  while (delta > 0 && !s.klart) {
+    const f = s.faser[s.idx];
+    const rest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;
+    if (delta >= rest) {
+      s = stang({ ...s, fasTid: f.dur_s, total: s.total + rest }, 'tid');
+      delta -= rest;
+    } else {
+      s = { ...s, fasTid: s.fasTid + delta, total: s.total + delta };
+      delta = 0;
+    }
+  }
+  return s;
+}
+
+export function starta(faser, t) {
+  return gaIn({ faser, idx: 0, fasTid: 0, total: 0, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false }, 0);
+}
+
+export function hantera(s, h) {
+  if (s.klart) return s;
+  if (h.typ === 'summa') {
+    const seg = h.seg ?? [...s.faser.slice(0, s.idx + 1)].reverse().find(f => f.resultat === 'summa')?.seg;
+    const f = s.faser.find(x => x.seg === seg);
+    if (!f || f.resultat !== 'summa' || !giltigTid(h.varde) || h.varde < 0) return s;
+    return { ...s, summa: { ...s.summa, [seg]: h.varde } };
+  }
+  if (!giltigTid(h.t)) return s;
+  s = framTill(s, h.t);
+  if (s.klart) return s;
+  if (h.typ === 'fortsatt') return s.pausad ? { ...s, pausad: false, senast: Math.max(s.senast, h.t) } : s;
+  if (h.typ === 'avsluta') return { ...stang(s, 'avbruten'), klart: true };
+  if (s.pausad) return s;
+  const f = s.faser[s.idx];
+  switch (h.typ) {
+    case 'paus': return { ...s, pausad: true };
+    case 'hoppa': return stang(s, 'hoppad');
+    case 'klar':
+      if (f.typ === 'upprakning') return stang(s, 'klar');
+      if (f.typ === 'lucka') return { ...s, utford: true };
+      if (f.typ === 'amrap') {
+        const n = s.amrap.ovningar + 1;
+        return { ...s, amrap: n >= f.ovningar.length ? { varv: s.amrap.varv + 1, ovningar: 0 } : { varv: s.amrap.varv, ovningar: n } };
+      }
+      return s;
+    case 'varv': return f.typ === 'amrap' ? { ...s, amrap: { varv: s.amrap.varv + 1, ovningar: 0 } } : s;
+    case 'segmentKlar': return f.typ === 'amrap' ? stang(s, 'segmentKlar') : s;
+    default: return s;
+  }
+}
+
+/** Resultat per segment: tid (summan av segmentets faser utom vila), varv ({varv, ovningar}), summa eller ingen. */
+export function resultat(s) {
+  const segment = [];
+  for (const f of s.faser) {
+    if (segment.some(x => x.seg === f.seg)) continue;
+    const r = { seg: f.seg, resultat: f.resultat };
+    const poster = s.logg.filter(l => l.seg === f.seg);
+    if (f.resultat === 'tid') r.tid_s = poster.filter(l => l.typ !== 'vila').reduce((a, l) => a + l.tid_s, 0);
+    if (f.resultat === 'varv') Object.assign(r, poster.findLast(l => l.amrap)?.amrap ?? { varv: 0, ovningar: 0 });
+    if (f.resultat === 'summa') r.summa = s.summa[f.seg] ?? null;
+    segment.push(r);
+  }
+  return { total_s: s.total, segment };
+}
