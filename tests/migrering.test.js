@@ -210,3 +210,10 @@ test('rapporten har kod, plats och text', () => {
   const r = migrera(v2({ cfg: { warm: 0, laps: 1, amrap: 4, dist: 0 }, blocks: [[{ reps: 0, name: 'Dips' }]] }), ctx);
   assert.deepStrictEqual(r.rapport[0], { kod: 'mangd-noll', plats: 'HIIT&Run · Block 1 · övning 1', text: '"Dips" med mängd 0 hoppades över' });
 });
+
+test('CACHE är minst hiitrun-v7 (K4f: migrering.js och schema.json ändrade)', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const m = sw.match(/^const CACHE = 'hiitrun-v(\d+)';$/m);
+  assert.ok(m, 'CACHE-raden saknas');
+  assert.ok(Number(m[1]) >= 7, `CACHE är hiitrun-v${m[1]}, ska vara minst hiitrun-v7`);
+});
