@@ -70,3 +70,22 @@ test('segmentets timecap följs av segmentets vila_efter_s', () => {
   assert.deepStrictEqual(resultat(s2).segment[0], { seg: 0, resultat: 'tid', tid_s: 30, cap: true });
   assert.equal(s2.total, 60);
 });
+
+test('passets timecap under en amrap med tid: varv och övningar behålls, resultat cap', () => {
+  const b = byggt({ timecap_s: 300, segment: [
+    { typ: 'fortime', ovningar: [{ id: 'a', mangd: 10, enhet: 'reps' }] },
+    { typ: 'amrap', tid_s: 600, ovningar: [{ id: 'b', mangd: 5, enhet: 'reps' }, { id: 'c', mangd: 5, enhet: 'reps' }] },
+  ] });
+  let s = kor(starta(b.faser, 0, b), { typ: 'klar', t: 40 },
+    { typ: 'klar', t: 60 }, { typ: 'klar', t: 80 },   // varv 1
+    { typ: 'klar', t: 100 }, { typ: 'varv', t: 120 },   // +Varv: varv 2, ovningar 0
+    { typ: 'klar', t: 140 });                           // varv 2, ovningar 1
+  assert.deepStrictEqual([fas(s), s.amrap], [1, { varv: 2, ovningar: 1 }]);
+  s = kor(s, { typ: 'tick', t: 1000 });                 // passets timecap 300 löser ut före amrapens 600 s
+  assert.equal(s.klart, true);
+  assert.deepStrictEqual(logg(s), [[0, 40, 'klar'], [1, 260, 'cap']]);
+  assert.deepStrictEqual(resultat(s), { total_s: 300, segment: [
+    { seg: 0, resultat: 'tid', tid_s: 40 },
+    { seg: 1, resultat: 'varv', varv: 2, ovningar: 1, cap: true },
+  ] });
+});
