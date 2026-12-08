@@ -256,3 +256,21 @@ test('statustext för diagnosraden', () => {
   assert.equal(statusText({ harKalla: true, antalPass: 2, migrerad: true }), 'Egna pass: 2 · Migrerat');
   assert.equal(statusText({ harKalla: true, antalPass: 2, migrerad: false, nyKalla: true }), 'Egna pass: 2 · Ny v2-data – migrera igen');
 });
+
+test('K4f: data som K3 redan migrerat (work 0 överhoppad) migreras inte om vid samma källhash', async () => {
+  const kalla = JSON.stringify({ mode: 'stations', scfg: { warm: 0, journey: '', dist: 0, div: 'm' }, stations: [{ name: 'Burpees', equip: 'Kroppsvikt', work: 0, unit: 'sek', qty: 1, kg: 0 }, { name: 'Burpees', equip: 'Kroppsvikt', work: 20, unit: 'reps', qty: 1, kg: 0 }] });
+  ls = spion({ hiitrun2: kalla }); globalThis.localStorage = ls;
+  assert.equal((await migreraKlar()).status, 'migrerad');
+  /* Så som K3 skrev passet: utan max-raden. Markören har samma källhash. */
+  const post = (await lagring.dumpa()).pass.find(p => p.id === 'v2-deadly-dozen');
+  const k3pass = { ...post.pass, segment: post.pass.segment.map(s => ({ ...s, ovningar: s.ovningar.filter(o => o.enhet !== 'max') })) };
+  await lagring.skrivAtomiskt({ pass: [{ ...post, pass: k3pass }] });
+  const fore = await lagring.dumpa();
+  const skrivskydd = { ...lagring, skrivAtomiskt: () => { throw new Error('ingen skrivning väntad'); } };
+  const r = await korMigrering(ctx({ lagring: skrivskydd, tid: TID2 }));
+  assert.equal(r.status, 'redan-migrerad');
+  assert.deepStrictEqual(await lagring.dumpa(), fore);
+  assert.deepStrictEqual((await lagring.hamtaPass('v2-deadly-dozen')).pass.segment[0].ovningar.map(o => o.enhet), ['reps']);
+  assert.equal(ls.getItem('hiitrun2'), kalla);
+  assert.deepStrictEqual(ls.anrop.filter(a => a[0] !== 'getItem'), []);
+});

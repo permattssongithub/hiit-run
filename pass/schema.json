@@ -68,7 +68,7 @@
           "enum": ["reps", "m", "kcal", "s", "max", "partner"],
           "description": "max = så mycket som möjligt resten av luckan/tiden. partner = pågår tills partnern är klar med sin del."
         },
-        "max_enhet": { "enum": ["reps", "m", "kcal"], "description": "Vad som räknas när enhet är max. Krävs då, och får bara finnas då." },
+        "max_enhet": { "enum": ["reps", "m", "kcal", "s"], "description": "Vad som räknas när enhet är max (s = så länge som möjligt). Krävs då, och får bara finnas då." },
         "redskap": { "$ref": "#/$defs/redskap", "description": "Ersätter övningens standardredskap i ovningar.json." },
         "per_sida": { "type": "boolean", "description": "Mängden gäller per arm/ben." },
         "antal": { "enum": [1, 2], "description": "Antal redskap (1 eller 2 hantlar/kettlebells)." },

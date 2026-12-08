@@ -13,7 +13,7 @@
        {
         "id": "wall-balls",
         "enhet": "max",
-        "max_enhet": "s"
+        "max_enhet": "kg"
        }
       ]
      }

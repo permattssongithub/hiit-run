@@ -48,7 +48,7 @@ export function migrera(kallaRaw, { schema, ovningar }) {
   const block = lista(d.blocks);
   const hSeg = [];
   if (cfg.warm > 0) hSeg.push(uppvarmning(cfg.warm));
-  const tid_s = Math.round(cfg.amrap * 60);
+  const tid_s = Math.ceil(cfg.amrap * 60);   // D7: v2 räknar ⌈dur⌉ tick
   if (tid_s !== cfg.amrap * 60) notera('avrundad-tid', `${H} · AMRAP`, `${cfg.amrap} min avrundades till ${tid_s} s`);
   for (let i = 0; i < cfg.laps; i++) {
     const plats = `${H} · Block ${i + 1}`;
@@ -91,7 +91,6 @@ export function migrera(kallaRaw, { schema, ovningar }) {
     if (scfg.journey && scfg.dist > 0) dRader.push({ id: JOURNEY[scfg.journey], mangd: scfg.dist, enhet: 'm' });
     const text = typeof s?.name === 'string' ? s.name : '';
     const work = Number(s?.work);
-    if (!positivt(work)) { notera('mangd-noll', plats, `${JSON.stringify(text)} med mängd 0 hoppades över`); return; }
     let enhet = ENHET[s.unit];
     if (!enhet) { notera('okand-enhet', plats, `okänd enhet ${JSON.stringify(s.unit)} blev reps`); enhet = 'reps'; }
     let redskap = s.equip;
@@ -104,7 +103,10 @@ export function migrera(kallaRaw, { schema, ovningar }) {
       id = slaUpp(text); namn = text;
       if (id === 'egen') notera('omatchad', plats, `${JSON.stringify(text)} finns inte i övningslistan och blev en egen övning`);
     }
-    const rad = { id, namn, mangd: work, enhet };
+    /* D8: work 0 → enhet max med stationens enhet (sek → s); räknar upp, Klar avslutar, som v2:s labour. */
+    let rad;
+    if (positivt(work)) rad = { id, namn, mangd: work, enhet };
+    else { notera('mangd-noll', plats, `${JSON.stringify(text)} med mängd 0 blev max – Klar avslutar`); rad = { id, namn, enhet: 'max', max_enhet: enhet }; }
     if (id === 'egen' || redskap !== standard(id)) rad.redskap = redskap;
     const kg = Number(s.kg);
     if (redskap !== 'Kroppsvikt' && positivt(kg)) { rad.antal = Number(s.qty) === 2 ? 2 : 1; rad.kg = kg; }

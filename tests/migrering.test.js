@@ -107,6 +107,7 @@ test('amrap 1.33 min → tid_s 80 (heltal), noteras i rapporten', () => {
   const r = migrera(v2({ cfg: { warm: 0, laps: 1, amrap: 1.33, dist: 0 } }), ctx);
   assert.equal(hiit(r).segment[0].tid_s, 80);
   assert.deepStrictEqual(koder(r), ['avrundad-tid']);
+  assert.equal(hiit(migrera(v2({ cfg: { warm: 0, laps: 1, amrap: 1.99, dist: 0 } }), ctx)).segment[0].tid_s, 120);   // D7: ⌈119,4⌉
 });
 
 test('reps 0 hoppas över; ett block som blir tomt får Valfri övning', () => {
@@ -158,15 +159,18 @@ test('stationer: vikt bara för andra redskap än Kroppsvikt; antal 2 bara vid q
   ]);
 });
 
-test('stationer: tomt namn → egen "Station N"; work 0 hoppas över men journeyn står kvar', () => {
-  const r = migrera(v2({ scfg: { warm: 0, journey: 'Rodd', dist: 250, div: 'm' }, stations: [st({ name: '' }), st({ work: 0 }), st()] }), ctx);
+test('stationer: tomt namn → egen "Station N"; work 0 blir enhet max med stationens enhet (D8)', () => {
+  const r = migrera(v2({ scfg: { warm: 0, journey: 'Rodd', dist: 250, div: 'm' }, stations: [st({ name: '' }), st({ work: 0 }), st(), st({ work: 0, unit: 'sek' })] }), ctx);
   const R = { id: 'rodd', mangd: 250, enhet: 'm' };
   assert.deepStrictEqual(dd(r).segment[0].ovningar, [
     R, { id: 'egen', namn: 'Station 1', mangd: 20, enhet: 'reps', redskap: 'Kroppsvikt' },
-    R,
+    R, { id: 'burpees', namn: 'Burpees', enhet: 'max', max_enhet: 'reps' },
     R, { id: 'burpees', namn: 'Burpees', mangd: 20, enhet: 'reps' },
+    R, { id: 'burpees', namn: 'Burpees', enhet: 'max', max_enhet: 's' },
   ]);
-  assert.deepStrictEqual(koder(r).filter(k => k !== 'tomt-block'), ['tomt-namn', 'mangd-noll']);
+  assert.deepStrictEqual(koder(r).filter(k => k !== 'tomt-block'), ['tomt-namn', 'mangd-noll', 'mangd-noll']);
+  for (const [unit, max] of [['reps', 'reps'], ['m', 'm'], ['kcal', 'kcal'], ['sek', 's']])
+    assert.equal(dd(migrera(v2({ scfg: { warm: 0, journey: '', dist: 0, div: 'm' }, stations: [st({ work: 0, unit })] }), ctx)).segment[0].ovningar[0].max_enhet, max, unit);
 });
 
 test('journey: Ski/Cykel/Löpning/Rodd ger erg/löpning; "" eller dist 0 eller okänd ger ingen', () => {
@@ -181,10 +185,11 @@ test('tomma stationer → ddStations(div) som i v2:s load(), dam med div f', () 
   assert.deepStrictEqual(dd(r).segment[1].ovningar[1], { id: 'farmers-carry', namn: 'Farmers carry', mangd: 240, enhet: 'm', antal: 2, kg: 16 });
 });
 
-test('inga stationer kvar, ingen uppvärmning och ingen journey → inget DD-pass, noteras', () => {
+test('bara stationer med work 0, ingen uppvärmning och ingen journey → DD-pass med max-rader (D8)', () => {
   const r = migrera(v2({ scfg: { warm: 0, journey: '', dist: 0, div: 'm' }, stations: [st({ work: 0 })] }), ctx);
-  assert.deepStrictEqual(r.pass.map(p => p.id), ['v2-hiit-run']);
-  assert.deepStrictEqual(koder(r), ['mangd-noll', 'tomt-pass']);
+  assert.deepStrictEqual(r.pass.map(p => p.id), ['v2-hiit-run', 'v2-deadly-dozen']);
+  assert.deepStrictEqual(dd(r).segment[0].ovningar, [{ id: 'burpees', namn: 'Burpees', enhet: 'max', max_enhet: 'reps' }]);
+  assert.deepStrictEqual(koder(r), ['mangd-noll']);
 });
 
 test('uppvärmning 0 och löpning 0 ger inga sådana segment', () => {

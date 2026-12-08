@@ -41,12 +41,11 @@ test('300 seedade v2-lägen: kontrollen godkänner, faserna motsvarar buildPhase
     const vantatH = buildPhases({ mode: 'hiit', cfg }).map(p => p.type === 'amrap' ? `amrap ${p.block}` : p.type);
     const fickH = h.segment.map(s => s.typ === 'intervall' ? 'warm' : s.typ === 'amrap' ? `amrap ${+s.namn.slice(6) - 1}` : 'run');
     assert.deepStrictEqual(fickH, vantatH, fall);
-    for (const s of h.segment.filter(s => s.typ === 'amrap')) assert.equal(s.tid_s, Math.round(cfg.amrap * 60), fall);
+    for (const s of h.segment.filter(s => s.typ === 'amrap')) assert.equal(s.tid_s, Math.ceil(cfg.amrap * 60), fall);   // D7 (K4f)
 
     const scfg = effScfg(d.scfg);
     const stations = d.stations.length ? d.stations : ddStations(d.scfg.div);
     const vantatD = buildPhases({ mode: 'stations', scfg, stations })
-      .filter(p => p.type !== 'labour' || +stations[p.st].work > 0)
       .map(p => p.type === 'labour' ? `labour ${(stations[p.st].name ?? '').trim() || `Station ${p.st + 1}`}` : p.type);
     const s = r.pass.find(p => p.id === PASS_ID.dd);
     const fickD = !s ? [] : s.segment.flatMap(g => g.typ === 'intervall' ? ['warm'] : g.ovningar.map(o => o.namn === undefined ? 'journey' : `labour ${o.namn.trim()}`));

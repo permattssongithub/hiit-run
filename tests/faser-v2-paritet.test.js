@@ -2,7 +2,7 @@
    buildPhases (D9: struktur, inte tick). Facit: K1:s handskrivna fall (tests/v2-logik.test.js) och
    oraklet, alltså originalkoden i fixturen via tests/hjalp/v2original.js. Inget av dem ändras här.
    Jämförelsen sker mot v2:s effektiva läge efter load(): tomma stationer blir ddStations(div).
-   Känd avvikelse till K4f: en DD-station med mängd ≤ 0 saknar labour-fas (filtret nedan). */
+   K4f: en DD-station med mängd ≤ 0 blir en max-rad (D8), så inget filter behövs längre. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -34,29 +34,16 @@ function projektion(faser, lage) {
 const v2Faser = (lage, d) => orig.buildPhases({ ...d, mode: lage }).map(p => (p.dur !== undefined ? { ...p, dur: Math.ceil(p.dur) } : p));
 
 const arDdNoll = s => !(Number(s?.work) > 0);
-/* Känd avvikelse (K4f): labour-faser för stationer med mängd ≤ 0 saknas; st räknas om i ordning. */
-function utanNollStationer(faser, stationer) {
-  const ut = [];
-  let st = 0;
-  for (const p of faser) {
-    if (p.type === 'labour' && arDdNoll(stationer[p.st])) continue;
-    ut.push(p.type === 'warm' ? p : { type: p.type, st: p.type === 'labour' ? st++ : st });
-  }
-  return ut;
-}
 
-/* Kör ett v2-läge genom migrera + bygg och jämför båda lägena. → true om DD-filtret användes. */
+/* Kör ett v2-läge genom migrera + bygg och jämför båda lägena utan filter. → true om läget har en station med mängd ≤ 0. */
 function jamfor(d, fall) {
   const eff = { ...d, stations: d.stations.length ? d.stations : orig.ddStations(d.scfg.div) };
   const { pass, rapport } = migrera(JSON.stringify({ mode: d.mode, cfg: d.cfg, blocks: d.blocks ?? [], scfg: d.scfg, stations: d.stations }), ctx);
   assert.ok(!rapport.some(r => r.kod === 'kontroll'), fall);
   const faser = id => { const p = pass.find(x => x.id === id); if (!p) return []; const b = bygg(p); assert.deepStrictEqual(b.fel, [], fall); return b.faser; };
   assert.deepStrictEqual(projektion(faser(PASS_ID.hiit), 'hiit'), v2Faser('hiit', eff), `${fall} hiit`);
-  const dd = projektion(faser(PASS_ID.dd), 'stations');
-  const filtrerad = eff.stations.some(arDdNoll);
-  if (filtrerad) assert.deepStrictEqual(dd, utanNollStationer(v2Faser('stations', eff), eff.stations), `${fall} stationer (DD-filter)`);
-  else assert.deepStrictEqual(dd, v2Faser('stations', eff), `${fall} stationer`);
-  return filtrerad;
+  assert.deepStrictEqual(projektion(faser(PASS_ID.dd), 'stations'), v2Faser('stations', eff), `${fall} stationer`);
+  return eff.stations.some(arDdNoll);
 }
 
 const cfg0 = { warm: 5, laps: 4, amrap: 4, dist: 800 }, scfg0 = { warm: 5, journey: 'Löpning', dist: 400, div: 'm' };
@@ -70,10 +57,10 @@ test('K1:s handskrivna fall ger samma faser', () => {
     { type: 'amrap', dur: 240, block: 0 }, { type: 'run', block: 0 },
     { type: 'amrap', dur: 240, block: 1 }, { type: 'run', block: 1 },
   ]);
-  const s2 = [{ name: 'A' }, { name: 'B' }];   // K1:s stationer saknar work → DD-filtret (K4f)
-  const filtrerade = [{ warm: 0, journey: 'Löpning', dist: 400 }, { warm: 0, journey: '', dist: 400 }, { warm: 0, journey: 'Rodd', dist: 0 }]
+  const s2 = [{ name: 'A' }, { name: 'B' }];   // K1:s stationer saknar work → max-rader (D8), jämförs utan filter
+  const nollor = [{ warm: 0, journey: 'Löpning', dist: 400 }, { warm: 0, journey: '', dist: 400 }, { warm: 0, journey: 'Rodd', dist: 0 }]
     .map(scfg => jamfor({ mode: 'stations', cfg: cfg0, scfg: { ...scfg, div: 'm' }, stations: s2 }, JSON.stringify(scfg)));
-  assert.deepStrictEqual(filtrerade, [true, true, true]);
+  assert.deepStrictEqual(nollor, [true, true, true]);
   const s2w = s2.map(s => ({ ...s, work: 20, unit: 'reps', equip: 'Kroppsvikt' }));
   assert.equal(jamfor({ mode: 'stations', cfg: cfg0, scfg: { warm: 0, journey: 'Löpning', dist: 400, div: 'm' }, stations: s2w }, 's2 med work'), false);
   assert.deepStrictEqual(projektion(bygg(migrera(JSON.stringify({ scfg: { warm: 0, journey: 'Löpning', dist: 400, div: 'm' }, stations: s2w }), ctx).pass[1]).faser, 'stations'), [
@@ -103,13 +90,16 @@ function slumpaLage(r) {
   };
 }
 
-/* Lägen av 200 där minst en station har mängd ≤ 0 (DD-filtret). Låst så att K4f visar ändringen. */
-const ANTAL_DD_FILTRERADE = 132;
+/* Lägen av 200 som jämförs med DD-filter. K4e: 132; K4f (D8): 0 – alla 132 lägen med en station
+   med mängd ≤ 0 jämförs nu ofiltrerat. */
+const ANTAL_DD_FILTRERADE = 0;
+const ANTAL_MED_NOLLSTATION = 132;
 
 test('oraklet: 200 lägen, fixturens buildPhases = projektionen', () => {
-  let filtrerade = 0;
-  for (let seed = 1; seed <= 200; seed++) if (jamfor(slumpaLage(seedad(seed)), `seed ${seed}`)) filtrerade++;
-  assert.equal(filtrerade, ANTAL_DD_FILTRERADE);
+  let nollor = 0;
+  for (let seed = 1; seed <= 200; seed++) if (jamfor(slumpaLage(seedad(seed)), `seed ${seed}`)) nollor++;
+  assert.equal(nollor, ANTAL_MED_NOLLSTATION);
+  assert.equal(ANTAL_DD_FILTRERADE, 0);
 });
 
 test('amrap och uppvärmning i bråkdelsminuter: ⌈dur⌉', () => {
@@ -117,7 +107,7 @@ test('amrap och uppvärmning i bråkdelsminuter: ⌈dur⌉', () => {
   /* uppvärmning 2.51 min = 150,6 s → v2 151 tick; amrap 1.33 min = 79,8 s → v2 80 tick */
   assert.deepStrictEqual(kor({ warm: 2.51, laps: 1, amrap: 1.33, dist: 0 }), v2Faser('hiit', { cfg: { warm: 2.51, laps: 1, amrap: 1.33, dist: 0 } }));
   assert.deepStrictEqual(kor({ warm: 2.51, laps: 1, amrap: 1.33, dist: 0 }), [{ type: 'warm', dur: 151 }, { type: 'amrap', dur: 80, block: 0 }]);
-  /* amrap 1.99 min = 119,4 s → v2 120 tick. Känd avvikelse (D7, rättas i K4f): migrera avrundar till 119. */
+  /* amrap 1.99 min = 119,4 s → v2 120 tick; K4f (D7): migrera avrundar uppåt till 120. */
   assert.deepStrictEqual(v2Faser('hiit', { cfg: { warm: 0, laps: 1, amrap: 1.99, dist: 0 } }), [{ type: 'amrap', dur: 120, block: 0 }]);
-  assert.deepStrictEqual(kor({ warm: 0, laps: 1, amrap: 1.99, dist: 0 }), [{ type: 'amrap', dur: 119, block: 0 }]);
+  assert.deepStrictEqual(kor({ warm: 0, laps: 1, amrap: 1.99, dist: 0 }), [{ type: 'amrap', dur: 120, block: 0 }]);
 });

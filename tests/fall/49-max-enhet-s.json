@@ -1,0 +1,25 @@
+{
+ "bibliotek": {
+  "schema": 1,
+  "pass": [
+   {
+    "id": "a1",
+    "namn": "A",
+    "segment": [
+     {
+      "typ": "fortime",
+      "ovningar": [
+       {
+        "id": "egen",
+        "namn": "Planka",
+        "enhet": "max",
+        "max_enhet": "s"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "vantat": []
+}
