@@ -1,0 +1,16 @@
+[
+ {"kor":"node","namn":"nedräkning ceil → floor","fil":"js/visning.js","fran":"const tak = x => Math.ceil(x - EPS);","till":"const tak = x => Math.floor(x - EPS);"},
+ {"kor":"node","namn":"amrap utan tid som nedräkning","fil":"js/visning.js","fran":"const nedrakning = f => f.dur_s !== undefined;","till":"const nedrakning = f => f.dur_s !== undefined || f.typ === 'amrap';"},
+ {"kor":"node","namn":"varning vid ≤ 6 s","fil":"js/visning.js","fran":"varning: nedrakning(f) && k <= 5 && k > 0,","till":"varning: nedrakning(f) && k <= 6 && k > 0,"},
+ {"kor":"node","namn":"varning även i uppräkning","fil":"js/visning.js","fran":"varning: nedrakning(f) && k <= 5 && k > 0,","till":"varning: k <= 5 && k > 0,"},
+ {"kor":"node","namn":"null-visning för lucka","fil":"js/visning.js","fran":"  const text = v2Text(s, f, ctx) ?? generisk(s, f, ctx);","till":"  if (f.typ === 'lucka') return null;\n  const text = v2Text(s, f, ctx) ?? generisk(s, f, ctx);"},
+ {"kor":"node","namn":"flyttalsmarginalen tas bort (⌊15,999…⌋ = 15)","fil":"js/visning.js","fran":"const EPS = 1e-9;","till":"const EPS = 0;"},
+ {"kor":"node","namn":"v2-DD: journey och labour byter text","fil":"js/visning.js","fran":"  if (o.namn === undefined) {\n    const nasta","till":"  if (o.namn !== undefined) {\n    const nasta"},
+ {"kor":"node","namn":"v2-texter används inte (generiska texter för v2-passen)","fil":"js/visning.js","fran":"  if (pass?.id !== V2.hiit && pass?.id !== V2.dd) return null;","till":"  return null;"},
+ {"kor":"node","namn":"färg run ↔ amrap för löpning/erg","fil":"js/visning.js","fran":"  if (typ === 'kondition' || typ === 'erg') return 'run';","till":"  if (typ === 'kondition' || typ === 'erg') return 'amrap';"},
+ {"kor":"node","namn":"räknaren visar övningar i stället för varv","fil":"js/visning.js","fran":"raknare: f.typ === 'amrap' ? { n: s.amrap.varv } : null,","till":"raknare: f.typ === 'amrap' ? { n: s.amrap.ovningar } : null,"},
+ {"kor":"node","namn":"vilofas får tom rubrik","fil":"js/visning.js","fran":"if (f.typ === 'vila') return { lap: 'Vila', fas: 'Vila',","till":"if (f.typ === 'vila') return { lap: '', fas: '',"},
+ {"kor":"node","namn":"v2-amrap: minuter avrundas till heltal","fil":"js/visning.js","fran":"return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`,","till":"return { lap, fas: `${Math.round(f.dur_s / 60)} min AMRAP`,"},
+ {"kor":"node","namn":"labour-spec utan vikt","fil":"js/visning.js","fran":"else { if (o.kg) bitar.push(vikt(o)); bitar.push(redskap); }","till":"else { bitar.push(redskap); }"},
+ {"kor":"node","namn":"spåret markerar inte avklarade faser","fil":"js/visning.js","fran":"status: i < s.idx ? 'done' :","till":"status: i < 0 ? 'done' :"}
+]

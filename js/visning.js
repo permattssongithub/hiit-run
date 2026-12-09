@@ -1,0 +1,121 @@
+/* Visningsmodell för körvyn (K5). Ren funktion av motorns tillstånd: ingen DOM, ingen klocka.
+   Klockan flyttas av hantera(s, {typ:'tick', t}) i faser.js; visning(s, ctx) läser bara.
+   - Nedräkning (fas med dur_s): ⌈dur_s − fasTid⌉, som v2:s heltalstick (D7). Uppräkning: ⌊fasTid⌋.
+   - v2-passen (migrerade, id v2-hiit-run / v2-deadly-dozen) får v2:s texter och färger (D15);
+     övriga pass får generiska texter ur segment och övningar.
+   ctx = {pass, ovningar: [övningar ur ovningar.json]}. */
+import { fmt } from './v2/logik.js';
+import { tillMinKm, tillMin500 } from './tempo.js';
+
+const V2 = { hiit: 'v2-hiit-run', dd: 'v2-deadly-dozen' };
+const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
+const JOURNEYNAMN = { lopning: 'Löpning', rodd: 'Rodd', skierg: 'Ski', cykel: 'Cykel' };
+const ENHETTEXT = { reps: 'reps', m: 'm', kcal: 'kcal', s: 'sek' };
+const tal = x => String(Number(Number(x).toFixed(2)));
+
+const ovning = (ctx, id) => (ctx.ovningar ?? []).find(o => o.id === id);
+const namnPa = (ctx, o) => o.namn ?? ovning(ctx, o.id)?.namn ?? o.id;
+
+function fore(o) {
+  if (o.enhet === 'reps') return `${tal(o.mangd)} ×`;
+  if (o.enhet === 'max') return `max ${o.max_enhet}`;
+  if (o.enhet === 'partner') return 'partner';
+  return `${tal(o.mangd)} ${o.enhet}`;
+}
+
+function tempoText(ctx, o) {
+  if (o.tempo_s === undefined) return '';
+  const typ = ovning(ctx, o.id)?.typ;
+  const [a, b] = Array.isArray(o.tempo_s) ? o.tempo_s : [o.tempo_s];
+  const f = typ === 'erg' ? tillMin500 : tillMinKm;
+  return `${f(a)}${b !== undefined ? '–' + f(b) : ''} ${typ === 'erg' ? '/500 m' : '/km'}`;
+}
+
+function vikt(o) {
+  if (o.kg === undefined) return '';
+  return `${o.antal ?? 1} × ${tal(o.kg)} kg`;
+}
+
+/* Färg: v2:s fyra segmentfärger. Löpning/erg = run, vila och uppvärmning = warm, övrigt = amrap. */
+function fargFor(ctx, f) {
+  if (f.typ === 'vila') return 'warm';
+  if (f.typ === 'amrap') return 'amrap';
+  const typ = ovning(ctx, f.ovningar[0]?.id)?.typ;
+  if (typ === 'uppvarmning' || typ === 'vila') return 'warm';
+  if (typ === 'kondition' || typ === 'erg') return 'run';
+  return 'amrap';
+}
+
+const nedrakning = f => f.dur_s !== undefined;
+/* Tidsstämplar summeras i flyttal (10,4 + 5,6 = 15,999…): ⌊⌋ och ⌈⌉ med 1e-9 i marginal. */
+const EPS = 1e-9;
+const golv = x => Math.floor(x + EPS);
+const tak = x => Math.ceil(x - EPS);
+
+function klocka(s, f) {
+  return nedrakning(f) ? Math.max(0, tak(f.dur_s - s.fasTid)) : golv(s.fasTid);
+}
+
+/* v2:s texter för de migrerade passen. Returnerar null för en fas som inte har en v2-motsvarighet. */
+function v2Text(s, f, ctx) {
+  const pass = ctx.pass;
+  if (pass?.id !== V2.hiit && pass?.id !== V2.dd) return null;
+  const o = f.ovningar[0];
+  if (f.segTyp === 'intervall' && o?.id === 'uppvarmning')
+    return { lap: 'Start', fas: 'Uppvärmning', vad: [{ fore: '', text: 'Uppvärmning' }], spec: '', hint: 'Rörlighet, lätt jogg, teknik', farg: 'warm' };
+  if (pass.id === V2.hiit) {
+    const amrap = pass.segment.map((g, i) => [g, i]).filter(([g]) => g.typ === 'amrap').map(([, i]) => i);
+    const block = amrap.filter(i => i <= f.seg).length - 1;
+    const lap = `Varv ${block + 1} av ${amrap.length}`;
+    if (f.typ === 'amrap')
+      return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`, vad: f.ovningar.map(x => ({ fore: `${tal(x.mangd)} ×`, text: namnPa(ctx, x) })), spec: '', hint: 'Så många varv du hinner', farg: 'amrap' };
+    return { lap, fas: 'Löpning', vad: [{ fore: '', text: `${tal(o.mangd)} m` }], spec: '', hint: 'Tiden räknar upp', farg: 'run' };
+  }
+  const rader = pass.segment[f.seg].ovningar;
+  const labour = rader.map((x, i) => [x, i]).filter(([x]) => x.namn !== undefined);
+  const nr = labour.filter(([, i]) => i < f.rad).length;
+  const lap = `Station ${Math.min(nr, labour.length - 1) + 1} av ${labour.length}`;
+  if (o.namn === undefined) {
+    const nasta = labour[nr]?.[0];
+    return { lap: `Station ${nr + 1} av ${labour.length}`, fas: 'Journey', vad: [{ fore: '', text: `${tal(o.mangd)} m ${JOURNEYNAMN[o.id] ?? namnPa(ctx, o)}` }],
+      spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: 'Tiden räknar upp', farg: 'run' };
+  }
+  const redskap = o.redskap ?? ovning(ctx, o.id)?.redskap ?? 'Annat';
+  const bitar = [o.mangd === undefined ? 'max' : `${tal(o.mangd)} ${ENHETTEXT[o.enhet] ?? o.enhet}`];
+  if (redskap === 'Kroppsvikt') bitar.push('Kroppsvikt');
+  else { if (o.kg) bitar.push(vikt(o)); bitar.push(redskap); }
+  return { lap, fas: 'Labour', vad: [{ fore: '', text: o.namn }], spec: bitar.join(' · '), hint: 'Tiden räknar upp', farg: 'amrap' };
+}
+
+function generisk(s, f, ctx) {
+  if (f.typ === 'vila') return { lap: 'Vila', fas: 'Vila', vad: [], spec: '', hint: 'Vila', farg: 'warm' };
+  const namn = f.segNamn ?? TYPTEXT[f.segTyp];
+  const lap = f.varvAv > 1 ? `Varv ${f.varv + 1} av ${f.varvAv}` : namn;
+  const fas = f.typ === 'amrap' && nedrakning(f) ? `${tal(f.dur_s / 60)} min AMRAP` : namn;
+  const vad = f.ovningar.map(o => ({ fore: fore(o), text: namnPa(ctx, o) }));
+  const spec = f.typ === 'amrap' ? '' : [vikt(f.ovningar[0]), tempoText(ctx, f.ovningar[0])].filter(Boolean).join(' · ');
+  const hint = f.typ === 'amrap' ? 'Så många varv du hinner'
+    : f.typ === 'lucka' ? 'Utför – vila resten av luckan'
+    : f.ovningar[0]?.partner ? 'Tills partnern är klar'
+    : nedrakning(f) ? 'Tiden räknar ned' : 'Tiden räknar upp';
+  return { lap, fas, vad, spec, hint, farg: fargFor(ctx, f) };
+}
+
+/** → visningsmodellen för körvyn, eller {klart, total, totText} när passet är slut. */
+export function visning(s, ctx = {}) {
+  const total = golv(s.total);
+  if (s.klart) return { klart: true, total, totText: fmt(total) };
+  const f = s.faser[s.idx];
+  const text = v2Text(s, f, ctx) ?? generisk(s, f, ctx);
+  const k = klocka(s, f);
+  return {
+    ...text,
+    klocka: k,
+    klockText: fmt(k),
+    varning: nedrakning(f) && k <= 5 && k > 0,
+    raknare: f.typ === 'amrap' ? { n: s.amrap.varv } : null,
+    total,
+    totText: fmt(total),
+    track: s.faser.map((x, i) => ({ run: fargFor(ctx, x) === 'run' || (v2Text(s, x, ctx)?.farg === 'run'), status: i < s.idx ? 'done' : i === s.idx ? 'now' : '' })),
+  };
+}
