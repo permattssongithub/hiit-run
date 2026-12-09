@@ -1,0 +1,5 @@
+[
+ {"kor":"node","namn":"\"s\" saknas i max_enhet-enum (ny formulering)","fil":"pass/schema.json","fran":"\"max_enhet\": { \"enum\": [\"reps\", \"m\", \"kcal\", \"s\"]","till":"\"max_enhet\": { \"enum\": [\"reps\", \"m\", \"kcal\"]"},
+ {"kor":"py","namn":"\"s\" saknas i max_enhet-enum, Python (ny formulering)","fil":"pass/schema.json","fran":"\"max_enhet\": { \"enum\": [\"reps\", \"m\", \"kcal\", \"s\"]","till":"\"max_enhet\": { \"enum\": [\"reps\", \"m\", \"kcal\"]"},
+ {"kor":"node","namn":"migrering: amrap avrundas nedåt (ny formulering, ceil → floor)","fil":"js/migrering.js","fran":"const tid_s = Math.ceil(cfg.amrap * 60);","till":"const tid_s = Math.floor(cfg.amrap * 60);"}
+]

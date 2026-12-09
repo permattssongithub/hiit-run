@@ -1,0 +1,9 @@
+[
+ {"kor":"node","namn":"projektionen byter journey och labour","fil":"tests/faser-v2-paritet.test.js","fran":"else if (f.ovningar[0].namn === undefined) ut.push(","till":"else if (f.ovningar[0].namn !== undefined) ut.push("},
+ {"kor":"node","namn":"migrering: uppvärmningsfasen tappas","fil":"js/migrering.js","fran":"if (cfg.warm > 0) hSeg.push(uppvarmning(cfg.warm));","till":""},
+ {"kor":"node","namn":"migrering: labour före journey","fil":"js/migrering.js","fran":"    dRader.push(rad);","till":"    dRader.splice(Math.max(0, dRader.length - 1), 0, rad);"},
+ {"kor":"node","namn":"migrering: högst 9 block","fil":"js/migrering.js","fran":"for (let i = 0; i < cfg.laps; i++) {","till":"for (let i = 0; i < Math.min(cfg.laps, 9); i++) {"},
+ {"kor":"node","namn":"migrering: amrap avrundas nedåt","fil":"js/migrering.js","fran":"const tid_s = Math.round(cfg.amrap * 60);","till":"const tid_s = Math.floor(cfg.amrap * 60);"},
+ {"kor":"node","namn":"bygg: nedräkning avrundas nedåt","fil":"js/faser.js","fran":"if (o.enhet === 's') f.dur_s = Math.ceil(ov.mangd);","till":"if (o.enhet === 's') f.dur_s = Math.floor(ov.mangd) || 1;"},
+ {"kor":"node","namn":"migrering: löpning före sitt block","fil":"js/migrering.js","fran":"    hSeg.push({ typ: 'amrap', namn: `Block ${i + 1}`, tid_s, resultat: 'varv', ovningar: rader });\n    if (cfg.dist > 0) hSeg.push({ typ: 'fortime', namn: `Löpning ${i + 1}`, resultat: 'tid', ovningar: [{ id: 'lopning', mangd: cfg.dist, enhet: 'm' }] });","till":"    if (cfg.dist > 0) hSeg.push({ typ: 'fortime', namn: `Löpning ${i + 1}`, resultat: 'tid', ovningar: [{ id: 'lopning', mangd: cfg.dist, enhet: 'm' }] });\n    hSeg.push({ typ: 'amrap', namn: `Block ${i + 1}`, tid_s, resultat: 'varv', ovningar: rader });"}
+]

@@ -1,0 +1,5 @@
+[
+ {"kor":"node","namn":"Klar på partnerrad fungerar bara i första varvet","fil":"js/faser.js","fran":"if (f.typ === 'upprakning') return stang(s, 'klar');","till":"if (f.typ === 'upprakning' && !(f.ovningar[0]?.partner && f.varv > 0)) return stang(s, 'klar');"},
+ {"kor":"node","namn":"Klar avslutar inte en upprakningsrad i intervall","fil":"js/faser.js","fran":"if (f.typ === 'upprakning') return stang(s, 'klar');","till":"if (f.typ === 'upprakning' && f.segTyp !== 'intervall') return stang(s, 'klar');"},
+ {"kor":"node","namn":"amrap med tid i ett pass med timecap räknar inte varv","fil":"js/faser.js","fran":"return { ...s, amrap: n >= f.ovningar.length ?","till":"return { ...s, amrap: n >= f.ovningar.length && s.passCap_s === undefined ?"}
+]

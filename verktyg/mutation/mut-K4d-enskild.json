@@ -1,0 +1,4 @@
+[
+ {"kor":"node","namn":"partnerrad avslutas av tiden efter 1000 s","fil":"js/faser.js","fran":"const fasRest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;","till":"const fasRest = f.dur_s === undefined ? (f.ovningar[0]?.partner ? 1000 - s.fasTid : Infinity) : f.dur_s - s.fasTid;"},
+ {"kor":"node","namn":"partnermärkning tappas efter första varvet","fil":"js/faser.js","fran":"const ut = { ...ov, partner: ov.enhet === 'partner' };","till":"const ut = { ...ov, partner: ov.enhet === 'partner' && varv === 0 };"}
+]

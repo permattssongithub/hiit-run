@@ -1,0 +1,8 @@
+[
+ {"kor":"node","namn":"bara första segmentet byggs","fil":"js/faser.js","fran":"(pass.segment ?? []).forEach((s, seg) => {","till":"(pass.segment ?? []).slice(0, 1).forEach((s, seg) => {"},
+ {"kor":"node","namn":"emom-gränsen blir >= (vila 60 s i lucka 60 s ger fel)","fil":"js/faser.js","fran":"if (storst > s.intervall_s) fel.push(","till":"if (storst >= s.intervall_s) fel.push("},
+ {"kor":"node","namn":"stegen läser alltid första värdet","fil":"js/faser.js","fran":"if (Array.isArray(m)) return m[varv];","till":"if (Array.isArray(m)) return m[0];"},
+ {"kor":"node","namn":"kön ignoreras för kg","fil":"js/faser.js","fran":"ov.kg[val.kon ?? 'herr']","till":"ov.kg['herr']"},
+ {"kor":"node","namn":"luckan blir en sekund kort","fil":"js/faser.js","fran":"typ: 'lucka', dur_s: Math.ceil(s.intervall_s),","till":"typ: 'lucka', dur_s: Math.ceil(s.intervall_s) - 1,"},
+ {"kor":"node","namn":"emom kör ett varv för lite","fil":"js/faser.js","fran":"      for (let v = 0; v < varvAv; v++)\n        ovs.forEach((o, r) => ny({","till":"      for (let v = 1; v < varvAv; v++)\n        ovs.forEach((o, r) => ny({"}
+]

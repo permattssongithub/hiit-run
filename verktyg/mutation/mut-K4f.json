@@ -1,0 +1,8 @@
+[
+ {"kor":"node","namn":"work 0 hoppas över igen","fil":"js/migrering.js","fran":"rad = { id, namn, enhet: 'max', max_enhet: enhet }; }","till":"return; }"},
+ {"kor":"node","namn":"round tillbaka (Math.ceil → Math.round)","fil":"js/migrering.js","fran":"const tid_s = Math.ceil(cfg.amrap * 60);","till":"const tid_s = Math.round(cfg.amrap * 60);"},
+ {"kor":"node","namn":"markörkontrollen tas bort","fil":"js/k3.js","fran":"  if (mig?.hiitrun2_sha256 === hash) return { status: 'redan-migrerad', rapport: mig.rapport ?? [] };\n","till":""},
+ {"kor":"node","namn":"\"s\" saknas i max_enhet-enum","fil":"pass/schema.json","fran":"\"enum\": [\"reps\", \"m\", \"kcal\", \"s\"]","till":"\"enum\": [\"reps\", \"m\", \"kcal\"]"},
+ {"kor":"node","namn":"fel max_enhet för sek (sek → reps)","fil":"js/migrering.js","fran":"enhet: 'max', max_enhet: enhet }","till":"enhet: 'max', max_enhet: enhet === 's' ? 'reps' : enhet }"},
+ {"kor":"py","namn":"\"s\" saknas i max_enhet-enum (Python)","fil":"pass/schema.json","fran":"\"enum\": [\"reps\", \"m\", \"kcal\", \"s\"]","till":"\"enum\": [\"reps\", \"m\", \"kcal\"]"}
+]

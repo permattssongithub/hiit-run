@@ -1,0 +1,22 @@
+[
+ {"kor":"node","namn":">= blir > vid fasslut","fil":"js/faser.js","fran":"if (delta >= rest) {","till":"if (delta > rest) {"},
+ {"kor":"node","namn":"bara en fas per tick","fil":"js/faser.js","fran":"while (delta > 0 && !s.klart) {","till":"if (delta > 0 && !s.klart) {"},
+ {"kor":"node","namn":"Klar ignoreras i upprakning","fil":"js/faser.js","fran":"if (f.typ === 'upprakning') return stang(s, 'klar');","till":""},
+ {"kor":"node","namn":"klar på sista övningen räknar inte upp varvet","fil":"js/faser.js","fran":"n >= f.ovningar.length ? { varv: s.amrap.varv + 1, ovningar: 0 }","till":"n >= f.ovningar.length ? { varv: s.amrap.varv, ovningar: 0 }"},
+ {"kor":"node","namn":"ovningar nollställs inte vid +Varv","fil":"js/faser.js","fran":"amrap: { varv: s.amrap.varv + 1, ovningar: 0 } } : s;","till":"amrap: { varv: s.amrap.varv + 1, ovningar: s.amrap.ovningar } } : s;"},
+ {"kor":"node","namn":"klar avslutar amrap","fil":"js/faser.js","fran":"if (f.typ === 'amrap') {\n        const n","till":"if (f.typ === 'amrap') { return stang(s, 'klar');\n        const n"},
+ {"kor":"node","namn":"segmentKlar ignoreras","fil":"js/faser.js","fran":"case 'segmentKlar': return f.typ === 'amrap' ? stang(s, 'segmentKlar') : s;","till":"case 'segmentKlar': return s;"},
+ {"kor":"node","namn":"emom väntar på Klar","fil":"js/faser.js","fran":"const rest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;","till":"const rest = f.dur_s === undefined || f.typ === 'lucka' ? Infinity : f.dur_s - s.fasTid;"},
+ {"kor":"node","namn":"utford nollställs inte vid ny lucka","fil":"js/faser.js","fran":"amrap: f?.typ === 'amrap' ? { varv: 0, ovningar: 0 } : null, utford: false };","till":"amrap: f?.typ === 'amrap' ? { varv: 0, ovningar: 0 } : null };"},
+ {"kor":"node","namn":"paus räknas","fil":"js/faser.js","fran":"let delta = s.pausad ? 0 : t - s.senast;","till":"let delta = t - s.senast;"},
+ {"kor":"node","namn":"knappar fungerar under paus","fil":"js/faser.js","fran":"  if (s.pausad) return s;\n","till":""},
+ {"kor":"node","namn":"summa tappas","fil":"js/faser.js","fran":"return { ...s, summa: { ...s.summa, [seg]: h.varde } };","till":"return s;"},
+ {"kor":"node","namn":"tid bakåt godtas","fil":"js/faser.js","fran":"if (t <= s.senast) return s;","till":""},
+ {"kor":"node","namn":"ogiltig tid godtas","fil":"js/faser.js","fran":"if (!giltigTid(h.t)) return s;","till":"if (h.t === undefined) return s;"},
+ {"kor":"node","namn":"hoppa loggas som klar","fil":"js/faser.js","fran":"case 'hoppa': return stang(s, 'hoppad');","till":"case 'hoppa': return stang(s, 'klar');"},
+ {"kor":"node","namn":"klar avslutar nedräkning","fil":"js/faser.js","fran":"      return s;\n    case 'varv'","till":"      return stang(s, 'klar');\n    case 'varv'"},
+ {"kor":"node","namn":"händelser efter slut behandlas","fil":"js/faser.js","fran":"  if (s.klart) return s;\n  if (h.typ === 'summa')","till":"  if (h.typ === 'summa')"},
+ {"kor":"node","namn":"hantera muterar tillståndet","fil":"js/faser.js","fran":"  if (s.klart) return s;\n  if (h.typ === 'summa')","till":"  s.senast = s.senast;\n  if (s.klart) return s;\n  if (h.typ === 'summa')"},
+ {"kor":"node","namn":"resultat tid räknar med vila","fil":"js/faser.js","fran":"poster.filter(l => l.typ !== 'vila').reduce(","till":"poster.reduce("},
+ {"kor":"node","namn":"Date.now() läggs in","fil":"js/faser.js","fran":"export function starta(faser, t) {","till":"export function starta(faser, t = Date.now() / 1000) {"}
+]

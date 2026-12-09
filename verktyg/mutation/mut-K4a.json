@@ -1,0 +1,18 @@
+[
+ {"kor":"node","namn":"varv ignoreras","fil":"js/faser.js","fran":"const varvAv = s.typ === 'amrap' ? null : (s.varv ?? 1);","till":"const varvAv = s.typ === 'amrap' ? null : 1;"},
+ {"kor":"node","namn":"stege tar fel index","fil":"js/faser.js","fran":"if (Array.isArray(m)) return m[varv];","till":"if (Array.isArray(m)) return m[0];"},
+ {"kor":"node","namn":"amrap delas per rad","fil":"js/faser.js","fran":"if (s.typ === 'amrap') {","till":"if (false) {"},
+ {"kor":"node","namn":"okning ignoreras","fil":"js/faser.js","fran":"return m.start + m.okning * varv;","till":"return m.start;"},
+ {"kor":"node","namn":"emom-luckan blir mängden","fil":"js/faser.js","fran":"dur_s: Math.ceil(s.intervall_s)","till":"dur_s: Math.ceil(mangdFor(o, v) ?? s.intervall_s)"},
+ {"kor":"node","namn":"s räknar upp","fil":"js/faser.js","fran":"typ: o.enhet === 's' ? 'nedrakning' : 'upprakning'","till":"typ: 'upprakning'"},
+ {"kor":"node","namn":"vila efter segmentet saknas","fil":"js/faser.js","fran":"if (s.vila_efter_s !== undefined) ny(","till":"if (false) ny("},
+ {"kor":"node","namn":"alltid dam","fil":"js/faser.js","fran":"ov.kg[val.kon ?? 'herr']","till":"ov.kg.dam"},
+ {"kor":"node","namn":"sparat tempo skriver över tempo_s","fil":"js/faser.js","fran":"if (ov.tempo_s !== undefined) {","till":"if (ov.tempo_s !== undefined && val.tempo?.[ov.id] === undefined) {"},
+ {"kor":"node","namn":"bygg muterar indata","fil":"js/faser.js","fran":"const ut = { ...ov, partner: ov.enhet === 'partner' };","till":"const ut = Object.assign(ov, { partner: ov.enhet === 'partner' });"},
+ {"kor":"node","namn":"kontrollen av luckan tas bort","fil":"js/faser.js","fran":"if (storst > s.intervall_s) fel.push","till":"if (false) fel.push"},
+ {"kor":"node","namn":"lucka: > blir >=","fil":"js/faser.js","fran":"if (storst > s.intervall_s) fel.push","till":"if (storst >= s.intervall_s) fel.push"},
+ {"kor":"node","namn":"emom får standard tid","fil":"js/faser.js","fran":"emom: 'ingen'","till":"emom: 'tid'"},
+ {"kor":"node","namn":"nedräkning avrundas nedåt (D7)","fil":"js/faser.js","fran":"f.dur_s = Math.ceil(ov.mangd)","till":"f.dur_s = Math.floor(ov.mangd)"},
+ {"kor":"node","namn":"faser returneras trots fel","fil":"js/faser.js","fran":"return fel.length ? { faser: [], fel } : { faser, fel };","till":"return { faser, fel };"},
+ {"kor":"node","namn":"öppen amrap får dur_s","fil":"js/faser.js","fran":"if (s.tid_s !== undefined) f.dur_s = Math.ceil(s.tid_s);","till":"f.dur_s = Math.ceil(s.tid_s ?? 0);"}
+]

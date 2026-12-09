@@ -1,0 +1,10 @@
+[
+ {"kor":"node","namn":"partner räknar ned","fil":"js/faser.js","fran":"typ: o.enhet === 's' ? 'nedrakning' : 'upprakning'","till":"typ: o.enhet === 's' || o.enhet === 'partner' ? 'nedrakning' : 'upprakning'"},
+ {"kor":"node","namn":"partnermärkning saknas","fil":"js/faser.js","fran":"const ut = { ...ov, partner: ov.enhet === 'partner' };","till":"const ut = { ...ov, partner: false };"},
+ {"kor":"node","namn":"alternativ ignoreras","fil":"js/faser.js","fran":"const id = val.alternativ?.[`${seg}/${r}`];","till":"const id = undefined;"},
+ {"kor":"node","namn":"otillåtet alternativ godtas","fil":"js/faser.js","fran":"if (!(o.alternativ ?? []).includes(id)) {","till":"if (false) {"},
+ {"kor":"node","namn":"namn och tempo_s följer med vid byte","fil":"js/faser.js","fran":"const { namn, tempo_s, ...rest } = o;","till":"const rest = o;"},
+ {"kor":"node","namn":"ursprung saknas","fil":"js/faser.js","fran":"return { ...rest, id, ursprung: o.id };","till":"return { ...rest, id };"},
+ {"kor":"node","namn":"okänd rad i alternativ godtas","fil":"js/faser.js","fran":"if (!pass.segment?.[seg]?.ovningar?.[r]) fel.push(","till":"if (false) fel.push("},
+ {"kor":"node","namn":"fel ordning (rader baklänges)","fil":"js/faser.js","fran":"    const ovs = (s.ovningar ?? []).map((o, r) => valjAlternativ(o, seg, r, val, fel));","till":"    const ovs = (s.ovningar ?? []).map((o, r) => valjAlternativ(o, seg, r, val, fel)).reverse();"}
+]

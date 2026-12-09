@@ -1,0 +1,6 @@
+[
+ {"kor":"node","namn":"Klar i amrap utan tid avslutar inte (öppen amrap kan inte avslutas)","fil":"js/faser.js","fran":"case 'segmentKlar': return f.typ === 'amrap' ? stang(s, 'segmentKlar') : s;","till":"case 'segmentKlar': return f.typ === 'amrap' && f.dur_s !== undefined ? stang(s, 'segmentKlar') : s;"},
+ {"kor":"node","namn":"segmentKlar ignoreras","fil":"js/faser.js","fran":"case 'segmentKlar': return f.typ === 'amrap' ? stang(s, 'segmentKlar') : s;","till":"case 'segmentKlar': return s;"},
+ {"kor":"node","namn":"Klar i amrap utan tid räknar inte varv","fil":"js/faser.js","fran":"return { ...s, amrap: n >= f.ovningar.length ?","till":"return { ...s, amrap: n >= f.ovningar.length && f.dur_s !== undefined ?"},
+ {"kor":"node","namn":"summa tas bara emot för första segmentet","fil":"js/faser.js","fran":"if (!f || f.resultat !== 'summa' || !giltigTid(h.varde) || h.varde < 0) return s;","till":"if (!f || f.resultat !== 'summa' || !giltigTid(h.varde) || h.varde < 0 || seg > 0) return s;"}
+]

@@ -1,0 +1,3 @@
+[
+ {"kor":"node","namn":"överskjutande tid tappas efter tredje fasbytet i en gles tick","fil":"js/faser.js","fran":"while (delta > 0 && !s.klart) {","till":"for (let n = 0; delta > 0 && !s.klart && n < 3; n++) {"}
+]

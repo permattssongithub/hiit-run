@@ -1,0 +1,6 @@
+[
+ {"kor":"node","namn":">= blir > vid fasslut (ny slinga)","fil":"js/faser.js","fran":"if (steg < rest) break;","till":"if (steg <= rest) break;"},
+ {"kor":"node","namn":"bara en fas per tick (ny slinga)","fil":"js/faser.js","fran":"    delta -= steg;\n","till":"    delta = 0;\n"},
+ {"kor":"node","namn":"emom väntar på Klar (ny slinga)","fil":"js/faser.js","fran":"const fasRest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;","till":"const fasRest = f.dur_s === undefined || f.typ === 'lucka' ? Infinity : f.dur_s - s.fasTid;"},
+ {"kor":"node","namn":"Date.now() läggs in (ny signatur)","fil":"js/faser.js","fran":"export function starta(faser, t, { timecap_s } = {}) {","till":"export function starta(faser, t = Date.now() / 1000, { timecap_s } = {}) {"}
+]

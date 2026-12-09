@@ -1,0 +1,5 @@
+[
+ {"kor":"node","namn":"amrap med tid i ett pass med timecap räknar inte varv","fil":"js/faser.js","fran":"return { ...s, amrap: n >= f.ovningar.length ?","till":"return { ...s, amrap: n >= f.ovningar.length && s.passCap_s === undefined ?"},
+ {"kor":"node","namn":"amrap-ställningen loggas inte när passets timecap löser ut","fil":"js/faser.js","fran":"if (f.typ === 'amrap') post.amrap = { ...s.amrap };","till":"if (f.typ === 'amrap' && avslut !== 'cap') post.amrap = { ...s.amrap };"},
+ {"kor":"node","namn":"+Varv räknas inte när passet har timecap","fil":"js/faser.js","fran":"case 'varv': return f.typ === 'amrap' ? {","till":"case 'varv': return f.typ === 'amrap' && s.passCap_s === undefined ? {"}
+]

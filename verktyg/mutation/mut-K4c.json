@@ -1,0 +1,13 @@
+[
+ {"kor":"node","namn":"segmentets timecap ignoreras","fil":"js/faser.js","fran":"const segRest = !vila && f.segCap_s !== undefined ?","till":"const segRest = false ?"},
+ {"kor":"node","namn":"passets timecap ignoreras","fil":"js/faser.js","fran":"const passRest = s.passCap_s !== undefined ?","till":"const passRest = false ?"},
+ {"kor":"node","namn":"timecap räknar väggklocka (pausad tid räknas)","fil":"js/faser.js","fran":"let delta = s.pausad ? 0 : t - s.senast;","till":"let delta = t - s.senast;"},
+ {"kor":"node","namn":"vilan körs ändå efter passets timecap","fil":"js/faser.js","fran":"if (rest === passRest) s = { ...stang(s, 'cap'), klart: true };","till":"if (rest === passRest) s = stang(s, 'cap');"},
+ {"kor":"node","namn":"vilan hoppas över även vid segmentets timecap","fil":"js/faser.js","fran":"s.faser[nasta].seg === seg && s.faser[nasta].typ !== 'vila'","till":"s.faser[nasta].seg === seg"},
+ {"kor":"node","namn":"segmentets tid nollställs inte vid nytt segment","fil":"js/faser.js","fran":"segTid: sammaSeg ? s.segTid : 0","till":"segTid: s.segTid ?? 0"},
+ {"kor":"node","namn":"cap-markering saknas i resultatet","fil":"js/faser.js","fran":"if (poster.some(l => l.avslut === 'cap')) r.cap = true;","till":""},
+ {"kor":"node","namn":"bygg tappar segmentets timecap","fil":"js/faser.js","fran":"if (s.timecap_s !== undefined) gem.segCap_s = s.timecap_s;","till":""},
+ {"kor":"node","namn":"bygg tappar passets timecap","fil":"js/faser.js","fran":"if (pass.timecap_s !== undefined) ut.timecap_s = pass.timecap_s;","till":""},
+ {"kor":"node","namn":"starta ignorerar passets timecap","fil":"js/faser.js","fran":"passCap_s: timecap_s,","till":"passCap_s: undefined,"},
+ {"kor":"node","namn":"cap avslutas som tid","fil":"js/faser.js","fran":"else if (rest === segRest) s = kapaSegment(s);","till":"else if (rest === segRest) s = stang(s, 'tid');"}
+]
