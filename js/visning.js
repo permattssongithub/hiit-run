@@ -119,3 +119,32 @@ export function visning(s, ctx = {}) {
     track: s.faser.map((x, i) => ({ run: fargFor(ctx, x) === 'run' || (v2Text(s, x, ctx)?.farg === 'run'), status: i < s.idx ? 'done' : i === s.idx ? 'now' : '' })),
   };
 }
+
+/** Sammanfattningens rader efter passet: [{label, val, j?}] (j = journey/löpning, dämpad rad).
+    v2-passen får v2:s rader (logRow); övriga pass en rad per avslutad fas utom vila. */
+export function resultatrader(s, ctx = {}) {
+  const pass = ctx.pass, ut = [];
+  const v2 = pass?.id === V2.hiit || pass?.id === V2.dd;
+  for (const post of s.logg) {
+    const f = s.faser[post.nr];
+    if (f.typ === 'vila') continue;
+    const o = f.ovningar[0];
+    if (v2) {
+      if (f.segTyp === 'intervall' && o?.id === 'uppvarmning') continue;
+      if (pass.id === V2.hiit) {
+        const block = pass.segment.slice(0, f.seg + 1).filter(g => g.typ === 'amrap').length;
+        if (f.typ === 'amrap') ut.push({ label: `Block ${block}`, val: `${post.amrap.varv} varv` });
+        else ut.push({ label: `Löpning ${block} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });
+      } else {
+        const nr = pass.segment[f.seg].ovningar.filter((x, i) => i < f.rad && x.namn !== undefined).length;
+        if (o.namn === undefined) ut.push({ label: `Journey ${nr + 1} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });
+        else ut.push({ label: `${nr + 1}. ${o.namn}`, val: fmt(golv(post.tid_s)) });
+      }
+      continue;
+    }
+    const namn = f.typ === 'amrap' ? (f.segNamn ?? TYPTEXT.amrap) : namnPa(ctx, o);
+    const varv = f.varvAv > 1 ? ` · varv ${f.varv + 1}` : '';
+    ut.push({ label: `${namn}${varv}`, val: f.typ === 'amrap' ? `${post.amrap.varv} varv` : fmt(golv(post.tid_s)) });
+  }
+  return ut;
+}
