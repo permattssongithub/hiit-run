@@ -1,4 +1,4 @@
-/* Statiska kontroller av skalet: index.html laddar js/v2-modulerna och diagnosraden,
+/* Statiska kontroller av skalet: klassisk.html laddar js/v2-modulerna och diagnosraden,
    sw.js cachar allt som laddas, v2-delen är orörd och lagringsformatet för hiitrun2 ligger fast. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,28 +8,32 @@ import { FILER } from '../js/bibliotek.js';
 
 const rot = new URL('../', import.meta.url);
 const las = f => readFileSync(new URL(f, rot), 'utf8').replace(/\r\n/g, '\n');
-const html = las('index.html');
+const html = las('klassisk.html');
 const sw = las('sw.js');
 const filer = [...sw.matchAll(/^\s*'(\.\/[^']*)',?$/gm)].map(m => m[1]);
 const importer = [...html.matchAll(/from '(\.\/js\/[^']+)'/g)].map(m => m[1]);
 
-/* De två rader K2 lägger till; resten av index.html ska vara v2 (61d5924). */
+/* De två rader K2 lägger till; resten av klassisk.html ska vara v2 (61d5924). */
 const DIAG_RAD = '  <p class="sub" id="diag" style="opacity:.55;font-size:11px;margin:20px 0 0">Bibliotek: läser …</p>';
 const DIAG_SKRIPT = '<script type="module" src="js/diagnos.js"></script>';
 /* K3: exportknappen och migreringsknappen, direkt efter diagnosraden. */
 const K3_RAD = '  <div id="k3" style="display:flex;gap:8px;margin:10px 0 0"><button class="pill ghost" id="k3Export">Exportera data</button><button class="pill ghost" id="k3Migrera" disabled>Migrera v2-data</button></div>';
-const TILLAGG = [DIAG_RAD, K3_RAD, DIAG_SKRIPT];
+/* K5 (⚑3): länken tillbaka till SUFFR, direkt efter byggvyns öppningstagg. */
+const SUFFR_RAD = '  <a href="./index.html" style="display:inline-block;color:var(--dim);font-size:13px;letter-spacing:.04em;text-decoration:none;margin:0 0 10px">← SUFFR</a>';
+const TILLAGG = [DIAG_RAD, K3_RAD, DIAG_SKRIPT, SUFFR_RAD];
 
-test('index.html: v2-skriptet och diagnosskriptet, båda moduler', () => {
+test('klassisk.html: v2-skriptet och diagnosskriptet, båda moduler', () => {
   assert.deepStrictEqual(html.match(/<script[^>]*>/g), ['<script type="module">', '<script type="module" src="js/diagnos.js">']);
 });
 
-test('v2-vyn är orörd: index.html utan de tre nya raderna = 61d5924', () => {
+test('v2-vyn är orörd: klassisk.html utan de tre nya raderna = 61d5924', () => {
   const rader = html.split('\n');
   assert.equal(rader.filter(r => r === DIAG_RAD).length, 1, 'diagnosraden');
   assert.equal(rader.filter(r => r === DIAG_SKRIPT).length, 1, 'diagnosskriptet');
   assert.equal(rader.filter(r => r === K3_RAD).length, 1, 'K3-knapparna');
   assert.equal(rader.indexOf(K3_RAD), rader.indexOf(DIAG_RAD) + 1, 'K3-knapparna direkt efter diagnosraden');
+  assert.equal(rader.filter(r => r === SUFFR_RAD).length, 1, 'SUFFR-länken');
+  assert.equal(rader.indexOf(SUFFR_RAD), rader.indexOf('<section id="build" class="screen on">') + 1, 'SUFFR-länken direkt efter byggvyns öppningstagg');
   const v2 = rader.filter(r => !TILLAGG.includes(r)).join('\n');
   assert.equal(createHash('sha256').update(v2, 'utf8').digest('hex'), '780016d494bcbbd4ba975607e3c6937ffbf86bb0fb741efec8010d1355f7e1a1');
 });
@@ -57,7 +61,7 @@ test('datafilerna som biblioteket hämtar står i sw.js FILES', () => {
   for (const u of Object.values(FILER)) assert.ok(filer.includes(`./${u}`), u);
 });
 
-test('index.html importerar js/v2/data.js och js/v2/logik.js', () => {
+test('klassisk.html importerar js/v2/data.js och js/v2/logik.js', () => {
   assert.deepStrictEqual([...importer].sort(), ['./js/v2/data.js', './js/v2/logik.js']);
 });
 
@@ -73,7 +77,7 @@ test('varje fil i FILES finns', () => {
   for (const f of filer) if (f !== './') assert.ok(existsSync(new URL(f, rot)), `${f} saknas`);
 });
 
-test('de utbrutna definitionerna finns inte kvar i index.html', () => {
+test('de utbrutna definitionerna finns inte kvar i klassisk.html', () => {
   for (const n of ['randomBlock', 'ddStations', 'specOf', 'buildPhases', 'normCfg', 'logRow'])
     assert.doesNotMatch(html, new RegExp(`function ${n}\\(`), n);
   for (const n of ['BANK', 'REPS', 'PAIRS', 'EQUIP', 'SHORT', 'DD', 'pick', 'esc', 'fmt'])
