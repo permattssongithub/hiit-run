@@ -1,0 +1,16 @@
+[
+ {"kor":"node","namn":"byt hoppa/klar (uppräkning skickar hoppa)","fil":"js/knappar.js","fran":"case 'upprakning': return { text: KLAR, aktiv: true, handelse: 'klar' };","till":"case 'upprakning': return { text: KLAR, aktiv: true, handelse: 'hoppa' };"},
+ {"kor":"node","namn":"byt hoppa/klar (nedräkning och vila skickar klar)","fil":"js/knappar.js","fran":"default: return { text: HOPPA, aktiv: true, handelse: 'hoppa' };","till":"default: return { text: HOPPA, aktiv: true, handelse: 'klar' };"},
+ {"kor":"node","namn":"+Varv aktiv utanför amrap","fil":"js/knappar.js","fran":"varv: { aktiv: s.faser[s.idx].typ === 'amrap' },","till":"varv: { aktiv: true },"},
+ {"kor":"node","namn":"Paus skickar inte fortsatt","fil":"js/knappar.js","fran":"return h(s, s.pausad ? 'fortsatt' : 'paus');","till":"return h(s, 'paus');"},
+ {"kor":"node","namn":"Nästa i amrap utan tid skickar klar","fil":"js/knappar.js","fran":"{ text: KLAR, aktiv: true, handelse: 'segmentKlar' }","till":"{ text: KLAR, aktiv: true, handelse: 'klar' }"},
+ {"kor":"node","namn":"lucka: Klar ✓ aktiv även efter utförd","fil":"js/knappar.js","fran":"case 'lucka': return { text: UTFORD, aktiv: !s.utford, handelse: 'klar' };","till":"case 'lucka': return { text: UTFORD, aktiv: true, handelse: 'klar' };"},
+ {"kor":"node","namn":"Nästa under paus släpper inte pausen","fil":"js/knappar.js","fran":"return h(s.pausad ? h(s, 'fortsatt') : s, k.nasta.handelse);","till":"return h(s, k.nasta.handelse);"},
+ {"kor":"node","namn":"+ Varv under paus släpper pausen","fil":"js/knappar.js","fran":"return s.pausad ? h(h(h(s, 'fortsatt'), 'varv'), 'paus') : h(s, 'varv');","till":"return s.pausad ? h(h(s, 'fortsatt'), 'varv') : h(s, 'varv');"},
+ {"kor":"node","namn":"Sluta gör ingenting","fil":"js/knappar.js","fran":"return k.sluta.aktiv ? h(s, 'avsluta') : s;","till":"return s;"},
+ {"kor":"node","namn":"Paus-texten växlar inte till Kör","fil":"js/knappar.js","fran":"paus: { text: s.pausad ? 'Kör' : 'Paus' },","till":"paus: { text: 'Paus' },"},
+ {"kor":"node","namn":"pip 520 ↔ 880 vid fasbyte","fil":"js/knappar.js","fran":"visning(efter, ctx).farg === 'run' ? PIP.fasLop : PIP.fas","till":"visning(efter, ctx).farg === 'run' ? PIP.fas : PIP.fasLop"},
+ {"kor":"node","namn":"pip vid 4 s kvar","fil":"js/knappar.js","fran":"if (b < a && b >= 1 && b <= 3) ut.push(PIP.nedrakning);","till":"if (b < a && b >= 1 && b <= 4) ut.push(PIP.nedrakning);"},
+ {"kor":"node","namn":"inget slutpip","fil":"js/knappar.js","fran":"if (efter.klart) return fore.klart ? [] : [PIP.slut];","till":"if (efter.klart) return [];"},
+ {"kor":"node","namn":"inget pip vid + Varv","fil":"js/knappar.js","fran":"if (f.typ === 'amrap' && efter.amrap.varv > fore.amrap.varv) ut.push(PIP.varv);","till":""}
+]
