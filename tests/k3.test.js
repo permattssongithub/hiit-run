@@ -254,7 +254,7 @@ test('statustext för diagnosraden', () => {
   assert.equal(statusText({ harKalla: false, antalPass: 0 }), 'Egna pass: 0 · Ingen v2-data');
   assert.equal(statusText({ harKalla: true, antalPass: 0, migrerad: false, nyKalla: false }), 'Egna pass: 0 · Migrering väntar');
   assert.equal(statusText({ harKalla: true, antalPass: 2, migrerad: true }), 'Egna pass: 2 · Migrerat');
-  assert.equal(statusText({ harKalla: true, antalPass: 2, migrerad: false, nyKalla: true }), 'Egna pass: 2 · Ny v2-data – migrera igen');
+  assert.equal(statusText({ harKalla: true, antalPass: 2, migrerad: false, nyKalla: true }), 'Egna pass: 2 · v2-data ändrad efter migrering');
 });
 
 test('K4f: data som K3 redan migrerat (work 0 överhoppad) migreras inte om vid samma källhash', async () => {

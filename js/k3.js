@@ -34,6 +34,16 @@ export async function exportera({ lasKalla, lagring, tid = new Date(), dela }) {
   return { ok: true, markor, hash };
 }
 
+/* v2 skriver {mode, cfg, blocks, scfg, stations} med JSON.stringify. Samma sträng med det andra läget,
+   eller null om strängen inte är v2:s egen (M5: ett flikbyte i v2 ändrar bara mode). */
+function medAndraLaget(raw) {
+  try {
+    const d = JSON.parse(raw);
+    const annat = { hiit: 'stations', stations: 'hiit' }[d?.mode];
+    return annat && JSON.stringify(d) === raw ? JSON.stringify({ ...d, mode: annat }) : null;
+  } catch { return null; }
+}
+
 /** Läget för knappar och diagnosrad. */
 export async function status({ lasKalla, lagring }) {
   const hash = await sha256(lasKalla());
@@ -45,6 +55,7 @@ export async function status({ lasKalla, lagring }) {
   return {
     hash, harKalla, exportOk, migrerad,
     nyKalla: harKalla && !!mig && !migrerad,
+    baraLaget: harKalla && !!mig && !migrerad && await sha256(medAndraLaget(lasKalla())) === mig.hiitrun2_sha256,
     kanMigrera: exportOk && !migrerad,
     antalPass: (await lagring.allaPass()).length,
   };
@@ -54,7 +65,8 @@ export function statusText(s) {
   const pass = `Egna pass: ${s.antalPass}`;
   if (!s.harKalla) return `${pass} · Ingen v2-data`;
   if (s.migrerad) return `${pass} · Migrerat`;
-  if (s.nyKalla) return `${pass} · Ny v2-data – migrera igen`;
+  if (s.baraLaget) return `${pass} · Migrerat · v2: bara läget bytt`;
+  if (s.nyKalla) return `${pass} · v2-data ändrad efter migrering`;
   return `${pass} · Migrering väntar`;
 }
 

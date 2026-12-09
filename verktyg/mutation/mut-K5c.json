@@ -1,0 +1,14 @@
+[
+ {"kor":"node","namn":"T7: journey och labour byter fastext","fil":"js/visning.js","fran":"fas: 'Journey', vad:","till":"fas: 'Labour', vad:"},
+ {"kor":"node","namn":"T7: färg run ↔ amrap för v2-löpning","fil":"js/visning.js","fran":"spec: '', hint: 'Tiden räknar upp', farg: 'run' };","till":"spec: '', hint: 'Tiden räknar upp', farg: 'amrap' };"},
+ {"kor":"node","namn":"T7: sammanfattning – v2-uppvärmningen skrivs som rad","fil":"js/visning.js","fran":"if (f.segTyp === 'intervall' && o?.id === 'uppvarmning') continue;","till":""},
+ {"kor":"node","namn":"T7: sammanfattning – blocknumret räknas från 0","fil":"js/visning.js","fran":"const block = pass.segment.slice(0, f.seg + 1).filter(g => g.typ === 'amrap').length;","till":"const block = pass.segment.slice(0, f.seg).filter(g => g.typ === 'amrap').length;"},
+ {"kor":"node","namn":"T7: sammanfattning – journeyraden inte dämpad","fil":"js/visning.js","fran":"m`, val: fmt(golv(post.tid_s)), j: true });\n        else ut.push({ label: `${nr + 1}. ${o.namn}`","till":"m`, val: fmt(golv(post.tid_s)) });\n        else ut.push({ label: `${nr + 1}. ${o.namn}`"},
+ {"kor":"node","namn":"T7: sammanfattning – stationsnumret räknar journeyrader","fil":"js/visning.js","fran":".filter((x, i) => i < f.rad && x.namn !== undefined).length;","till":".filter((x, i) => i < f.rad).length;"},
+ {"kor":"node","namn":"T4: nya vyn skriver hiitrun2","fil":"js/app.js","fran":"function visa(id) {","till":"function visa(id) { try { localStorage.setItem('hiitrun2', '{}'); } catch {}"},
+ {"kor":"node","namn":"T4: M5-stubben sparar inte","fil":"tests/hjalp/v2korvy.js","fran":"setItem: (k, v) => { skrivningar.push([k, String(v)]); data.set(k, String(v)); }","till":"setItem: () => {}"},
+ {"kor":"node","namn":"T4: statusen ignorerar lägesjämförelsen","fil":"js/k3.js","fran":"await sha256(medAndraLaget(lasKalla())) === mig.hiitrun2_sha256","till":"false"},
+ {"kor":"node","namn":"T4: lägesbyte = vilken ändring som helst","fil":"js/k3.js","fran":"    baraLaget: harKalla && !!mig && !migrerad && await sha256(medAndraLaget(lasKalla())) === mig.hiitrun2_sha256,","till":"    baraLaget: harKalla && !!mig && !migrerad,"},
+ {"kor":"node","namn":"T4: lägesbytet jämförs inte mot v2:s egen sträng","fil":"js/k3.js","fran":"return annat && JSON.stringify(d) === raw ? JSON.stringify({ ...d, mode: annat }) : null;","till":"return annat ? JSON.stringify({ ...d, mode: annat }) : null;"},
+ {"kor":"node","namn":"T4: statustexten uppmanar fortfarande att migrera igen","fil":"js/k3.js","fran":"  if (s.nyKalla) return `${pass} · v2-data ändrad efter migrering`;","till":"  if (s.nyKalla) return `${pass} · Ny v2-data – migrera igen`;"}
+]

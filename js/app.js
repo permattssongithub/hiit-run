@@ -1,0 +1,224 @@
+/* SUFFR-skalet (K5): flikar Hem/Pass/Logg/Mer, passdetalj, körvy och resultat.
+   DOM-delen; logiken ligger i faser.js (motor), visning.js, knappar.js och tempo.js.
+   Klockan går på tidsstämplar (performance.now) och tickar var 250:e ms (D9, ⚑7).
+   Egna pass och metadata (fäst, senast) ligger i IndexedDB; v2:s data rörs aldrig härifrån. */
+import { laddaBibliotek } from './bibliotek.js';
+import { oppna } from './lagring.js';
+import { bygg, starta, hantera } from './faser.js';
+import { visning, resultatrader } from './visning.js';
+import { knappar, tryck, pipar, PIP } from './knappar.js';
+import { franMinKm, franKmh } from './tempo.js';
+import { esc } from './v2/logik.js';
+
+const $ = s => document.querySelector(s);
+const nu = () => performance.now() / 1000;
+const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
+
+let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, senast = [];
+let valt = null;          // {kalla: 'mina'|'bib', pass}
+let kor = null;           // {s, ctx, timer}
+
+/* ---------- Ljud och skärm (som v2) ---------- */
+let ac;
+function pip({ frek, len, vol = 0.5 }) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = frek; o.type = 'square';
+    g.gain.setValueAtTime(vol, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + len);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + len);
+  } catch { /* inget ljud */ }
+}
+let wake = null;
+async function vakna(pa) {
+  try {
+    if (pa && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen');
+    else if (wake) { wake.release(); wake = null; }
+  } catch { /* stöds inte */ }
+}
+
+function visa(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+
+/* ---------- Listor ---------- */
+const nyckel = (kalla, id) => `${kalla}:${id}`;
+function hitta(k) {
+  if (!k) return null;
+  const p = k.kalla === 'mina' ? mina.find(x => x.id === k.id)?.pass : bib.pass.find(x => x.id === k.id);
+  return p ? { kalla: k.kalla, pass: p } : null;
+}
+function kort(kalla, p) {
+  const typer = [...new Set((p.segment ?? []).map(s => TYPTEXT[s.typ]))].join(' · ');
+  const taggar = (p.taggar ?? []).join(', ');
+  return `<button class="kort" data-k="${esc(nyckel(kalla, p.id))}"><b>${esc(p.namn)}</b><small>${esc([typer, taggar].filter(Boolean).join(' – '))}</small></button>`;
+}
+function ritaListor() {
+  const f = hitta(fast);
+  $('#dagens').innerHTML = f ? kort(f.kalla, f.pass) : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
+  const s = senast.map(hitta).filter(Boolean);
+  $('#senast').innerHTML = s.length ? s.map(x => kort(x.kalla, x.pass)).join('') : '<p class="sub">Inga pass valda ännu.</p>';
+  $('#mina').innerHTML = mina.length ? mina.map(x => kort('mina', x.pass)).join('')
+    : '<p class="sub">Inga egna pass. HIIT&amp;Run och Deadly Dozen hamnar här när v2-datan migrerats (Mer).</p>';
+  $('#forslag').innerHTML = bib.pass.map(p => kort('bib', p)).join('');
+  document.querySelectorAll('.kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
+}
+
+async function lasMina() {
+  if (!lagring) return;
+  try {
+    mina = (await lagring.allaPass()).sort((a, b) => a.pass.namn.localeCompare(b.pass.namn, 'sv'));
+    fast = await lagring.hamtaMeta('fast');
+    senast = (await lagring.hamtaMeta('senast')) ?? [];
+  } catch { mina = []; }
+}
+async function skrivMeta(namn, varde) {
+  if (!lagring) return;
+  try { await lagring.skrivAtomiskt({ meta: [{ namn, varde }] }); } catch { /* visas inte */ }
+}
+
+/* ---------- Detalj ---------- */
+const ovning = id => bib.ovningar.find(o => o.id === id);
+const enhetText = o => (o.enhet === 'reps' ? '×' : o.enhet === 'max' ? `max ${o.max_enhet}` : o.enhet === 'partner' ? 'partner' : o.enhet === 's' ? 'sek' : o.enhet);
+function mangdText(m) {
+  if (Array.isArray(m)) return m.join('-');
+  if (m !== null && typeof m === 'object') return `${m.start}+${m.okning}`;
+  return m ?? '';
+}
+function segmentRad(s) {
+  const huvud = [s.namn ?? TYPTEXT[s.typ], s.tid_s ? `${Math.round(s.tid_s / 60 * 10) / 10} min` : '', s.varv > 1 ? `${s.varv} varv` : '', s.intervall_s ? `var ${s.intervall_s} s` : ''].filter(Boolean).join(' · ');
+  const rader = (s.ovningar ?? []).map(o => `<div class="ex">${esc(`${o.enhet === 'max' || o.enhet === 'partner' ? '' : mangdText(o.mangd)} ${enhetText(o)}`.trim())} ${esc(o.namn ?? ovning(o.id)?.namn ?? o.id)}</div>`).join('');
+  return `<div class="block"><div class="bh"><span class="tag">${esc(TYPTEXT[s.typ])}</span><span>${esc(huvud)}</span></div>${rader}</div>`;
+}
+/* ⚑8: tempo frågas för löpning (typ kondition) som saknar tempo_s i passet. */
+function tempoIdn(p) {
+  const id = new Set();
+  for (const s of p.segment ?? []) for (const o of s.ovningar ?? []) if (o.tempo_s === undefined && ovning(o.id)?.typ === 'kondition') id.add(o.id);
+  return [...id];
+}
+const harKon = p => (p.segment ?? []).some(s => (s.ovningar ?? []).some(o => o.kg !== null && typeof o.kg === 'object'));
+
+function oppnaDetalj(k) {
+  const [kalla, ...rest] = k.split(':');
+  valt = hitta({ kalla, id: rest.join(':') });
+  if (!valt) return;
+  const p = valt.pass;
+  $('#dNamn').textContent = p.namn;
+  $('#dInfo').textContent = [kalla === 'mina' ? 'Mitt pass' : 'Förslag', p.timecap_s ? `tidstak ${Math.round(p.timecap_s / 60)} min` : ''].filter(Boolean).join(' · ');
+  $('#dSegment').innerHTML = (p.segment ?? []).map(segmentRad).join('');
+  const falt = [];
+  if (harKon(p)) falt.push('<div class="field"><label>Vikter</label><select id="vKon"><option value="herr">Herr</option><option value="dam">Dam</option></select></div>');
+  for (const id of tempoIdn(p))
+    falt.push(`<div class="field" style="grid-column:span 2"><label>Tempo ${esc(ovning(id)?.namn ?? id)}</label><input data-tempo="${esc(id)}" inputmode="decimal" placeholder="5:00"></div><div class="field"><label>Enhet</label><select data-enhet="${esc(id)}"><option value="minkm">min/km</option><option value="kmh">km/h</option></select></div>`);
+  $('#dVal').innerHTML = falt.join('');
+  $('#dVal').style.display = falt.length ? '' : 'none';
+  $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
+  visa('detalj');
+}
+
+function lasVal() {
+  const val = { kon: $('#vKon')?.value ?? 'herr', tempo: {} };
+  for (const inp of document.querySelectorAll('[data-tempo]')) {
+    const text = inp.value.trim();
+    if (!text) continue;
+    const id = inp.dataset.tempo;
+    const kmh = document.querySelector(`[data-enhet="${CSS.escape(id)}"]`)?.value === 'kmh';
+    const s = kmh ? franKmh(text) : franMinKm(text);
+    if (s === null) throw new Error(`Tempot "${text}" kunde inte läsas (${kmh ? 'km/h, t.ex. 12,0' : 'min/km, t.ex. 5:00'}).`);
+    val.tempo[id] = s;
+  }
+  return val;
+}
+
+/* ---------- Körning ---------- */
+function rita() {
+  const s = kor.s, v = visning(s, kor.ctx);
+  if (v.klart) return;
+  $('#run').style.backgroundColor = `var(--${v.farg})`;
+  $('#track').innerHTML = v.track.map(x => `<i class="${x.run ? 'run ' : ''}${x.status}"></i>`).join('');
+  $('#lapLabel').textContent = v.lap;
+  $('#totLabel').innerHTML = `<span>TOTALT</span>${v.totText}`;
+  $('#phaseLabel').textContent = v.fas;
+  $('#clock').textContent = v.klockText;
+  $('#clock').classList.toggle('warn', v.varning);
+  $('#what').innerHTML = v.vad.map(r => (r.fore ? `<div><span>${esc(r.fore)}</span> ${esc(r.text)}</div>` : `<div>${esc(r.text)}</div>`)).join('');
+  $('#spec').textContent = v.spec;
+  $('#hint').textContent = v.hint;
+  $('#counter').style.display = v.raknare ? 'flex' : 'none';
+  if (v.raknare) $('#varvN').textContent = v.raknare.n;
+  const k = knappar(s);
+  $('#next').textContent = k.nasta.text;
+  $('#next').disabled = !k.nasta.aktiv;
+  $('#next').style.opacity = k.nasta.aktiv ? '' : '.4';
+  $('#pause').textContent = k.paus.text;
+}
+
+function steg(f) {
+  if (!kor || kor.s.klart) return;
+  const fore = kor.s;
+  kor.s = f(fore);
+  for (const p of pipar(fore, kor.s, kor.ctx)) pip(p);
+  if (kor.s.klart) slut(); else rita();
+}
+const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
+
+function startaPass() {
+  let val;
+  try { val = lasVal(); } catch (e) { alert(e.message); return; }
+  const p = valt.pass;
+  const b = bygg(p, val);
+  if (b.fel.length) { alert(b.fel.map(f => f.text).join('\n')); return; }
+  if (!b.faser.length) { alert('Passet har inga övningar.'); return; }
+  const k = { kalla: valt.kalla, id: p.id };
+  senast = [k, ...senast.filter(x => nyckel(x.kalla, x.id) !== nyckel(k.kalla, k.id))].slice(0, 5);
+  skrivMeta('senast', senast);
+  kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null };
+  visa('run'); vakna(true); pip(PIP.start);
+  rita();
+  pip(visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);
+  kor.timer = setInterval(tick, 250);
+}
+
+function slut() {
+  clearInterval(kor.timer); kor.timer = null; vakna(false);
+  $('#totalTime').textContent = visning(kor.s, kor.ctx).totText;
+  $('#summary').innerHTML = resultatrader(kor.s, kor.ctx).map(r => `<tr class="${r.j ? 'j' : ''}"><td class="lbl">${esc(r.label)}</td><td>${esc(r.val)}</td></tr>`).join('');
+  visa('done');
+}
+
+/* ---------- Knappar ---------- */
+function koppla() {
+  document.querySelectorAll('#flikar button').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('#flikar button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('#skal .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.flik));
+      if (b.dataset.flik !== 'mer') lasMina().then(ritaListor);   // efter en migrering i Mer
+    };
+  });
+  $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
+  $('#dFast').onclick = async () => {
+    fast = { kalla: valt.kalla, id: valt.pass.id };
+    await skrivMeta('fast', fast);
+    $('#dFast').textContent = 'Fäst som dagens pass ✓';
+  };
+  $('#go').onclick = startaPass;
+  $('#next').onclick = () => steg(s => tryck(s, 'nasta', nu()));
+  $('#tapvarv').onclick = () => steg(s => tryck(s, 'varv', nu()));
+  $('#pause').onclick = () => steg(s => tryck(s, 'paus', nu()));
+  $('#quit').onclick = () => { if (confirm('Avsluta passet?')) steg(s => tryck(s, 'sluta', nu())); };
+  $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !kor || kor.s.klart) return;
+    tick();
+    if (wake === null) vakna(true);
+  });
+}
+
+async function starta2() {
+  koppla();
+  try { bib = await laddaBibliotek(); } catch { /* listan blir tom */ }
+  try { lagring = await oppna(); } catch { lagring = null; }
+  await lasMina();
+  ritaListor();
+}
+
+starta2();
