@@ -1,0 +1,8 @@
+[
+ {"kor":"node","namn":"Math.round → Math.trunc i 0,1 s-avrundningen","fil":"js/tempo.js","fran":"const tiondel = x => Math.round(x * 10) / 10;","till":"const tiondel = x => Math.trunc(x * 10) / 10;"},
+ {"kor":"node","namn":"upplösning 1 s i stället för 0,1 s","fil":"js/tempo.js","fran":"const tiondel = x => Math.round(x * 10) / 10;","till":"const tiondel = x => Math.round(x);"},
+ {"kor":"node","namn":"m:ss utan avrundning (sekunder trunkeras)","fil":"js/tempo.js","fran":"const hel = Math.round(s);","till":"const hel = Math.floor(s);"},
+ {"kor":"node","namn":"km/h med punkt i stället för decimalkomma","fil":"js/tempo.js","fran":"(3600 / s).toFixed(1).replace('.', ',')","till":"(3600 / s).toFixed(1)"},
+ {"kor":"node","namn":"franMinKm godtar sekunder ≥ 60","fil":"js/tempo.js","fran":"/^(\\d+):([0-5]\\d)$/","till":"/^(\\d+):(\\d\\d)$/"},
+ {"kor":"node","namn":"franKmh godtar 0 och negativa","fil":"js/tempo.js","fran":"tal <= 0 ||","till":"tal < -1e9 ||"}
+]
