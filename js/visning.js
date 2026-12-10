@@ -1,13 +1,17 @@
 /* Visningsmodell för körvyn (K5). Ren funktion av motorns tillstånd: ingen DOM, ingen klocka.
    Klockan flyttas av hantera(s, {typ:'tick', t}) i faser.js; visning(s, ctx) läser bara.
    - Nedräkning (fas med dur_s): ⌈dur_s − fasTid⌉, som v2:s heltalstick (D7). Uppräkning: ⌊fasTid⌋.
-   - v2-passen (migrerade, id v2-hiit-run / v2-deadly-dozen) får v2:s texter och färger (D15);
+   - HIIT&Run och Deadly Dozen får v2:s texter och färger (D15): förslagen hiit-run / deadly-dozen och
+     egna pass som härstammar från dem (forslagsId i lista.js: fran_forslag, annars V2_FORSLAG);
      övriga pass får generiska texter ur segment och övningar.
    ctx = {pass, ovningar: [övningar ur ovningar.json]}. */
 import { fmt } from './v2/logik.js';
 import { tillMinKm, tillMin500 } from './tempo.js';
+import { forslagsId } from './lista.js';
 
-const V2 = { hiit: 'v2-hiit-run', dd: 'v2-deadly-dozen' };
+const V2 = { hiit: 'hiit-run', dd: 'deadly-dozen' };
+/** 'hiit' | 'dd' | null: vilket v2-läge passet visas som. */
+const v2Lage = pass => (!pass ? null : forslagsId(pass) === V2.hiit ? 'hiit' : forslagsId(pass) === V2.dd ? 'dd' : null);
 const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
 const JOURNEYNAMN = { lopning: 'Löpning', rodd: 'Rodd', skierg: 'Ski', cykel: 'Cykel' };
 const ENHETTEXT = { reps: 'reps', m: 'm', kcal: 'kcal', s: 'sek' };
@@ -59,11 +63,12 @@ function klocka(s, f) {
 /* v2:s texter för de migrerade passen. Returnerar null för en fas som inte har en v2-motsvarighet. */
 function v2Text(s, f, ctx) {
   const pass = ctx.pass;
-  if (pass?.id !== V2.hiit && pass?.id !== V2.dd) return null;
+  const lage = v2Lage(pass);
+  if (!lage) return null;
   const o = f.ovningar[0];
   if (f.segTyp === 'intervall' && o?.id === 'uppvarmning')
     return { lap: 'Start', fas: 'Uppvärmning', vad: [{ fore: '', text: 'Uppvärmning' }], spec: '', hint: 'Rörlighet, lätt jogg, teknik', farg: 'warm' };
-  if (pass.id === V2.hiit) {
+  if (lage === 'hiit') {
     const amrap = pass.segment.map((g, i) => [g, i]).filter(([g]) => g.typ === 'amrap').map(([, i]) => i);
     const block = amrap.filter(i => i <= f.seg).length - 1;
     const lap = `Varv ${block + 1} av ${amrap.length}`;
@@ -124,14 +129,14 @@ export function visning(s, ctx = {}) {
     v2-passen får v2:s rader (logRow); övriga pass en rad per avslutad fas utom vila. */
 export function resultatrader(s, ctx = {}) {
   const pass = ctx.pass, ut = [];
-  const v2 = pass?.id === V2.hiit || pass?.id === V2.dd;
+  const lage = v2Lage(pass);
   for (const post of s.logg) {
     const f = s.faser[post.nr];
     if (f.typ === 'vila') continue;
     const o = f.ovningar[0];
-    if (v2) {
+    if (lage) {
       if (f.segTyp === 'intervall' && o?.id === 'uppvarmning') continue;
-      if (pass.id === V2.hiit) {
+      if (lage === 'hiit') {
         const block = pass.segment.slice(0, f.seg + 1).filter(g => g.typ === 'amrap').length;
         if (f.typ === 'amrap') ut.push({ label: `Block ${block}`, val: `${post.amrap.varv} varv` });
         else ut.push({ label: `Löpning ${block} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });

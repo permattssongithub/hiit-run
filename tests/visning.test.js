@@ -1,12 +1,13 @@
 /* js/visning.js – ren visningsmodell för körvyn (K5a, T1). visning(s, ctx) läser bara tillståndet;
    klockan flyttas av hantera(s, {typ:'tick', t}). Nedräkning = ⌈dur_s − fasTid⌉, uppräkning = ⌊fasTid⌋.
-   v2-passen (v2-hiit-run, v2-deadly-dozen) får v2:s texter; övriga pass generiska texter. */
+   HIIT&Run och Deadly Dozen (förslagen och egna pass som härstammar från dem) får v2:s texter;
+   övriga pass generiska texter. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bygg, starta, hantera } from '../js/faser.js';
 import { migrera, PASS_ID } from '../js/migrering.js';
-import { visning } from '../js/visning.js';
+import { visning, resultatrader } from '../js/visning.js';
 
 const las = f => JSON.parse(readFileSync(new URL(`../pass/${f}`, import.meta.url), 'utf8'));
 const schema = las('schema.json'), ovningar = las('ovningar.json').ovningar;
@@ -104,3 +105,48 @@ test('total: icke-pausad tid, mm:ss; spår med status och löpfärg; klart', () 
   const slut = kor(s, { typ: 'avsluta', t: 7 });
   assert.deepStrictEqual(visning(slut, ctx), { klart: true, total: 7, totText: '00:07' });
 });
+
+/* K5c2 (D15): v2:s körvy gäller förslaget, migrerade pass med och utan märkning (V2_FORSLAG i lista.js)
+   och märkta egna pass med annat id; ett orelaterat pass får generiska texter. */
+const utanMarkning = ({ fran_forslag, ...p }) => p;
+const VARIANTER = (bas, forslag, v2id) => [
+  ['förslags-id', { ...utanMarkning(bas), id: forslag }, true],
+  ['v2-id utan märkning', { ...utanMarkning(bas), id: v2id }, true],
+  ['märkt eget pass med annat id', { ...utanMarkning(bas), id: 'mitt-1', fran_forslag: forslag }, true],
+  ['orelaterat pass', { ...utanMarkning(bas), id: 'mitt-2' }, false],
+];
+
+for (const [namn, pass, arV2] of VARIANTER(HIIT, 'hiit-run', 'v2-hiit-run')) {
+  test(`K5c2 HIIT&Run, ${namn}: ${arV2 ? 'v2:s' : 'generiska'} texter, färger och resultatrader`, () => {
+    const { s, ctx } = kla(pass);
+    const lop = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'hoppa', t: 2 });
+    const v = visning(lop, ctx), u = visning(s, ctx);
+    const rader = resultatrader(kor(lop, { typ: 'klar', t: 3 }), ctx).map(r => r.label);
+    if (arV2) {
+      assert.deepStrictEqual([u.lap, u.fas, u.hint, u.farg], ['Start', 'Uppvärmning', 'Rörlighet, lätt jogg, teknik', 'warm']);
+      assert.deepStrictEqual([v.lap, v.fas, v.vad, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], 'run']);
+      assert.deepStrictEqual(rader, ['Block 1', 'Löpning 1 · 800 m']);
+    } else {
+      assert.deepStrictEqual([u.lap, u.fas, u.hint], ['Uppvärmning', 'Uppvärmning', 'Tiden räknar ned']);
+      assert.deepStrictEqual([v.lap, v.fas, v.vad], ['Löpning 1', 'Löpning 1', [{ fore: '800 m', text: 'Löpning' }]]);
+      assert.deepStrictEqual(rader, ['Uppvärmning', 'Block 1', 'Löpning']);
+    }
+  });
+}
+
+for (const [namn, pass, arV2] of VARIANTER(DD, 'deadly-dozen', 'v2-deadly-dozen')) {
+  test(`K5c2 Deadly Dozen, ${namn}: ${arV2 ? 'v2:s' : 'generiska'} texter, färger och resultatrader`, () => {
+    const { s, ctx } = kla(pass);
+    const v = visning(s, ctx), w = visning(kor(s, { typ: 'klar', t: 1 }), ctx);
+    const rader = resultatrader(kor(s, { typ: 'klar', t: 1 }, { typ: 'klar', t: 2 }), ctx).map(r => r.label);
+    if (arV2) {
+      assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.farg], ['Station 1 av 2', 'Journey', [{ fore: '', text: '250 m Rodd' }], 'Nästa: Farmers carry', 'run']);
+      assert.deepStrictEqual([w.fas, w.spec, w.farg], ['Labour', '240 m · 2 × 24 kg · Kettlebell', 'amrap']);
+      assert.deepStrictEqual(rader, ['Journey 1 · 250 m', '1. Farmers carry']);
+    } else {
+      assert.deepStrictEqual([v.lap, v.fas, v.vad], ['Stationer', 'Stationer', [{ fore: '250 m', text: 'Rodd' }]]);
+      assert.notEqual(w.fas, 'Labour');
+      assert.deepStrictEqual(rader, ['Rodd', 'Farmers carry']);
+    }
+  });
+}
