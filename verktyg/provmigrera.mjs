@@ -20,7 +20,7 @@ export function provmigrera(exportText, { schema, ovningar }) {
   const r = migrera(e.hiitrun2_raw, { schema, ovningar });
   let felTotalt = 0;
   for (const p of r.pass) {
-    const fel = kontrollera({ schema: 1, pass: [p] }, schema, ovningar);
+    const fel = kontrollera({ schema: 1, pass: [p] }, schema, ovningar, { egna: true });
     felTotalt += fel.length;
     ut.push(`${p.namn} (${p.id}): ${p.segment.length} segment, ${fel.length} fel`);
     for (const s of p.segment) ut.push(`  ${s.typ.padEnd(9)} ${s.namn ?? ''}: ${s.ovningar.map(o => o.namn ?? o.id).join(', ')}`);

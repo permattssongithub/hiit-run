@@ -35,7 +35,7 @@ test('facit: nyinstallerad v2 (standard-cfg, fyra block, DD herr)', () => {
   assert.deepStrictEqual(r.pass.map(p => p.id), ['v2-hiit-run', 'v2-deadly-dozen']);
   assert.deepStrictEqual(r.rapport, []);
   assert.deepStrictEqual(hiit(r), {
-    id: 'v2-hiit-run', namn: 'HIIT&Run', taggar: ['v2', 'hiit'], kalla: 'Migrerat från v2',
+    id: 'v2-hiit-run', namn: 'HIIT&Run', taggar: ['v2', 'hiit'], kalla: 'Migrerat från v2', fran_forslag: 'hiit-run',
     segment: [
       UPPV(300),
       AMRAP(1, 240, [{ id: 'goblet-squat', namn: 'Goblet squats', mangd: 15, enhet: 'reps' }, { id: 'kb-swings', namn: 'Kettlebell swings', mangd: 20, enhet: 'reps' }]), LOP(1, 800),
@@ -45,7 +45,7 @@ test('facit: nyinstallerad v2 (standard-cfg, fyra block, DD herr)', () => {
     ],
   });
   const d = dd(r);
-  assert.deepStrictEqual({ ...d, segment: undefined }, { id: 'v2-deadly-dozen', namn: 'Deadly Dozen', taggar: ['v2', 'stationer'], kalla: 'Migrerat från v2', segment: undefined });
+  assert.deepStrictEqual({ ...d, segment: undefined }, { id: 'v2-deadly-dozen', namn: 'Deadly Dozen', taggar: ['v2', 'stationer'], kalla: 'Migrerat från v2', fran_forslag: 'deadly-dozen', segment: undefined });
   assert.equal(d.segment.length, 2);
   assert.deepStrictEqual(d.segment[0], UPPV(300));
   const s = d.segment[1];
@@ -64,7 +64,7 @@ test('facit: nyinstallerad v2 (standard-cfg, fyra block, DD herr)', () => {
 
 test('båda passen klarar K2-kontrollen', () => {
   const r = migrera(v2(), ctx);
-  assert.deepStrictEqual(kontrollera({ schema: 1, pass: r.pass }, schema, ovningar), []);
+  assert.deepStrictEqual(kontrollera({ schema: 1, pass: r.pass }, schema, ovningar, { egna: true }), []);
 });
 
 test('ren funktion: samma indata ger samma utdata, inga sidoeffekter (frysta filer)', () => {
@@ -204,6 +204,15 @@ test('ett pass som inte klarar kontrollen returneras inte och hamnar i rapporten
   assert.deepStrictEqual(r.pass.map(p => p.id), []);
   assert.deepStrictEqual(koder(r), ['kontroll', 'kontroll']);
   assert.match(r.rapport[0].text, /okand-ovning/);
+});
+
+test('K5c2: märkningen fran_forslag – idempotent, godkänd för egna pass, underkänd i biblioteket', () => {
+  const r1 = migrera(v2(), ctx), r2 = migrera(v2(), ctx);
+  assert.deepStrictEqual(r2, r1);
+  assert.deepStrictEqual(r1.pass.map(p => [p.id, p.fran_forslag]), [['v2-hiit-run', 'hiit-run'], ['v2-deadly-dozen', 'deadly-dozen']]);
+  assert.deepStrictEqual(kontrollera({ schema: 1, pass: r1.pass }, schema, ovningar, { egna: true }), []);
+  assert.deepStrictEqual(kontrollera({ schema: 1, pass: r1.pass }, schema, ovningar).map(f => `${f.sokvag}|${f.kod}`),
+    ['pass/0/fran_forslag|fran-forslag-i-bibliotek', 'pass/1/fran_forslag|fran-forslag-i-bibliotek']);
 });
 
 test('rapporten har kod, plats och text', () => {

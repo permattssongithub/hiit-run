@@ -9,6 +9,8 @@ import { hittaOvning } from './ovningar.js';
 import { kontrollera } from './kontroll.js';
 
 export const PASS_ID = { hiit: 'v2-hiit-run', dd: 'v2-deadly-dozen' };
+/* K5c2: förslaget i biblioteket som passet härstammar från (döljs i listan, v2:s körvy). */
+const FRAN_FORSLAG = { [PASS_ID.hiit]: 'hiit-run', [PASS_ID.dd]: 'deadly-dozen' };
 const KALLA = 'Migrerat från v2';
 const CFG0 = { warm: 5, laps: 4, amrap: 4, dist: 800 };
 const SCFG0 = { warm: 5, journey: 'Löpning', dist: 400, div: 'm' };
@@ -118,9 +120,10 @@ export function migrera(kallaRaw, { schema, ovningar }) {
   if (dSeg.length) pass.push({ id: PASS_ID.dd, namn: D, taggar: ['v2', 'stationer'], kalla: KALLA, segment: dSeg });
   else notera('tomt-pass', D, 'inga stationer, ingen uppvärmning och ingen journey – inget pass');
 
-  /* Samma kontroll som biblioteket: ett pass som inte klarar den returneras inte. */
+  for (const p of pass) p.fran_forslag = FRAN_FORSLAG[p.id];
+  /* Samma kontroll som biblioteket, i läget för egna pass: ett pass som inte klarar den returneras inte. */
   const godkanda = pass.filter(p => {
-    const fel = kontrollera({ schema: 1, pass: [p] }, schema, ovningar);
+    const fel = kontrollera({ schema: 1, pass: [p] }, schema, ovningar, { egna: true });
     if (fel.length) notera('kontroll', p.namn, `klarar inte kontrollen (${fel.length} fel): ${fel.map(f => `${f.sokvag} ${f.kod}`).join('; ')}`);
     return fel.length === 0;
   });

@@ -34,7 +34,7 @@ test('300 seedade v2-lägen: kontrollen godkänner, faserna motsvarar buildPhase
     const r = migrera(JSON.stringify(d), { schema, ovningar });
     const fall = `seed ${seed}`;
     assert.ok(!r.rapport.some(x => x.kod === 'kontroll'), fall);
-    assert.deepStrictEqual(kontrollera({ schema: 1, pass: r.pass }, schema, ovningar), [], fall);
+    assert.deepStrictEqual(kontrollera({ schema: 1, pass: r.pass }, schema, ovningar, { egna: true }), [], fall);
 
     const cfg = normCfg(d.cfg);
     const h = r.pass.find(p => p.id === PASS_ID.hiit);
