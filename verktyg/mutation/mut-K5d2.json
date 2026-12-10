@@ -1,0 +1,9 @@
+[
+ {"kor":"node","namn":"R: registreringen bort ur index.html","fil":"index.html","fran":"navigator.serviceWorker.register('sw.js').catch(()=>{})","till":"void 0"},
+ {"kor":"node","namn":"R: fel filnamn (sw2.js) i index.html","fil":"index.html","fran":"register('sw.js')","till":"register('sw2.js')"},
+ {"kor":"node","namn":"R: registreringen bortkommenterad i index.html (körs inte)","fil":"index.html","fran":"<script>\n/* Offline-läge (som i v2) */\nif('serviceWorker' in navigator){\n  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));\n}\n</script>","till":"<!--<script>\n/* Offline-läge (som i v2) */\nif('serviceWorker' in navigator){\n  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));\n}\n</script>-->"},
+ {"kor":"node","namn":"R-test: länkade sidor och onådda filer räknas (registrering flyttad dit godtas)","fil":"tests/sw.test.js","fran":"if (src) { if (lokal(src)) ko.push(losUpp(src, sida)); continue; }","till":"if (src) { if (lokal(src)) ko.push(losUpp(src, sida)); continue; } ko.push(...referenser(sida, html));"},
+ {"kor":"node","namn":"R-test: import-kedjan följs inte (registrering i nådd modul missas)","fil":"tests/sw.test.js","fran":"    ko.push(...referenser(f, text));","till":""},
+ {"kor":"node","namn":"R-test: HTML-kommentarer räknas","fil":"tests/sw.test.js","fran":".replace(/<!--[\\s\\S]*?-->/g, '')","till":""},
+ {"kor":"node","namn":"R-test: filnamnet kontrolleras inte (sw2.js godtas)","fil":"tests/sw.test.js","fran":"(?:\\.\\/)?sw\\.js","till":"(?:\\.\\/)?sw\\d*\\.js"}
+]
