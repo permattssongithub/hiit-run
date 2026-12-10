@@ -1,10 +1,11 @@
-/* HIIT&Run – service worker.
+/* SUFFR – service worker.
    Höj siffran i CACHE varje gång en fil ändras, och lägg nya filer i FILES,
    annars ligger den gamla versionen kvar i telefonen. */
-const CACHE = 'hiitrun-v7';
+const CACHE = 'hiitrun-v8';
 const FILES = [
   './',
   './index.html',
+  './klassisk.html',
   './js/v2/data.js',
   './js/v2/logik.js',
   './js/schema.js',
@@ -16,6 +17,11 @@ const FILES = [
   './js/lagring.js',
   './js/migrering.js',
   './js/lista.js',
+  './js/app.js',
+  './js/faser.js',
+  './js/visning.js',
+  './js/knappar.js',
+  './js/tempo.js',
   './pass/schema.json',
   './pass/ovningar.json',
   './pass/bibliotek.json',
