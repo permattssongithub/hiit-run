@@ -94,7 +94,7 @@ test('registreringskontrollen: modulkedja räknas, länkade sidor, onådda modul
 
 test('följningen når skal, Klassisk vy, alla moduler, manifest och ikoner', () => {
   for (const f of ['./index.html', './klassisk.html', './js/app.js', './js/faser.js', './js/knappar.js',
-    './js/tempo.js', './js/visning.js', './js/lista.js', './js/v2/data.js', './js/v2/logik.js',
+    './js/tempo.js', './js/visning.js', './js/lista.js', './js/ljud.js', './js/v2/data.js', './js/v2/logik.js',
     './js/k3.js', './js/lagring.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'])
     assert.ok(alla.has(f), `${f} nås inte`);
 });
@@ -126,8 +126,8 @@ test("FILES har './' och sw.js själv står inte där", () => {
   assert.ok(!filer.includes('./sw.js'));
 });
 
-test('CACHE är minst hiitrun-v8 (K5d) och huvudkommentaren säger SUFFR', () => {
+test('CACHE är minst hiitrun-v9 (K5e) och huvudkommentaren säger SUFFR', () => {
   const v = +(sw.match(/^const CACHE = 'hiitrun-v(\d+)';$/m) || [])[1];
-  assert.ok(v >= 8, `CACHE-version ${v}`);
+  assert.ok(v >= 9, `CACHE-version ${v}`);
   assert.match(sw.split('\n')[0], /^\/\* SUFFR – service worker\./);
 });

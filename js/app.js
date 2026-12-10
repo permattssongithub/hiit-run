@@ -10,6 +10,7 @@ import { knappar, tryck, pipar, PIP } from './knappar.js';
 import { franMinKm, franKmh } from './tempo.js';
 import { esc } from './v2/logik.js';
 import { synligaForslag } from './lista.js';
+import { startaLjud, pip } from './ljud.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -19,18 +20,9 @@ let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, se
 let valt = null;          // {kalla: 'mina'|'bib', pass}
 let kor = null;           // {s, ctx, timer}
 
-/* ---------- Ljud och skärm (som v2) ---------- */
-let ac;
-function pip({ frek, len, vol = 0.5 }) {
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.value = frek; o.type = 'square';
-    g.gain.setValueAtTime(vol, ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + len);
-    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + len);
-  } catch { /* inget ljud */ }
-}
+/* ---------- Ljud och skärm ---------- */
+/* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
+let ac = null;
 let wake = null;
 async function vakna(pa) {
   try {
@@ -157,7 +149,7 @@ function steg(f) {
   if (!kor || kor.s.klart) return;
   const fore = kor.s;
   kor.s = f(fore);
-  for (const p of pipar(fore, kor.s, kor.ctx)) pip(p);
+  for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);
   if (kor.s.klart) slut(); else rita();
 }
 const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
@@ -173,9 +165,10 @@ function startaPass() {
   senast = [k, ...senast.filter(x => nyckel(x.kalla, x.id) !== nyckel(k.kalla, k.id))].slice(0, 5);
   skrivMeta('senast', senast);
   kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null };
-  visa('run'); vakna(true); pip(PIP.start);
+  ac = startaLjud(window, PIP.start, ac);
+  visa('run'); vakna(true);
   rita();
-  pip(visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);
+  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);
   kor.timer = setInterval(tick, 250);
 }
 

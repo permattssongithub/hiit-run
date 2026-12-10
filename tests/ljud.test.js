@@ -3,6 +3,7 @@
    att Web Audio-pipen hörs (mätt på Pers iPhone, iOS 27.2.1). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { wavPip, startaLjud, pip } from '../js/ljud.js';
 import { PIP } from '../js/knappar.js';
 
@@ -132,3 +133,25 @@ test('pip: Web Audio som i dag (fyrkant, frek, utklingning), utan ac händer ing
   assert.doesNotThrow(() => pip(null, PIP.fas));
 });
 
+/* Statisk kontroll av app.js: startaLjud är första ljudåtgärden i klicket. */
+const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const kropp = (() => {
+  const i = app.indexOf('\nfunction startaPass() {\n');
+  return i < 0 ? '' : app.slice(i, app.indexOf('\n}\n', i));
+})();
+
+test('app.js: startaPass är synkron och anropar startaLjud före vakna, rita och första pip', () => {
+  assert.ok(kropp, 'function startaPass() { saknas (eller är async)');
+  const i = kropp.indexOf('startaLjud(window, PIP.start');
+  assert.ok(i > 0, 'startaLjud(window, PIP.start, …) anropas inte');
+  const fore = kropp.slice(0, i);
+  assert.doesNotMatch(fore, /\bawait\b|\.then\(|setTimeout|async/, 'asynkront steg före startaLjud');
+  for (const n of ['pip(', 'vakna(', 'rita(']) assert.ok(!fore.includes(n), `${n} före startaLjud`);
+});
+
+test('app.js: allt ljud via ljud.js, startpipet inte längre via Web Audio', () => {
+  assert.match(app, /^import \{[^}]*\bstartaLjud\b[^}]*\bpip\b[^}]*\} from '\.\/ljud\.js';$/m);
+  assert.doesNotMatch(app, /AudioContext/);
+  assert.doesNotMatch(app, /pip\([^)]*PIP\.start/);
+  assert.doesNotMatch(app, /function pip\(/);
+});
