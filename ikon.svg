@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>SUFFR</title>
+<defs><clipPath id="r"><rect x="148.48" y="409.6" width="215.04" height="21.5" rx="8.6"/></clipPath></defs>
+<rect width="512" height="512" fill="#16181D"/>
+<path d="M321.16 145.25A71.9 59.14 0 1 0 256 229.38A77.31 59.14 0 1 1 185.93 313.5" fill="none" stroke="#F7F4EF" stroke-width="60.42" stroke-linecap="butt"/>
+<g clip-path="url(#r)"><rect x="148.48" y="409.6" width="53.76" height="21.5" fill="#C8641B"/><rect x="202.24" y="409.6" width="53.76" height="21.5" fill="#2F3ACF"/><rect x="256" y="409.6" width="53.76" height="21.5" fill="#0B8457"/><rect x="309.76" y="409.6" width="53.76" height="21.5" fill="#E23E2C"/></g>
+</svg>
