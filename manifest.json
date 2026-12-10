@@ -1,7 +1,7 @@
 {
-  "name": "HIIT&Run",
-  "short_name": "HIIT&Run",
-  "description": "Bygg och kör dina egna HIIT&Run-pass: AMRAP-block, löpning och tidtagning.",
+  "name": "SUFFR",
+  "short_name": "SUFFR",
+  "description": "Passbibliotek och körvy för funktionell träning.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
