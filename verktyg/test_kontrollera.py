@@ -48,7 +48,7 @@ class Fallsamling(unittest.TestCase):
 
     def test_riktiga_filerna(self):
         b = las(ROT / "pass" / "bibliotek.json")
-        self.assertEqual(len(b["pass"]), 20)
+        self.assertEqual(len(b["pass"]), 22)
         self.assertEqual(kontrollera(b, SCHEMA, OVNINGAR), [])
 
 

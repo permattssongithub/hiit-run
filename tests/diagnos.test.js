@@ -37,7 +37,7 @@ function miljo({ kalla = KALLA, idb = new IDBFactory(), persist = true, dela = a
 test('startläge: biblioteket, egna pass 0, migrering väntar, lagring beständig; Migrera inaktiv', async () => {
   const m = miljo();
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 20 pass · 0 fel · Egna pass: 0 · Migrering väntar · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 22 pass · 0 fel · Egna pass: 0 · Migrering väntar · Lagring: beständig');
   assert.equal(m.el.k3Export.disabled, false);
   assert.equal(m.el.k3Migrera.disabled, true);
 });
@@ -50,7 +50,7 @@ test('export → Migrera blir aktiv → migrering → 2 pass, Migrerat; hiitrun2
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
   assert.equal(m.el.k3Migrera.disabled, false);
   await m.el.k3Migrera.onclick();
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 20 pass · 0 fel · Egna pass: 2 · Migrerat · Lagring: ej beständig');
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 22 pass · 0 fel · Egna pass: 2 · Migrerat · Lagring: ej beständig');
   assert.equal(m.el.k3Migrera.disabled, true);
   assert.deepStrictEqual(m.skriv, []);
   assert.equal(m.data.get('hiitrun2'), KALLA);
@@ -75,7 +75,7 @@ test('Migrera med Avbryt i bekräftelsen skriver inget', async () => {
 test('utan IndexedDB: raden säger det, exporten fungerar ändå, Migrera inaktiv, inget kastar', async () => {
   const m = miljo({ idb: null });
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 20 pass · 0 fel · Egna pass: kunde inte läsas · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 22 pass · 0 fel · Egna pass: kunde inte läsas · Lagring: beständig');
   await m.el.k3Export.onclick();
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
   assert.equal(JSON.parse(m.delat[0].text).indexeddb, null);

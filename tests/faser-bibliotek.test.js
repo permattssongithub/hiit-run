@@ -10,7 +10,7 @@ const bib = frys(JSON.parse(readFileSync(new URL('../pass/bibliotek.json', impor
 const hamta = id => bib.pass.find(p => p.id === id);
 
 test('varje pass i bibliotek.json byggs utan fel, herr och dam', () => {
-  assert.equal(bib.pass.length, 20);
+  assert.equal(bib.pass.length, 22);
   for (const p of bib.pass) for (const kon of ['herr', 'dam']) {
     const r = bygg(p, { kon });
     assert.deepStrictEqual(r.fel, [], `${p.id} ${kon}`);
@@ -38,14 +38,16 @@ test('nelson: 1 emom × 6 varv × 5 rader = 30 luckor à 60 s, kg herr 9 / dam 6
   assert.deepStrictEqual([herr[0].ovningar[0].kg, dam[0].ovningar[0].kg, herr[5].ovningar[0].kg], [9, 6, 9]);
 });
 
-/* Simulerad körning: tick var 5:e sekund, Klar på varje fas; en öppen amrap får Klar på alla
+/* Simulerad körning: tick var 5:e sekund, Klar på varje fas som pågick före ticket; en öppen amrap får Klar på alla
    övningar (ett varv) och sedan segmentKlar; ett summa-segment får en summa. */
 function korTillSlut(faser, timecap_s) {
   let s = starta(faser, 0, { timecap_s }), t = 0;
   for (let steg = 0; steg < 20000 && !s.klart; steg++) {
     t += 5;
+    const fore = s.idx;
     s = hantera(s, { typ: 'tick', t });
     if (s.klart) break;
+    if (s.idx !== fore) continue;   // K5c2: en fas som tick just startat får inte Klar i samma ögonblick (0 s)
     const f = s.faser[s.idx];
     if (f.resultat === 'summa' && !(f.seg in s.summa)) s = hantera(s, { typ: 'summa', varde: 10 + f.seg });
     if (f.typ === 'amrap' && f.dur_s === undefined) {

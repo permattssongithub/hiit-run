@@ -1,5 +1,5 @@
 /* Data efter K2: ovningar.json enligt k2-förslaget (granskat av Per) och
-   bibliotek.json som i 3e3f56a med enbart max_enhet tillagt. */
+   bibliotek.json som i 3e3f56a med enbart max_enhet tillagt (de 20 första passen; K5c2 lade till två förslag sist). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,8 +14,8 @@ const utan = (x, nyckel) => Array.isArray(x) ? x.map(e => utan(e, nyckel))
   : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).filter(([k]) => k !== nyckel).map(([k, v]) => [k, utan(v, nyckel)]))
   : x;
 
-test('bibliotek.json utan max_enhet är identisk med 3e3f56a', () => {
-  const sha = createHash('sha256').update(JSON.stringify(utan(bib, 'max_enhet'))).digest('hex');
+test('bibliotek.json:s 20 första pass utan max_enhet är identiska med 3e3f56a', () => {
+  const sha = createHash('sha256').update(JSON.stringify(utan({ ...bib, pass: bib.pass.slice(0, 20) }, 'max_enhet'))).digest('hex');
   assert.equal(sha, '2ae60ca6f6f82d79adbf3d3de03bff86b4e9f881252d2de713e42fb1b93ab559');
 });
 

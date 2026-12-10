@@ -32,8 +32,8 @@ test('varje fel har sokvag, kod och text', () => {
   }
 });
 
-test('de riktiga filerna: 20 pass, 0 fel', () => {
+test('de riktiga filerna: 22 pass, 0 fel', () => {
   const b = pass('bibliotek.json');
-  assert.equal(b.pass.length, 20);
+  assert.equal(b.pass.length, 22);
   assert.deepStrictEqual(kontrollera(b, schema, ovningar), []);
 });

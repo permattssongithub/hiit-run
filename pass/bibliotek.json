@@ -1200,6 +1200,340 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hiit-run",
+      "namn": "HIIT&Run",
+      "taggar": [
+        "hiit"
+      ],
+      "kalla": "Standard från v2",
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Uppvärmning",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "uppvarmning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 1",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "goblet-squat",
+              "namn": "Goblet squats",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "gorilla-rows",
+              "namn": "Gorilla rows",
+              "mangd": 12,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Löpning 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 2",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "namn": "Weighted lunges",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-box-jumps",
+              "namn": "Burpee box jumps",
+              "mangd": 8,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Löpning 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 3",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "bent-over-rows",
+              "namn": "Bent-over rows",
+              "mangd": 12,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "namn": "Push-ups",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Löpning 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 4",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "namn": "Burpees",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "namn": "Sit-ups",
+              "mangd": 15,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Löpning 4",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deadly-dozen",
+      "namn": "Deadly Dozen",
+      "taggar": [
+        "stationer"
+      ],
+      "kalla": "Standard från v2",
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Uppvärmning",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "uppvarmning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Stationer",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "namn": "Farmers carry",
+              "mangd": 240,
+              "enhet": "m",
+              "antal": 2,
+              "kg": 24
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "marklyft",
+              "namn": "Marklyft",
+              "mangd": 60,
+              "enhet": "reps",
+              "redskap": "Kettlebell",
+              "antal": 1,
+              "kg": 32
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "namn": "Lunges",
+              "mangd": 60,
+              "enhet": "m",
+              "redskap": "Hantlar",
+              "antal": 2,
+              "kg": 12.5
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "db-snatch",
+              "namn": "Snatch (alt.)",
+              "mangd": 60,
+              "enhet": "reps",
+              "antal": 1,
+              "kg": 15
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "namn": "Burpee broad jump",
+              "mangd": 60,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "goblet-squat",
+              "namn": "Goblet squat",
+              "mangd": 60,
+              "enhet": "reps",
+              "antal": 1,
+              "kg": 16
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "front-carry",
+              "namn": "Front carry",
+              "mangd": 240,
+              "enhet": "m",
+              "antal": 1,
+              "kg": 25
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "push-press",
+              "namn": "Push press",
+              "mangd": 60,
+              "enhet": "reps",
+              "redskap": "Hantlar",
+              "antal": 2,
+              "kg": 12.5
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "bear-crawl",
+              "namn": "Bear crawl",
+              "mangd": 120,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "clean-press",
+              "namn": "Clean & press",
+              "mangd": 60,
+              "enhet": "reps",
+              "antal": 1,
+              "kg": 15
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "overhead-carry",
+              "namn": "Overhead carry",
+              "mangd": 180,
+              "enhet": "m",
+              "antal": 1,
+              "kg": 15
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "devil-press",
+              "namn": "Devil press",
+              "mangd": 20,
+              "enhet": "reps",
+              "antal": 2,
+              "kg": 10
+            }
+          ]
+        }
+      ]
     }
   ]
 }
