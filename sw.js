@@ -15,6 +15,7 @@ const FILES = [
   './js/k3.js',
   './js/lagring.js',
   './js/migrering.js',
+  './js/lista.js',
   './pass/schema.json',
   './pass/ovningar.json',
   './pass/bibliotek.json',

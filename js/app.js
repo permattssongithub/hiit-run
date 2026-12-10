@@ -9,6 +9,7 @@ import { visning, resultatrader } from './visning.js';
 import { knappar, tryck, pipar, PIP } from './knappar.js';
 import { franMinKm, franKmh } from './tempo.js';
 import { esc } from './v2/logik.js';
+import { synligaForslag } from './lista.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -58,8 +59,8 @@ function ritaListor() {
   const s = senast.map(hitta).filter(Boolean);
   $('#senast').innerHTML = s.length ? s.map(x => kort(x.kalla, x.pass)).join('') : '<p class="sub">Inga pass valda ännu.</p>';
   $('#mina').innerHTML = mina.length ? mina.map(x => kort('mina', x.pass)).join('')
-    : '<p class="sub">Inga egna pass. HIIT&amp;Run och Deadly Dozen hamnar här när v2-datan migrerats (Mer).</p>';
-  $('#forslag').innerHTML = bib.pass.map(p => kort('bib', p)).join('');
+    : '<p class="sub">Inga egna pass.</p>';
+  $('#forslag').innerHTML = synligaForslag(bib.pass, mina.map(x => x.pass)).map(p => kort('bib', p)).join('');
   document.querySelectorAll('.kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
 }
 
