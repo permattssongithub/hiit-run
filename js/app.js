@@ -168,7 +168,6 @@ function startaPass() {
   ac = startaLjud(window, PIP.start, ac);
   visa('run'); vakna(true);
   rita();
-  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);
   kor.timer = setInterval(tick, 250);
 }
 

@@ -1,7 +1,7 @@
 /* SUFFR – service worker.
    Höj siffran i CACHE varje gång en fil ändras, och lägg nya filer i FILES,
    annars ligger den gamla versionen kvar i telefonen. */
-const CACHE = 'hiitrun-v9';
+const CACHE = 'hiitrun-v10';
 const FILES = [
   './',
   './index.html',

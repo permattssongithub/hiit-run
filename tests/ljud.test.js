@@ -155,3 +155,24 @@ test('app.js: allt ljud via ljud.js, startpipet inte längre via Web Audio', () 
   assert.doesNotMatch(app, /pip\([^)]*PIP\.start/);
   assert.doesNotMatch(app, /function pip\(/);
 });
+
+/* K5f (Pers beslut A): ett enda pip vid start – startklippet. Första fasens pip spelas
+   inte i startaPass; senare pip kommer som förut från pipar() i steg. */
+test('app.js: startaPass spelar exakt ett pip – startklippet via startaLjud, inget fas-pip', () => {
+  assert.equal(kropp.match(/startaLjud\(/g)?.length, 1, 'startaLjud en gång');
+  assert.equal(kropp.match(/\bpip\(/g), null, 'pip(...) i startaPass');
+  assert.doesNotMatch(kropp, /PIP\.fas/, 'fasens pip i startaPass');
+});
+
+test('app.js: senare pip kommer från pipar() i steg, alla via Web Audio på samma ac', () => {
+  const steg = app.slice(app.indexOf('\nfunction steg(f) {\n'), app.indexOf('\n}\n', app.indexOf('\nfunction steg(f) {\n')));
+  assert.ok(steg.includes('for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);'));
+  assert.equal(app.match(/\bpip\(ac, /g)?.length, 1, 'enda Web Audio-anropet är i steg');
+});
+
+test('PIP-tabellen är oförändrad (v2:s toner)', () => {
+  assert.deepStrictEqual(PIP, {
+    start: { frek: 880, len: 0.2 }, fasLop: { frek: 520, len: 0.18 }, fas: { frek: 880, len: 0.18 },
+    nedrakning: { frek: 700, len: 0.08, vol: 0.35 }, varv: { frek: 1040, len: 0.05, vol: 0.3 }, slut: { frek: 440, len: 0.5, vol: 0.6 }
+  });
+});
