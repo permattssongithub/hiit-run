@@ -42,7 +42,55 @@ export function nadda(start = ['./index.html', './klassisk.html']) {
   return sedda;
 }
 
+/* K5d2: skriptkoden som en sida kör – inline-skript och moduler via <script src> och
+   import-kedjan, men inte sidor som den bara länkar till. HTML-kommentarer räknas inte. */
+export function sidansSkript(sida, lasFil = f => (existsSync(new URL(f, rot)) ? las(f.slice(2)) : undefined)) {
+  const html = (lasFil(sida) || '').replace(/<!--[\s\S]*?-->/g, '');
+  const texter = [], ko = [], sedda = new Set();
+  for (const [, attr, kropp] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const src = (attr.match(/\bsrc\s*=\s*"([^"]*)"/i) || [])[1];
+    if (src) { if (lokal(src)) ko.push(losUpp(src, sida)); continue; }
+    texter.push(kropp);
+    ko.push(...referenser(sida.replace(/\.html$/, '.inline.js'), kropp));
+  }
+  while (ko.length) {
+    const f = ko.shift();
+    if (sedda.has(f)) continue;
+    sedda.add(f);
+    const text = lasFil(f);
+    if (text === undefined) continue;
+    texter.push(text);
+    ko.push(...referenser(f, text));
+  }
+  return texter;
+}
+export const registrerarSw = texter => texter.some(t => /navigator\.serviceWorker\.register\(\s*['"](?:\.\/)?sw\.js['"]/.test(t));
+
 const alla = nadda();
+
+test('index.html och klassisk.html registrerar ./sw.js (inline eller i en modul som sidan laddar)', () => {
+  for (const sida of ['./index.html', './klassisk.html'])
+    assert.ok(registrerarSw(sidansSkript(sida)), `${sida} registrerar inte sw.js – sidan fungerar inte offline`);
+});
+
+test('registreringskontrollen: modulkedja räknas, länkade sidor, onådda moduler, kommentarer och fel filnamn inte', () => {
+  const REG = "navigator.serviceWorker.register('sw.js')";
+  const filer = {
+    './a.html': '<script type="module">import { x } from \'./js/m.js\';</script>',
+    './js/m.js': "import './n.js';", './js/n.js': REG,
+    './b.html': `<a href="./c.html">c</a><script type="module" src="js/p.js"></script>`,
+    './c.html': `<script>${REG}</script>`, './js/p.js': '', './js/ej.js': REG,
+    './d.html': `<!-- <script>${REG}</script> -->`,
+    './e.html': "<script>navigator.serviceWorker.register('sw2.js')</script>",
+    './f.html': `<script>if('serviceWorker' in navigator){ window.addEventListener('load', () => ${REG}.catch(()=>{})); }</script>`
+  };
+  const kor = s => registrerarSw(sidansSkript(s, f => filer[f]));
+  assert.equal(kor('./a.html'), true, 'via import-kedjan');
+  assert.equal(kor('./b.html'), false, 'bara via länk eller onådd modul');
+  assert.equal(kor('./d.html'), false, 'i HTML-kommentar');
+  assert.equal(kor('./e.html'), false, 'fel filnamn');
+  assert.equal(kor('./f.html'), true, 'inline som i v2');
+});
 
 test('följningen når skal, Klassisk vy, alla moduler, manifest och ikoner', () => {
   for (const f of ['./index.html', './klassisk.html', './js/app.js', './js/faser.js', './js/knappar.js',

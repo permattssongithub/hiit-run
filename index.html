@@ -283,5 +283,11 @@ input:focus,select:focus{outline:none}
 
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/diagnos.js"></script>
+<script>
+/* Offline-läge (som i v2) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
 </body>
 </html>
