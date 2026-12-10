@@ -78,7 +78,7 @@ test('registreringskontrollen: modulkedja räknas, länkade sidor, onådda modul
   const filer = {
     './a.html': '<script type="module">import { x } from \'./js/m.js\';</script>',
     './js/m.js': "import './n.js';", './js/n.js': REG,
-    './b.html': `<a href="./c.html">c</a><script type="module" src="js/p.js"></script>`,
+    './b.html': `<a href="./c.html">c</a><a href="js/ej.js">ej</a><script type="module" src="js/p.js"></script><script>const x = 1;</script>`,
     './c.html': `<script>${REG}</script>`, './js/p.js': '', './js/ej.js': REG,
     './d.html': `<!-- <script>${REG}</script> -->`,
     './e.html': "<script>navigator.serviceWorker.register('sw2.js')</script>",
