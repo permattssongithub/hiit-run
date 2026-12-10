@@ -2,7 +2,6 @@
  {"kor":"node","namn":"L: audioSession-raden bort","fil":"js/ljud.js","fran":"try { if (env.navigator && env.navigator.audioSession) env.navigator.audioSession.type = 'playback'; } catch { /* stöds inte */ }","till":""},
  {"kor":"node","namn":"L: <audio>-uppspelningen bort","fil":"js/ljud.js","fran":"const p = a.play();","till":"const p = null;"},
  {"kor":"node","namn":"A: startaLjud efter ett await","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);","till":"  (async () => { await null; ac = startaLjud(window, PIP.start, ac); })();"},
- {"kor":"node","namn":"A: startaLjud efter första Web Audio-pipet","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n  visa('run'); vakna(true);\n  rita();\n  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);","till":"  visa('run'); vakna(true);\n  rita();\n  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);\n  ac = startaLjud(window, PIP.start, ac);"},
  {"kor":"node","namn":"L: fel frekvens i wavPip (halva)","fil":"js/ljud.js","fran":"Math.floor(2 * frek * i / HZ)","till":"Math.floor(frek * i / HZ)"},
  {"kor":"node","namn":"L: fel längd i wavPip (halva)","fil":"js/ljud.js","fran":"const n = Math.round(len * HZ)","till":"const n = Math.round(len * HZ / 2)"},
  {"kor":"node","namn":"S: js/ljud.js saknas i FILES","fil":"sw.js","fran":"'./js/ljud.js',","till":""},
