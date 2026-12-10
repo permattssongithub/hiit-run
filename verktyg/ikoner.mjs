@@ -33,7 +33,7 @@ export const RAND = { x0: -B / 2, x1: B / 2, y0: TOPP + H + GAP, y1: TOPP + H + 
 
 /* Maskable: allt motiv inom en cirkel med radien 40 % av sidan (marginal för kantutjämningen). */
 export const MASKABLE_R = 0.4;
-const MASKABLE_MAL = 0.39;
+const MASKABLE_MAL = MASKABLE_R - 0.01;
 
 /* Centrumlinjen som punktlista längs båda bågarna (gemensam tangent i mitten). */
 function centrumlinje(n = 720) {

@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ikoner, rendera, FARG, MASKABLE_R } from '../verktyg/ikoner.mjs';
+import { ikoner, rendera, FARG } from '../verktyg/ikoner.mjs';
 
 const rot = new URL('../', import.meta.url);
 const forsta = ikoner(), andra = ikoner();
@@ -44,7 +44,7 @@ test('maskable: allt motiv ligger inom cirkeln med radien 40 % av sidan', () => 
     motiv++;
     /* Pixelns längst bort belägna hörn ska ligga inom cirkeln. */
     const dx = Math.max(Math.abs(x - sida / 2), Math.abs(x + 1 - sida / 2)), dy = Math.max(Math.abs(y - sida / 2), Math.abs(y + 1 - sida / 2));
-    assert.ok(Math.hypot(dx, dy) <= MASKABLE_R * sida, `pixel (${x}, ${y}) utanför säkerhetszonen`);
+    assert.ok(Math.hypot(dx, dy) <= 0.4 * sida, `pixel (${x}, ${y}) utanför säkerhetszonen`);
   }
   assert.ok(motiv > 10000, `${motiv} motivpixlar`);
 });
