@@ -1,0 +1,16 @@
+[
+ {"kor":"node","namn":"L: audioSession-raden bort","fil":"js/ljud.js","fran":"try { if (env.navigator && env.navigator.audioSession) env.navigator.audioSession.type = 'playback'; } catch { /* stöds inte */ }","till":""},
+ {"kor":"node","namn":"L: <audio>-uppspelningen bort","fil":"js/ljud.js","fran":"const p = a.play();","till":"const p = null;"},
+ {"kor":"node","namn":"A: startaLjud efter ett await","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);","till":"  (async () => { await null; ac = startaLjud(window, PIP.start, ac); })();"},
+ {"kor":"node","namn":"A: startaLjud efter första Web Audio-pipet","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n  visa('run'); vakna(true);\n  rita();\n  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);","till":"  visa('run'); vakna(true);\n  rita();\n  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);\n  ac = startaLjud(window, PIP.start, ac);"},
+ {"kor":"node","namn":"L: fel frekvens i wavPip (halva)","fil":"js/ljud.js","fran":"Math.floor(2 * frek * i / HZ)","till":"Math.floor(frek * i / HZ)"},
+ {"kor":"node","namn":"L: fel längd i wavPip (halva)","fil":"js/ljud.js","fran":"const n = Math.round(len * HZ)","till":"const n = Math.round(len * HZ / 2)"},
+ {"kor":"node","namn":"S: js/ljud.js saknas i FILES","fil":"sw.js","fran":"'./js/ljud.js',","till":""},
+ {"kor":"node","namn":"L: fel samplingsfrekvens i WAV-huvudet","fil":"js/ljud.js","fran":"v.setUint32(24, HZ, true)","till":"v.setUint32(24, 48000, true)"},
+ {"kor":"node","namn":"L: resume() bort","fil":"js/ljud.js","fran":"const r = ac && ac.resume && ac.resume();","till":"const r = null;"},
+ {"kor":"node","namn":"L: play()-avslaget fångas inte","fil":"js/ljud.js","fran":"if (p && p.catch) p.catch(() => pip(ac, ton));","till":""},
+ {"kor":"node","namn":"L: AudioContext återanvänds inte","fil":"js/ljud.js","fran":"ac = ac || (AC ? new AC() : null);","till":"ac = AC ? new AC() : null;"},
+ {"kor":"node","namn":"L: Blob-URL:en släpps aldrig","fil":"js/ljud.js","fran":"a.addEventListener('ended', () => env.URL.revokeObjectURL(url));","till":""},
+ {"kor":"node","namn":"A: Web Audio-startpipet tillbaka före startaLjud","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);","till":"  pip(ac, PIP.start); ac = startaLjud(window, PIP.start, ac);"},
+ {"kor":"node","namn":"A: vakna före startaLjud","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n  visa('run'); vakna(true);","till":"  vakna(true); ac = startaLjud(window, PIP.start, ac);\n  visa('run');"}
+]
