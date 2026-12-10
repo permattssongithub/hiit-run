@@ -1,0 +1,5 @@
+[
+ {"kor":"node","namn":"A: fasens startpip tillbaka i startaPass","fil":"js/app.js","fran":"  rita();\n  kor.timer = setInterval(tick, 250);","till":"  rita();\n  pip(ac, visning(kor.s, kor.ctx).farg === 'run' ? PIP.fasLop : PIP.fas);\n  kor.timer = setInterval(tick, 250);"},
+ {"kor":"node","namn":"A: startklippet bort ur startaPass","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n","till":""},
+ {"kor":"node","namn":"A: startklippet ersatt av Web Audio-pip","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);","till":"  pip(ac, PIP.start);"}
+]
