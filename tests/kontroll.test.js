@@ -18,7 +18,7 @@ test('fallsamlingen finns', () => assert.ok(filer.length >= 48, `${filer.length}
 for (const f of filer) {
   test(`fall ${f}`, () => {
     const c = las(new URL(f, katalog));
-    const fel = kontrollera(c.bibliotek, schema, c.ovningar ?? ovningar);
+    const fel = kontrollera(c.bibliotek, schema, c.ovningar ?? ovningar, { egna: c.egna === true });
     assert.deepStrictEqual(par(fel), c.vantat.map(([s, k]) => `${s}|${k}`).sort());
   });
 }

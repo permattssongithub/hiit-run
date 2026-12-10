@@ -30,7 +30,7 @@ class Fallsamling(unittest.TestCase):
         for f in FALL:
             with self.subTest(fall=f.name):
                 c = las(f)
-                fel = kontrollera(c["bibliotek"], SCHEMA, c.get("ovningar", OVNINGAR))
+                fel = kontrollera(c["bibliotek"], SCHEMA, c.get("ovningar", OVNINGAR), egna=c.get("egna") is True)
                 self.assertEqual(par(fel), sorted(f"{s}|{k}" for s, k in c["vantat"]))
 
     def test_fel_har_text_och_skrivs_ut_lasbart(self):

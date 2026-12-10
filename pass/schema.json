@@ -23,6 +23,7 @@
         "timecap_s": { "type": "integer", "minimum": 1 },
         "kalla": { "type": "string" },
         "not": { "type": "string" },
+        "fran_forslag": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$", "description": "Id på förslaget i biblioteket som ett eget pass härstammar från. Bara i egna pass, aldrig i bibliotek.json." },
         "segment": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/segment" } }
       }
     },

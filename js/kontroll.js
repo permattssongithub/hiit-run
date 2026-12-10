@@ -47,7 +47,8 @@ function kontrolleraOvningar(ovningar, schema, nytt) {
   return kanda;
 }
 
-export function kontrollera(bibliotek, schema, ovningar) {
+/** egna: true = egna pass (telefonen), där fran_forslag är tillåtet. Standard = bibliotek.json. */
+export function kontrollera(bibliotek, schema, ovningar, { egna = false } = {}) {
   const fel = validera(schema, bibliotek).map(f => ({ ...f, text: `bryter mot schemat (${f.kod.slice(7)})` }));
   const nytt = (sokvag, kod, text) => fel.push({ sokvag, kod, text });
 
@@ -61,6 +62,8 @@ export function kontrollera(bibliotek, schema, ovningar) {
       sedda.add(p.id);
     }
     const namn = typeof p.id === 'string' ? p.id : `pass ${pi + 1}`;
+    if (!egna && Object.hasOwn(p, 'fran_forslag'))
+      nytt(`pass/${pi}/fran_forslag`, 'fran-forslag-i-bibliotek', `${namn}: fran_forslag hör till egna pass, inte till biblioteket`);
     lista(p.segment).forEach((seg, si) => {
       if (!arObjekt(seg)) return;
       const varv = Number.isInteger(seg.varv) ? seg.varv : 1;

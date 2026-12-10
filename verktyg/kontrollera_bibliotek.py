@@ -101,8 +101,9 @@ def _kontrollera_ovningar(ovningar, schema, fel):
     return kanda
 
 
-def kontrollera(bibliotek, schema, ovningar):
-    fel = [Fel("/".join(map(str, e.absolute_path)), f"schema:{e.validator}", e.message)
+def kontrollera(bibliotek, schema, ovningar, egna=False):
+    """egna=True = egna pass (telefonen), där fran_forslag är tillåtet. Standard = bibliotek.json."""
+    fel =[Fel("/".join(map(str, e.absolute_path)), f"schema:{e.validator}", e.message)
            for e in Draft202012Validator(schema).iter_errors(bibliotek)]
 
     kanda = _kontrollera_ovningar(ovningar, schema, fel)
@@ -117,6 +118,9 @@ def kontrollera(bibliotek, schema, ovningar):
                 fel.append(Fel(f"pass/{pi}", "pass-dubbelt-id", f"pass-id '{pid}' förekommer två gånger"))
             sedda.add(pid)
         namn = pid if isinstance(pid, str) else f"pass {pi + 1}"
+        if not egna and "fran_forslag" in p:
+            fel.append(Fel(f"pass/{pi}/fran_forslag", "fran-forslag-i-bibliotek",
+                           f"{namn}: fran_forslag hör till egna pass, inte till biblioteket"))
         for si, seg in enumerate(_lista(p.get("segment"))):
             if not isinstance(seg, dict):
                 continue
