@@ -1,0 +1,18 @@
+[
+ {"kor":"node","namn":"A: avbruten blir klar","fil":"js/resultat.js","fran":"if (s.logg.at(-1)?.avslut === 'avbruten') return 'avbruten';","till":""},
+ {"kor":"node","namn":"A: cap när sista posten är cap (D22 bruten)","fil":"js/resultat.js","fran":"if (s.passCap_s !== undefined && s.total >= s.passCap_s) return 'cap';","till":"if (s.logg.at(-1)?.avslut === 'cap') return 'cap';"},
+ {"kor":"node","namn":"A: passets timecap ger klar","fil":"js/resultat.js","fran":"&& s.total >= s.passCap_s) return 'cap';","till":"&& s.total > s.passCap_s) return 'cap';"},
+ {"kor":"node","namn":"A: ej klart pass får avslut","fil":"js/resultat.js","fran":"  if (!s.klart) return null;\n","till":""},
+ {"kor":"node","namn":"Tempo: erg räknas som löpning","fil":"js/resultat.js","fran":"typAv(ovningar, o.id) !== 'kondition'","till":"!['kondition', 'erg'].includes(typAv(ovningar, o.id))"},
+ {"kor":"node","namn":"Tempo: hoppade faser räknas","fil":"js/resultat.js","fran":"if (post.avslut !== 'klar' || !o ||","till":"if (!o ||"},
+ {"kor":"node","namn":"Tempo: avrundas inte","fil":"js/resultat.js","fran":"const v = tiondel(t / m * 1000);","till":"const v = t / m * 1000;"},
+ {"kor":"node","namn":"Tempo: 0 tillåts","fil":"js/resultat.js","fran":"return Number.isFinite(v) && v > 0 ? v : null;","till":"return Number.isFinite(v) && v >= 0 ? v : null;"},
+ {"kor":"node","namn":"Tempo: tom splittlista ger 0 i stället för null","fil":"js/resultat.js","fran":"if (!(m > 0) || !(t > 0)) return null;","till":"if (!(m > 0)) return 0;"},
+ {"kor":"node","namn":"Kuvert: start från slut","fil":"js/resultat.js","fran":"start: new Date(klamt.startMs).toISOString(),","till":"start: new Date(klamt.slutMs).toISOString(),"},
+ {"kor":"node","namn":"Kuvert: paus_s utelämnas","fil":"js/resultat.js","fran":"    paus_s: klamt.paus,\n","till":""},
+ {"kor":"node","namn":"Kuvert: tempo utelämnas när null","fil":"js/resultat.js","fran":"    tempo_s_per_km: lopTempo(lopsplittar(s, ovningar)),\n","till":"    ...(lopTempo(lopsplittar(s, ovningar)) === null ? {} : { tempo_s_per_km: lopTempo(lopsplittar(s, ovningar)) }),\n"},
+ {"kor":"node","namn":"Kuvert: total oklämd","fil":"js/resultat.js","fran":"total_tid_s: klamt.total,","till":"total_tid_s: Math.round(s.total),"},
+ {"kor":"node","namn":"Extra: segmentets cap faller bort","fil":"js/resultat.js","fran":"    if (r.cap) ut.cap = true;\n","till":""},
+ {"kor":"node","namn":"Extra: vikter med i segment","fil":"js/resultat.js","fran":"    if (r.cap) ut.cap = true;\n    return ut;","till":"    if (r.cap) ut.cap = true;\n    ut.kg = s.faser.filter(f => f.seg === r.seg).flatMap(f => f.ovningar.map(o => o.kg)).filter(x => x !== undefined);\n    return ut;"},
+ {"kor":"node","namn":"Extra: pass utan namn","fil":"js/resultat.js","fran":"pass: { kalla: pass.kalla, id: pass.id, namn: pass.namn },","till":"pass: { kalla: pass.kalla, id: pass.id },"}
+]
