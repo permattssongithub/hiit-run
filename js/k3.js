@@ -14,18 +14,27 @@ const tva = n => String(n).padStart(2, '0');
 const filnamn = t => `hiitrun-export-${t.getFullYear()}-${tva(t.getMonth() + 1)}-${tva(t.getDate())}-${tva(t.getHours())}${tva(t.getMinutes())}.json`;
 const forsok = async (f, reserv) => { try { return await f(); } catch { return reserv; } };
 
-/** Bygger exportfilen. hiitrun2_raw är strängen exakt som den ligger. → {fil: {namn, text}, hash} */
-export async function byggExport({ lasKalla, lagring, tid = new Date() }) {
+const UTAN = Symbol('utan logglagring');
+
+/** Bygger exportfilen. hiitrun2_raw är strängen exakt som den ligger. → {fil: {namn, text}, hash}
+    Med logglagring (K6, D20; även null) kommer toppfälten logg och tempo efter indexeddb –
+    null om suffr-logg inte gick att öppna eller läsa. Utan nyckeln är formen som före K6. */
+export async function byggExport({ lasKalla, lagring, tid = new Date(), logglagring = UTAN }) {
   const raw = lasKalla();
   const hash = await sha256(raw);
   const indexeddb = lagring ? await forsok(() => lagring.dumpa(), null) : null;
   const objekt = { format: 'hiitrun-export', version: 1, skapad: tid.toISOString(), hiitrun2_raw: raw, hiitrun2_sha256: hash, indexeddb };
+  if (logglagring !== UTAN) {
+    const logg = logglagring ? await forsok(() => logglagring.dumpa(), null) : null;
+    objekt.logg = logg?.logg ?? null;
+    objekt.tempo = logg?.tempo ?? null;
+  }
   return { fil: { namn: filnamn(tid), text: JSON.stringify(objekt, null, 2) }, hash };
 }
 
 /** Exporterar via dela(fil) → true när filen sparats. Först då skrivs exportmarkören. */
-export async function exportera({ lasKalla, lagring, tid = new Date(), dela }) {
-  const { fil, hash } = await byggExport({ lasKalla, lagring, tid });
+export async function exportera({ lasKalla, lagring, tid = new Date(), dela, logglagring = UTAN }) {
+  const { fil, hash } = await byggExport({ lasKalla, lagring, tid, logglagring });
   const ok = await forsok(() => dela(fil), false) === true;
   if (!ok) return { ok: false, markor: false, hash };
   const markor = lagring

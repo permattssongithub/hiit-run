@@ -42,6 +42,10 @@ export async function starta(env = globalThis) {
     lagringText = b === true ? 'Lagring: beständig' : b === false ? 'Lagring: ej beständig' : '';
     try { lagring = await oppna(env.indexedDB); } catch { lagring = null; }
   } catch { k3 = null; }
+  /* K6: loggen och tempominnet följer med i exporten (D20). Går suffr-logg inte att öppna
+     blir fälten null – exporten fungerar ändå, även i Klassisk vy. */
+  let logglagring = null;
+  try { logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB); } catch { logglagring = null; }
 
   const uppdatera = async () => {
     satt(migreraKnapp, false);
@@ -59,7 +63,7 @@ export async function starta(env = globalThis) {
   if (exportKnapp) exportKnapp.onclick = async () => {
     try {
       if (!k3) throw new Error('exportmodulen kunde inte laddas');
-      await k3.exportera({ lasKalla, lagring, dela });
+      await k3.exportera({ lasKalla, lagring, dela, logglagring });
     } catch (e) { env.alert?.(`Exporten misslyckades: ${e?.message ?? e}`); }
     await uppdatera();
   };

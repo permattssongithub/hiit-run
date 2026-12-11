@@ -15,6 +15,7 @@ const FILES = [
   './js/diagnos.js',
   './js/k3.js',
   './js/lagring.js',
+  './js/logglagring.js',
   './js/migrering.js',
   './js/lista.js',
   './js/app.js',

@@ -1,0 +1,10 @@
+[
+ {"kor":"node","namn":"H: logg och tempo alltid med (formen ändras även utan logglagring)","fil":"js/k3.js","fran":"  if (logglagring !== UTAN) {","till":"  if (true) {"},
+ {"kor":"node","namn":"H: logg och tempo aldrig med","fil":"js/k3.js","fran":"  if (logglagring !== UTAN) {","till":"  if (false) {"},
+ {"kor":"node","namn":"H: läsfel i suffr-logg kastar","fil":"js/k3.js","fran":"const logg = logglagring ? await forsok(() => logglagring.dumpa(), null) : null;","till":"const logg = logglagring ? await logglagring.dumpa() : null;"},
+ {"kor":"node","namn":"H: tempo tas inte med","fil":"js/k3.js","fran":"    objekt.tempo = logg?.tempo ?? null;","till":"    objekt.tempo = null;"},
+ {"kor":"node","namn":"H: exportera skickar inte vidare logglagring","fil":"js/k3.js","fran":"await byggExport({ lasKalla, lagring, tid, logglagring });","till":"await byggExport({ lasKalla, lagring, tid });"},
+ {"kor":"node","namn":"H: diagnos skickar inte logglagring","fil":"js/diagnos.js","fran":"await k3.exportera({ lasKalla, lagring, dela, logglagring });","till":"await k3.exportera({ lasKalla, lagring, dela });"},
+ {"kor":"node","namn":"H: diagnos fångar inte fel från suffr-logg","fil":"js/diagnos.js","fran":"  try { logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB); } catch { logglagring = null; }","till":"  logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB);"},
+ {"kor":"node","namn":"H: logglagring.js saknas i FILES","fil":"sw.js","fran":"  './js/logglagring.js',\n","till":""}
+]
