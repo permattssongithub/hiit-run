@@ -1,0 +1,20 @@
+[
+ {"kor":"node","namn":"E: 200 (befintlig) blir inte klar","fil":"js/sandning.js","fran":"if (status === 200 || status === 201) return 'klar';","till":"if (status === 201) return 'klar';"},
+ {"kor":"node","namn":"E: 409 skickas om","fil":"js/sandning.js","fran":"if (status === 409 || status === 413 || status === 422) return 'slutgiltig';","till":"if (status === 413 || status === 422) return 'slutgiltig';"},
+ {"kor":"node","namn":"E: 413 skickas om","fil":"js/sandning.js","fran":"status === 409 || status === 413 || status === 422","till":"status === 409 || status === 422"},
+ {"kor":"node","namn":"E: 422 skickas om","fil":"js/sandning.js","fran":"status === 409 || status === 413 || status === 422","till":"status === 409 || status === 413"},
+ {"kor":"node","namn":"E: 429 blir stopp","fil":"js/sandning.js","fran":"if (status === 408 || status === 429) return 'igen';","till":"if (status === 408) return 'igen';"},
+ {"kor":"node","namn":"E: 408 blir stopp","fil":"js/sandning.js","fran":"if (status === 408 || status === 429) return 'igen';","till":"if (status === 429) return 'igen';"},
+ {"kor":"node","namn":"E: övriga 4xx blir igen (bara 401 stopp)","fil":"js/sandning.js","fran":"if (Number.isInteger(status) && status >= 400 && status <= 499) return 'stopp';","till":"if (status === 401) return 'stopp';"},
+ {"kor":"node","namn":"E: 5xx blir stopp","fil":"js/sandning.js","fran":"status >= 400 && status <= 499) return 'stopp';","till":"status >= 400) return 'stopp';"},
+ {"kor":"node","namn":"E: nätfel kastar vidare","fil":"js/sandning.js","fran":"  } catch { status = null; }","till":"  } catch (e) { throw e; }"},
+ {"kor":"node","namn":"E: Bearer med gement b","fil":"js/sandning.js","fran":"Authorization: `Bearer ${token}`","till":"Authorization: `bearer ${token}`"},
+ {"kor":"node","namn":"E: två blanksteg efter Bearer","fil":"js/sandning.js","fran":"Authorization: `Bearer ${token}`","till":"Authorization: `Bearer  ${token}`"},
+ {"kor":"node","namn":"E: kroppen serialiseras om","fil":"js/sandning.js","fran":"      body: post.strang,","till":"      body: JSON.stringify(JSON.parse(post.strang)),"},
+ {"kor":"node","namn":"E: stopp släpps utan ändrad konfig","fil":"js/sandning.js","fran":"case 'stopp': return konfigNr !== s.konfigNr;","till":"case 'stopp': return true;"},
+ {"kor":"node","namn":"E: igen utan väntan","fil":"js/sandning.js","fran":"case 'igen': return nu >= (s.nasta ?? 0);","till":"case 'igen': return true;"},
+ {"kor":"node","namn":"E: ogiltig skickas","fil":"js/sandning.js","fran":"  if (fore.lage === 'ogiltig') return fore;\n","till":""},
+ {"kor":"node","namn":"E: backoff utan tak","fil":"js/sandning.js","fran":"export const backoff = n => Math.min(BACKOFF_BAS_MS * 2 ** n, BACKOFF_MAX_MS);","till":"export const backoff = n => BACKOFF_BAS_MS * 2 ** n;"},
+ {"kor":"node","namn":"E: försöken räknas inte","fil":"js/sandning.js","fran":"const forsok = (fore.forsok ?? 0) + 1;","till":"const forsok = 1;"},
+ {"kor":"node","namn":"E: vantar skickas inte","fil":"js/sandning.js","fran":"case 'vantar': return true;","till":"case 'vantar': return false;"}
+]
