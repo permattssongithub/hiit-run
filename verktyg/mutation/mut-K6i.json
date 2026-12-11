@@ -1,0 +1,6 @@
+[
+ {"kor":"node","namn":"I: APPVERSION efter CACHE (v9)","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v10';","till":"export const APPVERSION = 'hiitrun-v9';"},
+ {"kor":"node","namn":"I: CACHE höjd utan APPVERSION","fil":"sw.js","fran":"const CACHE = 'hiitrun-v10';","till":"const CACHE = 'hiitrun-v11';"},
+ {"kor":"node","namn":"I: blanksteg i APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v10';","till":"export const APPVERSION = 'hiitrun v10';"},
+ {"kor":"node","namn":"I: tom APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v10';","till":"export const APPVERSION = '';"}
+]
