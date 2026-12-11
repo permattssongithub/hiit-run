@@ -1,0 +1,14 @@
+[
+ {"kor":"node","namn":"F: felstartsgränsen 60 s räknas som felstart","fil":"js/logg.js","fran":"export const arFelstart = totalS => totalS < FELSTART_S;","till":"export const arFelstart = totalS => totalS <= FELSTART_S;"},
+ {"kor":"node","namn":"F: felstart med paus inräknad","fil":"js/logg.js","fran":"if (arFelstart(klamt.total)) return","till":"if (arFelstart(klamt.total + klamt.paus)) return"},
+ {"kor":"node","namn":"F: ingen felstartskontroll","fil":"js/logg.js","fran":"  if (arFelstart(klamt.total)) return { kor: { ...kor, avslut: { post: null, felstart: true } }, post: null, ny: true };\n","till":""},
+ {"kor":"node","namn":"F: avslutet inte idempotent","fil":"js/logg.js","fran":"  if (kor.avslut) return { kor, post: kor.avslut.post, ny: false };\n","till":""},
+ {"kor":"node","namn":"F: andra anropet markeras som nytt","fil":"js/logg.js","fran":"return { kor, post: kor.avslut.post, ny: false };","till":"return { kor, post: kor.avslut.post, ny: true };"},
+ {"kor":"node","namn":"F: ingen kontroll före sparandet","fil":"js/logg.js","fran":"  const fel = kontrolleraResultat(strang);","till":"  const fel = null;"},
+ {"kor":"node","namn":"F: ogiltig utan felkod","fil":"js/logg.js","fran":"{ lage: 'ogiltig', fel }","till":"{ lage: 'ogiltig' }"},
+ {"kor":"node","namn":"F: öppen paus räknas inte","fil":"js/logg.js","fran":"(oppen !== null && Number.isFinite(tMs) ? Math.max(0, tMs - oppen) : 0)","till":"0"},
+ {"kor":"node","namn":"F: vikter per varv (ingen sammanslagning)","fil":"js/logg.js","fran":"      if (!ut.has(nyckel)) ut.set(nyckel,","till":"      ut.set(`${nyckel}/${f.varv}`,"},
+ {"kor":"node","namn":"F: strängen i posten görs om","fil":"js/logg.js","fran":"    strang,\n","till":"    strang: JSON.stringify(JSON.parse(strang), null, 1),\n"},
+ {"kor":"node","namn":"F: tempoförslag alltid min/km","fil":"js/logg.js","fran":"return enhet === 'kmh' ? tillKmh(s) : tillMinKm(s);","till":"return tillMinKm(s);"},
+ {"kor":"node","namn":"F: tempoförslag för 0","fil":"js/logg.js","fran":"|| s <= 0) return '';","till":"|| s < 0) return '';"}
+]
