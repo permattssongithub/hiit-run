@@ -1,0 +1,8 @@
+[
+ {"kor":"node","namn":"D: gränsen 262144 godtas inte","fil":"js/resultat.js","fran":"export const storlekOk = text => byteLangd(text) <= MAX_BYTE;","till":"export const storlekOk = text => byteLangd(text) < MAX_BYTE;"},
+ {"kor":"node","namn":"D: tecken i stället för byte","fil":"js/resultat.js","fran":"export const byteLangd = text => new TextEncoder().encode(text).length;","till":"export const byteLangd = text => text.length;"},
+ {"kor":"node","namn":"D: ingen reserv för stort kuvert","fil":"js/resultat.js","fran":"  if (storlekOk(text)) return text;\n","till":"  return text;\n"},
+ {"kor":"node","namn":"D: extrafälten tas alltid bort","fil":"js/resultat.js","fran":"  const text = stringify(kuvert);\n  if (storlekOk(text)) return text;\n","till":"  const text = stringify(kuvert);\n"},
+ {"kor":"node","namn":"D: strängen skapas två gånger","fil":"js/resultat.js","fran":"  const text = stringify(kuvert);\n","till":"  stringify(kuvert);\n  const text = stringify(kuvert);\n"},
+ {"kor":"node","namn":"D: reserven tappar paus_s","fil":"js/resultat.js","fran":"'tempo_s_per_km', 'paus_s'];","till":"'tempo_s_per_km'];"}
+]

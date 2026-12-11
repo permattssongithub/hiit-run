@@ -89,3 +89,18 @@ export function byggKuvert({ s, ovningar, pass, klamt, korning_id, appversion })
     pass: { kalla: pass.kalla, id: pass.id, namn: pass.namn },
   };
 }
+
+/** Största kuvertsträng i UTF-8-byte; exakt gränsen godtas. */
+export const MAX_BYTE = 262144;
+const KARNA = ['format', 'formatversion', 'korning_id', 'appversion', 'start', 'slut', 'total_tid_s', 'avslut', 'tempo_s_per_km', 'paus_s'];
+
+export const byteLangd = text => new TextEncoder().encode(text).length;
+export const storlekOk = text => byteLangd(text) <= MAX_BYTE;
+
+/** Kuvertsträngen, skapad EN gång vid avslut och sedan sparad och skickad byte-identisk.
+    Ryms den inte tas de okända fälten bort, så att kärnan alltid kommer fram. */
+export function serialisera(kuvert, stringify = JSON.stringify) {
+  const text = stringify(kuvert);
+  if (storlekOk(text)) return text;
+  return stringify(Object.fromEntries(KARNA.filter(n => n in kuvert).map(n => [n, kuvert[n]])));
+}
