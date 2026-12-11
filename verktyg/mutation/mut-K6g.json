@@ -1,0 +1,11 @@
+[
+ {"kor": "node", "namn": "G: loggen i hiitrun3", "fil": "js/logglagring.js", "fran": "export const DB_NAMN = 'suffr-logg';", "till": "export const DB_NAMN = 'hiitrun3';"},
+ {"kor": "node", "namn": "G: put i stället för add (dubblett skriver över)", "fil": "js/logglagring.js", "fran": "sparaKorning: post => skriv('logg', s => { s.add(post); }),", "till": "sparaKorning: post => skriv('logg', s => { s.put(post); }),"},
+ {"kor": "node", "namn": "G: skrivfel avbryter inte transaktionen", "fil": "js/logglagring.js", "fran": "      try { tx.abort(); } catch { /* redan avbruten */ }\n    };", "till": "    };"},
+ {"kor": "node", "namn": "G: satSandning skriver över hela posten", "fil": "js/logglagring.js", "fran": "s.put({ ...req.result, sandning });", "till": "s.put({ korning_id: id, sandning });"},
+ {"kor": "node", "namn": "G: okänd körning skapas av satSandning", "fil": "js/logglagring.js", "fran": "        if (req.result === undefined) { avbryt(new Error(`körningen ${id} finns inte`)); return; }\n        s.put({ ...req.result, sandning });", "till": "        s.put({ korning_id: id, ...req.result, sandning });"},
+ {"kor": "node", "namn": "G: tempo under global-nyckeln tillåts", "fil": "js/logglagring.js", "fran": "|| nyckel.startsWith('global:')) return", "till": ") return"},
+ {"kor": "node", "namn": "G: standardenhet km/h", "fil": "js/logglagring.js", "fran": "return ENHETER.includes(e) ? e : 'minkm';", "till": "return ENHETER.includes(e) ? e : 'kmh';"},
+ {"kor": "node", "namn": "G: loggen osorterad", "fil": "js/logglagring.js", "fran": ".sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0)),", "till": ","},
+ {"kor": "node", "namn": "G: tredje lager", "fil": "js/logglagring.js", "fran": "      if (!db.objectStoreNames.contains('tempo')) db.createObjectStore('tempo', { keyPath: 'nyckel' });", "till": "      if (!db.objectStoreNames.contains('tempo')) db.createObjectStore('tempo', { keyPath: 'nyckel' });\n      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'namn' });"}
+]
