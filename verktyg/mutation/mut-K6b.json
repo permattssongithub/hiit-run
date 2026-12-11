@@ -1,0 +1,11 @@
+[
+ {"kor":"node","namn":"B: ingen klämning mot väggen","fil":"js/resultat.js","fran":"const total = Math.min(tick, vagg);","till":"const total = tick;"},
+ {"kor":"node","namn":"B: paus kläms inte mot resten","fil":"js/resultat.js","fran":"paus: Math.min(pausS, vagg - total) };","till":"paus: pausS };"},
+ {"kor":"node","namn":"B: paus avrundas uppåt","fil":"js/resultat.js","fran":"Math.floor(pausMs / 1000)","till":"Math.round(pausMs / 1000)"},
+ {"kor":"node","namn":"B: vägg avrundas uppåt","fil":"js/resultat.js","fran":"const vagg = Math.floor((slut - startMs) / 1000);","till":"const vagg = Math.ceil((slut - startMs) / 1000);"},
+ {"kor":"node","namn":"B: slut före start behålls","fil":"js/resultat.js","fran":"const slut = slutMs < startMs ? startMs : slutMs;","till":"const slut = slutMs;"},
+ {"kor":"node","namn":"B: negativ paus godtas","fil":"js/resultat.js","fran":"Number.isFinite(pausMs) && pausMs > 0 ?","till":"Number.isFinite(pausMs) ?"},
+ {"kor":"node","namn":"Paus: avslut stänger inte pausen","fil":"js/resultat.js","fran":"const nu = !!efter.pausad && !efter.klart;","till":"const nu = !!efter.pausad;"},
+ {"kor":"node","namn":"Paus: start räknas om vid varje övergång","fil":"js/resultat.js","fran":"if (!var_ && nu) return","till":"if (nu) return"},
+ {"kor":"node","namn":"Paus: tid läggs inte till vid fortsätt","fil":"js/resultat.js","fran":"pausMs: acc.pausMs + Math.max(0, tMs - acc.sedan), sedan: null","till":"pausMs: acc.pausMs, sedan: null"}
+]
