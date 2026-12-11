@@ -25,6 +25,21 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D13 | Sammanfaller pass- och segment-timecap går passets först. (K4) |
 | D14 | Alternativbyte ger nytt id + `ursprung`; `namn`/`tempo_s` följer inte med (sparat tempo för nya id:t); otillåtet id eller okänd rad ger `otillatet-alternativ` och inga faser; samma id = inget byte. (K4) |
 | D15 | "Visningsnamnet byts till SUFFR; repo och URL oförändrade. Alla pass behandlas lika; HIIT&Run och Deadly Dozen är förslag i biblioteket. Redigerade förslag blir mina pass i telefonen; förslag kan döljas. Körvyn för HIIT&Run och Deadly Dozen ska vara som i v2. Synk till AI-PT: resultat ut och Dagens pass in automatiskt (B), kopplat till Garmin i AI-PT (C). v2 finns kvar som Klassisk vy tills jag godkänt." (2026-12-09) |
+| D16 | Felstart: aktiv tid < 60 s (exkl. paus) ⇒ ingen loggpost, inget kuvert; ≥ 60 s loggas oavsett avslut. (K6, 2026-12-11) |
+| D17 | Appversion: APPVERSION = CACHE via js/version.js, låst med test. (K6) |
+| D18 | prompt_K0.md flyttas till lokalt\; pass/import/k2_ovningar_forslag.md committas efter R7-sökning. (K6) |
+| D19 | Separat DB "suffr-logg" v1 med lagren logg {keyPath korning_id} och tempo; hiitrun3 och tests/lagring.test.js rörs inte. (K6) |
+| D20 | Exporten tar med logg och tempo redan i K6 som nya toppfält; test att befintlig import tål/ignorerar dem. (K6) |
+| D21 | tempo_s_per_km uppmätt ur löpsplittar enligt förslaget. (K6) |
+| D22 | Segment-cap på sista segmentet ger avslut "klar"; "cap" bara för passets timecap. (K6) |
+| D23 | Okända fält = segment (typ, resultat, tid_s/varv/summa, cap) + pass {kalla, id, namn}. Inte löpsplittar och vikter (K8). (K6) |
+| D24 | 408/429/5xx/nätfel ⇒ "igen" (backoff, samma sträng). Övriga 4xx (t.ex. 400/404) ⇒ "stopp" som 401: strängen behålls, ingen omsändning förrän adress eller token ändrats. (K6) |
+| D25 | Tempot sparas vid start, per pass; valet min/km–km/h sparas globalt i suffr-logg. (K6) |
+| D26 | Regel 13 (g1) gäller från K6: total_tid_s + paus_s > (slut − start) i verkliga sekunder (bråkdelar räknas, lika godtas) ⇒ "g1". (K6) |
+| D27 | slut() ska vara idempotent: andra anropet bygger inget nytt kuvert, inget nytt korning_id och ingen ny loggpost. (K6) |
+| D28 | Appen kör kontroll-resultat på det byggda kuvertet innan loggposten sparas. Fäller den ⇒ loggposten sparas med sandning {lage: "ogiltig", fel: <kod>} och skickas aldrig. (K6) |
+| D29 | Syntetiska adresser i tester bara under .invalid (t.ex. https://exempel.invalid/), token som ogenomskinlig syntetisk sträng. (K6) |
+| D30 | G2-commiten är en release: CACHE och APPVERSION hiitrun-v11, version.js och alla nya moduler som appen importerar i FILES (sandning.js bara om den importeras). (K6) |
 | Utseende | Logotyp: "SUFFR" i rubriken (`--disp`, versaler) med en rand under i `--warm`, `--amrap`, `--run`, `--hot`. Ikon: "S" på `--ink` med samma rand. v2:s färger oförändrade. Samma pip som v2. |
 | Standardval | Kön herr. |
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
