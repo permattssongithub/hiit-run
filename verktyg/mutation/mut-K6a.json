@@ -1,0 +1,20 @@
+[
+ {"kor":"node","namn":"R1: ensam surrogat godtas","fil":"js/kontroll-resultat.js","fran":"if (typeof text !== 'string' || !text.isWellFormed()) return 'json';","till":"if (typeof text !== 'string') return 'json';"},
+ {"kor":"node","namn":"R1: Infinity (1e400) godtas","fil":"js/kontroll-resultat.js","fran":"if (typeof v === 'number') return Number.isFinite(v);","till":"if (typeof v === 'number') return true;"},
+ {"kor":"node","namn":"R1: ingen djupgräns","fil":"js/kontroll-resultat.js","fran":"if (djup > DJUP_MAX) return false;","till":"if (djup > 1e9) return false;"},
+ {"kor":"node","namn":"R2: lista godtas som kuvert","fil":"js/kontroll-resultat.js","fran":"const arObjekt = v => v !== null && typeof v === 'object' && !Array.isArray(v);","till":"const arObjekt = v => v !== null && typeof v === 'object';"},
+ {"kor":"node","namn":"R3: format kontrolleras inte","fil":"js/kontroll-resultat.js","fran":"if (k.format !== FORMAT) return 'falt:format';","till":""},
+ {"kor":"node","namn":"R4: 1.0 godtas (källtexten ignoreras)","fil":"js/kontroll-resultat.js","fran":"return kallText === undefined || /^-?\\d+$/.test(kallText);","till":"return true;"},
+ {"kor":"node","namn":"R5: versaler godtas i korning_id","fil":"js/kontroll-resultat.js","fran":"!UUID4.test(k.korning_id)","till":"!UUID4.test(k.korning_id.toLowerCase())"},
+ {"kor":"node","namn":"R6: 65 tecken godtas","fil":"js/kontroll-resultat.js","fran":"{1,64}$/;","till":"{1,65}$/;"},
+ {"kor":"node","namn":"R7: start utan offset godtas","fil":"js/kontroll-resultat.js","fran":"(Z|([+-])(\\d{2}):(\\d{2}))$/;","till":"(Z|([+-])(\\d{2}):(\\d{2}))?$/;"},
+ {"kor":"node","namn":"R8: slut före start godtas","fil":"js/kontroll-resultat.js","fran":"if (slut === null || slut < start) return 'falt:slut';","till":"if (slut === null) return 'falt:slut';"},
+ {"kor":"node","namn":"R9: negativ total godtas","fil":"js/kontroll-resultat.js","fran":"|| k.total_tid_s < 0) return","till":") return"},
+ {"kor":"node","namn":"R10: valfritt avslut godtas","fil":"js/kontroll-resultat.js","fran":"if (!AVSLUT.includes(k.avslut)) return 'falt:avslut';","till":"if (typeof k.avslut !== 'string') return 'falt:avslut';"},
+ {"kor":"node","namn":"R11: tempo får saknas (som mottagaren)","fil":"js/kontroll-resultat.js","fran":"if (!('tempo_s_per_km' in k)) return 'falt:tempo_s_per_km';\n  const tempo = k.tempo_s_per_km;","till":"const tempo = k.tempo_s_per_km ?? null;"},
+ {"kor":"node","namn":"R11: två decimaler godtas","fil":"js/kontroll-resultat.js","fran":"|| Math.round(tempo * 10) / 10 !== tempo)","till":"|| Math.round(tempo * 100) / 100 !== tempo)"},
+ {"kor":"node","namn":"R12: paus_s null godtas","fil":"js/kontroll-resultat.js","fran":"if (!heltal(k.paus_s, t.kallaFor('paus_s')) ||","till":"if (k.paus_s !== null && !heltal(k.paus_s, t.kallaFor('paus_s')) ||"},
+ {"kor":"node","namn":"R13: g1 utan paus (gamla regeln)","fil":"js/kontroll-resultat.js","fran":"if ((k.total_tid_s + k.paus_s) * 1e6 > slut - start) return 'g1';","till":"if (k.total_tid_s * 1e6 > slut - start) return 'g1';"},
+ {"kor":"node","namn":"R13: lika godtas inte","fil":"js/kontroll-resultat.js","fran":"* 1e6 > slut - start) return 'g1';","till":"* 1e6 >= slut - start) return 'g1';"},
+ {"kor":"node","namn":"Ordning: avslut prövas före total_tid_s","fil":"js/kontroll-resultat.js","fran":"  if (!heltal(k.total_tid_s, t.kallaFor('total_tid_s')) || k.total_tid_s < 0) return 'falt:total_tid_s';\n  if (!AVSLUT.includes(k.avslut)) return 'falt:avslut';","till":"  if (!AVSLUT.includes(k.avslut)) return 'falt:avslut';\n  if (!heltal(k.total_tid_s, t.kallaFor('total_tid_s')) || k.total_tid_s < 0) return 'falt:total_tid_s';"}
+]
