@@ -1,0 +1,20 @@
+[
+ {"kor":"node","namn":"K: separatorn bara kolon","fil":"js/tempo.js","fran":"/^(\\d+)[:,.]([0-5]\\d)$/","till":"/^(\\d+):([0-5]\\d)$/"},
+ {"kor":"node","namn":"K: punkt godtas inte","fil":"js/tempo.js","fran":"/^(\\d+)[:,.]([0-5]\\d)$/","till":"/^(\\d+)[:,]([0-5]\\d)$/"},
+ {"kor":"node","namn":"K: sekunder med en siffra efter separator","fil":"js/tempo.js","fran":"/^(\\d+)[:,.]([0-5]\\d)$/","till":"/^(\\d+)[:,.]([0-5]?\\d)$/"},
+ {"kor":"node","namn":"K: ingen sifferväg","fil":"js/tempo.js","fran":" ?? /^(\\d{1,2})([0-5]\\d)$/.exec(t)","till":""},
+ {"kor":"node","namn":"K: siffervägen 1–4 siffror","fil":"js/tempo.js","fran":"/^(\\d{1,2})([0-5]\\d)$/","till":"/^(\\d{0,2})([0-5]\\d)$/"},
+ {"kor":"node","namn":"K: siffervägen upp till 5 siffror","fil":"js/tempo.js","fran":"/^(\\d{1,2})([0-5]\\d)$/","till":"/^(\\d{1,3})([0-5]\\d)$/"},
+ {"kor":"node","namn":"K: sekundgräns 60 i siffervägen","fil":"js/tempo.js","fran":"/^(\\d{1,2})([0-5]\\d)$/","till":"/^(\\d{1,2})(\\d\\d)$/"},
+ {"kor":"node","namn":"K: inget trim","fil":"js/tempo.js","fran":"  const t = text.trim();\n  const m","till":"  const t = text;\n  const m"},
+ {"kor":"node","namn":"K: fel platshållare min/km","fil":"js/tempo.js","fran":"minkm: '5:18', kmh: '11,3'","till":"minkm: '5:00', kmh: '11,3'"},
+ {"kor":"node","namn":"K: fel platshållare km/h","fil":"js/tempo.js","fran":"minkm: '5:18', kmh: '11,3'","till":"minkm: '5:18', kmh: '12,0'"},
+ {"kor":"node","namn":"K: visaTempo alltid min/km","fil":"js/tempo.js","fran":"(enhet === 'kmh' ? tillKmh(s) : tillMinKm(s))","till":"tillMinKm(s)"},
+ {"kor":"node","namn":"K: lasTempo alltid min/km","fil":"js/tempo.js","fran":"return enhet === 'kmh' ? franKmh(t) : franMinKm(t);","till":"return franMinKm(t);"},
+ {"kor":"node","namn":"K: minnet ignoreras","fil":"js/tempo.js","fran":"  if (minne && t !== '' && t === minne.text) return minne.s;\n","till":""},
+ {"kor":"node","namn":"K: minnet utan textkontroll","fil":"js/tempo.js","fran":"if (minne && t !== '' && t === minne.text) return minne.s;","till":"if (minne) return minne.s;"},
+ {"kor":"node","namn":"K: minnet utan trim","fil":"js/tempo.js","fran":"t === minne.text) return","till":"text === minne.text) return"},
+ {"kor":"node","namn":"K: oläsbar text står kvar","fil":"js/tempo.js","fran":"if (s === null) return { text: '', minne: null };","till":"if (s === null) return { text, minne: null };"},
+ {"kor":"node","namn":"K: minnet sparas inte vid omräkning","fil":"js/tempo.js","fran":"return { text: ut, minne: { text: ut, s } };","till":"return { text: ut, minne: null };"},
+ {"kor":"node","namn":"K: omräkning till fel enhet","fil":"js/tempo.js","fran":"const ut = visaTempo(s, till);","till":"const ut = visaTempo(s, fran);"}
+]
