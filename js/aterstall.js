@@ -54,3 +54,19 @@ export async function lasAterstallning(text) {
     sammanfattning: { pass: idb.pass.length, loggposter: d.logg.length, tempoposter: d.tempo.length, v2: raw !== null },
   };
 }
+
+/** Tom-kontrollen (D35). → null när appen är tom, annars den första icke-tomma källan:
+    'hiitrun2' | 'pass' | 'meta' | 'logg' | 'tempo', eller 'lagring' om något inte går att läsa. */
+export async function tomOrsak({ lasKalla, lagring, logglagring }) {
+  let raw;
+  try { raw = lasKalla(); } catch { return 'lagring'; }
+  if (raw !== null && raw !== undefined) return 'hiitrun2';
+  if (!lagring || !logglagring) return 'lagring';
+  let h3, lg;
+  try { h3 = await lagring.dumpa(); lg = await logglagring.dumpa(); } catch { return 'lagring'; }
+  if (h3.pass.length) return 'pass';
+  if (h3.meta.length) return 'meta';
+  if (lg.logg.length) return 'logg';
+  if (lg.tempo.length) return 'tempo';
+  return null;
+}
