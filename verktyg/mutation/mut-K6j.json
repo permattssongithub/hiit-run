@@ -1,0 +1,18 @@
+[
+ {"kor":"node","namn":"J: Date tas före sparaTempoVal (inte intill starta)","fil":"js/app.js","fran":"  sparaTempoVal(k, val);\n  const startDatum = new Date();\n","till":"  const startDatum = new Date();\n  sparaTempoVal(k, val);\n"},
+ {"kor":"node","namn":"J: startMs ur egen klocka","fil":"js/app.js","fran":"startMs: startDatum.getTime(),","till":"startMs: Date.now(),"},
+ {"kor":"node","namn":"J: paustiden räknas inte i steg","fil":"js/app.js","fran":"  kor.paus = pausRakna(kor.paus, fore, kor.s, performance.now());\n","till":""},
+ {"kor":"node","namn":"J: slut-Date efter clearInterval","fil":"js/app.js","fran":"  const slutDatum = new Date();\n  clearInterval(kor.timer); kor.timer = null; vakna(false);\n","till":"  clearInterval(kor.timer); kor.timer = null; vakna(false);\n  const slutDatum = new Date();\n"},
+ {"kor":"node","namn":"J: avslutet sparas inte i kor (ej idempotent)","fil":"js/app.js","fran":"  kor = r.kor;\n","till":""},
+ {"kor":"node","namn":"J: posten sparas även vid andra anropet","fil":"js/app.js","fran":"if (r.ny && r.post) sparaPost(r.post);","till":"if (r.post) sparaPost(r.post);"},
+ {"kor":"node","namn":"J: appversion hårdkodad","fil":"js/app.js","fran":"appversion: APPVERSION,","till":"appversion: 'hiitrun-v11',"},
+ {"kor":"node","namn":"J: eget id dras i appen","fil":"js/app.js","fran":"  kor = r.kor;\n","till":"  kor = r.kor; kor.id = crypto.randomUUID();\n"},
+ {"kor":"node","namn":"J: tempot sparas inte vid start","fil":"js/app.js","fran":"  sparaTempoVal(k, val);\n","till":""},
+ {"kor":"node","namn":"J: tempot skriver över tidigare sparat","fil":"js/app.js","fran":"{ ...gammalt, ...val.tempo }","till":"val.tempo"},
+ {"kor":"node","namn":"J: enhetsvalet sparas inte","fil":"js/app.js","fran":"    if (enhet) await loggDb.sparaEnhet(enhet);\n","till":""},
+ {"kor":"node","namn":"J: ingen förifyllning","fil":"js/app.js","fran":"  fyllTempo(valt, tempoIdn(p));\n","till":""},
+ {"kor":"node","namn":"J: förifyllning utan sparad enhet","fil":"js/app.js","fran":"tempoForslag(sparat, id, enhet)","till":"tempoForslag(sparat, id, 'minkm')"},
+ {"kor":"node","namn":"J: logg.js saknas i FILES","fil":"sw.js","fran":"  './js/logg.js',\n","till":""},
+ {"kor":"node","namn":"J: sandning.js i FILES","fil":"sw.js","fran":"  './js/logg.js',\n","till":"  './js/logg.js',\n  './js/sandning.js',\n"},
+ {"kor":"node","namn":"J: CACHE inte höjd","fil":"sw.js","fran":"const CACHE = 'hiitrun-v11';","till":"const CACHE = 'hiitrun-v10';"}
+]

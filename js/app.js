@@ -1,16 +1,22 @@
 /* SUFFR-skalet (K5): flikar Hem/Pass/Logg/Mer, passdetalj, körvy och resultat.
    DOM-delen; logiken ligger i faser.js (motor), visning.js, knappar.js och tempo.js.
    Klockan går på tidsstämplar (performance.now) och tickar var 250:e ms (D9, ⚑7).
-   Egna pass och metadata (fäst, senast) ligger i IndexedDB; v2:s data rörs aldrig härifrån. */
+   Egna pass och metadata (fäst, senast) ligger i IndexedDB; v2:s data rörs aldrig härifrån.
+   K6: genomförda pass loggas och löptempot sparas i suffr-logg (logglagring.js); kuvertet byggs,
+   kontrolleras och sparas en gång vid avslutet (logg.js, D27/D28). */
 import { laddaBibliotek } from './bibliotek.js';
 import { oppna } from './lagring.js';
 import { bygg, starta, hantera } from './faser.js';
 import { visning, resultatrader } from './visning.js';
 import { knappar, tryck, pipar, PIP } from './knappar.js';
-import { franMinKm, franKmh } from './tempo.js';
+import { franMinKm, franKmh, tillMinKm, tillKmh } from './tempo.js';
 import { esc } from './v2/logik.js';
 import { synligaForslag } from './lista.js';
 import { startaLjud, pip } from './ljud.js';
+import { oppna as oppnaLogg } from './logglagring.js';
+import { NY_PAUS, pausRakna } from './resultat.js';
+import { avsluta, tempoForslag } from './logg.js';
+import { APPVERSION } from './version.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -18,7 +24,8 @@ const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 
 
 let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, senast = [];
 let valt = null;          // {kalla: 'mina'|'bib', pass}
-let kor = null;           // {s, ctx, timer}
+let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
+let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
@@ -104,8 +111,56 @@ function oppnaDetalj(k) {
     falt.push(`<div class="field" style="grid-column:span 2"><label>Tempo ${esc(ovning(id)?.namn ?? id)}</label><input data-tempo="${esc(id)}" inputmode="decimal" placeholder="5:00"></div><div class="field"><label>Enhet</label><select data-enhet="${esc(id)}"><option value="minkm">min/km</option><option value="kmh">km/h</option></select></div>`);
   $('#dVal').innerHTML = falt.join('');
   $('#dVal').style.display = falt.length ? '' : 'none';
+  for (const sel of document.querySelectorAll('[data-enhet]')) {
+    sel.dataset.fore = sel.value;
+    sel.onchange = () => bytEnhet(sel);
+  }
+  fyllTempo(valt, tempoIdn(p));
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
   visa('detalj');
+}
+
+/* Byte min/km ⇄ km/h räknar om det som står i fältet (om det går att läsa). */
+function bytEnhet(sel) {
+  const inp = document.querySelector(`[data-tempo="${CSS.escape(sel.dataset.enhet)}"]`);
+  const text = inp?.value.trim() ?? '';
+  const s = text ? (sel.dataset.fore === 'kmh' ? franKmh(text) : franMinKm(text)) : null;
+  if (s !== null) inp.value = sel.value === 'kmh' ? tillKmh(s) : tillMinKm(s);
+  sel.dataset.fore = sel.value;
+}
+
+/* D25: sparat tempo för passet föreslås i den globalt sparade enheten. */
+async function fyllTempo(v, idn) {
+  if (!loggDb || !idn.length) return;
+  try {
+    const [sparat, enhet] = await Promise.all([loggDb.hamtaTempo(nyckel(v.kalla, v.pass.id)), loggDb.hamtaEnhet()]);
+    if (valt !== v) return;   // annat pass öppnat under tiden
+    for (const id of idn) {
+      const sel = document.querySelector(`[data-enhet="${CSS.escape(id)}"]`);
+      const inp = document.querySelector(`[data-tempo="${CSS.escape(id)}"]`);
+      if (sel) { sel.value = enhet; sel.dataset.fore = enhet; }
+      if (inp && !inp.value) inp.value = tempoForslag(sparat, id, enhet);
+    }
+  } catch { /* inget förslag */ }
+}
+
+/* D25: tempot sparas vid start per pass (sammanslaget med tidigare), enhetsvalet globalt. */
+async function sparaTempoVal(k, val) {
+  if (!loggDb) return;
+  try {
+    const enhet = document.querySelector('[data-enhet]')?.value;
+    if (enhet) await loggDb.sparaEnhet(enhet);
+    if (!Object.keys(val.tempo).length) return;
+    const gammalt = (await loggDb.hamtaTempo(nyckel(k.kalla, k.id))) ?? {};
+    await loggDb.sparaTempo(nyckel(k.kalla, k.id), { ...gammalt, ...val.tempo });
+  } catch { /* tempot sparas inte */ }
+}
+
+async function sparaPost(post) {
+  try {
+    loggDb ??= await oppnaLogg();
+    await loggDb.sparaKorning(post);
+  } catch { /* posten sparas inte */ }
 }
 
 function lasVal() {
@@ -149,6 +204,7 @@ function steg(f) {
   if (!kor || kor.s.klart) return;
   const fore = kor.s;
   kor.s = f(fore);
+  kor.paus = pausRakna(kor.paus, fore, kor.s, performance.now());
   for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);
   if (kor.s.klart) slut(); else rita();
 }
@@ -164,15 +220,23 @@ function startaPass() {
   const k = { kalla: valt.kalla, id: p.id };
   senast = [k, ...senast.filter(x => nyckel(x.kalla, x.id) !== nyckel(k.kalla, k.id))].slice(0, 5);
   skrivMeta('senast', senast);
-  kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null };
+  sparaTempoVal(k, val);
+  const startDatum = new Date();
+  kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
+    pass: { kalla: valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS };
   ac = startaLjud(window, PIP.start, ac);
   visa('run'); vakna(true);
   rita();
   kor.timer = setInterval(tick, 250);
 }
 
+/* Idempotent (D27): avsluta ger samma post vid nästa anrop och sparandet görs bara en gång. */
 function slut() {
+  const slutDatum = new Date();
   clearInterval(kor.timer); kor.timer = null; vakna(false);
+  const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: performance.now(), uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
+  kor = r.kor;
+  if (r.ny && r.post) sparaPost(r.post);
   $('#totalTime').textContent = visning(kor.s, kor.ctx).totText;
   $('#summary').innerHTML = resultatrader(kor.s, kor.ctx).map(r => `<tr class="${r.j ? 'j' : ''}"><td class="lbl">${esc(r.label)}</td><td>${esc(r.val)}</td></tr>`).join('');
   visa('done');
@@ -210,6 +274,7 @@ async function starta2() {
   koppla();
   try { bib = await laddaBibliotek(); } catch { /* listan blir tom */ }
   try { lagring = await oppna(); } catch { lagring = null; }
+  try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
   await lasMina();
   ritaListor();
 }
