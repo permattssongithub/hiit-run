@@ -9,7 +9,7 @@ import { oppna } from './lagring.js';
 import { bygg, starta, hantera } from './faser.js';
 import { visning, resultatrader } from './visning.js';
 import { knappar, tryck, pipar, PIP } from './knappar.js';
-import { franMinKm, franKmh, tillMinKm, tillKmh } from './tempo.js';
+import { TEMPO_PLATS, lasTempo, omrakna } from './tempo.js';
 import { esc } from './v2/logik.js';
 import { synligaForslag } from './lista.js';
 import { startaLjud, pip } from './ljud.js';
@@ -108,7 +108,7 @@ function oppnaDetalj(k) {
   const falt = [];
   if (harKon(p)) falt.push('<div class="field"><label>Vikter</label><select id="vKon"><option value="herr">Herr</option><option value="dam">Dam</option></select></div>');
   for (const id of tempoIdn(p))
-    falt.push(`<div class="field" style="grid-column:span 2"><label>Tempo ${esc(ovning(id)?.namn ?? id)}</label><input data-tempo="${esc(id)}" inputmode="decimal" placeholder="5:00"></div><div class="field"><label>Enhet</label><select data-enhet="${esc(id)}"><option value="minkm">min/km</option><option value="kmh">km/h</option></select></div>`);
+    falt.push(`<div class="field" style="grid-column:span 2"><label>Tempo ${esc(ovning(id)?.namn ?? id)}</label><input data-tempo="${esc(id)}" inputmode="decimal" placeholder="${TEMPO_PLATS.minkm}"></div><div class="field"><label>Enhet</label><select data-enhet="${esc(id)}"><option value="minkm">min/km</option><option value="kmh">km/h</option></select></div>`);
   $('#dVal').innerHTML = falt.join('');
   $('#dVal').style.display = falt.length ? '' : 'none';
   for (const sel of document.querySelectorAll('[data-enhet]')) {
@@ -120,12 +120,27 @@ function oppnaDetalj(k) {
   visa('detalj');
 }
 
-/* Byte min/km ⇄ km/h räknar om det som står i fältet (om det går att läsa). */
+/* Minnet {text, s} = det exakta tempot som programmet senast skrev i fältet (tempo.js lasTempo). */
+const minneAv = inp => (inp.dataset.minneText !== undefined ? { text: inp.dataset.minneText, s: Number(inp.dataset.minneS) } : null);
+function satMinne(inp, minne) {
+  if (minne) {
+    inp.dataset.minneText = minne.text;
+    inp.dataset.minneS = String(minne.s);
+  } else {
+    delete inp.dataset.minneText;
+    delete inp.dataset.minneS;
+  }
+}
+
+/* D32: byte min/km ⇄ km/h räknar om läsbar text, annars töms fältet; fore följer alltid select. */
 function bytEnhet(sel) {
   const inp = document.querySelector(`[data-tempo="${CSS.escape(sel.dataset.enhet)}"]`);
-  const text = inp?.value.trim() ?? '';
-  const s = text ? (sel.dataset.fore === 'kmh' ? franKmh(text) : franMinKm(text)) : null;
-  if (s !== null) inp.value = sel.value === 'kmh' ? tillKmh(s) : tillMinKm(s);
+  if (inp) {
+    const r = omrakna(inp.value, sel.dataset.fore, sel.value, minneAv(inp));
+    inp.value = r.text;
+    satMinne(inp, r.minne);
+    inp.placeholder = TEMPO_PLATS[sel.value];
+  }
   sel.dataset.fore = sel.value;
 }
 
@@ -139,7 +154,11 @@ async function fyllTempo(v, idn) {
       const sel = document.querySelector(`[data-enhet="${CSS.escape(id)}"]`);
       const inp = document.querySelector(`[data-tempo="${CSS.escape(id)}"]`);
       if (sel) { sel.value = enhet; sel.dataset.fore = enhet; }
-      if (inp && !inp.value) inp.value = tempoForslag(sparat, id, enhet);
+      if (!inp) continue;
+      inp.placeholder = TEMPO_PLATS[enhet];
+      if (inp.value) continue;
+      inp.value = tempoForslag(sparat, id, enhet);
+      if (inp.value) satMinne(inp, { text: inp.value, s: sparat[id] });
     }
   } catch { /* inget förslag */ }
 }
@@ -170,8 +189,8 @@ function lasVal() {
     if (!text) continue;
     const id = inp.dataset.tempo;
     const kmh = document.querySelector(`[data-enhet="${CSS.escape(id)}"]`)?.value === 'kmh';
-    const s = kmh ? franKmh(text) : franMinKm(text);
-    if (s === null) throw new Error(`Tempot "${text}" kunde inte läsas (${kmh ? 'km/h, t.ex. 12,0' : 'min/km, t.ex. 5:00'}).`);
+    const s = lasTempo(text, kmh ? 'kmh' : 'minkm', minneAv(inp));
+    if (s === null) throw new Error(`Tempot "${text}" kunde inte läsas (${kmh ? 'km/h, t.ex. 11,3' : 'min/km, t.ex. 5:18 eller 518'}).`);
     val.tempo[id] = s;
   }
   return val;

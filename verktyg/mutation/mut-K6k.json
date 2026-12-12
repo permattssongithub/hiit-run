@@ -16,5 +16,18 @@
  {"kor":"node","namn":"K: minnet utan trim","fil":"js/tempo.js","fran":"t === minne.text) return","till":"text === minne.text) return"},
  {"kor":"node","namn":"K: oläsbar text står kvar","fil":"js/tempo.js","fran":"if (s === null) return { text: '', minne: null };","till":"if (s === null) return { text, minne: null };"},
  {"kor":"node","namn":"K: minnet sparas inte vid omräkning","fil":"js/tempo.js","fran":"return { text: ut, minne: { text: ut, s } };","till":"return { text: ut, minne: null };"},
- {"kor":"node","namn":"K: omräkning till fel enhet","fil":"js/tempo.js","fran":"const ut = visaTempo(s, till);","till":"const ut = visaTempo(s, fran);"}
+ {"kor":"node","namn":"K: omräkning till fel enhet","fil":"js/tempo.js","fran":"const ut = visaTempo(s, till);","till":"const ut = visaTempo(s, fran);"},
+ {"kor": "node", "namn": "K: bytEnhet utan minne", "fil": "js/app.js", "fran": "omrakna(inp.value, sel.dataset.fore, sel.value, minneAv(inp))", "till": "omrakna(inp.value, sel.dataset.fore, sel.value)"},
+ {"kor": "node", "namn": "K: oläsbar text står kvar i fältet", "fil": "js/app.js", "fran": "    inp.value = r.text;\n", "till": "    if (r.text) inp.value = r.text;\n"},
+ {"kor": "node", "namn": "K: minnet skrivs inte vid byte", "fil": "js/app.js", "fran": "    satMinne(inp, r.minne);\n", "till": ""},
+ {"kor": "node", "namn": "K: platshållaren följer inte bytet", "fil": "js/app.js", "fran": "    inp.placeholder = TEMPO_PLATS[sel.value];\n", "till": ""},
+ {"kor": "node", "namn": "K: fore bara när fältet finns", "fil": "js/app.js", "fran": "    inp.placeholder = TEMPO_PLATS[sel.value];\n  }\n  sel.dataset.fore = sel.value;\n", "till": "    inp.placeholder = TEMPO_PLATS[sel.value];\n    sel.dataset.fore = sel.value;\n  }\n"},
+ {"kor": "node", "namn": "K: minnet läses som text", "fil": "js/app.js", "fran": "s: Number(inp.dataset.minneS)", "till": "s: inp.dataset.minneS"},
+ {"kor": "node", "namn": "K: gammalt minne tas inte bort", "fil": "js/app.js", "fran": "    delete inp.dataset.minneText;\n", "till": ""},
+ {"kor": "node", "namn": "K: fast platshållare 5:00", "fil": "js/app.js", "fran": "placeholder=\"${TEMPO_PLATS.minkm}\"", "till": "placeholder=\"5:00\""},
+ {"kor": "node", "namn": "K: fyllTempo utan platshållare", "fil": "js/app.js", "fran": "      inp.placeholder = TEMPO_PLATS[enhet];\n", "till": ""},
+ {"kor": "node", "namn": "K: förslaget utan minne", "fil": "js/app.js", "fran": "      if (inp.value) satMinne(inp, { text: inp.value, s: sparat[id] });\n", "till": ""},
+ {"kor": "node", "namn": "K: lasVal utan minne", "fil": "js/app.js", "fran": "lasTempo(text, kmh ? 'kmh' : 'minkm', minneAv(inp))", "till": "lasTempo(text, kmh ? 'kmh' : 'minkm')"},
+ {"kor": "node", "namn": "K: gammalt felexempel", "fil": "js/app.js", "fran": "min/km, t.ex. 5:18 eller 518", "till": "min/km, t.ex. 5:00"},
+ {"kor": "node", "namn": "K: CACHE inte höjd till v12", "fil": "sw.js", "fran": "const CACHE = 'hiitrun-v12';", "till": "const CACHE = 'hiitrun-v11';"}
 ]
