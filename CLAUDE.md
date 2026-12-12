@@ -43,6 +43,9 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D31 | franMinKm godtar "m:ss", "m,ss", "m.ss" och 3–4 siffror där de två sista är sekunder ("500" → 5:00, "518" → 5:18, "1005" → 10:05); 1–2 siffror ger null (som tidigare). Sekunder 00–59 med två siffror, annars null ("5,6" → null). Blanksteg runt texten ignoreras. Ergtolkningen ändras inte. (K6, 2026-12-12) |
 | D32 | Vid enhetsbyte: går texten att läsa räknas den om; annars töms fältet. dataset.fore följer alltid select-värdet efter bytet. Platshållaren följer enheten: "5:18" för min/km, "11,3" för km/h (även vid förifyllning, fyllTempo). (K6) |
 | D33 | Godkänt i efterhand: omräkningen vid enhetsbyte (utöver planen i commit 12). (K6) |
+| D34 | Återställning byggs som eget steg (K6R) före ikonbytet. Ingen hemskärmsikon tas bort förrän en återställd app är bevisad identisk. (K6R, 2026-12-12) |
+| D35 | Återställning bara till en TOM app: ingen localStorage['hiitrun2'], inga poster i hiitrun3 (pass, meta) och inga i suffr-logg (logg, tempo). Annars vägrar den med ett meddelande och skriver ingenting. Ingen sammanslagning. (K6R) |
+| D36 | Undantag från regel 7 för återställning: bara js/aterstall.js får skriva localStorage['hiitrun2'], ett enda setItem med hiitrun2_raw exakt, bara i en tom app (D35) och sist; removeItem används aldrig. tests/v2-skal.test.js:103 undantar bara den filen. Exporter utan logg/tempo eller med indexeddb, logg eller tempo null vägras. (K6R) |
 | Utseende | Logotyp: "SUFFR" i rubriken (`--disp`, versaler) med en rand under i `--warm`, `--amrap`, `--run`, `--hot`. Ikon: "S" på `--ink` med samma rand. v2:s färger oförändrade. Samma pip som v2. |
 | Standardval | Kön herr. |
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
