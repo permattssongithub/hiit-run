@@ -40,6 +40,9 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D28 | Appen kör kontroll-resultat på det byggda kuvertet innan loggposten sparas. Fäller den ⇒ loggposten sparas med sandning {lage: "ogiltig", fel: <kod>} och skickas aldrig. (K6) |
 | D29 | Syntetiska adresser i tester bara under .invalid (t.ex. https://exempel.invalid/), token som ogenomskinlig syntetisk sträng. (K6) |
 | D30 | G2-commiten är en release: CACHE och APPVERSION hiitrun-v11, version.js och alla nya moduler som appen importerar i FILES (sandning.js bara om den importeras). (K6) |
+| D31 | franMinKm godtar "m:ss", "m,ss", "m.ss" och 3–4 siffror där de två sista är sekunder ("500" → 5:00, "518" → 5:18, "1005" → 10:05); 1–2 siffror ger null (som tidigare). Sekunder 00–59 med två siffror, annars null ("5,6" → null). Blanksteg runt texten ignoreras. Ergtolkningen ändras inte. (K6, 2026-12-12) |
+| D32 | Vid enhetsbyte: går texten att läsa räknas den om; annars töms fältet. dataset.fore följer alltid select-värdet efter bytet. Platshållaren följer enheten: "5:18" för min/km, "11,3" för km/h (även vid förifyllning, fyllTempo). (K6) |
+| D33 | Godkänt i efterhand: omräkningen vid enhetsbyte (utöver planen i commit 12). (K6) |
 | Utseende | Logotyp: "SUFFR" i rubriken (`--disp`, versaler) med en rand under i `--warm`, `--amrap`, `--run`, `--hot`. Ikon: "S" på `--ink` med samma rand. v2:s färger oförändrade. Samma pip som v2. |
 | Standardval | Kön herr. |
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
