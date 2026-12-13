@@ -104,6 +104,7 @@ test('ingen fil i js/ skriver till eller raderar localStorage', () => {
   const jsfiler = readdirSync(new URL('js/', rot), { recursive: true }).filter(f => f.endsWith('.js'));
   assert.ok(jsfiler.length >= 10);
   for (const f of jsfiler) {
+    if (f === 'aterstall.js') continue;   // D36: enda undantaget, låst i aterstall-kalla.test.js
     const kod = las(`js/${f.split(String.fromCharCode(92)).join('/')}`);
     for (const forbjudet of ['setItem', 'removeItem', 'localStorage.clear', 'sessionStorage'])
       assert.ok(!kod.includes(forbjudet), `${f}: ${forbjudet}`);
