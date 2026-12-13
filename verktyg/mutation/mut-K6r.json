@@ -56,5 +56,21 @@
  {"kor": "node", "namn": "R5: begarBestandig före skrivningen", "fil": "js/aterstall.js", "fran": "  const orsak = await tomOrsak({ lasKalla, lagring, logglagring });\n", "till": "  await begarBestandig();\n  const orsak = await tomOrsak({ lasKalla, lagring, logglagring });\n"},
  {"kor": "node", "namn": "R5: valideringsfel utan kod", "fil": "js/aterstall.js", "fran": "return { ok: false, kod: e?.kod ?? 'json', fel: String(e?.message ?? e) };", "till": "return { ok: false, fel: String(e?.message ?? e) };"},
  {"kor": "node", "namn": "R5: transaktionsfel ignoreras", "fil": "js/aterstall.js", "fran": "tx.onabort = () => nej(tx.error ?? new Error('transaktionen avbröts'));", "till": "tx.onabort = () => ok();"},
- {"kor": "node", "namn": "R5: klassisk.html ändrad", "fil": "klassisk.html", "fran": "/* ===================== Lagring ===================== */", "till": "/* ===================== Lagring (ändrad) ===================== */"}
+ {"kor": "node", "namn": "R5: klassisk.html ändrad", "fil": "klassisk.html", "fran": "/* ===================== Lagring ===================== */", "till": "/* ===================== Lagring (ändrad) ===================== */"},
+ {"kor": "node", "namn": "R6: knappen saknas i Mer", "fil": "index.html", "fran": "<button class=\"pill ghost\" id=\"k3Aterstall\">Återställ från fil</button>", "till": ""},
+ {"kor": "node", "namn": "R6: filväljaren tar alla filer", "fil": "index.html", "fran": "accept=\".json,application/json\" ", "till": ""},
+ {"kor": "node", "namn": "R6: knappen öppnar inte filväljaren", "fil": "js/diagnos.js", "fran": "aterKnapp.onclick = () => { filFalt.value = ''; filFalt.click(); };", "till": "aterKnapp.onclick = () => { filFalt.value = ''; };"},
+ {"kor": "node", "namn": "R6: filväljaren nollställs inte", "fil": "js/diagnos.js", "fran": "aterKnapp.onclick = () => { filFalt.value = ''; filFalt.click(); };", "till": "aterKnapp.onclick = () => { filFalt.click(); };"},
+ {"kor": "node", "namn": "R6: ingen bekräftelse", "fil": "js/diagnos.js", "fran": "        if (!env.confirm(at.fragaText(last.sammanfattning))) return;\n", "till": ""},
+ {"kor": "node", "namn": "R6: ogiltig fil går vidare till frågan", "fil": "js/diagnos.js", "fran": "          env.alert?.(at.resultatText({ ok: false, kod: e?.kod ?? 'json', fel: e?.message ?? String(e) }));\n          return;\n", "till": "          env.alert?.(at.resultatText({ ok: false, kod: e?.kod ?? 'json', fel: e?.message ?? String(e) }));\n"},
+ {"kor": "node", "namn": "R6: ingen beständighetsbegäran", "fil": "js/diagnos.js", "fran": "storage: env.localStorage, begarBestandig: () => begarBestandig(env.navigator) });", "till": "storage: env.localStorage });"},
+ {"kor": "node", "namn": "R6: inget besked", "fil": "js/diagnos.js", "fran": "        env.alert?.(at.resultatText(r));\n", "till": ""},
+ {"kor": "node", "namn": "R6: diagnosraden uppdateras inte", "fil": "js/diagnos.js", "fran": "      } catch (e) { env.alert?.(`Återställningen misslyckades: ${e?.message ?? e}`); }\n      await uppdatera();\n", "till": "      } catch (e) { env.alert?.(`Återställningen misslyckades: ${e?.message ?? e}`); }\n"},
+ {"kor": "node", "namn": "R6: Klassisk vy kastar utan knapp", "fil": "js/diagnos.js", "fran": "  if (aterKnapp && filFalt) {", "till": "  if (true) {"},
+ {"kor": "node", "namn": "R6: frågan utan v2-uppgift", "fil": "js/aterstall.js", "fran": "${s.v2 ? 'v2-data finns' : 'ingen v2-data'}?", "till": "?"},
+ {"kor": "node", "namn": "R6: vägran utan källan", "fil": "js/aterstall.js", "fran": "return `Appen är inte tom: ${KALLTEXT[r.vagran] ?? r.vagran}. Inget har skrivits.`;", "till": "return 'Appen är inte tom. Inget har skrivits.';"},
+ {"kor": "node", "namn": "R6: hiitrun2 utan Klassisk vy", "fil": "js/aterstall.js", "fran": " Klassisk vy får inte öppnas före återställningen – den sparar v2-data så fort den öppnas", "till": ""},
+ {"kor": "node", "namn": "R6: Klassisk vy i alla vägringar", "fil": "js/aterstall.js", "fran": "  pass: 'egna pass finns redan (pass)',", "till": "  pass: 'egna pass finns redan (pass); öppna inte Klassisk vy',"},
+ {"kor": "node", "namn": "R6: skrivfel påstår alltid tom app", "fil": "js/aterstall.js", "fran": "${r.stadat ? 'Det som hann skrivas är borttaget – appen är tom igen.' : 'Allt som skrevs kunde inte tas bort – appen är inte tom.'}", "till": "Det som hann skrivas är borttaget – appen är tom igen."},
+ {"kor": "node", "namn": "R6: aterstall.js saknas i FILES", "fil": "sw.js", "fran": "  './js/aterstall.js',\n", "till": ""}
 ]

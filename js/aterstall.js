@@ -128,3 +128,29 @@ export async function aterstall({ text, lasKalla, lagring, logglagring, storage,
   try { bestandig = await begarBestandig(); } catch { bestandig = null; }
   return { ok: true, sammanfattning: last.sammanfattning, bestandig };
 }
+
+/* Texter för Mer (krav 1, tillägg 2). */
+const KALLTEXT = {
+  hiitrun2: 'v2-data finns redan (hiitrun2). Klassisk vy får inte öppnas före återställningen – den sparar v2-data så fort den öppnas',
+  pass: 'egna pass finns redan (pass)',
+  meta: 'metadata finns redan (meta), t.ex. efter Exportera, Fäst eller ett startat pass',
+  logg: 'loggposter finns redan (logg)',
+  tempo: 'tempo eller enhetsval finns redan (tempo)',
+  lagring: 'lagringen går inte att läsa (lagring)',
+};
+
+/** Bekräftelsefrågan före återställningen. */
+export const fragaText = s => `Återställ ${s.pass} pass, ${s.loggposter} loggposter, ${s.tempoposter} tempoposter, ${s.v2 ? 'v2-data finns' : 'ingen v2-data'}? Appen måste vara tom; ingenting slås ihop.`;
+
+/** Beskedet efter ett försök. */
+export function resultatText(r) {
+  if (r.ok) {
+    const s = r.sammanfattning;
+    return `Återställt: ${s.pass} pass, ${s.loggposter} loggposter, ${s.tempoposter} tempoposter${s.v2 ? ', v2-data' : ''}. Exportera nu och jämför med filen.`;
+  }
+  if (r.vagran) return `Appen är inte tom: ${KALLTEXT[r.vagran] ?? r.vagran}. Inget har skrivits.`;
+  if (r.kod === 'skrivning') {
+    return `Återställningen misslyckades: ${r.fel}. ${r.stadat ? 'Det som hann skrivas är borttaget – appen är tom igen.' : 'Allt som skrevs kunde inte tas bort – appen är inte tom.'}`;
+  }
+  return `Filen kan inte återställas (${r.kod}): ${r.fel}`;
+}
