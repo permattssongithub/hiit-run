@@ -70,3 +70,61 @@ export async function tomOrsak({ lasKalla, lagring, logglagring }) {
   if (lg.tempo.length) return 'tempo';
   return null;
 }
+
+/* Lägger till posterna ({lager: [post]}) i EN transaktion med add: en befintlig nyckel avbryter
+   hela transaktionen, så ingenting som fanns skrivs över. */
+function laggTill(db, lager) {
+  return new Promise((ok, nej) => {
+    try {
+      const tx = db.transaction(Object.keys(lager), 'readwrite');
+      tx.oncomplete = () => ok();
+      tx.onabort = () => nej(tx.error ?? new Error('transaktionen avbröts'));
+      tx.onerror = () => { /* avbryts av sig själv; onabort förkastar */ };
+      for (const [namn, poster] of Object.entries(lager)) for (const p of poster) tx.objectStore(namn).add(p);
+    } catch (e) { nej(e); }
+  });
+}
+
+/* Tar bort exakt de nycklar ({lager: [nyckel]}) som återställningen själv lade till. */
+function taBort(db, lager) {
+  return new Promise((ok, nej) => {
+    try {
+      const tx = db.transaction(Object.keys(lager), 'readwrite');
+      tx.oncomplete = () => ok();
+      tx.onabort = () => nej(tx.error ?? new Error('städningen avbröts'));
+      for (const [namn, nycklar] of Object.entries(lager)) for (const k of nycklar) tx.objectStore(namn).delete(k);
+    } catch (e) { nej(e); }
+  });
+}
+
+/** Återställer en exportfil till en tom app (D35, D36). Ordning: validera → tom-kontroll →
+    hiitrun3 (pass, meta) → suffr-logg (logg, tempo) → hiitrun2 (sist, bara om den inte är null)
+    → begarBestandig. Misslyckas en skrivning tas det återställningen lagt till bort igen.
+    → {ok: true, sammanfattning, bestandig} | {ok: false, kod, fel} | {ok: false, vagran}
+      | {ok: false, kod: 'skrivning', fel, stadat}. vidSteg(namn) anropas efter varje databas (tester). */
+export async function aterstall({ text, lasKalla, lagring, logglagring, storage, begarBestandig = async () => null, vidSteg = () => {} }) {
+  let last;
+  try { last = await lasAterstallning(text); } catch (e) { return { ok: false, kod: e?.kod ?? 'json', fel: String(e?.message ?? e) }; }
+  const orsak = await tomOrsak({ lasKalla, lagring, logglagring });
+  if (orsak) return { ok: false, vagran: orsak };
+  const d = last.data;
+  const skrivna = [];
+  try {
+    await laggTill(lagring.db, { pass: d.indexeddb.pass, meta: d.indexeddb.meta });
+    skrivna.push([lagring.db, { pass: d.indexeddb.pass.map(p => p.id), meta: d.indexeddb.meta.map(m => m.namn) }]);
+    await vidSteg('hiitrun3');
+    await laggTill(logglagring.db, { logg: d.logg, tempo: d.tempo });
+    skrivna.push([logglagring.db, { logg: d.logg.map(p => p.korning_id), tempo: d.tempo.map(t => t.nyckel) }]);
+    await vidSteg('suffr-logg');
+    if (d.hiitrun2_raw !== null) storage.setItem('hiitrun2', d.hiitrun2_raw);
+  } catch (e) {
+    let stadat = true;
+    for (const [db, lager] of skrivna.reverse()) {
+      try { await taBort(db, lager); } catch { stadat = false; }
+    }
+    return { ok: false, kod: 'skrivning', fel: String(e?.message ?? e), stadat };
+  }
+  let bestandig = null;
+  try { bestandig = await begarBestandig(); } catch { bestandig = null; }
+  return { ok: true, sammanfattning: last.sammanfattning, bestandig };
+}
