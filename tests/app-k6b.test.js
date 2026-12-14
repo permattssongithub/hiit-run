@@ -48,6 +48,6 @@ test('lasVal läser med lasTempo och minnet; felmeddelandet visar 5:18 eller 518
   assert.match(k, /km\/h, t\.ex\. 11,3/);
 });
 
-test('release hiitrun-v12', () => {
-  assert.match(sw, /^const CACHE = 'hiitrun-v12';$/m);
+test('release hiitrun-v13', () => {
+  assert.match(sw, /^const CACHE = 'hiitrun-v13';$/m);
 });

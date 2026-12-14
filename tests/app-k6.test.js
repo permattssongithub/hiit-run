@@ -72,5 +72,5 @@ test('sw.js: modulerna för loggen i FILES, sandning.js inte (D30)', () => {
   for (const f of ['./js/version.js', './js/resultat.js', './js/kontroll-resultat.js', './js/logg.js', './js/logglagring.js'])
     assert.ok(filer.includes(f), `${f} saknas i FILES`);
   assert.ok(!filer.includes('./js/sandning.js'), 'sandning.js importeras inte i K6');
-  assert.match(sw, /^const CACHE = 'hiitrun-v12';$/m);
+  assert.match(sw, /^const CACHE = 'hiitrun-v13';$/m);
 });

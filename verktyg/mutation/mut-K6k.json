@@ -29,5 +29,5 @@
  {"kor": "node", "namn": "K: förslaget utan minne", "fil": "js/app.js", "fran": "      if (inp.value) satMinne(inp, { text: inp.value, s: sparat[id] });\n", "till": ""},
  {"kor": "node", "namn": "K: lasVal utan minne", "fil": "js/app.js", "fran": "lasTempo(text, kmh ? 'kmh' : 'minkm', minneAv(inp))", "till": "lasTempo(text, kmh ? 'kmh' : 'minkm')"},
  {"kor": "node", "namn": "K: gammalt felexempel", "fil": "js/app.js", "fran": "min/km, t.ex. 5:18 eller 518", "till": "min/km, t.ex. 5:00"},
- {"kor": "node", "namn": "K: CACHE inte höjd till v12", "fil": "sw.js", "fran": "const CACHE = 'hiitrun-v12';", "till": "const CACHE = 'hiitrun-v11';"}
+ {"kor": "node", "namn": "K: CACHE inte höjd till v13", "fil": "sw.js", "fran": "const CACHE = 'hiitrun-v13';", "till": "const CACHE = 'hiitrun-v12';"}
 ]
