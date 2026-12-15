@@ -14,7 +14,7 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D1 | Importerade pass i `pass/bibliotek.json` (versioneras här). Egna pass, minne (vikter, löptempo) och logg i telefonen (IndexedDB). Export/import av allt som JSON. |
 | D2 | Skärmdumpar blir pass via chatten med Claude; repot får **aldrig** innehålla skärmdumparna. Därefter matar Per in nya pass i appen. |
 | D3/D6 | Passmodell = lista av segment (`fortime`, `amrap`, `emom`, `intervall`), schema i `pass/schema.json`. Stegar är inbyggda (`mangd` som lista eller `{start, okning}`). |
-| D4 | Bibliotek: sök på **delord** (rodd ⇒ Roddmaskin) i namn, övningsnamn, alias och taggar, utan hänsyn till versaler/diakritik; filter på typ/tagg, redskap, längd, favorit; sortering senast kört. |
+| D4 | Bibliotek: sök på **delord** (rodd ⇒ Roddmaskin) i namn, övningsnamn, alias och taggar, utan hänsyn till versaler/diakritik; filter på typ/tagg, redskap, längd, favorit; sortering senast kört. Filter och sortering ingår inte i K7 (D41). |
 | D5 | Arbetssätt nedan. |
 | D7 | Nedräkningar varar ⌈dur⌉ sekunder (v2 räknar hela tick); migreringen avrundar AMRAP-tid uppåt. (K4) |
 | D8 | En v2-station med work 0 blir `enhet: "max"` med `max_enhet` = stationens enhet; `max_enhet` får även värdet `s`. (K4f) |
@@ -46,12 +46,20 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D34 | Återställning byggs som eget steg (K6R) före ikonbytet. Ingen hemskärmsikon tas bort förrän en återställd app är bevisad identisk. (K6R, 2026-12-12) |
 | D35 | Återställning bara till en TOM app: ingen localStorage['hiitrun2'], inga poster i hiitrun3 (pass, meta) och inga i suffr-logg (logg, tempo). Annars vägrar den med ett meddelande och skriver ingenting. Ingen sammanslagning. (K6R) |
 | D36 | Undantag från regel 7 för återställning: bara js/aterstall.js får skriva localStorage['hiitrun2'], ett enda setItem med hiitrun2_raw exakt, bara i en tom app (D35) och sist; removeItem används aldrig. tests/v2-skal.test.js:103 undantar bara den filen. Exporter utan logg/tempo eller med indexeddb, logg eller tempo null vägras. (K6R) |
+| D37 | Förslag tas bort ur listan i telefonen via en id-lista i meta (`borttagna_forslag`); passet finns kvar i biblioteket. Egna pass raderas på riktigt. Ingen 'dold'-status för pass. Ersätter 'förslag kan döljas' i D15 och 'dölj' i etappen K7. (K7, 2026-12-15) |
+| D38 | Editorn: passets namn, taggar och tidstak; segmentets typ, tid, varv, intervall, vila efter och resultat; övning (vald via sökning), mängd (tal eller lista per varv), enhet och kg. Segment och övningar kan läggas till, tas bort och flyttas. Alternativ, öppna stegar {start, okning} och partner följer med orörda men skapas inte i editorn. kg per kön: editorn visar och ändrar kg för valt kön (standard herr); den andra nyckeln står orörd. (K7, 2026-12-15) |
+| D39 | Egna pass raderas på riktigt, även passets tempominne; loggposterna står kvar. Är passet en kopia av ett förslag frågar appen "Ta även bort förslaget ur listan?". (K7, 2026-12-15) |
+| D40 | Under Mer: knappen "Visa borttagna förslag igen (n)" tömmer listan borttagna_forslag efter bekräftelse. (K7, 2026-12-15) |
+| D41 | Sökningen i K7 träffar delord i namn, övningsnamn, alias och taggar (D4). D4:s filter och sortering ingår inte i K7. (K7, 2026-12-15) |
+| D42 | Mallar = förslagen: Redigera på ett förslag ger ett eget pass; ingen separat mallfunktion. (K7, 2026-12-15) |
+| D43 | Versionslåsen går mot CACHE i stället för literaler: låsta tester kräver formatet hiitrun-vNN och APPVERSION = CACHE; en release ändrar bara CACHE och APPVERSION. verktyg/release.mjs kör git fetch origin, redovisar origin/main-hash och ger kod 1 om CACHE är densamma som där; körs vid varje release. (K7, 2026-12-15) |
+| D44 | Inför K8: skickade pass ska låsas för redigering (beslut 2026-12-09). I K7 byggs inget lås, men editorn frågar kanRedigera(pass), som i K7 alltid ger true. (K7, 2026-12-15) |
 | Utseende | Logotyp: "SUFFR" i rubriken (`--disp`, versaler) med en rand under i `--warm`, `--amrap`, `--run`, `--hot`. Ikon: "S" på `--ink` med samma rand. v2:s färger oförändrade. Samma pip som v2. |
 | Standardval | Kön herr. |
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
 | Logg | Genomförda pass loggas: datum, total tid, resultat per segment (tid/varv/summa), vikter, löpsplittar. |
 | Enheter | Allt i SI: m, s, kg. Pund räknas om vid import och originalet sparas inte. |
-| Etapper | K5 skal + körning · K6 logg, tempominne, loggformat v1 · K7 skapa/redigera/dölj, mallar, sök · K8 synk B mot AI-PT · K9 Klassisk vy pensioneras efter Pers ok. |
+| Etapper | K5 skal + körning · K6 logg, tempominne, loggformat v1 · K7 skapa/redigera/ta bort, sök · K8 synk B mot AI-PT · K9 Klassisk vy pensioneras efter Pers ok. |
 
 ## Regler (alltid)
 1. **Plan mode först.** Varje serie börjar med en mätrapport (läs, mät, föreslå) – ingen kod förrän Per godkänt planen.
