@@ -1,0 +1,10 @@
+[
+ {"kor": "node", "namn": "M: ingen CRLF-fallback", "fil": "verktyg/mutation/matcha.mjs", "fran": "if (n === 0 && text.includes('\\r\\n')) {", "till": "if (false) {"},
+ {"kor": "node", "namn": "M: exakt träff ignoreras i CRLF-text", "fil": "verktyg/mutation/matcha.mjs", "fran": "if (n === 0 && text.includes", "till": "if (text.includes"},
+ {"kor": "node", "namn": "M: till konverteras inte", "fil": "verktyg/mutation/matcha.mjs", "fran": "till = crlf(till);", "till": "till = till;"},
+ {"kor": "node", "namn": "M: befintlig \\r\\n dubbelkonverteras", "fil": "verktyg/mutation/matcha.mjs", "fran": "/\\r?\\n/g", "till": "/\\n/g"},
+ {"kor": "node", "namn": "M: ersätter även vid n = 2", "fil": "verktyg/mutation/matcha.mjs", "fran": "n === 1 ? text.replace", "till": "n >= 1 ? text.replace"},
+ {"kor": "node", "namn": "M: ersätter fast fran saknas", "fil": "verktyg/mutation/matcha.mjs", "fran": "n === 1 ? text.replace(fran, () => till) : text", "till": "text.replace(fran, () => till)"},
+ {"kor": "node", "namn": "M: exitkoden ignoreras vid !!", "fil": "verktyg/mutation/mutera2.mjs", "fran": " process.exitCode = 1;", "till": ""},
+ {"kor": "node", "namn": "M: mutera2 använder inte ersatt", "fil": "verktyg/mutation/mutera2.mjs", "fran": "const { text: muterad, n } = ersatt(text, m.fran, m.till);", "till": "const n = text.split(m.fran).length - 1, muterad = text.replace(m.fran, m.till);"}
+]

@@ -2,13 +2,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
+import { ersatt } from './matcha.mjs';
 const [repo, fil] = process.argv.slice(2);
 const py = join(repo, '.venv', 'Scripts', 'python.exe');
 for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
   const p = join(repo, m.fil), orig = readFileSync(p), text = orig.toString('utf8');
-  const n = text.split(m.fran).length - 1;
-  if (n !== 1) { console.log(`!! ${m.namn}: ${n} förekomster`); continue; }
-  writeFileSync(p, text.replace(m.fran, m.till));
+  const { text: muterad, n } = ersatt(text, m.fran, m.till);
+  if (n !== 1) { console.log(`!! ${m.namn}: ${n} förekomster`); process.exitCode = 1; continue; }
+  writeFileSync(p, muterad);
   try {
     if (m.kor === 'py') {
       const r = spawnSync(py, ['-B', '-m', 'unittest', 'discover', '-s', 'verktyg', '-p', 'test_*.py'], { cwd: repo, encoding: 'utf8' });
