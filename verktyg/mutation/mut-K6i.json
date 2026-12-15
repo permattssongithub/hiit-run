@@ -1,6 +1,6 @@
 [
- {"kor":"node","namn":"I: APPVERSION efter CACHE (v12)","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v13';","till":"export const APPVERSION = 'hiitrun-v12';"},
- {"kor":"node","namn":"I: CACHE höjd utan APPVERSION","fil":"sw.js","fran":"const CACHE = 'hiitrun-v13';","till":"const CACHE = 'hiitrun-v14';"},
- {"kor":"node","namn":"I: blanksteg i APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v13';","till":"export const APPVERSION = 'hiitrun v13';"},
- {"kor":"node","namn":"I: tom APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v13';","till":"export const APPVERSION = '';"}
+ {"kor":"node","namn":"I: APPVERSION avviker från CACHE","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v","till":"export const APPVERSION = 'hiitrun-v0"},
+ {"kor":"node","namn":"I: CACHE höjd utan APPVERSION","fil":"sw.js","fran":"const CACHE = 'hiitrun-v","till":"const CACHE = 'hiitrun-v1"},
+ {"kor":"node","namn":"I: blanksteg i APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = 'hiitrun-v","till":"export const APPVERSION = 'hiitrun v"},
+ {"kor":"node","namn":"I: tom APPVERSION","fil":"js/version.js","fran":"export const APPVERSION = '","till":"export const APPVERSION = ''; const _x = '"}
 ]

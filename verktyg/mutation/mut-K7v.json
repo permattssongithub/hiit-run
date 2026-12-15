@@ -1,0 +1,7 @@
+[
+ {"kor": "node", "namn": "V: lika CACHE räknas som höjd", "fil": "verktyg/release.mjs", "fran": "lokal > origin }", "till": "lokal >= origin }"},
+ {"kor": "node", "namn": "V: oläsbar CACHE godtas", "fil": "verktyg/release.mjs", "fran": "hojd: lokal !== null && origin !== null && lokal > origin", "till": "hojd: lokal > origin"},
+ {"kor": "node", "namn": "V: CACHE-raden inte förankrad", "fil": "verktyg/release.mjs", "fran": "/^const CACHE = 'hiitrun-v", "till": "/const CACHE = 'hiitrun-v"},
+ {"kor": "node", "namn": "V: numret jämförs som text", "fil": "verktyg/release.mjs", "fran": "Number(m[1])", "till": "m[1]"},
+ {"kor": "node", "namn": "V: CACHE utan formatet hiitrun-vNN", "fil": "sw.js", "fran": "const CACHE = 'hiitrun-v", "till": "const CACHE = 'hiitrun-x"}
+]
