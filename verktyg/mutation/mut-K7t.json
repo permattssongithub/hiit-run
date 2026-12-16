@@ -1,0 +1,8 @@
+[
+ {"kor": "node", "namn": "T: exakt split utan CRLF-fallback", "fil": "verktyg/mutation/torr.mjs", "fran": "ersatt(readFileSync(p, 'utf8'), m.fran, m.till).n", "till": "readFileSync(p, 'utf8').split(m.fran).length - 1"},
+ {"kor": "node", "namn": "T: saknad fil räknas som 0", "fil": "verktyg/mutation/torr.mjs", "fran": "m.till).n : null;", "till": "m.till).n : 0;"},
+ {"kor": "node", "namn": "T: bara 0 träffar är fel", "fil": "verktyg/mutation/torr.mjs", "fran": "if (n !== 1) fel.push", "till": "if (n === 0) fel.push"},
+ {"kor": "node", "namn": "T: mutanterna räknas inte", "fil": "verktyg/mutation/torr.mjs", "fran": "      antal++;\n", "till": ""},
+ {"kor": "node", "namn": "T: kod 0 även vid fel", "fil": "verktyg/mutation/torr.mjs", "fran": "process.exitCode = fel.length ? 1 : 0;", "till": "process.exitCode = 0;"},
+ {"kor": "node", "namn": "T: felraderna skrivs inte ut", "fil": "verktyg/mutation/torr.mjs", "fran": "  for (const f of fel) console.log(", "till": "  for (const f of []) console.log("}
+]
