@@ -3,6 +3,7 @@
    Eget skript, skilt från v2: alla fel fångas här och visas på raden, så att v2-vyn aldrig
    påverkas. hiitrun2 läses bara (getItem) och skrivs eller raderas aldrig. */
 import { laddaBibliotek, diagnosText } from './bibliotek.js';
+import { APPVERSION } from './version.js';
 
 /* Webbläsarens delning: delningsbladet ("Spara i Filer"), annars nedladdning + fråga. */
 function webbDela(env) {
@@ -23,6 +24,9 @@ function webbDela(env) {
 export async function starta(env = globalThis) {
   const rad = env.document?.getElementById('diag');
   if (!rad) return;
+  /* K7 a: versionen på egen rad under #diag (bara i SUFFR-skalet), före allt som kan misslyckas. */
+  const versionRad = env.document.getElementById('version');
+  if (versionRad) versionRad.textContent = `Version ${APPVERSION}`;
   const exportKnapp = env.document.getElementById('k3Export');
   const migreraKnapp = env.document.getElementById('k3Migrera');
   const aterKnapp = env.document.getElementById('k3Aterstall');
