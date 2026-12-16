@@ -17,6 +17,7 @@ import { oppna as oppnaLogg } from './logglagring.js';
 import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
+import { loggRader, loggHtml } from './loggvy.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -74,6 +75,18 @@ async function lasMina() {
 async function skrivMeta(namn, varde) {
   if (!lagring) return;
   try { await lagring.skrivAtomiskt({ meta: [{ namn, varde }] }); } catch { /* visas inte */ }
+}
+
+/* ---------- Logg (K7 b) ---------- */
+/* Fliken Logg: loggposterna ur suffr-logg, nyast först. Bara läsning. */
+const KAN_INTE_LASA = '<p class="sub">Loggen kunde inte läsas.</p>';
+async function ritaLogg() {
+  const lista = $('#logglista');
+  if (!lista) return;
+  if (!loggDb) { lista.innerHTML = KAN_INTE_LASA; return; }
+  try {
+    lista.innerHTML = loggHtml(loggRader(await loggDb.allaKorningar()));
+  } catch { lista.innerHTML = KAN_INTE_LASA; }
 }
 
 /* ---------- Detalj ---------- */
@@ -268,6 +281,7 @@ function koppla() {
       document.querySelectorAll('#flikar button').forEach(x => x.classList.toggle('on', x === b));
       document.querySelectorAll('#skal .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.flik));
       if (b.dataset.flik !== 'mer') lasMina().then(ritaListor);   // efter en migrering i Mer
+      if (b.dataset.flik === 'logg') ritaLogg();
     };
   });
   $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };

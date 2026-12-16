@@ -1,0 +1,23 @@
+[
+ {"kor": "node", "namn": "B: äldst först", "fil": "js/loggvy.js", "fran": "(a.start < b.start ? 1 : a.start > b.start ? -1 : 0)", "till": "(a.start < b.start ? -1 : a.start > b.start ? 1 : 0)"},
+ {"kor": "node", "namn": "B: UTC-timme i stället för lokal", "fil": "js/loggvy.js", "fran": "tva(d.getHours())", "till": "tva(d.getUTCHours())"},
+ {"kor": "node", "namn": "B: året utelämnas alltid", "fil": "js/loggvy.js", "fran": "d.getFullYear() === nu.getFullYear() ? '' :", "till": "true ? '' :"},
+ {"kor": "node", "namn": "B: fel månad", "fil": "js/loggvy.js", "fran": "MAN[d.getMonth()]", "till": "MAN[d.getMonth() + 1]"},
+ {"kor": "node", "namn": "B: aldrig h:mm:ss", "fil": "js/loggvy.js", "fran": "return h ?", "till": "return false ?"},
+ {"kor": "node", "namn": "B: sekunder trunkeras", "fil": "js/loggvy.js", "fran": "Math.round(Number(s) || 0)", "till": "Math.floor(Number(s) || 0)"},
+ {"kor": "node", "namn": "B: tidstak markeras inte", "fil": "js/loggvy.js", "fran": "cap: 'tidstak'", "till": "cap: ''"},
+ {"kor": "node", "namn": "B: avbrutet markeras inte", "fil": "js/loggvy.js", "fran": "avbruten: 'avbrutet'", "till": "avbruten: ''"},
+ {"kor": "node", "namn": "B: segmentets tidstak tappas", "fil": "js/loggvy.js", "fran": "${s.cap ? ' (tidstak)' : ''}", "till": ""},
+ {"kor": "node", "namn": "B: + 0 övningar visas", "fil": "js/loggvy.js", "fran": "${s.ovningar ? ` + ${s.ovningar}` : ''}", "till": "${` + ${s.ovningar}`}"},
+ {"kor": "node", "namn": "B: summa tappas", "fil": "js/loggvy.js", "fran": "if (s.resultat === 'summa') return `${typ} summa ${s.summa}`;", "till": ""},
+ {"kor": "node", "namn": "B: resultat ingen filtreras inte", "fil": "js/loggvy.js", "fran": ".map(segmentText).filter(t => t !== null)", "till": ".map(segmentText)"},
+ {"kor": "node", "namn": "B: Okänt pass saknas", "fil": "js/loggvy.js", "fran": "p.pass?.namn ?? 'Okänt pass'", "till": "p.pass?.namn"},
+ {"kor": "node", "namn": "B: & escapas inte", "fil": "js/loggvy.js", "fran": ".replace(/&/g, '&amp;')", "till": ""},
+ {"kor": "node", "namn": "B: namnet escapas inte", "fil": "js/loggvy.js", "fran": "<b>${esc(r.namn)}</b>", "till": "<b>${r.namn}</b>"},
+ {"kor": "node", "namn": "B: tom logg utan text", "fil": "js/loggvy.js", "fran": "return '<p class=\"sub\">Inga pass loggade ännu.</p>';", "till": "return '';"},
+ {"kor": "node", "namn": "B: fliken Logg ritar inte", "fil": "js/app.js", "fran": "      if (b.dataset.flik === 'logg') ritaLogg();\n", "till": ""},
+ {"kor": "node", "namn": "B: ingen text utan suffr-logg", "fil": "js/app.js", "fran": "if (!loggDb) { lista.innerHTML = KAN_INTE_LASA; return; }", "till": "if (!loggDb) return;"},
+ {"kor": "node", "namn": "B: ritaLogg skriver i loggen", "fil": "js/app.js", "fran": "lista.innerHTML = loggHtml(loggRader(await loggDb.allaKorningar()));", "till": "lista.innerHTML = loggHtml(loggRader(await loggDb.allaKorningar())); await loggDb.sparaKorning({});"},
+ {"kor": "node", "namn": "B: loggvy.js saknas i FILES", "fil": "sw.js", "fran": "  './js/loggvy.js',\n", "till": ""},
+ {"kor": "node", "namn": "B: K6-texten kvar", "fil": "index.html", "fran": "<div id=\"logglista\"><p class=\"sub\">Loggen läses …</p></div>", "till": "<p class=\"sub\">Loggen kommer i nästa version (K6).</p>"}
+]

@@ -200,6 +200,12 @@ input:focus,select:focus{outline:none}
 #dSegment .ex{color:var(--paper);font-size:15px}
 .setup .field select{font-size:16px}
 .mer a{text-decoration:none;display:inline-block}
+.logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.logg summary{list-style:none;cursor:pointer}
+.logg summary::-webkit-details-marker{display:none}
+.logg b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:17px;letter-spacing:.04em}
+.logg small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.logg .ex{color:var(--paper);font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -227,7 +233,7 @@ input:focus,select:focus{outline:none}
     <div id="forslag"></div>
   </div>
   <div class="pane" id="logg">
-    <p class="sub">Loggen kommer i nästa version (K6).</p>
+    <div id="logglista"><p class="sub">Loggen läses …</p></div>
   </div>
   <div class="pane mer" id="mer">
     <a class="pill ghost" href="./klassisk.html">Klassisk vy</a>
