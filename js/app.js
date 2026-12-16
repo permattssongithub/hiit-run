@@ -18,6 +18,7 @@ import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
 import { loggRader, loggHtml } from './loggvy.js';
+import { matchar } from './sok.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -62,6 +63,24 @@ function ritaListor() {
     : '<p class="sub">Inga egna pass.</p>';
   $('#forslag').innerHTML = synligaForslag(bib.pass, mina.map(x => x.pass)).map(p => kort('bib', p)).join('');
   document.querySelectorAll('.kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
+  filtrera();
+}
+
+/* K7 e: sökfältet döljer korten i Mina pass och Förslag som inte matchar (D4, D41); Hem filtreras inte. */
+function filtrera() {
+  const q = $('#sok')?.value ?? '';
+  for (const id of ['mina', 'forslag']) {
+    const kortet = [...$(`#${id}`).querySelectorAll('.kort')];
+    let syns = 0;
+    for (const b of kortet) {
+      const [kalla, ...rest] = b.dataset.k.split(':');
+      const t = hitta({ kalla, id: rest.join(':') });
+      const ja = !!t && matchar(t.pass, q, bib.ovningar);
+      b.style.display = ja ? '' : 'none';
+      if (ja) syns++;
+    }
+    $(`#${id}Tom`).style.display = kortet.length && !syns ? '' : 'none';
+  }
 }
 
 async function lasMina() {
@@ -285,6 +304,7 @@ function koppla() {
     };
   });
   $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
+  $('#sok').oninput = filtrera;
   $('#dFast').onclick = async () => {
     fast = { kalla: valt.kalla, id: valt.pass.id };
     await skrivMeta('fast', fast);

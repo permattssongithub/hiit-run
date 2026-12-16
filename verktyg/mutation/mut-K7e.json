@@ -1,0 +1,20 @@
+[
+ {"kor": "node", "namn": "E: frågan normaliseras inte", "fil": "js/sok.js", "fran": "normalisera(String(fraga ?? ''))", "till": "String(fraga ?? '')"},
+ {"kor": "node", "namn": "E: fälten normaliseras inte", "fil": "js/sok.js", "fran": ".filter(t => typeof t === 'string').map(normalisera)", "till": ".filter(t => typeof t === 'string')"},
+ {"kor": "node", "namn": "E: något ord räcker (eller)", "fil": "js/sok.js", "fran": "ord.every(w", "till": "ord.some(w"},
+ {"kor": "node", "namn": "E: helord i stället för delord", "fil": "js/sok.js", "fran": "t.includes(w)", "till": "t === w"},
+ {"kor": "node", "namn": "E: alias hoppas över", "fil": "js/sok.js", "fran": "ut.push(r.namn, o?.namn, ...(o?.alias ?? []));", "till": "ut.push(r.namn, o?.namn);"},
+ {"kor": "node", "namn": "E: radens namn hoppas över", "fil": "js/sok.js", "fran": "ut.push(r.namn, o?.namn,", "till": "ut.push(o?.namn,"},
+ {"kor": "node", "namn": "E: övningsnamnet hoppas över", "fil": "js/sok.js", "fran": "ut.push(r.namn, o?.namn,", "till": "ut.push(r.namn,"},
+ {"kor": "node", "namn": "E: taggar hoppas över", "fil": "js/sok.js", "fran": "const ut = [pass.namn, ...(pass.taggar ?? [])];", "till": "const ut = [pass.namn];"},
+ {"kor": "node", "namn": "E: tom fråga ger inget", "fil": "js/sok.js", "fran": "if (!ord.length) return true;", "till": "if (!ord.length) return false;"},
+ {"kor": "node", "namn": "E: övning slås upp fel", "fil": "js/sok.js", "fran": "ovningar.find(x => x.id === r.id)", "till": "ovningar.find(x => x.id !== r.id)"},
+ {"kor": "node", "namn": "E: ritaListor filtrerar inte", "fil": "js/app.js", "fran": "  filtrera();\n}\n", "till": "}\n"},
+ {"kor": "node", "namn": "E: sökfältet utan oninput", "fil": "js/app.js", "fran": "  $('#sok').oninput = filtrera;\n", "till": ""},
+ {"kor": "node", "namn": "E: korten döljs inte", "fil": "js/app.js", "fran": "b.style.display = ja ? '' : 'none';", "till": ""},
+ {"kor": "node", "namn": "E: Inga träffar visas aldrig", "fil": "js/app.js", "fran": "kortet.length && !syns ? '' : 'none'", "till": "'none'"},
+ {"kor": "node", "namn": "E: bara Förslag filtreras", "fil": "js/app.js", "fran": "for (const id of ['mina', 'forslag'])", "till": "for (const id of ['forslag'])"},
+ {"kor": "node", "namn": "E: sökfältet saknas", "fil": "index.html", "fran": "    <input id=\"sok\" class=\"sok\" type=\"search\" placeholder=\"Sök pass, övning eller tagg\" autocomplete=\"off\">\n", "till": ""},
+ {"kor": "node", "namn": "E: Inga träffar saknas under Förslag", "fil": "index.html", "fran": "    <p class=\"sub\" id=\"forslagTom\" style=\"display:none\">Inga träffar.</p>\n", "till": ""},
+ {"kor": "node", "namn": "E: sok.js saknas i FILES", "fil": "sw.js", "fran": "  './js/sok.js',\n", "till": ""}
+]

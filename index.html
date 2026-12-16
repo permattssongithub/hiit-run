@@ -200,6 +200,8 @@ input:focus,select:focus{outline:none}
 #dSegment .ex{color:var(--paper);font-size:15px}
 .setup .field select{font-size:16px}
 .mer a{text-decoration:none;display:inline-block}
+.sok{width:100%;background:var(--card);border:0;border-radius:12px;padding:11px 13px;margin:0 0 16px;color:var(--paper);font-size:16px}
+.sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .logg summary{list-style:none;cursor:pointer}
 .logg summary::-webkit-details-marker{display:none}
@@ -227,10 +229,13 @@ input:focus,select:focus{outline:none}
     <div id="senast"></div>
   </div>
   <div class="pane" id="pass">
+    <input id="sok" class="sok" type="search" placeholder="Sök pass, övning eller tagg" autocomplete="off">
     <div class="rowhead"><h2>Mina pass</h2></div>
     <div id="mina"></div>
+    <p class="sub" id="minaTom" style="display:none">Inga träffar.</p>
     <div class="rowhead" style="margin-top:18px"><h2>Förslag</h2></div>
     <div id="forslag"></div>
+    <p class="sub" id="forslagTom" style="display:none">Inga träffar.</p>
   </div>
   <div class="pane" id="logg">
     <div id="logglista"><p class="sub">Loggen läses …</p></div>
