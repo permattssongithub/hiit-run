@@ -39,6 +39,8 @@ function kgFranText(text) {
   const v = TAL.test(t) ? Number(t.replace(',', '.')) : 0;
   return v > 0 ? v : t;
 }
+/** Öppen stege {start, okning}: visas men redigeras inte (D38). Text och tal går att rätta. */
+const arStege = m => m !== null && typeof m === 'object' && !Array.isArray(m);
 const minutText = s => (typeof s === 'number' ? talText(Math.round(s / 60 * 100) / 100) : s ?? '');
 
 /** Har passet någon övning med kg per kön? Då visas valet av kön. */
@@ -76,7 +78,7 @@ export function andra(utkast, h) {
     case 'segFlytta': u.segment = flytta(u.segment, h.i, h.steg); break;
     case 'ov':
       if (!rad) break;
-      if (h.falt === 'mangd' && mangdText(rad.mangd) !== null) {
+      if (h.falt === 'mangd' && !arStege(rad.mangd)) {
         const t = String(h.varde).trim();
         sat(rad, 'mangd', t ? mangdFranText(t) ?? t : undefined);
       }
@@ -110,10 +112,9 @@ const knapp = (attr, text) => `<button class="pill ghost" ${attr}>${text}</butto
 function radHtml(o, i, j, { ovningar, kon }) {
   const a = `data-h="ov" data-i="${i}" data-j="${j}"`;
   const namn = o.namn ?? ovningar.find(x => x.id === o.id)?.namn ?? o.id;
-  const mt = mangdText(o.mangd);
-  const mangd = mt === null
+  const mangd = arStege(o.mangd)
     ? falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, `${o.mangd.start}+${o.mangd.okning}`, ' disabled')
-    : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mt);
+    : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mangdText(o.mangd));
   const enhet = ENHETER.includes(o.enhet)
     ? `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, ENHETER, o.enhet)}</div>`
     : `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, [o.enhet], o.enhet, x => x, ' disabled')}</div>`;

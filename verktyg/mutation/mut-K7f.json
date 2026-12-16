@@ -1,0 +1,7 @@
+[
+ {"kor": "node", "namn": "F1: text låses som en stege", "fil": "js/editor.js", "fran": "const arStege = m => m !== null && typeof m === 'object' && !Array.isArray(m);", "till": "const arStege = m => m !== undefined && typeof m !== 'number' && !Array.isArray(m);"},
+ {"kor": "node", "namn": "F1: listor låses", "fil": "js/editor.js", "fran": "typeof m === 'object' && !Array.isArray(m);", "till": "typeof m === 'object';"},
+ {"kor": "node", "namn": "F1: öppen stege går att ändra", "fil": "js/editor.js", "fran": "if (h.falt === 'mangd' && !arStege(rad.mangd)) {", "till": "if (h.falt === 'mangd') {"},
+ {"kor": "node", "namn": "F1: texten visas inte", "fil": "js/editor.js", "fran": "typeof o.mangd === 'string' ? o.mangd : mangdText(o.mangd));", "till": "mangdText(o.mangd));"},
+ {"kor": "node", "namn": "F1: öppen stege visas olåst", "fil": "js/editor.js", "fran": "  const mangd = arStege(o.mangd)\n", "till": "  const mangd = false\n"}
+]

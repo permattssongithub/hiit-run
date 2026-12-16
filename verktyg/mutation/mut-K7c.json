@@ -38,7 +38,7 @@
  {"kor": "node", "namn": "C8: dubbla taggar", "fil": "js/editor.js", "fran": "const t = [...new Set(String(h.varde).toLowerCase().split(/[\\s,]+/).filter(Boolean))];", "till": "const t = String(h.varde).toLowerCase().split(/[\\s,]+/).filter(Boolean);"},
  {"kor": "node", "namn": "C8: minuter läses som sekunder", "fil": "js/editor.js", "fran": "Number(t.replace(',', '.')) * 60)", "till": "Number(t.replace(',', '.')))"},
  {"kor": "node", "namn": "C8: heltal gissas ur text", "fil": "js/editor.js", "fran": "return /^\\d+$/.test(t) && Number(t) >= 1 ? Number(t) : t;", "till": "return parseInt(t, 10) || t;"},
- {"kor": "node", "namn": "C8: öppen stege redigerbar", "fil": "js/editor.js", "fran": "if (h.falt === 'mangd' && mangdText(rad.mangd) !== null) {", "till": "if (h.falt === 'mangd') {"},
+ {"kor": "node", "namn": "C8: öppen stege redigerbar", "fil": "js/editor.js", "fran": "if (h.falt === 'mangd' && !arStege(rad.mangd)) {", "till": "if (h.falt === 'mangd') {"},
  {"kor": "node", "namn": "C8: enheten max redigerbar", "fil": "js/editor.js", "fran": "ENHETER.includes(rad.enhet) && ENHETER.includes(h.varde)", "till": "ENHETER.includes(h.varde)"},
  {"kor": "node", "namn": "C8: kg alltid för herr", "fil": "js/editor.js", "fran": "satKg(rad, h.kon, kgFranText(h.varde))", "till": "satKg(rad, 'herr', kgFranText(h.varde))"},
  {"kor": "node", "namn": "C8: tömt kg blir 0", "fil": "js/editor.js", "fran": "  if (!t) return null;\n  const v = TAL", "till": "  if (!t) return 0;\n  const v = TAL"},
