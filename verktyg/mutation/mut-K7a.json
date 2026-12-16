@@ -4,5 +4,6 @@
  {"kor": "node", "namn": "A: guarden för saknat element borttagen", "fil": "js/diagnos.js", "fran": "if (versionRad) versionRad.textContent", "till": "versionRad.textContent"},
  {"kor": "node", "namn": "A: versionen sätts bara när biblioteket gick att läsa", "fil": "js/diagnos.js", "fran": "  if (versionRad) versionRad.textContent = `Version ${APPVERSION}`;\n", "till": "  if (versionRad) await laddaBibliotek(u => env.fetch(u)).then(r => { if (!r.fel.some(f => f.kod === 'laddning')) versionRad.textContent = `Version ${APPVERSION}`; });\n"},
  {"kor": "node", "namn": "A: versionen i #diag i stället för egen rad", "fil": "js/diagnos.js", "fran": "const versionRad = env.document.getElementById('version');", "till": "const versionRad = rad;"},
+ {"kor": "node", "namn": "A: testet normaliserar inte radslut", "fil": "tests/diagnos-version.test.js", "fran": "const tillLf = t => t.replace(/\\r\\n/g, '\\n');", "till": "const tillLf = t => t;"},
  {"kor": "node", "namn": "A: #version saknas i index.html", "fil": "index.html", "fran": "    <p class=\"sub\" id=\"version\" style=\"opacity:.55;font-size:11px;margin:4px 0 0\"></p>\n", "till": ""}
 ]

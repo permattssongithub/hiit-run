@@ -7,7 +7,9 @@ import { IDBFactory } from 'fake-indexeddb';
 import { starta } from '../js/diagnos.js';
 import { APPVERSION } from '../js/version.js';
 
-const fil = u => readFileSync(new URL(`../${u}`, import.meta.url), 'utf8');
+const ra = u => readFileSync(new URL(`../${u}`, import.meta.url), 'utf8');
+const tillLf = t => t.replace(/\r\n/g, '\n');   // arbetskopian kan ha CRLF (core.autocrlf=true)
+const fil = u => tillLf(ra(u));
 
 function miljo({ ids = ['diag', 'version', 'k3Export', 'k3Migrera'], fetchFel = false } = {}) {
   const el = Object.fromEntries(ids.map(id => [id, { id, textContent: '', disabled: false, onclick: null, style: {} }]));
@@ -44,8 +46,17 @@ test('utan #version (Klassisk vy) fungerar diagnosraden som förut', async () =>
   assert.equal(m.el.diag.textContent, 'Bibliotek: 22 pass · 0 fel · Egna pass: 0 · Ingen v2-data · Lagring: beständig');
 });
 
+function kollaIndex(html) {
+  assert.match(html, /id="diag"[^\n]*<\/p>\n {4}<p class="sub" id="version" style="opacity:\.55;font-size:11px;margin:4px 0 0"><\/p>\n/);
+  assert.equal(html.split('id="version"').length - 1, 1);
+}
+
 test('index.html: #version direkt under #diag i Mer; klassisk.html har ingen', () => {
-  assert.match(fil('index.html'), /id="diag"[^\n]*<\/p>\n {4}<p class="sub" id="version" style="opacity:\.55;font-size:11px;margin:4px 0 0"><\/p>\n/);
-  assert.equal(fil('index.html').split('id="version"').length - 1, 1);
+  kollaIndex(fil('index.html'));
   assert.ok(!fil('klassisk.html').includes('id="version"'));
+});
+
+test('index.html-kontrollen gäller med både LF och CRLF i arbetskopian (radslut bytta i minnet)', () => {
+  const lf = tillLf(ra('index.html'));
+  for (const html of [lf, lf.replace(/\n/g, '\r\n')]) kollaIndex(tillLf(html));
 });
