@@ -20,5 +20,16 @@
  {"kor": "node", "namn": "C6: öppen stege blir redigerbar", "fil": "js/redigera.js", "fran": "  return null;\n}\n\n/** Ny lista där", "till": "  return '';\n}\n\n/** Ny lista där"},
  {"kor": "node", "namn": "C6: decimalpunkt i texten", "fil": "js/redigera.js", "fran": "String(v).replace('.', ',')", "till": "String(v)"},
  {"kor": "node", "namn": "C6: flytta utanför listan", "fil": "js/redigera.js", "fran": " || j < 0 || j >= ny.length", "till": ""},
- {"kor": "node", "namn": "C6: taBort behåller fel element", "fil": "js/redigera.js", "fran": "lista.filter((_, k) => k !== i)", "till": "lista.filter((_, k) => k === i)"}
+ {"kor": "node", "namn": "C6: taBort behåller fel element", "fil": "js/redigera.js", "fran": "lista.filter((_, k) => k !== i)", "till": "lista.filter((_, k) => k === i)"},
+ {"kor": "node", "namn": "C7: passet raderas inte", "fil": "js/lagring.js", "fran": "if (fanns) ps.delete(id);", "till": ""},
+ {"kor": "node", "namn": "C7: svaret alltid true", "fil": "js/lagring.js", "fran": "fanns = rp.result !== undefined;", "till": "fanns = true;"},
+ {"kor": "node", "namn": "C7: fast rensas inte", "fil": "js/lagring.js", "fran": "if (avPasset(rf.result?.varde)) ms.delete('fast');", "till": ""},
+ {"kor": "node", "namn": "C7: fast rensas alltid", "fil": "js/lagring.js", "fran": "if (avPasset(rf.result?.varde)) ms.delete('fast');", "till": "ms.delete('fast');"},
+ {"kor": "node", "namn": "C7: senast filtreras inte", "fil": "js/lagring.js", "fran": "varde: s.filter(x => !avPasset(x))", "till": "varde: s"},
+ {"kor": "node", "namn": "C7: senast töms", "fil": "js/lagring.js", "fran": "varde: s.filter(x => !avPasset(x))", "till": "varde: []"},
+ {"kor": "node", "namn": "C7: kalla ignoreras (förslag med samma id)", "fil": "js/lagring.js", "fran": "x?.kalla === 'mina' && x?.id === id", "till": "x?.id === id"},
+ {"kor": "node", "namn": "C7: två transaktioner", "fil": "js/lagring.js", "fran": "const tx = db.transaction(['pass', 'meta'], 'readwrite');\n        const ps = tx.objectStore('pass'), ms = tx.objectStore('meta');\n        const avPasset", "till": "const tx = db.transaction(['pass'], 'readwrite'), tx2 = db.transaction(['meta'], 'readwrite');\n        const ps = tx.objectStore('pass'), ms = tx2.objectStore('meta');\n        const avPasset"},
+ {"kor": "node", "namn": "C7: taBortTempo tar global:", "fil": "js/logglagring.js", "fran": "      if (typeof nyckel !== 'string' || nyckel.startsWith('global:')) return Promise.reject(new Error('ogiltig passnyckel'));\n      return skriv('tempo', s => { s.delete(nyckel); });", "till": "      return skriv('tempo', s => { s.delete(nyckel); });"},
+ {"kor": "node", "namn": "C7: taBortTempo raderar inte", "fil": "js/logglagring.js", "fran": "s.delete(nyckel);", "till": ""},
+ {"kor": "node", "namn": "C7: taBortTempo tömmer allt", "fil": "js/logglagring.js", "fran": "s.delete(nyckel);", "till": "s.clear();"}
 ]

@@ -73,6 +73,28 @@ function lagring(db) {
         }
       });
     },
+
+    /** K7 (D39): raderar ett eget pass på riktigt och tar bort det ur fast och senast, i EN
+        transaktion över pass och meta. → true om passet fanns. Annan meta rörs inte. */
+    taBortPass(id) {
+      return new Promise((ok, fel) => {
+        const tx = db.transaction(['pass', 'meta'], 'readwrite');
+        const ps = tx.objectStore('pass'), ms = tx.objectStore('meta');
+        const avPasset = x => x?.kalla === 'mina' && x?.id === id;
+        let fanns = false;
+        tx.oncomplete = () => ok(fanns);
+        tx.onabort = () => fel(tx.error ?? new Error('transaktionen avbröts'));
+        const rp = ps.get(id);
+        rp.onsuccess = () => { fanns = rp.result !== undefined; if (fanns) ps.delete(id); };
+        const rf = ms.get('fast');
+        rf.onsuccess = () => { if (avPasset(rf.result?.varde)) ms.delete('fast'); };
+        const rs = ms.get('senast');
+        rs.onsuccess = () => {
+          const s = rs.result?.varde;
+          if (Array.isArray(s) && s.some(avPasset)) ms.put({ namn: 'senast', varde: s.filter(x => !avPasset(x)) });
+        };
+      });
+    },
   };
 }
 

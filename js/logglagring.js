@@ -65,6 +65,11 @@ function logglagring(db) {
       if (typeof nyckel !== 'string' || nyckel.startsWith('global:')) return Promise.reject(new Error('ogiltig passnyckel'));
       return skriv('tempo', s => { s.put({ nyckel, tempo }); });
     },
+    /** K7 (D39): raderar ett pass tempominne; enhetsvalet (global:) rörs aldrig. */
+    taBortTempo: nyckel => {
+      if (typeof nyckel !== 'string' || nyckel.startsWith('global:')) return Promise.reject(new Error('ogiltig passnyckel'));
+      return skriv('tempo', s => { s.delete(nyckel); });
+    },
     hamtaEnhet: async () => {
       const e = (await las('tempo', s => s.get(ENHET_NYCKEL)))?.enhet;
       return ENHETER.includes(e) ? e : 'minkm';
