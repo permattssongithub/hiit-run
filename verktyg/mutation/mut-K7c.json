@@ -56,7 +56,7 @@
  {"kor": "node", "namn": "C8: sparar utan kontroll", "fil": "js/app.js", "fran": "if (fel.length) { alert(", "till": "if (false) { alert("},
  {"kor": "node", "namn": "C8: nytt utan villkor", "fil": "js/app.js", "fran": "villkor: { [id]: null } });", "till": "villkor: {} });"},
  {"kor": "node", "namn": "C8: redigerat utan villkor", "fil": "js/app.js", "fran": "villkor: { [id]: red.gammal } });", "till": "villkor: {} });"},
- {"kor": "node", "namn": "C8: tar bort utan bekräftelse", "fil": "js/app.js", "fran": "if (!confirm(`Ta bort", "till": "if (false && !confirm(`Ta bort"},
+ {"kor": "node", "namn": "C8: tar bort utan bekräftelse", "fil": "js/app.js", "fran": "if (!confirm(`Ta bort \"", "till": "if (false && !confirm(`Ta bort \""},
  {"kor": "node", "namn": "C8: tempominnet raderas inte", "fil": "js/app.js", "fran": "  try { await loggDb?.taBortTempo(nyckel('mina', p.id)); } catch { /* tempominnet står kvar */ }\n", "till": ""},
  {"kor": "node", "namn": "C8: Ta bort syns på förslag", "fil": "js/app.js", "fran": "$('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';", "till": "$('#dTaBort').style.display = '';"},
  {"kor": "node", "namn": "C8: förslag kan tas bort", "fil": "js/app.js", "fran": "if (!valt || valt.kalla !== 'mina' || !lagring) return;", "till": "if (!valt || !lagring) return;"},

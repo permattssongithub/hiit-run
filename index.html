@@ -251,6 +251,7 @@ input:focus,select:focus{outline:none}
     <p class="sub" id="diag" style="opacity:.55;font-size:11px;margin:20px 0 0">Bibliotek: läser …</p>
     <p class="sub" id="version" style="opacity:.55;font-size:11px;margin:4px 0 0"></p>
     <div id="k3" style="display:flex;gap:8px;margin:10px 0 0"><button class="pill ghost" id="k3Export">Exportera data</button><button class="pill ghost" id="k3Aterstall">Återställ från fil</button><button class="pill ghost" id="k3Migrera" disabled>Migrera v2-data</button><input type="file" id="k3Fil" accept=".json,application/json" hidden></div>
+    <button class="pill ghost" id="visaForslag" style="margin:10px 0 0" disabled>Visa borttagna förslag igen (0)</button>
   </div>
 </section>
 
@@ -263,6 +264,7 @@ input:focus,select:focus{outline:none}
   <div class="setup" id="dVal" style="margin-top:16px"></div>
   <button class="pill ghost" id="dFast">Fäst som dagens pass</button>
   <button class="pill ghost" id="dRedigera">Redigera</button> <button class="pill ghost" id="dTaBort">Ta bort</button>
+  <button class="pill ghost" id="dTaBortForslag">Ta bort förslaget</button>
   <div class="startbar"><button class="start" id="go">Starta</button></div>
 </section>
 

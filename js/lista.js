@@ -17,3 +17,18 @@ export function synligaForslag(bibliotek, egnaPass) {
   }
   return bibliotek.filter(p => !harEget.has(p.id));
 }
+
+/* K7 d (D37, D39): förslag som tagits bort ur listan i telefonen, som id-lista i meta. */
+export const BORTTAGNA = 'borttagna_forslag';
+
+/** Listan med id tillagt sist (aldrig dubbelt). Ändrar inte listan; trasig lista ⇒ ny lista. */
+export function laggTillBorttagen(lista, id) {
+  const l = Array.isArray(lista) ? lista : [];
+  return l.includes(id) ? [...l] : [...l, id];
+}
+
+/** Förslaget som ett eget pass härstammar från (fran_forslag eller v2-id), om det finns i biblioteket. */
+export function forslagAvEget(pass, bibliotek) {
+  const id = pass.fran_forslag ?? V2_FORSLAG[pass.id];
+  return id !== undefined && bibliotek.some(p => p.id === id) ? id : null;
+}

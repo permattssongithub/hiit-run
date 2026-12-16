@@ -19,6 +19,7 @@ import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
 import { loggRader, loggHtml } from './loggvy.js';
 import { matchar } from './sok.js';
+import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
 import { kanRedigera, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
 import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 
@@ -32,6 +33,7 @@ let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, p
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon}
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
+let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
@@ -50,7 +52,7 @@ function visa(id) { document.querySelectorAll('.screen').forEach(s => s.classLis
 const nyckel = (kalla, id) => `${kalla}:${id}`;
 function hitta(k) {
   if (!k) return null;
-  const p = k.kalla === 'mina' ? mina.find(x => x.id === k.id)?.pass : bib.pass.find(x => x.id === k.id);
+  const p = k.kalla === 'mina' ? mina.find(x => x.id === k.id)?.pass : borttagna.includes(k.id) ? undefined : bib.pass.find(x => x.id === k.id);
   return p ? { kalla: k.kalla, pass: p } : null;
 }
 function kort(kalla, p) {
@@ -93,7 +95,9 @@ async function lasMina() {
     mina = (await lagring.allaPass()).sort((a, b) => a.pass.namn.localeCompare(b.pass.namn, 'sv'));
     fast = await lagring.hamtaMeta('fast');
     senast = (await lagring.hamtaMeta('senast')) ?? [];
+    borttagna = (await lagring.hamtaMeta(BORTTAGNA)) ?? [];
   } catch { mina = []; }
+  ritaBorttagna();
 }
 async function skrivMeta(namn, varde) {
   if (!lagring) return;
@@ -155,6 +159,7 @@ function oppnaDetalj(k) {
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
   $('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';
   $('#dRedigera').style.display = kanRedigera(p) ? '' : 'none';
+  $('#dTaBortForslag').style.display = kalla === 'bib' ? '' : 'none';
   $('#dRedigera').textContent = kalla === 'mina' ? 'Redigera' : 'Redigera som eget pass';
   visa('detalj');
 }
@@ -308,10 +313,49 @@ async function taBortValt() {
   if (!confirm(`Ta bort "${p.namn}"? Det går inte att ångra. Loggade pass står kvar.`)) return;
   try { await lagring.taBortPass(p.id); } catch (e) { alert(`Passet togs inte bort: ${e?.message ?? e}`); return; }
   try { await loggDb?.taBortTempo(nyckel('mina', p.id)); } catch { /* tempominnet står kvar */ }
+  const fid = forslagAvEget(p, bib.pass);
+  if (fid && !borttagna.includes(fid) && confirm('Ta även bort förslaget ur listan?')) {
+    try { await skrivBorttagna(laggTillBorttagen(borttagna, fid)); } catch { /* förslaget står kvar i listan */ }
+  }
   valt = null;
   await lasMina();
   ritaListor();
   visa('skal');
+}
+
+/* ---------- Förslag tas bort ur listan (K7 d, D37, D40) ---------- */
+function ritaBorttagna() {
+  const b = $('#visaForslag');
+  if (!b) return;
+  const n = borttagna.length;
+  b.textContent = `Visa borttagna förslag igen (${n})`;
+  b.disabled = n === 0;
+  b.style.opacity = n ? '' : '.4';
+}
+
+async function skrivBorttagna(lista) {
+  await lagring.skrivAtomiskt({ meta: [{ namn: BORTTAGNA, varde: lista }] });
+  borttagna = lista;
+}
+
+/* D37: förslaget finns kvar i biblioteket; bara id:t sparas i listan. */
+async function taBortForslag() {
+  if (!valt || valt.kalla !== 'bib' || !lagring) return;
+  const p = valt.pass;
+  if (!confirm(`Ta bort förslaget "${p.namn}" ur listan? Det finns kvar i biblioteket och kan visas igen under Mer.`)) return;
+  try { await skrivBorttagna(laggTillBorttagen(borttagna, p.id)); } catch (e) { alert(`Förslaget togs inte bort: ${e?.message ?? e}`); return; }
+  valt = null;
+  await lasMina();
+  ritaListor();
+  visa('skal');
+}
+
+/* D40: tömmer listan efter bekräftelse. */
+async function visaBorttagna() {
+  if (!lagring || !borttagna.length) return;
+  if (!confirm(`Visa ${borttagna.length} borttagna förslag igen?`)) return;
+  try { await skrivBorttagna([]); } catch (e) { alert(`Listan kunde inte ändras: ${e?.message ?? e}`); return; }
+  await lasMina().then(ritaListor);
 }
 
 /* ---------- Körning ---------- */
@@ -393,6 +437,8 @@ function koppla() {
   $('#sok').oninput = filtrera;
   $('#dRedigera').onclick = redigeraValt;
   $('#dTaBort').onclick = taBortValt;
+  $('#dTaBortForslag').onclick = taBortForslag;
+  $('#visaForslag').onclick = visaBorttagna;
   $('#nyttPass').onclick = () => oppnaEditor({ utkast: nyttPass(allaId()), ny: true });
   $('#rAvbryt').onclick = () => { red = null; visa(valt ? 'detalj' : 'skal'); };
   $('#rSpara').onclick = sparaEditor;
