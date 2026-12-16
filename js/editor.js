@@ -1,0 +1,142 @@
+/* K7 c UI (D38): editorns rena del. editorHtml bygger formuläret ur utkastet; andra tillämpar en
+   ändring och ger ett nytt utkast (det gamla rörs inte). Text som inte går att läsa som tal sparas
+   som text, så att kontrolleraEget (redigera.js) fäller passet i stället för att något gissas.
+   Öppna stegar {start, okning} och enheterna max/partner visas men låses; alternativ och andra
+   fält som formuläret inte visar följer med orörda. Ingen DOM och ingen lagring här. */
+import { normalisera } from './ovningar.js';
+import { satKg, visaKg, mangdFranText, mangdText, flytta, taBort } from './redigera.js';
+
+export const TYPER = ['fortime', 'amrap', 'emom', 'intervall'];
+export const ENHETER = ['reps', 'm', 'kcal', 's'];
+export const RESULTAT = ['tid', 'varv', 'summa', 'ingen'];
+const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const djup = x => JSON.parse(JSON.stringify(x));
+const TAL = /^\d+(?:[.,]\d+)?$/;
+const talText = v => String(v).replace('.', ',');
+
+/** Sätter eller (undefined) tar bort ett fält. */
+function sat(obj, k, v) { if (v === undefined) delete obj[k]; else obj[k] = v; }
+
+/** '' ⇒ undefined; heltal ≥ 1 ⇒ tal; annars texten. */
+function heltal(text) {
+  const t = String(text ?? '').trim();
+  if (!t) return undefined;
+  return /^\d+$/.test(t) && Number(t) >= 1 ? Number(t) : t;
+}
+/** Minuter som text ⇒ hela sekunder; '' ⇒ undefined; annars texten. */
+function minuter(text) {
+  const t = String(text ?? '').trim();
+  if (!t) return undefined;
+  const s = TAL.test(t) ? Math.round(Number(t.replace(',', '.')) * 60) : 0;
+  return s >= 1 ? s : t;
+}
+/** kg som text ⇒ tal > 0; '' ⇒ null (tömt); annars texten. */
+function kgFranText(text) {
+  const t = String(text ?? '').trim();
+  if (!t) return null;
+  const v = TAL.test(t) ? Number(t.replace(',', '.')) : 0;
+  return v > 0 ? v : t;
+}
+const minutText = s => (typeof s === 'number' ? talText(Math.round(s / 60 * 100) / 100) : s ?? '');
+
+/** Har passet någon övning med kg per kön? Då visas valet av kön. */
+export const harKgPerKon = p => (p.segment ?? []).some(s => (s.ovningar ?? []).some(o => o.kg !== null && typeof o.kg === 'object'));
+
+/** dataset (data-h, data-i, data-j, data-steg, data-falt, data-id) + värde + kön → handling. */
+export function handlingAv(d, varde, kon) {
+  const tal = x => (x === undefined ? undefined : Number(x));
+  return { typ: d.h, i: tal(d.i), j: tal(d.j), steg: tal(d.steg), falt: d.falt, id: d.id, varde, kon };
+}
+
+/** Utkast + handling → nytt utkast. */
+export function andra(utkast, h) {
+  const u = djup(utkast);
+  const seg = u.segment?.[h.i];
+  const rad = seg?.ovningar?.[h.j];
+  switch (h.typ) {
+    case 'pass':
+      if (h.falt === 'namn') u.namn = String(h.varde).trim();
+      if (h.falt === 'taggar') {
+        const t = [...new Set(String(h.varde).toLowerCase().split(/[\s,]+/).filter(Boolean))];
+        sat(u, 'taggar', t.length ? t : undefined);
+      }
+      if (h.falt === 'timecap') sat(u, 'timecap_s', minuter(h.varde));
+      break;
+    case 'seg':
+      if (!seg) break;
+      if (h.falt === 'typ' && TYPER.includes(h.varde)) seg.typ = h.varde;
+      if (h.falt === 'tid') sat(seg, 'tid_s', minuter(h.varde));
+      if (['varv', 'intervall_s', 'vila_efter_s'].includes(h.falt)) sat(seg, h.falt, heltal(h.varde));
+      if (h.falt === 'resultat') sat(seg, 'resultat', RESULTAT.includes(h.varde) ? h.varde : undefined);
+      break;
+    case 'segNy': u.segment = [...(u.segment ?? []), { typ: 'fortime', ovningar: [] }]; break;
+    case 'segBort': u.segment = taBort(u.segment, h.i); break;
+    case 'segFlytta': u.segment = flytta(u.segment, h.i, h.steg); break;
+    case 'ov':
+      if (!rad) break;
+      if (h.falt === 'mangd' && mangdText(rad.mangd) !== null) {
+        const t = String(h.varde).trim();
+        sat(rad, 'mangd', t ? mangdFranText(t) ?? t : undefined);
+      }
+      if (h.falt === 'enhet' && ENHETER.includes(rad.enhet) && ENHETER.includes(h.varde)) rad.enhet = h.varde;
+      if (h.falt === 'kg') seg.ovningar[h.j] = satKg(rad, h.kon, kgFranText(h.varde));
+      break;
+    case 'ovNy': if (seg) seg.ovningar = [...seg.ovningar, { id: h.id, enhet: 'reps', mangd: 10 }]; break;
+    case 'ovBort': if (seg) seg.ovningar = taBort(seg.ovningar, h.j); break;
+    case 'ovFlytta': if (seg) seg.ovningar = flytta(seg.ovningar, h.j, h.steg); break;
+    default: break;
+  }
+  return u;
+}
+
+/** Övningar vars namn eller alias innehåller frågan (delord, normaliserat), högst max. */
+export function sokOvning(ovningar, fraga, max = 8) {
+  const q = normalisera(String(fraga ?? ''));
+  if (!q) return [];
+  return ovningar.filter(o => [o.namn, ...(o.alias ?? [])].some(t => typeof t === 'string' && normalisera(t).includes(q))).slice(0, max);
+}
+
+/** Träffarna som knappar som lägger till övningen i segment i. */
+export const traffHtml = (ovningar, fraga, i) =>
+  sokOvning(ovningar, fraga).map(o => `<button class="pill ghost" data-h="ovNy" data-i="${i}" data-id="${esc(o.id)}">${esc(o.namn)}</button>`).join('');
+
+const falt = (etikett, attr, varde, extra = '') => `<div class="field"><label>${etikett}</label><input ${attr} value="${esc(varde)}"${extra}></div>`;
+const val = (attr, lista, vald, text = x => x, extra = '') =>
+  `<select ${attr}${extra}>${lista.map(v => `<option value="${esc(v)}"${v === vald ? ' selected' : ''}>${esc(text(v))}</option>`).join('')}</select>`;
+const knapp = (attr, text) => `<button class="pill ghost" ${attr}>${text}</button>`;
+
+function radHtml(o, i, j, { ovningar, kon }) {
+  const a = `data-h="ov" data-i="${i}" data-j="${j}"`;
+  const namn = o.namn ?? ovningar.find(x => x.id === o.id)?.namn ?? o.id;
+  const mt = mangdText(o.mangd);
+  const mangd = mt === null
+    ? falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, `${o.mangd.start}+${o.mangd.okning}`, ' disabled')
+    : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mt);
+  const enhet = ENHETER.includes(o.enhet)
+    ? `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, ENHETER, o.enhet)}</div>`
+    : `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, [o.enhet], o.enhet, x => x, ' disabled')}</div>`;
+  const kg = visaKg(o, kon);
+  return `<div class="ex"><b>${esc(namn)}</b><div class="rad">${mangd}${enhet}${falt('Kg', `${a} data-falt="kg" inputmode="decimal"`, kg ?? '')}<div class="field">${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="-1"`, '↑')}${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="1"`, '↓')}${knapp(`data-h="ovBort" data-i="${i}" data-j="${j}"`, '✕')}</div></div></div>`;
+}
+
+function segmentHtml(s, i, ctx) {
+  const a = `data-h="seg" data-i="${i}"`;
+  return `<div class="block"><div class="bh">${val(`${a} data-falt="typ"`, TYPER, s.typ, t => TYPTEXT[t])}${knapp(`data-h="segFlytta" data-i="${i}" data-steg="-1"`, '↑')}${knapp(`data-h="segFlytta" data-i="${i}" data-steg="1"`, '↓')}${knapp(`data-h="segBort" data-i="${i}"`, '✕')}</div>`
+    + `<div class="rad">${falt('Tid (min)', `${a} data-falt="tid" inputmode="decimal"`, minutText(s.tid_s))}${falt('Varv', `${a} data-falt="varv" inputmode="numeric"`, s.varv ?? '')}${falt('Intervall (s)', `${a} data-falt="intervall_s" inputmode="numeric"`, s.intervall_s ?? '')}${falt('Vila efter (s)', `${a} data-falt="vila_efter_s" inputmode="numeric"`, s.vila_efter_s ?? '')}</div>`
+    + `<div class="rad"><div class="field" style="grid-column:span 2"><label>Resultat</label>${val(`${a} data-falt="resultat"`, ['', ...RESULTAT], s.resultat ?? '', r => r || 'enligt typ')}</div></div>`
+    + (s.ovningar ?? []).map((o, j) => radHtml(o, i, j, ctx)).join('')
+    + `<input class="sok" data-sok="${i}" type="search" placeholder="Lägg till övning …" autocomplete="off"><div id="rTraff-${i}"></div></div>`;
+}
+
+/** Formuläret för utkastet. ctx = {ovningar, kon}. */
+export function editorHtml(u, ctx) {
+  const kon = harKgPerKon(u)
+    ? `<div class="field"><label>Vikter för</label><select data-kon>${['herr', 'dam'].map(k => `<option value="${k}"${k === ctx.kon ? ' selected' : ''}>${k === 'herr' ? 'Herr' : 'Dam'}</option>`).join('')}</select></div>`
+    : '';
+  return `<div class="rad">${falt('Namn', 'data-h="pass" data-falt="namn"', u.namn ?? '', ' style="font-size:18px"').replace('<div class="field">', '<div class="field" style="grid-column:span 4">')}</div>`
+    + `<div class="rad">${falt('Taggar', 'data-h="pass" data-falt="taggar"', (u.taggar ?? []).join(', '), ' style="font-size:16px"').replace('<div class="field">', '<div class="field" style="grid-column:span 2">')}${falt('Tidstak (min)', 'data-h="pass" data-falt="timecap" inputmode="decimal"', minutText(u.timecap_s))}${kon}</div>`
+    + (u.segment ?? []).map((s, i) => segmentHtml(s, i, ctx)).join('')
+    + knapp('data-h="segNy"', '+ Segment');
+}

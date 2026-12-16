@@ -200,6 +200,11 @@ input:focus,select:focus{outline:none}
 #dSegment .ex{color:var(--paper);font-size:15px}
 .setup .field select{font-size:16px}
 .mer a{text-decoration:none;display:inline-block}
+#redigera{overflow-y:auto;padding:18px 16px 118px}
+#rForm .block{margin-top:14px}
+#rForm .rad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
+#rForm .rad .field input{font-size:18px}
+#rForm .pill{padding:6px 10px;margin:2px}
 .sok{width:100%;background:var(--card);border:0;border-radius:12px;padding:11px 13px;margin:0 0 16px;color:var(--paper);font-size:16px}
 .sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
@@ -233,6 +238,7 @@ input:focus,select:focus{outline:none}
     <div class="rowhead"><h2>Mina pass</h2></div>
     <div id="mina"></div>
     <p class="sub" id="minaTom" style="display:none">Inga träffar.</p>
+    <button class="pill ghost" id="nyttPass" style="margin:4px 0 0">+ Nytt pass</button>
     <div class="rowhead" style="margin-top:18px"><h2>Förslag</h2></div>
     <div id="forslag"></div>
     <p class="sub" id="forslagTom" style="display:none">Inga träffar.</p>
@@ -256,7 +262,16 @@ input:focus,select:focus{outline:none}
   <div id="dSegment"></div>
   <div class="setup" id="dVal" style="margin-top:16px"></div>
   <button class="pill ghost" id="dFast">Fäst som dagens pass</button>
+  <button class="pill ghost" id="dRedigera">Redigera</button> <button class="pill ghost" id="dTaBort">Ta bort</button>
   <div class="startbar"><button class="start" id="go">Starta</button></div>
+</section>
+
+<!-- ============ REDIGERA (K7) ============ -->
+<section id="redigera" class="screen">
+  <button class="pill ghost" id="rAvbryt">← Avbryt</button>
+  <h1 id="rRubrik" style="margin-top:16px">Redigera pass</h1>
+  <div id="rForm"></div>
+  <div class="startbar"><button class="start" id="rSpara">Spara</button></div>
 </section>
 
 <!-- ============ KÖR ============ -->

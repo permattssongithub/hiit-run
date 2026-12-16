@@ -19,6 +19,8 @@ import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
 import { loggRader, loggHtml } from './loggvy.js';
 import { matchar } from './sok.js';
+import { kanRedigera, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
+import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -28,6 +30,8 @@ let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, se
 let valt = null;          // {kalla: 'mina'|'bib', pass}
 let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
+let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon}
+let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
@@ -149,6 +153,9 @@ function oppnaDetalj(k) {
   }
   fyllTempo(valt, tempoIdn(p));
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
+  $('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';
+  $('#dRedigera').style.display = kanRedigera(p) ? '' : 'none';
+  $('#dRedigera').textContent = kalla === 'mina' ? 'Redigera' : 'Redigera som eget pass';
   visa('detalj');
 }
 
@@ -228,6 +235,85 @@ function lasVal() {
   return val;
 }
 
+/* ---------- Egna pass: redigera, nytt och ta bort (K7 c, D38, D39, D44) ---------- */
+function allaId() {
+  return [...mina.map(x => x.id), ...bib.pass.map(p => p.id)];
+}
+
+function ritaEditor() {
+  $('#rRubrik').textContent = red.ny ? 'Nytt pass' : 'Redigera pass';
+  $('#rForm').innerHTML = editorHtml(red.utkast, { ovningar: bib.ovningar, kon: red.kon });
+}
+
+function oppnaEditor(r) {
+  red = { kon: $('#vKon')?.value ?? 'herr', ...r };
+  ritaEditor();
+  visa('redigera');
+}
+
+/* Ett förslag redigeras som kopia (nytt eget pass); ett eget pass med samma id och konfliktskydd. */
+function redigeraValt() {
+  if (!valt || !kanRedigera(valt.pass)) return;
+  if (valt.kalla === 'bib') oppnaEditor({ utkast: kopieraForslag(valt.pass, allaId()), ny: true });
+  else {
+    const post = mina.find(x => x.id === valt.pass.id);
+    oppnaEditor({ utkast: JSON.parse(JSON.stringify(valt.pass)), ny: false, post, gammal: JSON.stringify(valt.pass) });
+  }
+}
+
+/* Textfält ändrar utkastet vid change utan omritning (fokus står kvar); knappar och val ritar om. */
+function editorHandelse(ev, typ) {
+  if (!red) return;
+  const el = ev.target?.closest?.('[data-h],[data-sok],[data-kon]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.sok !== undefined) {
+    if (typ === 'input') $(`#rTraff-${d.sok}`).innerHTML = traffHtml(bib.ovningar, el.value, Number(d.sok));
+    return;
+  }
+  if (d.kon !== undefined) {
+    if (typ === 'change') { red.kon = el.value; ritaEditor(); }
+    return;
+  }
+  const knapp = el.tagName === 'BUTTON';
+  if (typ === 'input' || (typ === 'click') !== knapp) return;
+  red.utkast = andra(red.utkast, handlingAv(d, el.value, red.kon));
+  if (knapp || el.tagName === 'SELECT') ritaEditor();
+}
+
+async function sparaEditor() {
+  if (!red) return;
+  try { schema ??= await (await fetch('pass/schema.json')).json(); } catch { alert('Schemat kunde inte läsas – passet sparas inte.'); return; }
+  const fel = kontrolleraEget(red.utkast, schema, bib.ovningar);
+  if (fel.length) { alert(`Passet sparas inte:\n${fel.slice(0, 8).map(f => `• ${f.sokvag}: ${f.text}`).join('\n')}`); return; }
+  if (!lagring) { alert('Lagringen kunde inte öppnas – passet sparas inte.'); return; }
+  const id = red.utkast.id;
+  try {
+    if (red.ny) await lagring.skrivAtomiskt({ pass: [nyPost(red.utkast)], villkor: { [id]: null } });
+    else await lagring.skrivAtomiskt({ pass: [{ ...red.post, pass: red.utkast }], villkor: { [id]: red.gammal } });
+  } catch (e) {
+    alert(e?.kod === 'konflikt' ? 'Passet har ändrats under tiden – inget sparades.' : `Passet sparades inte: ${e?.message ?? e}`);
+    return;
+  }
+  red = null;
+  await lasMina();
+  ritaListor();
+  oppnaDetalj(nyckel('mina', id));
+}
+
+/* D39: på riktigt, efter bekräftelse; tempominnet raderas också, loggen står kvar. */
+async function taBortValt() {
+  if (!valt || valt.kalla !== 'mina' || !lagring) return;
+  const p = valt.pass;
+  if (!confirm(`Ta bort "${p.namn}"? Det går inte att ångra. Loggade pass står kvar.`)) return;
+  try { await lagring.taBortPass(p.id); } catch (e) { alert(`Passet togs inte bort: ${e?.message ?? e}`); return; }
+  try { await loggDb?.taBortTempo(nyckel('mina', p.id)); } catch { /* tempominnet står kvar */ }
+  valt = null;
+  await lasMina();
+  ritaListor();
+  visa('skal');
+}
+
 /* ---------- Körning ---------- */
 function rita() {
   const s = kor.s, v = visning(s, kor.ctx);
@@ -305,6 +391,12 @@ function koppla() {
   });
   $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
   $('#sok').oninput = filtrera;
+  $('#dRedigera').onclick = redigeraValt;
+  $('#dTaBort').onclick = taBortValt;
+  $('#nyttPass').onclick = () => oppnaEditor({ utkast: nyttPass(allaId()), ny: true });
+  $('#rAvbryt').onclick = () => { red = null; visa(valt ? 'detalj' : 'skal'); };
+  $('#rSpara').onclick = sparaEditor;
+  for (const typ of ['change', 'click', 'input']) $('#rForm').addEventListener(typ, ev => editorHandelse(ev, typ));
   $('#dFast').onclick = async () => {
     fast = { kalla: valt.kalla, id: valt.pass.id };
     await skrivMeta('fast', fast);
