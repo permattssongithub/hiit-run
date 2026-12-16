@@ -22,6 +22,7 @@ import { matchar } from './sok.js';
 import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
 import { kanRedigera, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
 import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
+import { felTexter } from './editor.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -290,7 +291,7 @@ async function sparaEditor() {
   if (!red) return;
   try { schema ??= await (await fetch('pass/schema.json')).json(); } catch { alert('Schemat kunde inte läsas – passet sparas inte.'); return; }
   const fel = kontrolleraEget(red.utkast, schema, bib.ovningar);
-  if (fel.length) { alert(`Passet sparas inte:\n${fel.slice(0, 8).map(f => `• ${f.sokvag}: ${f.text}`).join('\n')}`); return; }
+  if (fel.length) { alert(`Passet sparas inte:\n${felTexter(fel, red.utkast, bib.ovningar).slice(0, 8).map(t => `• ${t}`).join('\n')}`); return; }
   if (!lagring) { alert('Lagringen kunde inte öppnas – passet sparas inte.'); return; }
   const id = red.utkast.id;
   try {

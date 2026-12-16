@@ -141,3 +141,47 @@ export function editorHtml(u, ctx) {
     + (u.segment ?? []).map((s, i) => segmentHtml(s, i, ctx)).join('')
     + knapp('data-h="segNy"', '+ Segment');
 }
+
+/* K7 F2: felen vid Spara som begriplig svenska, med plats först ("Segment 1, övning 3 (namn): …"). */
+const FALT = { namn: 'namnet', taggar: 'taggarna', timecap_s: 'tidstaket', tid_s: 'tiden', varv: 'varven', intervall_s: 'intervallet',
+  vila_efter_s: 'vilan efter', resultat: 'resultatet', typ: 'typen', mangd: 'mängden', enhet: 'enheten', kg: 'vikten', ovningar: 'övningarna', segment: 'segmenten', id: 'övningen' };
+const HELTAL = ['varv', 'intervall_s', 'vila_efter_s'];
+const MINUTER = ['tid_s', 'timecap_s'];
+
+/** Fälten som schemat kräver på platsen (pass, segment eller övning). */
+function krav(seg, rad) {
+  if (rad) return ['id', 'enhet', ...(ENHETER.includes(rad.enhet) ? ['mangd'] : [])];
+  if (seg) return ['typ', 'ovningar', ...(seg.typ === 'emom' ? ['intervall_s'] : [])];
+  return ['id', 'namn', 'segment'];
+}
+
+function felText(f, pass, ovningar) {
+  const d = f.sokvag.split('/').slice(2);
+  const si = d[0] === 'segment' && d.length > 1 ? Number(d[1]) : null;
+  const oi = si !== null && d[2] === 'ovningar' && d.length > 3 ? Number(d[3]) : null;
+  const seg = si === null ? null : pass.segment?.[si];
+  const rad = oi === null ? null : seg?.ovningar?.[oi];
+  const plats = oi !== null ? `Segment ${si + 1}, övning ${oi + 1} (${rad?.namn ?? ovningar.find(o => o.id === rad?.id)?.namn ?? rad?.id ?? '?'})`
+    : si !== null ? `Segment ${si + 1}` : 'Passet';
+  const falt = d[oi !== null ? 4 : si !== null ? 2 : 0];
+  const schema = f.kod.startsWith('schema:');
+  const kod = f.kod.replace(/^schema:/, '');
+  if (kod === 'minItems' && falt === 'ovningar') return `${plats} saknar övningar`;
+  if (kod === 'minItems' && falt === 'segment') return 'Passet saknar segment';
+  if (kod === 'minLength' && falt === 'namn') return 'Passet saknar namn';
+  if (schema && kod === 'required' && falt === undefined) {
+    const saknas = krav(seg, rad).filter(k => !Object.hasOwn(rad ?? seg ?? pass, k));
+    if (saknas.length) return `${plats}: ${saknas.map(k => FALT[k] ?? k).join(' och ')} saknas`;
+  }
+  if (schema && falt === 'mangd') return `${plats}: mängden måste vara ett tal eller en lista med ett värde per varv`;
+  if (schema && falt === 'kg') return `${plats}: vikten måste vara ett tal större än 0`;
+  if (schema && HELTAL.includes(falt)) return `${plats}: ${FALT[falt]} måste vara ett heltal större än 0`;
+  if (schema && MINUTER.includes(falt)) return `${plats}: ${FALT[falt]} måste vara ett tal i minuter, större än 0`;
+  if (schema && falt === 'taggar') return 'Passet: taggarna får bara innehålla bokstäver, siffror och bindestreck';
+  if (kod === 'stege-langd') return `${plats}: mängden har ${rad.mangd.length} värden men segmentet har ${Number.isInteger(seg.varv) ? seg.varv : 1} varv`;
+  if (!schema) return `${plats}: ${f.text.slice(f.text.lastIndexOf(': ') + 2)}`;
+  return `${plats}: ${FALT[falt] ?? 'ett värde'} är ogiltigt (${f.sokvag})`;
+}
+
+/** kontrolleraEgets fel → texter för Per, var och en en gång. */
+export const felTexter = (fel, pass, ovningar) => [...new Set(fel.map(f => felText(f, pass, ovningar)))];
