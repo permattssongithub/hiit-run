@@ -43,8 +43,12 @@ export function loggRader(poster, nu = new Date()) {
     }));
 }
 
-/** Rader → HTML: en <details> per post (tryck för segmentraderna). */
+/** Rader → HTML: en <details> per post (tryck för segmentraderna); utan segmentrader en vanlig rad (F3). */
 export function loggHtml(rader) {
   if (!rader.length) return '<p class="sub">Inga pass loggade ännu.</p>';
-  return rader.map(r => `<details class="logg"><summary><b>${esc(r.namn)}</b><small>${esc(r.datum)} · ${esc(r.tid)}${r.markering ? ` · ${esc(r.markering)}` : ''}</small></summary>${r.segment.map(t => `<div class="ex">${esc(t)}</div>`).join('')}</details>`).join('');
+  return rader.map(r => {
+    const topp = `<b>${esc(r.namn)}</b><small>${esc(r.datum)} · ${esc(r.tid)}${r.markering ? ` · ${esc(r.markering)}` : ''}</small>`;
+    if (!r.segment.length) return `<div class="logg">${topp}</div>`;
+    return `<details class="logg"><summary>${topp}</summary>${r.segment.map(t => `<div class="ex">${esc(t)}</div>`).join('')}</details>`;
+  }).join('');
 }
