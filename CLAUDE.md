@@ -59,7 +59,7 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
 | Logg | Genomförda pass loggas: datum, total tid, resultat per segment (tid/varv/summa), vikter, löpsplittar. |
 | Enheter | Allt i SI: m, s, kg. Pund räknas om vid import och originalet sparas inte. |
-| Etapper | K5 skal + körning · K6 logg, tempominne, loggformat v1 · K7 skapa/redigera/ta bort, sök · K8 synk B mot AI-PT · K9 Klassisk vy pensioneras efter Pers ok. |
+| Etapper | K5 skal + körning · K6 logg, tempominne, loggformat v1 · K7 skapa/redigera/ta bort, sök · K8 synk B mot extern tjänst · K9 Klassisk vy pensioneras efter Pers ok. |
 
 ## Regler (alltid)
 1. **Plan mode först.** Varje serie börjar med en mätrapport (läs, mät, föreslå) – ingen kod förrän Per godkänt planen.
