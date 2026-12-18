@@ -1,0 +1,15 @@
+[
+ {"kor": "node", "namn": "A: kön stoppas inte av stopp", "fil": "js/sandning.js", "fran": "  if (koStoppad(poster, konfigId)) return [];\n", "till": ""},
+ {"kor": "node", "namn": "A: koStoppad bryr sig inte om konfigId", "fil": "js/sandning.js", "fran": "p.sandning?.lage === 'stopp' && p.sandning.konfigId === konfigId);", "till": "p.sandning?.lage === 'stopp');"},
+ {"kor": "node", "namn": "A: koStoppad på vilket läge som helst", "fil": "js/sandning.js", "fran": "poster.some(p => p.sandning?.lage === 'stopp' && ", "till": "poster.some(p => p.sandning && "},
+ {"kor": "node", "namn": "A: osorterad kö", "fil": "js/sandning.js", "fran": "return poster.filter(redo).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));", "till": "return poster.filter(redo);"},
+ {"kor": "node", "namn": "A: nyast först", "fil": "js/sandning.js", "fran": "(a.start < b.start ? -1 : a.start > b.start ? 1 : 0)", "till": "(a.start < b.start ? 1 : a.start > b.start ? -1 : 0)"},
+ {"kor": "node", "namn": "A: listan sorteras på plats", "fil": "js/sandning.js", "fran": "return poster.filter(redo).sort(", "till": "return poster.sort("},
+ {"kor": "node", "namn": "A: tvinga ignoreras", "fil": "js/sandning.js", "fran": " || (tvinga && p.sandning?.lage === 'igen')", "till": ""},
+ {"kor": "node", "namn": "A: tvinga tar med allt", "fil": "js/sandning.js", "fran": "(tvinga && p.sandning?.lage === 'igen')", "till": "tvinga"},
+ {"kor": "node", "namn": "A: tvinga som standard", "fil": "js/sandning.js", "fran": "{ nu, konfigId, tvinga = false }", "till": "{ nu, konfigId, tvinga = true }"},
+ {"kor": "node", "namn": "A: ingen redirect error", "fil": "js/sandning.js", "fran": "      redirect: 'error',\n", "till": ""},
+ {"kor": "node", "namn": "A: token i query", "fil": "js/sandning.js", "fran": "await fetch(adress, {", "till": "await fetch(`${adress}?t=${token}`, {"},
+ {"kor": "node", "namn": "A: lös jämförelse av konfigId", "fil": "js/sandning.js", "fran": "konfigId !== s.konfigId", "till": "konfigId != s.konfigId"},
+ {"kor": "node", "namn": "A: torrkörningen utan K8", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-K[678].*\\.json$/", "till": "/^mut-K[67].*\\.json$/"}
+]

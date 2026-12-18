@@ -11,7 +11,7 @@
  {"kor":"node","namn":"E: Bearer med gement b","fil":"js/sandning.js","fran":"Authorization: `Bearer ${token}`","till":"Authorization: `bearer ${token}`"},
  {"kor":"node","namn":"E: två blanksteg efter Bearer","fil":"js/sandning.js","fran":"Authorization: `Bearer ${token}`","till":"Authorization: `Bearer  ${token}`"},
  {"kor":"node","namn":"E: kroppen serialiseras om","fil":"js/sandning.js","fran":"      body: post.strang,","till":"      body: JSON.stringify(JSON.parse(post.strang)),"},
- {"kor":"node","namn":"E: stopp släpps utan ändrad konfig","fil":"js/sandning.js","fran":"case 'stopp': return konfigNr !== s.konfigNr;","till":"case 'stopp': return true;"},
+ {"kor":"node","namn":"E: stopp släpps utan ändrad konfig","fil":"js/sandning.js","fran":"case 'stopp': return konfigId !== s.konfigId;","till":"case 'stopp': return true;"},
  {"kor":"node","namn":"E: igen utan väntan","fil":"js/sandning.js","fran":"case 'igen': return nu >= (s.nasta ?? 0);","till":"case 'igen': return true;"},
  {"kor":"node","namn":"E: ogiltig skickas","fil":"js/sandning.js","fran":"  if (fore.lage === 'ogiltig') return fore;\n","till":""},
  {"kor":"node","namn":"E: backoff utan tak","fil":"js/sandning.js","fran":"export const backoff = n => Math.min(BACKOFF_BAS_MS * 2 ** n, BACKOFF_MAX_MS);","till":"export const backoff = n => BACKOFF_BAS_MS * 2 ** n;"},

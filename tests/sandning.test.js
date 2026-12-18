@@ -14,7 +14,7 @@ function fejk(svar) {
   const fetch = async (url, init) => { anrop.push({ url, init }); if (svar instanceof Error) throw svar; return { status: svar }; };
   return { fetch, anrop };
 }
-const opt = (f, o = {}) => ({ fetch: f.fetch, adress: ADRESS, token: TOKEN, nu: 1000, konfigNr: 3, ...o });
+const opt = (f, o = {}) => ({ fetch: f.fetch, adress: ADRESS, token: TOKEN, nu: 1000, konfigId: 3, ...o });
 
 test('tabell: varje HTTP-utfall och nätfel ger rätt läge', async () => {
   const tabell = [[201, 'klar'], [200, 'klar'], [401, 'stopp'], [400, 'stopp'], [403, 'stopp'], [404, 'stopp'], [405, 'stopp'],
@@ -50,27 +50,27 @@ test('sparat === skickat: kroppen är den sparade strängen, även vid omsändni
 });
 
 test('skaSkickas: vantar ja; klar, slutgiltig och ogiltig aldrig', () => {
-  const o = { nu: 1e12, konfigNr: 99 };
+  const o = { nu: 1e12, konfigId: 99 };
   assert.equal(skaSkickas(post(), o), true);
   assert.equal(skaSkickas(post({ lage: 'vantar' }), o), true);
   for (const lage of ['klar', 'slutgiltig', 'ogiltig']) assert.equal(skaSkickas(post({ lage }), o), false, lage);
 });
 
-test('stopp (401 och övriga 4xx): ingen omsändning förrän konfigNr (adress/token) ändrats; ingen token sparas', async () => {
+test('stopp (401 och övriga 4xx): ingen omsändning förrän konfigId (adress/token) ändrats; ingen token sparas', async () => {
   for (const status of [401, 404]) {
-    const s = await skicka(post(), opt(fejk(status), { konfigNr: 3 }));
-    assert.deepStrictEqual({ lage: s.lage, konfigNr: s.konfigNr }, { lage: 'stopp', konfigNr: 3 });
+    const s = await skicka(post(), opt(fejk(status), { konfigId: 3 }));
+    assert.deepStrictEqual({ lage: s.lage, konfigId: s.konfigId }, { lage: 'stopp', konfigId: 3 });
     assert.ok(!JSON.stringify(s).includes(TOKEN));
-    assert.equal(skaSkickas(post(s), { nu: 1e12, konfigNr: 3 }), false);
-    assert.equal(skaSkickas(post(s), { nu: 1e12, konfigNr: 4 }), true);
+    assert.equal(skaSkickas(post(s), { nu: 1e12, konfigId: 3 }), false);
+    assert.equal(skaSkickas(post(s), { nu: 1e12, konfigId: 4 }), true);
   }
 });
 
 test('igen: inte före nästa försökstid, men därefter', async () => {
   const s = await skicka(post(), opt(fejk(500), { nu: 1000 }));
   assert.equal(s.nasta, 1000 + 30000);
-  assert.equal(skaSkickas(post(s), { nu: 30999, konfigNr: 3 }), false);
-  assert.equal(skaSkickas(post(s), { nu: 31000, konfigNr: 3 }), true);
+  assert.equal(skaSkickas(post(s), { nu: 30999, konfigId: 3 }), false);
+  assert.equal(skaSkickas(post(s), { nu: 31000, konfigId: 3 }), true);
 });
 
 test('backoff: 30 s, fördubblas per försök, högst 1 h; försöken räknas', async () => {
@@ -93,5 +93,5 @@ test('klar och slutgiltig: posten ändras inte av skicka, utfallet kommer som ny
   const s = await skicka(p, opt(fejk(409)));
   assert.equal(s.lage, 'slutgiltig');
   assert.equal(p.sandning, undefined);
-  assert.equal(skaSkickas(post(s), { nu: 1e12, konfigNr: 1e6 }), false);
+  assert.equal(skaSkickas(post(s), { nu: 1e12, konfigId: 1e6 }), false);
 });

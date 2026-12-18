@@ -3,7 +3,7 @@
    byte-identisk med den som sparades vid avslut.
    Utfall (D24): 200/201 klar · 409/413/422 slutgiltig (skickas aldrig om) ·
    408/429/5xx/nätfel igen (backoff, samma sträng) · 401 och övriga 4xx stopp (ingen omsändning
-   förrän adress eller token ändrats, mätt med konfigNr) · ogiltig (D28) skickas aldrig. */
+   förrän adress eller token ändrats, mätt med konfigId) · ogiltig (D28) skickas aldrig. */
 
 export const BACKOFF_BAS_MS = 30000;
 export const BACKOFF_MAX_MS = 3600000;
@@ -20,19 +20,19 @@ export function utfall(status) {
   return 'igen';   // nätfel, 5xx och allt annat oväntat
 }
 
-/** Ska posten skickas nu? konfigNr ökar när adress eller token ändras. */
-export function skaSkickas(post, { nu, konfigNr }) {
+/** Ska posten skickas nu? konfigId (UUID) byts när adress, testadress eller token ändras (D45). */
+export function skaSkickas(post, { nu, konfigId }) {
   const s = post.sandning ?? { lage: 'vantar' };
   switch (s.lage) {
     case 'vantar': return true;
     case 'igen': return nu >= (s.nasta ?? 0);
-    case 'stopp': return konfigNr !== s.konfigNr;
+    case 'stopp': return konfigId !== s.konfigId;
     default: return false;   // klar, slutgiltig, ogiltig
   }
 }
 
 /** Skickar post.strang. → nytt sandning-objekt (posten själv ändras inte). En ogiltig post skickas aldrig. */
-export async function skicka(post, { fetch, adress, token, nu, konfigNr }) {
+export async function skicka(post, { fetch, adress, token, nu, konfigId }) {
   const fore = post.sandning ?? { lage: 'vantar' };
   if (fore.lage === 'ogiltig') return fore;
   let status = null;
@@ -40,6 +40,7 @@ export async function skicka(post, { fetch, adress, token, nu, konfigNr }) {
     const svar = await fetch(adress, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      redirect: 'error',
       body: post.strang,
     });
     status = svar.status;
@@ -47,6 +48,16 @@ export async function skicka(post, { fetch, adress, token, nu, konfigNr }) {
   const forsok = (fore.forsok ?? 0) + 1;
   const ut = { lage: utfall(status), http: status, forsok, senast: nu };
   if (ut.lage === 'igen') ut.nasta = nu + backoff(forsok - 1);
-  if (ut.lage === 'stopp') ut.konfigNr = konfigNr;
+  if (ut.lage === 'stopp') ut.konfigId = konfigId;
   return ut;
+}
+
+/* K8 (D46, D47): kön. Stoppad så länge någon post har stopp med nuvarande konfigId. */
+export const koStoppad = (poster, konfigId) => poster.some(p => p.sandning?.lage === 'stopp' && p.sandning.konfigId === konfigId);
+
+/** Posterna som ska skickas nu, äldst först (ändrar inte listan). tvinga (Skicka nu): igen räknas som förfallen. */
+export function attSkicka(poster, { nu, konfigId, tvinga = false }) {
+  if (koStoppad(poster, konfigId)) return [];
+  const redo = p => skaSkickas(p, { nu, konfigId }) || (tvinga && p.sandning?.lage === 'igen');
+  return poster.filter(redo).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
 }
