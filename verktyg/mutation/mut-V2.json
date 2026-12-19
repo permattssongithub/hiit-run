@@ -13,5 +13,8 @@
  {"kor": "node", "namn": "V2: rumänsk marklyft utan 2 rep kvar", "fil": "pass/bibliotek.json", "fran": "\"kg\": 60,\n              \"not\": \"2 rep kvar\"", "till": "\"kg\": 60"},
  {"kor": "node", "namn": "V2: långpass 50 min", "fil": "pass/bibliotek.json", "fran": "\"mangd\": 3600,\n              \"enhet\": \"s\",\n              \"not\": \"zon 2", "till": "\"mangd\": 3000,\n              \"enhet\": \"s\",\n              \"not\": \"zon 2"},
  {"kor": "node", "namn": "V2: nytt id på dagliga passet", "fil": "pass/bibliotek.json", "fran": "\"id\": \"var27-daglig-5-min\",", "till": "\"id\": \"var27-daglig\","},
- {"kor": "node", "namn": "V2: box pistols utan lådhöjd", "fil": "pass/bibliotek.json", "fran": "\"not\": \"ner till 40 cm låda; 2 rep kvar\"", "till": "\"not\": \"2 rep kvar\""}
+ {"kor": "node", "namn": "V2: box pistols utan lådhöjd", "fil": "pass/bibliotek.json", "fran": "\"not\": \"ner till 40 cm låda; 2 rep kvar\"", "till": "\"not\": \"2 rep kvar\""},
+ {"kor": "node", "namn": "V2b: v3-bärningen 5 varv", "fil": "pass/bibliotek.json", "fran": "\"namn\": \"Farmers carry\",\n          \"varv\": 3,", "till": "\"namn\": \"Farmers carry\",\n          \"varv\": 5,"},
+ {"kor": "node", "namn": "V2b: v3-bärningen 40 m", "fil": "pass/bibliotek.json", "fran": "\"mangd\": 60,\n              \"enhet\": \"m\",\n              \"kg\": 32,", "till": "\"mangd\": 40,\n              \"enhet\": \"m\",\n              \"kg\": 32,"},
+ {"kor": "node", "namn": "V2b: rodd och bär utan resultat tid", "fil": "pass/bibliotek.json", "fran": "\"namn\": \"Rodd och bär\",\n          \"varv\": 2,\n          \"resultat\": \"tid\",", "till": "\"namn\": \"Rodd och bär\",\n          \"varv\": 2,\n          \"resultat\": \"ingen\","}
 ]

@@ -50,8 +50,9 @@ const FACIT = [
     ] },
   ]),
   pass('var27-c-fran-v3', 'Vår27 C från v3', [
-    ...GREPP,
-    { typ: 'fortime', namn: 'Rodd och bär', varv: 2, resultat: 'ingen', ovningar: [
+    block('Farmers carry', { id: 'farmers-carry', mangd: 60, enhet: 'm', kg: 32, antal: 2 }, 3, 90),
+    ...GREPP.slice(1),
+    { typ: 'fortime', namn: 'Rodd och bär', varv: 2, resultat: 'tid', ovningar: [
       { id: 'rodd', mangd: 500, enhet: 'm', not: '2:05/500 m' },
       { id: 'farmers-carry', mangd: 100, enhet: 'm', kg: 24, antal: 2 },
     ] },
@@ -78,7 +79,7 @@ test('de 7 vårpassen sist i bibliotek.json, exakt enligt facit', () => {
 
 test('faserna: antal räknat för hand, inga fel för herr och dam', () => {
   const ANTAL = { 'var27-a-overkropp': 33, 'var27-b-ben-och-bal': 38, 'var27-c-grepp-bar-handstaende': 42,
-    'var27-c-fran-v3': 34, 'var27-d-lopintervaller': 19, 'var27-e-langpass': 1, 'var27-daglig-5-min': 1 };
+    'var27-c-fran-v3': 30, 'var27-d-lopintervaller': 19, 'var27-e-langpass': 1, 'var27-daglig-5-min': 1 };
   for (const [id, n] of Object.entries(ANTAL)) for (const kon of ['herr', 'dam']) {
     const r = bygg(hamta(id), { kon });
     assert.deepEqual(r.fel, [], `${id} ${kon}`);

@@ -1880,12 +1880,12 @@
         {
           "typ": "intervall",
           "namn": "Farmers carry",
-          "varv": 5,
+          "varv": 3,
           "resultat": "ingen",
           "ovningar": [
             {
               "id": "farmers-carry",
-              "mangd": 40,
+              "mangd": 60,
               "enhet": "m",
               "kg": 32,
               "antal": 2
@@ -1955,7 +1955,7 @@
           "typ": "fortime",
           "namn": "Rodd och bär",
           "varv": 2,
-          "resultat": "ingen",
+          "resultat": "tid",
           "ovningar": [
             {
               "id": "rodd",
