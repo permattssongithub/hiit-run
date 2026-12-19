@@ -23,6 +23,8 @@ import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
 import { kanAndraStruktur, kanAndraBelastning, skickadePass, strukturAndrad, kopieraEget, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
 import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 import { felTexter } from './editor.js';
+import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
+import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -34,6 +36,7 @@ let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, p
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
 let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
+let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
 
@@ -227,6 +230,7 @@ async function sparaPost(post) {
   try {
     loggDb ??= await oppnaLogg();
     await loggDb.sparaKorning(post);
+    korKo();
   } catch { /* posten sparas inte */ }
 }
 
@@ -436,6 +440,68 @@ function slut() {
   visa('done');
 }
 
+/* ---------- Synk (K8, D45–D52) ---------- */
+/* F6: adresser och token visas aldrig – fälten töms efter Spara, statusraden visar bara läget och
+   token maskerad, felen är fasta texter. Kön körs vid start, efter sparad post, online, när appen blir
+   synlig, när backoff löper ut och vid Skicka nu (D47). */
+const SYNK_FEL = 'Synken kunde inte läsas.';
+const SYNK_TEXTER = ['Adressen för resultat måste vara en hel https-adress.', 'Adressen för test måste vara en hel https-adress.', 'Token saknas.'];
+
+async function ritaSynk() {
+  const status = $('#synkStatus');
+  if (!status) return;
+  let k = null, n = 0;
+  try { k = konfigDb ? await konfigDb.hamta() : null; } catch { k = null; }
+  if (konfigurerad(k) && loggDb) {
+    try { n = antalSkickaNu(await loggDb.allaKorningar(), { nu: Date.now(), konfigId: k.konfigId }); } catch { n = 0; }
+  }
+  status.textContent = konfigurerad(k) ? `Konfigurerad · token ${maskera(k.token)}` : 'Inte konfigurerad';
+  $('#synkSkicka').textContent = `Skicka nu (${n})`;
+}
+
+async function korKo({ tvinga = false } = {}) {
+  if (!ko) return;
+  clearTimeout(koTimer); koTimer = null;
+  try {
+    await ko.kor({ tvinga });
+    const k = await konfigDb.hamta();
+    if (konfigurerad(k)) {
+      const t = nastaForsok(await loggDb.allaKorningar(), k.konfigId);
+      if (t !== null) koTimer = setTimeout(() => korKo(), Math.min(Math.max(t - Date.now(), 0) + 50, 3600000));
+    }
+  } catch { /* kön försöker igen vid nästa utlösare */ }
+  await lasMina();
+  await ritaSynk();
+}
+
+async function sparaSynk() {
+  if (!konfigDb || !loggDb) { alert(SYNK_FEL); return; }
+  const varden = { adress: $('#synkAdress').value, testadress: $('#synkTestadress').value, token: $('#synkToken').value };
+  try {
+    await aktivera({ konfigDb, loggDb, varden, fraga: text => confirm(text) });
+  } catch (e) {
+    alert(SYNK_TEXTER.includes(e?.message) ? e.message : 'Konfigurationen kunde inte sparas.');
+    return;
+  }
+  for (const id of ['#synkAdress', '#synkTestadress', '#synkToken']) $(id).value = '';
+  await ritaSynk();
+  korKo();
+}
+
+async function taBortSynk() {
+  if (!konfigDb || !confirm('Ta bort synkens adresser och token? Loggen står kvar.')) return;
+  try { await konfigDb.taBort(); } catch { alert('Konfigurationen kunde inte tas bort.'); }
+  await ritaSynk();
+}
+
+async function testaSynk() {
+  const svar = $('#synkSvar');
+  svar.textContent = 'Testar …';
+  try {
+    svar.textContent = konfigDb ? await testaAnslutning({ konfigDb, fetch: (...a) => fetch(...a) }) : SYNK_FEL;
+  } catch { svar.textContent = SYNK_FEL; }
+}
+
 /* ---------- Knappar ---------- */
 function koppla() {
   document.querySelectorAll('#flikar button').forEach(b => {
@@ -444,12 +510,19 @@ function koppla() {
       document.querySelectorAll('#skal .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.flik));
       if (b.dataset.flik !== 'mer') lasMina().then(ritaListor);   // efter en migrering i Mer
       if (b.dataset.flik === 'logg') ritaLogg();
+      if (b.dataset.flik === 'mer') ritaSynk();
     };
   });
   $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
   $('#sok').oninput = filtrera;
   $('#dRedigera').onclick = redigeraValt;
   $('#dKopia').onclick = kopieraValt;
+  $('#synkSpara').onclick = sparaSynk;
+  $('#synkTaBort').onclick = taBortSynk;
+  $('#synkTesta').onclick = testaSynk;
+  $('#synkSkicka').onclick = () => korKo({ tvinga: true });
+  globalThis.addEventListener?.('online', () => korKo());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) korKo(); });
   $('#dTaBort').onclick = taBortValt;
   $('#dTaBortForslag').onclick = taBortForslag;
   $('#visaForslag').onclick = visaBorttagna;
@@ -482,6 +555,10 @@ async function starta2() {
   try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
   await lasMina();
   ritaListor();
+  try { konfigDb = await oppnaKonfig(); } catch { konfigDb = null; }
+  if (konfigDb && loggDb) ko = skapaKo({ loggDb, konfigDb, fetch: (...a) => fetch(...a) });
+  ritaSynk();
+  korKo();
 }
 
 starta2();

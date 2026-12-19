@@ -251,6 +251,15 @@ input:focus,select:focus{outline:none}
     <p class="sub" id="diag" style="opacity:.55;font-size:11px;margin:20px 0 0">Bibliotek: läser …</p>
     <p class="sub" id="version" style="opacity:.55;font-size:11px;margin:4px 0 0"></p>
     <div id="k3" style="display:flex;gap:8px;margin:10px 0 0"><button class="pill ghost" id="k3Export">Exportera data</button><button class="pill ghost" id="k3Aterstall">Återställ från fil</button><button class="pill ghost" id="k3Migrera" disabled>Migrera v2-data</button><input type="file" id="k3Fil" accept=".json,application/json" hidden></div>
+    <div id="synk" style="margin:24px 0 0">
+      <h3 style="margin:0 0 6px">Synk</h3>
+      <p class="sub" id="synkStatus">Inte konfigurerad</p>
+      <div class="field"><label>Adress för resultat</label><input id="synkAdress" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></div>
+      <div class="field"><label>Adress för test</label><input id="synkTestadress" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></div>
+      <div class="field"><label>Token</label><input id="synkToken" type="password" autocomplete="off"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0"><button class="pill ghost" id="synkSpara">Spara</button><button class="pill ghost" id="synkTaBort">Ta bort</button><button class="pill ghost" id="synkTesta">Testa anslutning</button><button class="pill ghost" id="synkSkicka">Skicka nu (0)</button></div>
+      <p class="sub" id="synkSvar"></p>
+    </div>
     <button class="pill ghost" id="visaForslag" style="margin:10px 0 0" disabled>Visa borttagna förslag igen (0)</button>
   </div>
 </section>

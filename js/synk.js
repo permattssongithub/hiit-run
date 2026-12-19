@@ -3,7 +3,7 @@
    första igen eller stopp avslutar körningen. En körning i taget: anrop under pågående körning ger
    exakt en körning till. Ingen konfiguration ⇒ ingen körning. Strängen skickas byte-identisk.
    Adresser och token lämnar aldrig modulen (F6): resultatet är bara antal. */
-import { attSkicka, skicka } from './sandning.js';
+import { attSkicka, skicka, koStoppad } from './sandning.js';
 import { konfigurerad, giltigAdress } from './synkkonfig.js';
 
 /** D50: frågans text. */
@@ -29,6 +29,29 @@ export async function aktivera({ konfigDb, loggDb, varden, fraga, nu = Date.now,
   }
   return konfigDb.spara(varden, uuid);
 }
+
+/* D52: Testa anslutning. GET mot adressen för test (inmatad hel), Bearer, ingen omdirigering, ingen
+   cache, ingen kropp. Fasta texter, ingen HTTP-status; ändrar aldrig någon post eller kön. */
+const TEST_TEXT = { 204: 'Ansluten – token godtagen', 401: 'Token avvisad', 403: 'Adressen eller appens ursprung avvisas', 405: 'Fel adress för test' };
+export async function testaAnslutning({ konfigDb, fetch }) {
+  const k = await konfigDb.hamta();
+  if (!konfigurerad(k) || !k.testadress) return 'Synken är inte konfigurerad.';
+  let status;
+  try {
+    status = (await fetch(k.testadress, { method: 'GET', headers: { Authorization: `Bearer ${k.token}` }, redirect: 'error', cache: 'no-store' })).status;
+  } catch { return 'Nås inte – är WG eller hemmets wifi på?'; }
+  return TEST_TEXT[status] ?? 'Oväntat svar från tjänsten';
+}
+
+/** Backoff-timern (D47): tidigaste nasta (ms) bland igen-poster; null utan sådana eller när kön är stoppad (D46). */
+export function nastaForsok(poster, konfigId) {
+  if (koStoppad(poster, konfigId)) return null;
+  const t = poster.filter(p => p.sandning?.lage === 'igen' && Number.isFinite(p.sandning.nasta)).map(p => p.sandning.nasta);
+  return t.length ? Math.min(...t) : null;
+}
+
+/** Skicka nu (n): antalet poster som skulle försökas (igen räknas som förfallen, D52). */
+export const antalSkickaNu = (poster, { nu, konfigId }) => attSkicka(poster, { nu, konfigId, tvinga: true }).length;
 
 /** Kön. → {kor({tvinga}) → Promise<{korde, forsok}>}. tvinga (Skicka nu): igen räknas som förfallen. */
 export function skapaKo({ loggDb, konfigDb, fetch, nu = Date.now }) {
