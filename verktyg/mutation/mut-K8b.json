@@ -1,0 +1,21 @@
+[
+ {"kor": "node", "namn": "K8b: fel databasnamn", "fil": "js/synkkonfig.js", "fran": "export const DB_NAMN = 'suffr-synk';", "till": "export const DB_NAMN = 'suffr-logg';"},
+ {"kor": "node", "namn": "K8b: version 2", "fil": "js/synkkonfig.js", "fran": "const VERSION = 1;", "till": "const VERSION = 2;"},
+ {"kor": "node", "namn": "K8b: http godtas", "fil": "js/synkkonfig.js", "fran": "return u.protocol === 'https:' &&", "till": "return (u.protocol === 'https:' || u.protocol === 'http:') &&"},
+ {"kor": "node", "namn": "K8b: inloggningsuppgifter godtas", "fil": "js/synkkonfig.js", "fran": " && u.username === '' && u.password === ''", "till": ""},
+ {"kor": "node", "namn": "K8b: bara lösenord kontrolleras", "fil": "js/synkkonfig.js", "fran": "u.username === '' && u.password === ''", "till": "u.password === ''"},
+ {"kor": "node", "namn": "K8b: blanksteg tas inte bort", "fil": "js/synkkonfig.js", "fran": "const text = v => (typeof v === 'string' ? v.trim() : '');", "till": "const text = v => (typeof v === 'string' ? v : '');"},
+ {"kor": "node", "namn": "K8b: maskeringen visar token", "fil": "js/synkkonfig.js", "fran": "export const maskera = token => (text(token) ? MASK : '');", "till": "export const maskera = token => (text(token) ? token : '');"},
+ {"kor": "node", "namn": "K8b: maskeringen visar längden", "fil": "js/synkkonfig.js", "fran": "(text(token) ? MASK : '')", "till": "(text(token) ? '•'.repeat(text(token).length) : '')"},
+ {"kor": "node", "namn": "K8b: konfigurerad utan token", "fil": "js/synkkonfig.js", "fran": "Boolean(k?.adress && k?.token)", "till": "Boolean(k?.adress)"},
+ {"kor": "node", "namn": "K8b: testadressen kontrolleras inte", "fil": "js/synkkonfig.js", "fran": "      if (!giltigAdress(testadress)) throw new Error('Adressen för test måste vara en hel https-adress.');\n", "till": ""},
+ {"kor": "node", "namn": "K8b: tom token godtas", "fil": "js/synkkonfig.js", "fran": "      if (!text(token)) throw new Error('Token saknas.');\n", "till": ""},
+ {"kor": "node", "namn": "K8b: felet visar adressen", "fil": "js/synkkonfig.js", "fran": "throw new Error('Adressen för resultat måste vara en hel https-adress.');", "till": "throw new Error(`Adressen för resultat måste vara en hel https-adress: ${adress}`);"},
+ {"kor": "node", "namn": "K8b: samma konfigId trots ändrad token", "fil": "js/synkkonfig.js", "fran": " && fore.token === ny.token;", "till": ";"},
+ {"kor": "node", "namn": "K8b: samma konfigId trots ändrad testadress", "fil": "js/synkkonfig.js", "fran": " && fore.testadress === ny.testadress &&", "till": " &&"},
+ {"kor": "node", "namn": "K8b: nytt konfigId trots oförändrat", "fil": "js/synkkonfig.js", "fran": "konfigId: samma ? fore.konfigId : uuid()", "till": "konfigId: uuid()"},
+ {"kor": "node", "namn": "K8b: taBort behåller konfigId", "fil": "js/synkkonfig.js", "fran": "taBort: (uuid = () => crypto.randomUUID()) => skriv({ adress: null, testadress: null, token: null, konfigId: uuid() }),", "till": "taBort: async () => skriv({ adress: null, testadress: null, token: null, konfigId: (await hamta())?.konfigId ?? null }),"},
+ {"kor": "node", "namn": "K8b: taBort lämnar token som tom text", "fil": "js/synkkonfig.js", "fran": "token: null, konfigId: uuid() })", "till": "token: '', konfigId: uuid() })"},
+ {"kor": "node", "namn": "K8b: standard-id är inte UUID", "fil": "js/synkkonfig.js", "fran": "spara: async ({ adress, testadress, token }, uuid = () => crypto.randomUUID())", "till": "spara: async ({ adress, testadress, token }, uuid = () => String(Date.now()))"},
+ {"kor": "node", "namn": "K8b: samma konfigId trots ändrad adress", "fil": "js/synkkonfig.js", "fran": "fore !== null && fore.adress === ny.adress && ", "till": "fore !== null && "}
+]
