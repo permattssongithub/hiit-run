@@ -10,7 +10,7 @@ const bib = frys(JSON.parse(readFileSync(new URL('../pass/bibliotek.json', impor
 const hamta = id => bib.pass.find(p => p.id === id);
 
 test('varje pass i bibliotek.json byggs utan fel, herr och dam', () => {
-  assert.equal(bib.pass.length, 22);
+  assert.equal(bib.pass.length, 29);
   for (const p of bib.pass) for (const kon of ['herr', 'dam']) {
     const r = bygg(p, { kon });
     assert.deepStrictEqual(r.fel, [], `${p.id} ${kon}`);

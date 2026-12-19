@@ -19,7 +19,7 @@ test('bibliotek.json:s 20 första pass utan max_enhet är identiska med 3e3f56a'
   assert.equal(sha, '2ae60ca6f6f82d79adbf3d3de03bff86b4e9f881252d2de713e42fb1b93ab559');
 });
 
-test('max_enhet finns exakt i ram-session och survive-55', () => {
+test('max_enhet finns exakt i ram-session, survive-55 och vår27 C (dead hang)', () => {
   const funna = [];
   bib.pass.forEach(p => p.segment.forEach((s, si) => s.ovningar.forEach(o => {
     if ('max_enhet' in o) funna.push(`${p.id}/${si + 1}/${o.id}/${o.max_enhet}`);
@@ -28,6 +28,7 @@ test('max_enhet finns exakt i ram-session och survive-55', () => {
     'ram-session/1/push-press/reps', 'ram-session/2/back-squat/reps', 'ram-session/3/reverse-lunges/reps',
     'ram-session/4/thrusters/reps', 'ram-session/5/hang-clean-press/reps', 'ram-session/6/devil-press/reps',
     'survive-55/1/skierg/kcal', 'survive-55/2/cykel/kcal', 'survive-55/3/lopning/kcal', 'survive-55/4/wall-balls/reps',
+    'var27-c-grepp-bar-handstaende/4/dead-hang/s', 'var27-c-fran-v3/4/dead-hang/s',
   ]);
 });
 

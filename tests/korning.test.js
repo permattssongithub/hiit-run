@@ -46,9 +46,9 @@ function korMedVisning(pass, kon, fall) {
   return s;
 }
 
-test('alla 22 bibliotekspass × herr/dam körs till slut med giltig visning i varje steg', () => {
+test('alla 29 bibliotekspass × herr/dam körs till slut med giltig visning i varje steg', () => {
   const bib = las('bibliotek.json');
-  assert.equal(bib.pass.length, 22);
+  assert.equal(bib.pass.length, 29);
   for (const p of bib.pass) for (const kon of ['herr', 'dam']) korMedVisning(p, kon, `${p.id} ${kon}`);
 });
 

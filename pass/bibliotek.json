@@ -1534,6 +1534,548 @@
           ]
         }
       ]
+    },
+    {
+      "id": "var27-a-overkropp",
+      "namn": "Vår27 A: Överkropp",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Pull-ups",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "pull-ups",
+              "mangd": 4,
+              "enhet": "reps",
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 120,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Bänkpress",
+          "varv": 4,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "bankpress",
+              "mangd": 5,
+              "enhet": "reps",
+              "kg": 77.5,
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Hantelrodd en arm",
+          "varv": 4,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "hantelrodd-en-arm",
+              "mangd": 8,
+              "enhet": "reps",
+              "kg": 30,
+              "per_sida": true,
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Dead hang",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "dead-hang",
+              "mangd": 40,
+              "enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "SkiErg",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 900,
+              "enhet": "s",
+              "not": "zon 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-b-ben-och-bal",
+      "namn": "Vår27 B: Ben och bål",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Box pistols",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "box-pistols",
+              "mangd": 5,
+              "enhet": "reps",
+              "per_sida": true,
+              "not": "ner till 40 cm låda; 2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Pistols med stöd",
+          "varv": 2,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "pistols-med-stod",
+              "mangd": 5,
+              "enhet": "reps",
+              "per_sida": true,
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Bulgarska utfall",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "bulgarska-utfall",
+              "mangd": 8,
+              "enhet": "reps",
+              "kg": 14,
+              "antal": 2,
+              "per_sida": true,
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Rumänsk marklyft",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "rumansk-marklyft",
+              "mangd": 8,
+              "enhet": "reps",
+              "kg": 60,
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 150,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Toes-to-bar",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "toes-to-bar",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Hängande knälyft",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "hangande-knalyft",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-c-grepp-bar-handstaende",
+      "namn": "Vår27 C: Grepp, bär och handstående",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Farmers carry",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "farmers-carry",
+              "mangd": 40,
+              "enhet": "m",
+              "kg": 32,
+              "antal": 2
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Handstående mot vägg",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "handstaende-mot-vagg",
+              "mangd": 25,
+              "enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 60,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Wall walks",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "wall-walks",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Dead hang",
+          "varv": 2,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "dead-hang",
+              "enhet": "max",
+              "max_enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "emom",
+          "namn": "EMOM 12 min",
+          "intervall_s": 60,
+          "varv": 4,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 12,
+              "enhet": "kcal"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 15,
+              "enhet": "reps",
+              "kg": 24
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-c-fran-v3",
+      "namn": "Vår27 C från v3",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Farmers carry",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "farmers-carry",
+              "mangd": 40,
+              "enhet": "m",
+              "kg": 32,
+              "antal": 2
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Handstående mot vägg",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "handstaende-mot-vagg",
+              "mangd": 25,
+              "enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 60,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Wall walks",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "wall-walks",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Dead hang",
+          "varv": 2,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "dead-hang",
+              "enhet": "max",
+              "max_enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Rodd och bär",
+          "varv": 2,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 500,
+              "enhet": "m",
+              "not": "2:05/500 m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 100,
+              "enhet": "m",
+              "kg": 24,
+              "antal": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-d-lopintervaller",
+      "namn": "Vår27 D: Löpintervaller",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Uppvärmning",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "uppvarmning",
+              "mangd": 600,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "6 × 1000 m",
+          "varv": 6,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m",
+              "tempo_s": 245
+            },
+            {
+              "id": "vila",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "intervall",
+          "namn": "Pull-ups",
+          "varv": 3,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "pull-ups",
+              "mangd": 3,
+              "enhet": "reps",
+              "not": "2 rep kvar"
+            },
+            {
+              "id": "vila",
+              "mangd": 120,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-e-langpass",
+      "namn": "Vår27 E: Långpass",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Långpass",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 3600,
+              "enhet": "s",
+              "not": "zon 2, 60–75 min; skidor räknas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var27-daglig-5-min",
+      "namn": "Vår27 Daglig 5 min",
+      "taggar": [
+        "vår2027"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "namn": "Handstående mot vägg",
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "handstaende-mot-vagg",
+              "mangd": 300,
+              "enhet": "s",
+              "not": "eller dead hang, aldrig till utmattning"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

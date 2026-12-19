@@ -88,7 +88,7 @@ test('forslagV2 fäller när en v2-övning inte finns i övningslistan', () => {
   assert.throws(() => forslagV2(utan), /omatchad/);
 });
 
-test('bibliotek.json innehåller förslagen exakt som forslagV2 ger dem, sist i filen', () => {
+test('bibliotek.json innehåller förslagen exakt som forslagV2 ger dem, på plats 21–22 (efter de 20 första, före senare importomgångar)', () => {
   const bib = las('bibliotek.json');
-  assert.deepStrictEqual(bib.pass.slice(-2), forslagV2(ctx));
+  assert.deepStrictEqual(bib.pass.slice(20, 22), forslagV2(ctx));
 });
