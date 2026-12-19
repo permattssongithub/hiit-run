@@ -113,7 +113,7 @@ async function ritaLogg() {
   if (!lista) return;
   if (!loggDb) { lista.innerHTML = KAN_INTE_LASA; return; }
   try {
-    lista.innerHTML = loggHtml(loggRader(await loggDb.allaKorningar()));
+    lista.innerHTML = loggHtml(loggRader(await loggDb.allaKorningar(), new Date(), bib.ovningar));
   } catch { lista.innerHTML = KAN_INTE_LASA; }
 }
 

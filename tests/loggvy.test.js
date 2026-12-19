@@ -15,7 +15,7 @@ const post = (o = {}) => ({
 
 test('en post: datum i lokal tid, pass, total tid, ingen markering', () => {
   const [r] = loggRader([post()], NU);
-  assert.deepEqual(r, { id: 'id-1', datum: 'tis 15 dec 07:12', namn: 'Testpass', tid: '25:34', markering: '', segment: ['For time 12:34'] });
+  assert.deepEqual(r, { id: 'id-1', datum: 'tis 15 dec 07:12', namn: 'Testpass', tid: '25:34', markering: '', segment: ['For time 12:34'], vikter: [] });
 });
 
 test('nyast först, oavsett ordningen i lagret', () => {

@@ -24,8 +24,8 @@
  {"kor": "node", "namn": "F2: sökvägen saknas i reservtexten", "fil": "js/editor.js", "fran": "är ogiltigt (${f.sokvag})`;", "till": "är ogiltigt`;"},
  {"kor": "node", "namn": "F2: dubbletter visas", "fil": "js/editor.js", "fran": "[...new Set(fel.map(f => felText(f, pass, ovningar)))]", "till": "fel.map(f => felText(f, pass, ovningar))"},
  {"kor": "node", "namn": "F2: Spara visar sökvägarna", "fil": "js/app.js", "fran": "${felTexter(fel, red.utkast, bib.ovningar).slice(0, 8).map(t => `• ${t}`)", "till": "${fel.slice(0, 8).map(f => `• ${f.sokvag}: ${f.text}`)"},
- {"kor": "node", "namn": "F3: tom post fälls ut ändå", "fil": "js/loggvy.js", "fran": "    if (!r.segment.length) return `<div class=\"logg\">${topp}</div>`;\n", "till": ""},
+ {"kor": "node", "namn": "F3: tom post fälls ut ändå", "fil": "js/loggvy.js", "fran": "    if (!inne) return `<div class=\"logg\">${topp}</div>`;\n", "till": ""},
  {"kor": "node", "namn": "F3: tom post utan klass", "fil": "js/loggvy.js", "fran": "return `<div class=\"logg\">${topp}</div>`;", "till": "return `<div>${topp}</div>`;"},
  {"kor": "node", "namn": "F3: tom post utan innehåll", "fil": "js/loggvy.js", "fran": "return `<div class=\"logg\">${topp}</div>`;", "till": "return '<div class=\"logg\"></div>';"},
- {"kor": "node", "namn": "F3: alla poster blir vanliga rader", "fil": "js/loggvy.js", "fran": "if (!r.segment.length) return", "till": "if (true) return"}
+ {"kor": "node", "namn": "F3: alla poster blir vanliga rader", "fil": "js/loggvy.js", "fran": "if (!inne) return", "till": "if (true) return"}
 ]

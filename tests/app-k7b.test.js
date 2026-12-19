@@ -24,7 +24,7 @@ test('ritaLogg läser allaKorningar och ritar loggHtml(loggRader(...)); fel och 
   assert.match(app, /^import \{ loggRader, loggHtml \} from '\.\/loggvy\.js';$/m);
   const k = kropp('ritaLogg');
   assert.match(k, /if \(!loggDb\) \{ lista\.innerHTML = KAN_INTE_LASA; return; \}/);
-  assert.match(k, /lista\.innerHTML = loggHtml\(loggRader\(await loggDb\.allaKorningar\(\)\)\);/);
+  assert.match(k, /lista\.innerHTML = loggHtml\(loggRader\(await loggDb\.allaKorningar\(\), new Date\(\), bib\.ovningar\)\);/);
   assert.match(k, /catch \{ lista\.innerHTML = KAN_INTE_LASA; \}/);
   assert.match(app, /^const KAN_INTE_LASA = '<p class="sub">Loggen kunde inte läsas\.<\/p>';$/m);
 });

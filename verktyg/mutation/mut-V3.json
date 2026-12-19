@@ -1,0 +1,13 @@
+[
+ {"kor": "node", "namn": "V3: vikterna läggs inte i raden", "fil": "js/loggvy.js", "fran": "      vikter: viktRader(p.vikter, ovningar),\n", "till": "      vikter: [],\n"},
+ {"kor": "node", "namn": "V3: samma text flera gånger", "fil": "js/loggvy.js", "fran": "=> [...new Set((vikter ?? []).filter(v => typeof v.kg === 'number').map(v => viktText(v, ovningar)))];", "till": "=> (vikter ?? []).filter(v => typeof v.kg === 'number').map(v => viktText(v, ovningar));"},
+ {"kor": "node", "namn": "V3: kg som objekt godtas", "fil": "js/loggvy.js", "fran": ".filter(v => typeof v.kg === 'number')", "till": ".filter(v => v.kg !== undefined)"},
+ {"kor": "node", "namn": "V3: antal visas inte", "fil": "js/loggvy.js", "fran": "${v.antal > 1 ? `${v.antal} × ` : ''}", "till": ""},
+ {"kor": "node", "namn": "V3: antal 1 visas", "fil": "js/loggvy.js", "fran": "v.antal > 1 ?", "till": "v.antal >= 1 ?"},
+ {"kor": "node", "namn": "V3: decimalpunkt", "fil": "js/loggvy.js", "fran": "${String(v.kg).replace('.', ',')} kg", "till": "${v.kg} kg"},
+ {"kor": "node", "namn": "V3: id i stället för namn", "fil": "js/loggvy.js", "fran": "${ovningar.find(o => o.id === v.id)?.namn ?? v.id}", "till": "${v.id}"},
+ {"kor": "node", "namn": "V3: vikterna saknas i HTML", "fil": "js/loggvy.js", "fran": "\n      + (r.vikter?.length ? `<div class=\"ex\">Vikter: ${esc(r.vikter.join(' · '))}</div>` : '');", "till": ";"},
+ {"kor": "node", "namn": "V3: vikterna escapas inte", "fil": "js/loggvy.js", "fran": "${esc(r.vikter.join(' · '))}", "till": "${r.vikter.join(' · ')}"},
+ {"kor": "node", "namn": "V3: bara segment gör posten utfällbar", "fil": "js/loggvy.js", "fran": "if (!inne) return", "till": "if (!r.segment.length) return"},
+ {"kor": "node", "namn": "V3: appen ger inte övningarna", "fil": "js/app.js", "fran": "await loggDb.allaKorningar(), new Date(), bib.ovningar)", "till": "await loggDb.allaKorningar())"}
+]
