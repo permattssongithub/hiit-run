@@ -7,7 +7,7 @@
  {"kor": "node", "namn": "D: förslaget behöver inte finnas", "fil": "js/lista.js", "fran": "id !== undefined && bibliotek.some(p => p.id === id) ? id : null", "till": "id ?? null"},
  {"kor": "node", "namn": "D: hitta ser borttagna förslag", "fil": "js/app.js", "fran": ": borttagna.includes(k.id) ? undefined : bib.pass", "till": ": bib.pass"},
  {"kor": "node", "namn": "D: listan läses inte", "fil": "js/app.js", "fran": "    borttagna = (await lagring.hamtaMeta(BORTTAGNA)) ?? [];\n", "till": ""},
- {"kor": "node", "namn": "D: knappen ritas inte", "fil": "js/app.js", "fran": "  } catch { mina = []; }\n  ritaBorttagna();\n", "till": "  } catch { mina = []; }\n"},
+ {"kor": "node", "namn": "D: knappen ritas inte", "fil": "js/app.js", "fran": "  try { skickade = loggDb ? skickadePass(await loggDb.allaKorningar()) : null; } catch { skickade = null; }\n  ritaBorttagna();\n", "till": "  try { skickade = loggDb ? skickadePass(await loggDb.allaKorningar()) : null; } catch { skickade = null; }\n"},
  {"kor": "node", "namn": "D: Ta bort förslaget syns på egna pass", "fil": "js/app.js", "fran": "$('#dTaBortForslag').style.display = kalla === 'bib' ? '' : 'none';", "till": "$('#dTaBortForslag').style.display = '';"},
  {"kor": "node", "namn": "D: förslag tas bort utan bekräftelse", "fil": "js/app.js", "fran": "if (!confirm(`Ta bort förslaget", "till": "if (false && !confirm(`Ta bort förslaget"},
  {"kor": "node", "namn": "D: eget pass i förslagslistan", "fil": "js/app.js", "fran": "if (!valt || valt.kalla !== 'bib' || !lagring) return;", "till": "if (!valt || !lagring) return;"},

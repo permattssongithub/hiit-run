@@ -1,5 +1,5 @@
 [
- {"kor": "node", "namn": "C6: kanRedigera nekar", "fil": "js/redigera.js", "fran": "export const kanRedigera = _pass => true;", "till": "export const kanRedigera = _pass => false;"},
+ {"kor": "node", "namn": "C6: kanAndraBelastning nekar", "fil": "js/redigera.js", "fran": "export const kanAndraBelastning = _pass => true;", "till": "export const kanAndraBelastning = _pass => false;"},
  {"kor": "node", "namn": "C6: id utan krockkontroll", "fil": "js/redigera.js", "fran": "if (!finns.has(id)) return id;", "till": "return id;"},
  {"kor": "node", "namn": "C6: id med 8 hex", "fil": "js/redigera.js", "fran": ".slice(0, 12)", "till": ".slice(0, 8)"},
  {"kor": "node", "namn": "C6: bindestreck kvar i id", "fil": "js/redigera.js", "fran": "slump().replace(/-/g, '')", "till": "slump()"},
@@ -51,7 +51,7 @@
  {"kor": "node", "namn": "C8: kg visas för herr", "fil": "js/editor.js", "fran": "const kg = visaKg(o, kon);", "till": "const kg = visaKg(o, 'herr');"},
  {"kor": "node", "namn": "C8: öppen stege inte låst", "fil": "js/editor.js", "fran": "`${o.mangd.start}+${o.mangd.okning}`, ' disabled')", "till": "`${o.mangd.start}+${o.mangd.okning}`)"},
  {"kor": "node", "namn": "C8: handlingAv ger text", "fil": "js/editor.js", "fran": "const tal = x => (x === undefined ? undefined : Number(x));", "till": "const tal = x => x;"},
- {"kor": "node", "namn": "C8: Redigera utan kanRedigera", "fil": "js/app.js", "fran": "  if (!valt || !kanRedigera(valt.pass)) return;\n", "till": "  if (!valt) return;\n"},
+ {"kor": "node", "namn": "C8: Redigera utan kanAndraBelastning", "fil": "js/app.js", "fran": "  if (!valt || !kanAndraBelastning(valt.pass)) return;\n", "till": "  if (!valt) return;\n"},
  {"kor": "node", "namn": "C8: förslaget redigeras utan kopia", "fil": "js/app.js", "fran": "oppnaEditor({ utkast: kopieraForslag(valt.pass, allaId()), ny: true });", "till": "oppnaEditor({ utkast: valt.pass, ny: true });"},
  {"kor": "node", "namn": "C8: sparar utan kontroll", "fil": "js/app.js", "fran": "if (fel.length) { alert(", "till": "if (false) { alert("},
  {"kor": "node", "namn": "C8: nytt utan villkor", "fil": "js/app.js", "fran": "villkor: { [id]: null } });", "till": "villkor: {} });"},

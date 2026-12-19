@@ -82,7 +82,7 @@ export function statusText(s) {
 /** Migrerar nuvarande hiitrun2. Kräver en export av exakt samma källa. Idempotent: samma
     källa igen gör ingenting. Ett pass som ändrats sedan migreringen skrev det skrivs inte över.
     Allt skrivs i en transaktion. → {status, rapport} */
-export async function korMigrering({ lasKalla, lagring, schema, ovningar, tid = new Date() }) {
+export async function korMigrering({ lasKalla, lagring, schema, ovningar, tid = new Date(), skickade = new Set() }) {
   const raw = lasKalla();
   if (raw === null || raw === undefined) return { status: 'ingen-kalla', rapport: [] };
   const hash = await sha256(raw);
@@ -97,6 +97,11 @@ export async function korMigrering({ lasKalla, lagring, schema, ovningar, tid = 
   const tidigare = mig?.pass_sha256 ?? {};
   const pass_sha256 = {}, poster = [], villkor = {};
   for (const p of r.pass) {
+    if (skickade.has(p.id)) {   // K8 (D49): ett låst pass skrivs aldrig, inte heller om det tagits bort lokalt
+      rapport.push({ kod: 'skickat', plats: p.namn, text: 'skickat – ej överskrivet' });
+      if (tidigare[p.id]) pass_sha256[p.id] = tidigare[p.id];
+      continue;
+    }
     const nu = await lagring.hamtaPass(p.id);
     if (nu) {
       const nuJson = JSON.stringify(nu.pass);

@@ -100,13 +100,17 @@ export async function starta(env = globalThis) {
 
   if (migreraKnapp) migreraKnapp.onclick = async () => {
     if (!env.confirm('Migrera v2-data till två egna pass? hiitrun2 lämnas orörd.')) return;
+    /* K8 (D49): låsta pass (skickade) skrivs aldrig; utan läsbar logg görs ingen migrering. */
+    let skickade;
+    try { skickade = logglagring ? (await import('./redigera.js')).skickadePass(await logglagring.allaKorningar()) : null; } catch { skickade = null; }
+    if (skickade === null) { env.alert?.('Loggen kunde inte läsas – migreringen görs inte.'); return; }
     try {
       const [schema, ovningar] = await Promise.all(['pass/schema.json', 'pass/ovningar.json'].map(async u => {
         const s = await hamta(u);
         if (!s.ok) throw new Error(`${u}: HTTP ${s.status}`);
         return s.json();
       }));
-      const r = await k3.korMigrering({ lasKalla, lagring, schema, ovningar });
+      const r = await k3.korMigrering({ lasKalla, lagring, schema, ovningar, skickade });
       const notiser = r.rapport.map(x => `• ${x.plats}: ${x.text}`).join('\n');
       env.alert?.(r.status === 'migrerad' ? `Migrerat.${notiser ? `\n\n${notiser}` : ''}` : `Ingen migrering (${r.status}).`);
     } catch (e) { env.alert?.(`Migreringen misslyckades: ${e?.message ?? e}`); }

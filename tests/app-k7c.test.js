@@ -24,20 +24,20 @@ test('index.html: Redigera och Ta bort i passdetaljen, Nytt pass i fliken Pass, 
 });
 
 test('importerna: redigera.js och editor.js', () => {
-  assert.match(app, /^import \{ kanRedigera, kopieraForslag, nyttPass, nyPost, kontrolleraEget \} from '\.\/redigera\.js';$/m);
+  assert.match(app, /^import \{ kanAndraStruktur, kanAndraBelastning, skickadePass, strukturAndrad, kopieraEget, kopieraForslag, nyttPass, nyPost, kontrolleraEget \} from '\.\/redigera\.js';$/m);
   assert.match(app, /^import \{ andra, handlingAv, editorHtml, traffHtml \} from '\.\/editor\.js';$/m);
 });
 
-test('passdetaljen: Ta bort bara på egna pass, Redigera bara när kanRedigera (D44)', () => {
+test('passdetaljen: Ta bort bara på egna pass, Redigera bara när kanAndraBelastning (D44, D49)', () => {
   const k = kropp('oppnaDetalj');
   assert.match(k, /\$\('#dTaBort'\)\.style\.display = kalla === 'mina' \? '' : 'none';/);
-  assert.match(k, /\$\('#dRedigera'\)\.style\.display = kanRedigera\(p\) \? '' : 'none';/);
+  assert.match(k, /\$\('#dRedigera'\)\.style\.display = kanAndraBelastning\(p\) \? '' : 'none';/);
   assert.match(k, /\$\('#dRedigera'\)\.textContent = kalla === 'mina' \? 'Redigera' : 'Redigera som eget pass';/);
 });
 
-test('redigeraValt: kanRedigera först; förslag ⇒ kopia (ny), eget ⇒ samma id med gamla JSON som villkor', () => {
+test('redigeraValt: kanAndraBelastning först; förslag ⇒ kopia (ny), eget ⇒ samma id med gamla JSON som villkor', () => {
   const k = kropp('redigeraValt');
-  assert.match(k, /^ {2}if \(!valt \|\| !kanRedigera\(valt\.pass\)\) return;/);
+  assert.match(k, /^ {2}if \(!valt \|\| !kanAndraBelastning\(valt\.pass\)\) return;/);
   assert.match(k, /if \(valt\.kalla === 'bib'\) oppnaEditor\(\{ utkast: kopieraForslag\(valt\.pass, allaId\(\)\), ny: true \}\);/);
   assert.match(k, /oppnaEditor\(\{ utkast: JSON\.parse\(JSON\.stringify\(valt\.pass\)\), ny: false, post, gammal: JSON\.stringify\(valt\.pass\) \}\);/);
 });
@@ -78,7 +78,7 @@ test('koppla: knapparna och editorns händelser', () => {
 test('editorHandelse: sökning ritar träffarna, knappar och val ritar om formuläret, textfält inte', () => {
   const k = kropp('editorHandelse');
   assert.match(k, /\$\(`#rTraff-\$\{d\.sok\}`\)\.innerHTML = traffHtml\(bib\.ovningar, el\.value, Number\(d\.sok\)\);/);
-  assert.match(k, /red\.utkast = andra\(red\.utkast, handlingAv\(d, el\.value, red\.kon\)\);/);
+  assert.match(k, /red\.utkast = andra\(red\.utkast, handlingAv\(d, el\.value, red\.kon\), \{ last: Boolean\(red\.last\) \}\);/);
   assert.match(k, /if \(knapp \|\| el\.tagName === 'SELECT'\) ritaEditor\(\);/);
 });
 

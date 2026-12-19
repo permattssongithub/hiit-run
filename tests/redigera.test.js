@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  kanRedigera, nyttId, kopieraForslag, nyttPass, nyPost, kontrolleraEget,
+  kanAndraStruktur, kanAndraBelastning, nyttId, kopieraForslag, nyttPass, nyPost, kontrolleraEget,
   visaKg, satKg, mangdFranText, mangdText, flytta, taBort,
 } from '../js/redigera.js';
 
@@ -25,9 +25,10 @@ const FORSLAG = {
   ],
 };
 
-test('kanRedigera: i K7 alltid true (D44, låset för skickade pass kommer i K8)', () => {
-  assert.equal(kanRedigera(FORSLAG), true);
-  assert.equal(kanRedigera({ id: 'x', skickad: true }), true);
+test('kanAndraStruktur och kanAndraBelastning utan skickade: true (K7-beteendet, D49)', () => {
+  assert.equal(kanAndraStruktur(FORSLAG), true);
+  assert.equal(kanAndraBelastning(FORSLAG), true);
+  assert.equal(kanAndraStruktur({ id: 'x', skickad: true }), true);
 });
 
 test('nyttId: egen- + 12 hex, giltigt pass-id, unikt mot både mina och biblioteket', () => {

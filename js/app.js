@@ -20,7 +20,7 @@ import { APPVERSION } from './version.js';
 import { loggRader, loggHtml } from './loggvy.js';
 import { matchar } from './sok.js';
 import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
-import { kanRedigera, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
+import { kanAndraStruktur, kanAndraBelastning, skickadePass, strukturAndrad, kopieraEget, kopieraForslag, nyttPass, nyPost, kontrolleraEget } from './redigera.js';
 import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 import { felTexter } from './editor.js';
 
@@ -32,7 +32,8 @@ let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, se
 let valt = null;          // {kalla: 'mina'|'bib', pass}
 let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
-let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon}
+let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
+let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
 
@@ -98,6 +99,7 @@ async function lasMina() {
     senast = (await lagring.hamtaMeta('senast')) ?? [];
     borttagna = (await lagring.hamtaMeta(BORTTAGNA)) ?? [];
   } catch { mina = []; }
+  try { skickade = loggDb ? skickadePass(await loggDb.allaKorningar()) : null; } catch { skickade = null; }
   ritaBorttagna();
 }
 async function skrivMeta(namn, varde) {
@@ -159,9 +161,10 @@ function oppnaDetalj(k) {
   fyllTempo(valt, tempoIdn(p));
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
   $('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';
-  $('#dRedigera').style.display = kanRedigera(p) ? '' : 'none';
+  $('#dRedigera').style.display = kanAndraBelastning(p) ? '' : 'none';
   $('#dTaBortForslag').style.display = kalla === 'bib' ? '' : 'none';
   $('#dRedigera').textContent = kalla === 'mina' ? 'Redigera' : 'Redigera som eget pass';
+  $('#dKopia').style.display = kalla === 'mina' && !kanAndraStruktur(p, skickade) ? '' : 'none';
   visa('detalj');
 }
 
@@ -248,23 +251,30 @@ function allaId() {
 
 function ritaEditor() {
   $('#rRubrik').textContent = red.ny ? 'Nytt pass' : 'Redigera pass';
-  $('#rForm').innerHTML = editorHtml(red.utkast, { ovningar: bib.ovningar, kon: red.kon });
+  $('#rForm').innerHTML = editorHtml(red.utkast, { ovningar: bib.ovningar, kon: red.kon, last: red.last });
 }
 
 function oppnaEditor(r) {
   red = { kon: $('#vKon')?.value ?? 'herr', ...r };
+  red.last = !red.ny && !kanAndraStruktur(red.utkast, skickade) ? (skickade === null ? 'okant' : 'skickat') : false;
   ritaEditor();
   visa('redigera');
 }
 
 /* Ett förslag redigeras som kopia (nytt eget pass); ett eget pass med samma id och konfliktskydd. */
 function redigeraValt() {
-  if (!valt || !kanRedigera(valt.pass)) return;
+  if (!valt || !kanAndraBelastning(valt.pass)) return;
   if (valt.kalla === 'bib') oppnaEditor({ utkast: kopieraForslag(valt.pass, allaId()), ny: true });
   else {
     const post = mina.find(x => x.id === valt.pass.id);
     oppnaEditor({ utkast: JSON.parse(JSON.stringify(valt.pass)), ny: false, post, gammal: JSON.stringify(valt.pass) });
   }
+}
+
+/* K8 (D49): strukturen på ett låst eget pass ändras som kopia – nytt id, originalet orört. */
+function kopieraValt() {
+  if (!valt || valt.kalla !== 'mina') return;
+  oppnaEditor({ utkast: kopieraEget(valt.pass, allaId()), ny: true });
 }
 
 /* Textfält ändrar utkastet vid change utan omritning (fokus står kvar); knappar och val ritar om. */
@@ -283,12 +293,14 @@ function editorHandelse(ev, typ) {
   }
   const knapp = el.tagName === 'BUTTON';
   if (typ === 'input' || (typ === 'click') !== knapp) return;
-  red.utkast = andra(red.utkast, handlingAv(d, el.value, red.kon));
+  red.utkast = andra(red.utkast, handlingAv(d, el.value, red.kon), { last: Boolean(red.last) });
   if (knapp || el.tagName === 'SELECT') ritaEditor();
 }
 
+const LAST_SPARA = 'Passet är skickat – strukturen kan inte ändras. Använd Redigera som kopia.';
 async function sparaEditor() {
   if (!red) return;
+  if (red.last && strukturAndrad(JSON.parse(red.gammal), red.utkast)) { alert(LAST_SPARA); return; }
   try { schema ??= await (await fetch('pass/schema.json')).json(); } catch { alert('Schemat kunde inte läsas – passet sparas inte.'); return; }
   const fel = kontrolleraEget(red.utkast, schema, bib.ovningar);
   if (fel.length) { alert(`Passet sparas inte:\n${felTexter(fel, red.utkast, bib.ovningar).slice(0, 8).map(t => `• ${t}`).join('\n')}`); return; }
@@ -437,6 +449,7 @@ function koppla() {
   $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
   $('#sok').oninput = filtrera;
   $('#dRedigera').onclick = redigeraValt;
+  $('#dKopia').onclick = kopieraValt;
   $('#dTaBort').onclick = taBortValt;
   $('#dTaBortForslag').onclick = taBortForslag;
   $('#visaForslag').onclick = visaBorttagna;

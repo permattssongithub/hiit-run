@@ -4,10 +4,37 @@
    partner, kg för det andra könet) följer med orörda. */
 import { kontrollera } from './kontroll.js';
 
-/** D44: får passet redigeras? I K7 alltid true; K8 låser skickade pass här. */
-export const kanRedigera = _pass => true;
-
 const djup = x => JSON.parse(JSON.stringify(x));
+
+/* K8 (D49): låset gäller strukturen, inte belastningen. Ett eget pass är låst när en körning av det
+   (kalla mina, samma id) har lage klar, eller slutgiltig med http 409. */
+
+/** Id för låsta egna pass ur loggposterna. */
+export function skickadePass(poster) {
+  const tagen = s => s?.lage === 'klar' || (s?.lage === 'slutgiltig' && s.http === 409);
+  return new Set(poster.filter(p => p.pass?.kalla === 'mina' && tagen(p.sandning)).map(p => p.pass.id));
+}
+
+/** Får strukturen ändras? Utan skickade true (K7); null = loggen kunde inte läsas ⇒ låst. */
+export const kanAndraStruktur = (pass, skickade) => (skickade === undefined ? true : skickade !== null && !skickade.has(pass.id));
+
+/** Belastningen (mängd, kg, not, tempo_s, varv) och taggarna får alltid ändras. */
+export const kanAndraBelastning = _pass => true;
+
+const OPPNA_OVNING = ['mangd', 'kg', 'not', 'tempo_s'];
+const kanon = x => (Array.isArray(x) ? x.map(kanon)
+  : x !== null && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, kanon(x[k])])) : x);
+function struktur(pass) {
+  const { taggar: _t, ...p } = djup(pass);
+  p.segment = (p.segment ?? []).map(({ varv: _v, ...s }) => ({
+    ...s,
+    ovningar: (s.ovningar ?? []).map(o => Object.fromEntries(Object.entries(o).filter(([k]) => !OPPNA_OVNING.includes(k)))),
+  }));
+  return kanon(p);
+}
+
+/** Skiljer sig passen i något annat än det öppna (mängd, kg, not, tempo_s, segmentens varv, taggar)? */
+export const strukturAndrad = (gammal, ny) => JSON.stringify(struktur(gammal)) !== JSON.stringify(struktur(ny));
 
 /** Nytt id: 'egen-' + 12 hex ur en UUID, som inte finns bland befintliga id. */
 export function nyttId(befintliga, slump = () => crypto.randomUUID()) {
@@ -22,6 +49,11 @@ export function nyttId(befintliga, slump = () => crypto.randomUUID()) {
 /** Ett förslag som eget pass: djup kopia med nytt id och fran_forslag = förslagets id. */
 export function kopieraForslag(forslag, befintliga, slump) {
   return { ...djup(forslag), id: nyttId(befintliga, slump), fran_forslag: forslag.id };
+}
+
+/** Redigera som kopia (D49): djup kopia med nytt id och namnet + " (kopia)"; fran_forslag följer med. */
+export function kopieraEget(pass, befintliga, slump) {
+  return { ...djup(pass), id: nyttId(befintliga, slump), namn: `${pass.namn} (kopia)` };
 }
 
 /** Ett tomt utkast (giltigt först när segmentet har en övning). */

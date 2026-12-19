@@ -52,8 +52,12 @@ export function handlingAv(d, varde, kon) {
   return { typ: d.h, i: tal(d.i), j: tal(d.j), steg: tal(d.steg), falt: d.falt, id: d.id, varde, kon };
 }
 
-/** Utkast + handling → nytt utkast. */
-export function andra(utkast, h) {
+/* K8 (D49): på ett låst pass är bara dessa handlingar öppna. */
+const OPPET = { pass: ['taggar'], seg: ['varv'], ov: ['mangd', 'kg'] };
+
+/** Utkast + handling → nytt utkast. Med last görs bara de öppna ändringarna (D49). */
+export function andra(utkast, h, { last = false } = {}) {
+  if (last && !OPPET[h.typ]?.includes(h.falt)) return djup(utkast);
   const u = djup(utkast);
   const seg = u.segment?.[h.i];
   const rad = seg?.ovningar?.[h.j];
@@ -109,37 +113,49 @@ const val = (attr, lista, vald, text = x => x, extra = '') =>
   `<select ${attr}${extra}>${lista.map(v => `<option value="${esc(v)}"${v === vald ? ' selected' : ''}>${esc(text(v))}</option>`).join('')}</select>`;
 const knapp = (attr, text) => `<button class="pill ghost" ${attr}>${text}</button>`;
 
-function radHtml(o, i, j, { ovningar, kon }) {
+function radHtml(o, i, j, { ovningar, kon, last }) {
   const a = `data-h="ov" data-i="${i}" data-j="${j}"`;
+  const av = last ? ' disabled' : '';
   const namn = o.namn ?? ovningar.find(x => x.id === o.id)?.namn ?? o.id;
   const mangd = arStege(o.mangd)
     ? falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, `${o.mangd.start}+${o.mangd.okning}`, ' disabled')
     : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mangdText(o.mangd));
   const enhet = ENHETER.includes(o.enhet)
-    ? `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, ENHETER, o.enhet)}</div>`
+    ? `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, ENHETER, o.enhet, x => x, av)}</div>`
     : `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, [o.enhet], o.enhet, x => x, ' disabled')}</div>`;
   const kg = visaKg(o, kon);
-  return `<div class="ex"><b>${esc(namn)}</b><div class="rad">${mangd}${enhet}${falt('Kg', `${a} data-falt="kg" inputmode="decimal"`, kg ?? '')}<div class="field">${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="-1"`, '↑')}${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="1"`, '↓')}${knapp(`data-h="ovBort" data-i="${i}" data-j="${j}"`, '✕')}</div></div></div>`;
+  const knappar = last ? '' : `<div class="field">${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="-1"`, '↑')}${knapp(`data-h="ovFlytta" data-i="${i}" data-j="${j}" data-steg="1"`, '↓')}${knapp(`data-h="ovBort" data-i="${i}" data-j="${j}"`, '✕')}</div>`;
+  return `<div class="ex"><b>${esc(namn)}</b><div class="rad">${mangd}${enhet}${falt('Kg', `${a} data-falt="kg" inputmode="decimal"`, kg ?? '')}${knappar}</div></div>`;
 }
 
 function segmentHtml(s, i, ctx) {
   const a = `data-h="seg" data-i="${i}"`;
-  return `<div class="block"><div class="bh">${val(`${a} data-falt="typ"`, TYPER, s.typ, t => TYPTEXT[t])}${knapp(`data-h="segFlytta" data-i="${i}" data-steg="-1"`, '↑')}${knapp(`data-h="segFlytta" data-i="${i}" data-steg="1"`, '↓')}${knapp(`data-h="segBort" data-i="${i}"`, '✕')}</div>`
-    + `<div class="rad">${falt('Tid (min)', `${a} data-falt="tid" inputmode="decimal"`, minutText(s.tid_s))}${falt('Varv', `${a} data-falt="varv" inputmode="numeric"`, s.varv ?? '')}${falt('Intervall (s)', `${a} data-falt="intervall_s" inputmode="numeric"`, s.intervall_s ?? '')}${falt('Vila efter (s)', `${a} data-falt="vila_efter_s" inputmode="numeric"`, s.vila_efter_s ?? '')}</div>`
-    + `<div class="rad"><div class="field" style="grid-column:span 2"><label>Resultat</label>${val(`${a} data-falt="resultat"`, ['', ...RESULTAT], s.resultat ?? '', r => r || 'enligt typ')}</div></div>`
+  const av = ctx.last ? ' disabled' : '';
+  const knappar = ctx.last ? '' : `${knapp(`data-h="segFlytta" data-i="${i}" data-steg="-1"`, '↑')}${knapp(`data-h="segFlytta" data-i="${i}" data-steg="1"`, '↓')}${knapp(`data-h="segBort" data-i="${i}"`, '✕')}`;
+  return `<div class="block"><div class="bh">${val(`${a} data-falt="typ"`, TYPER, s.typ, t => TYPTEXT[t], av)}${knappar}</div>`
+    + `<div class="rad">${falt('Tid (min)', `${a} data-falt="tid" inputmode="decimal"`, minutText(s.tid_s), av)}${falt('Varv', `${a} data-falt="varv" inputmode="numeric"`, s.varv ?? '')}${falt('Intervall (s)', `${a} data-falt="intervall_s" inputmode="numeric"`, s.intervall_s ?? '', av)}${falt('Vila efter (s)', `${a} data-falt="vila_efter_s" inputmode="numeric"`, s.vila_efter_s ?? '', av)}</div>`
+    + `<div class="rad"><div class="field" style="grid-column:span 2"><label>Resultat</label>${val(`${a} data-falt="resultat"`, ['', ...RESULTAT], s.resultat ?? '', r => r || 'enligt typ', av)}</div></div>`
     + (s.ovningar ?? []).map((o, j) => radHtml(o, i, j, ctx)).join('')
-    + `<input class="sok" data-sok="${i}" type="search" placeholder="Lägg till övning …" autocomplete="off"><div id="rTraff-${i}"></div></div>`;
+    + (ctx.last ? '' : `<input class="sok" data-sok="${i}" type="search" placeholder="Lägg till övning …" autocomplete="off"><div id="rTraff-${i}"></div>`) + '</div>';
 }
 
-/** Formuläret för utkastet. ctx = {ovningar, kon}. */
+/* K8 (D49): fasta rader överst i ett låst formulär. */
+const LAST_RAD = {
+  skickat: 'Passet är skickat till den externa tjänsten: bara mängd, kg, varv och taggar kan ändras här. Använd Redigera som kopia för att ändra strukturen.',
+  okant: 'Loggen kunde inte läsas – strukturen är låst tills vidare. Bara mängd, kg, varv och taggar kan ändras här.',
+};
+
+/** Formuläret för utkastet. ctx = {ovningar, kon, last}; last = 'skickat' | 'okant' låser strukturen (D49). */
 export function editorHtml(u, ctx) {
+  const av = ctx.last ? ' disabled' : '';
   const kon = harKgPerKon(u)
     ? `<div class="field"><label>Vikter för</label><select data-kon>${['herr', 'dam'].map(k => `<option value="${k}"${k === ctx.kon ? ' selected' : ''}>${k === 'herr' ? 'Herr' : 'Dam'}</option>`).join('')}</select></div>`
     : '';
-  return `<div class="rad">${falt('Namn', 'data-h="pass" data-falt="namn"', u.namn ?? '', ' style="font-size:18px"').replace('<div class="field">', '<div class="field" style="grid-column:span 4">')}</div>`
-    + `<div class="rad">${falt('Taggar', 'data-h="pass" data-falt="taggar"', (u.taggar ?? []).join(', '), ' style="font-size:16px"').replace('<div class="field">', '<div class="field" style="grid-column:span 2">')}${falt('Tidstak (min)', 'data-h="pass" data-falt="timecap" inputmode="decimal"', minutText(u.timecap_s))}${kon}</div>`
+  return (ctx.last ? `<p class="sub" data-las>${esc(LAST_RAD[ctx.last])}</p>` : '')
+    + `<div class="rad">${falt('Namn', 'data-h="pass" data-falt="namn"', u.namn ?? '', ` style="font-size:18px"${av}`).replace('<div class="field">', '<div class="field" style="grid-column:span 4">')}</div>`
+    + `<div class="rad">${falt('Taggar', 'data-h="pass" data-falt="taggar"', (u.taggar ?? []).join(', '), ' style="font-size:16px"').replace('<div class="field">', '<div class="field" style="grid-column:span 2">')}${falt('Tidstak (min)', 'data-h="pass" data-falt="timecap" inputmode="decimal"', minutText(u.timecap_s), av)}${kon}</div>`
     + (u.segment ?? []).map((s, i) => segmentHtml(s, i, ctx)).join('')
-    + knapp('data-h="segNy"', '+ Segment');
+    + (ctx.last ? '' : knapp('data-h="segNy"', '+ Segment'));
 }
 
 /* K7 F2: felen vid Spara som begriplig svenska, med plats först ("Segment 1, övning 3 (namn): …"). */
