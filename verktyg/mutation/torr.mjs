@@ -23,10 +23,13 @@ export function torr(repo, filer) {
   return { antal, fel };
 }
 
+/** Mutationsfilerna som körs utan filargument: mut-K6*, mut-K7* och mut-K8*, sorterade. */
+export const standardFiler = mapp => readdirSync(mapp).filter(f => /^mut-K[678].*\.json$/.test(f)).sort().map(f => join(mapp, f));
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [repo = '.', ...givna] = process.argv.slice(2);
   const mapp = fileURLToPath(new URL('.', import.meta.url));
-  const filer = givna.length ? givna : readdirSync(mapp).filter(f => /^mut-K[678].*\.json$/.test(f)).sort().map(f => join(mapp, f));
+  const filer = givna.length ? givna : standardFiler(mapp);
   const { antal, fel } = torr(repo, filer);
   for (const f of fel) console.log(`!! ${f.fil}: ${f.namn}: ${f.n === null ? 'filen saknas' : `${f.n} förekomster`}`);
   console.log(`${antal} mutanter, ${fel.length} utan exakt en träff`);
