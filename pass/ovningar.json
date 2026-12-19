@@ -578,6 +578,134 @@
       ],
       "typ": "helkropp",
       "redskap": "Viktskiva"
+    },
+    {
+      "id": "pull-ups",
+      "namn": "Pull-ups",
+      "alias": [
+        "chins",
+        "chin-ups",
+        "räckhäv",
+        "pullup"
+      ],
+      "typ": "drag",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "bankpress",
+      "namn": "Bänkpress",
+      "alias": [
+        "bench press",
+        "bench",
+        "bänk"
+      ],
+      "typ": "tryck",
+      "redskap": "Skivstång"
+    },
+    {
+      "id": "hantelrodd-en-arm",
+      "namn": "Hantelrodd en arm",
+      "alias": [
+        "one-arm row",
+        "single arm db row",
+        "enarmsrodd"
+      ],
+      "typ": "drag",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "dead-hang",
+      "namn": "Dead hang",
+      "alias": [
+        "häng",
+        "passive hang",
+        "grepphäng"
+      ],
+      "typ": "drag",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "box-pistols",
+      "namn": "Box pistols",
+      "alias": [
+        "box pistol",
+        "enbensknäböj till låda"
+      ],
+      "typ": "ben",
+      "redskap": "Annat"
+    },
+    {
+      "id": "pistols-med-stod",
+      "namn": "Pistols med stöd",
+      "alias": [
+        "assisted pistols",
+        "enbensknäböj med stöd"
+      ],
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "bulgarska-utfall",
+      "namn": "Bulgarska utfall",
+      "alias": [
+        "bulgarian split squat",
+        "bss",
+        "split squat"
+      ],
+      "typ": "ben",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "rumansk-marklyft",
+      "namn": "Rumänsk marklyft",
+      "alias": [
+        "rdl",
+        "romanian deadlift"
+      ],
+      "typ": "drag",
+      "redskap": "Skivstång"
+    },
+    {
+      "id": "toes-to-bar",
+      "namn": "Toes-to-bar",
+      "alias": [
+        "ttb",
+        "t2b",
+        "tår till stång"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "hangande-knalyft",
+      "namn": "Hängande knälyft",
+      "alias": [
+        "hanging knee raises",
+        "knee raises",
+        "knälyft"
+      ],
+      "typ": "core",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "handstaende-mot-vagg",
+      "namn": "Handstående mot vägg",
+      "alias": [
+        "wall handstand",
+        "handstand hold",
+        "handstående"
+      ],
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "wall-walks",
+      "namn": "Wall walks",
+      "alias": [
+        "wall walk"
+      ],
+      "typ": "tryck",
+      "redskap": "Kroppsvikt"
     }
   ]
 }

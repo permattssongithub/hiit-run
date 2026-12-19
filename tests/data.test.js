@@ -31,8 +31,8 @@ test('max_enhet finns exakt i ram-session och survive-55', () => {
   ]);
 });
 
-test('ovningar.json: 54 övningar, de 32 gamla först i samma ordning', () => {
-  assert.equal(ovningar.length, 54);
+test('ovningar.json: 66 övningar, de 32 gamla först i samma ordning', () => {
+  assert.equal(ovningar.length, 66);
   assert.deepStrictEqual(ovningar.slice(0, 5).map(o => o.id), ['lopning', 'rodd', 'skierg', 'cykel', 'vila']);
   assert.equal(ovningar[31].id, 'devil-press');
 });

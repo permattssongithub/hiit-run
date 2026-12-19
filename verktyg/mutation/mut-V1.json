@@ -1,0 +1,11 @@
+[
+ {"kor": "node", "namn": "V1: alias chins saknas", "fil": "pass/ovningar.json", "fran": "\"chins\",\n        \"chin-ups\",", "till": "\"chin-ups\","},
+ {"kor": "node", "namn": "V1: bänkpress med hantlar", "fil": "pass/ovningar.json", "fran": "\"bänk\"\n      ],\n      \"typ\": \"tryck\",\n      \"redskap\": \"Skivstång\"", "till": "\"bänk\"\n      ],\n      \"typ\": \"tryck\",\n      \"redskap\": \"Hantlar\""},
+ {"kor": "node", "namn": "V1: rumänsk marklyft som ben", "fil": "pass/ovningar.json", "fran": "\"romanian deadlift\"\n      ],\n      \"typ\": \"drag\",", "till": "\"romanian deadlift\"\n      ],\n      \"typ\": \"ben\","},
+ {"kor": "node", "namn": "V1: fel namn på dead hang", "fil": "pass/ovningar.json", "fran": "\"namn\": \"Dead hang\",", "till": "\"namn\": \"Dödhäng\","},
+ {"kor": "node", "namn": "V1: aliaskrock med marklyft", "fil": "pass/ovningar.json", "fran": "\"rdl\",", "till": "\"rdl\",\n        \"marklyft\","},
+ {"kor": "node", "namn": "V1: fel id på wall walks", "fil": "pass/ovningar.json", "fran": "\"id\": \"wall-walks\",", "till": "\"id\": \"wall-walk\","},
+ {"kor": "node", "namn": "V1: alias t2b saknas", "fil": "pass/ovningar.json", "fran": "\"ttb\",\n        \"t2b\",\n", "till": "\"ttb\",\n"},
+ {"kor": "node", "namn": "V1: handstående som core", "fil": "pass/ovningar.json", "fran": "\"handstand hold\",\n        \"handstående\"\n      ],\n      \"typ\": \"tryck\",", "till": "\"handstand hold\",\n        \"handstående\"\n      ],\n      \"typ\": \"core\","},
+ {"kor": "node", "namn": "V1: torrkörningen utan mut-V", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[678]|V).*\\.json$/", "till": "/^mut-K[678].*\\.json$/"}
+]
