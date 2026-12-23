@@ -21,5 +21,6 @@
  {"kor": "node", "namn": "K9b: Fäst skriver fast för slumpat", "fil": "js/app.js", "fran": "    if (!valt || valt.slump) return;\n    fast =", "till": "    if (!valt) return;\n    fast ="},
  {"kor": "node", "namn": "K9b: slumpning utan befintliga id", "fil": "js/app.js", "fran": "slumpaPass(valt.pass, { befintliga: allaId(), ovningar: bib.ovningar })", "till": "slumpaPass(valt.pass, { befintliga: [], ovningar: bib.ovningar })"},
  {"kor": "node", "namn": "K9b: knappen saknas i index", "fil": "index.html", "fran": "  <button class=\"pill ghost\" id=\"dSlumpa\" style=\"display:none\">Slumpa alla</button>\n", "till": ""},
- {"kor": "node", "namn": "K9b: FILES utan slumpa.js", "fil": "sw.js", "fran": "  './js/slumpa.js',\n", "till": ""}
+ {"kor": "node", "namn": "K9b: FILES utan slumpa.js", "fil": "sw.js", "fran": "  './js/slumpa.js',\n", "till": ""},
+ {"kor": "node", "namn": "K9b: Fäst återställs inte i oppnaDetalj", "fil": "js/app.js", "fran": "  $('#dFast').style.display = '';   // K9 C5: slumpaValt döljer Fäst; varje öppnat pass visar den igen\n", "till": ""}
 ]

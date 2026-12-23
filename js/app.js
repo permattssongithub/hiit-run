@@ -169,6 +169,7 @@ function oppnaDetalj(k) {
   }
   fyllTempo(valt, tempoIdn(p));
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
+  $('#dFast').style.display = '';   // K9 C5: slumpaValt döljer Fäst; varje öppnat pass visar den igen
   $('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';
   $('#dRedigera').style.display = kanAndraBelastning(p) ? '' : 'none';
   $('#dTaBortForslag').style.display = kalla === 'bib' ? '' : 'none';
