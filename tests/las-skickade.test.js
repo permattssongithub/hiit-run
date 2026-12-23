@@ -57,6 +57,6 @@ test('mätningen: ett migrerat v2-pass körs med kalla mina och id v2-hiit-run o
 
 test('app.js: en körning bär valt.kalla, och mina pass (även migrerade) väljs med kalla mina', () => {
   const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
-  assert.ok(app.includes('pass: { kalla: valt.kalla, id: p.id, namn: p.namn }'));
+  assert.ok(app.includes("pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }"));
   assert.ok(app.includes("const p = k.kalla === 'mina' ? mina.find(x => x.id === k.id)?.pass"));
 });

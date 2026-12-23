@@ -22,7 +22,7 @@ test('startaPass: Date-värdet tas direkt före starta och ger startMs', () => {
   assert.match(k, /\n\s*const startDatum = new Date\(\);\n\s*kor = \{ s: starta\(b\.faser, nu\(\), b\)/);
   assert.match(k, /startMs: startDatum\.getTime\(\)/);
   assert.match(k, /paus: NY_PAUS/);
-  assert.match(k, /pass: \{ kalla: valt\.kalla, id: p\.id, namn: p\.namn \}/);
+  assert.match(k, /pass: \{ kalla: valt\.slump \? 'mina' : valt\.kalla, id: p\.id, namn: p\.namn \}/);
 });
 
 test('steg: paustiden räknas på varje övergång, efter motorn och före slut', () => {

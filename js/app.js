@@ -25,13 +25,14 @@ import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 import { felTexter } from './editor.js';
 import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
+import { kanSlumpas, slumpaPass } from './slumpa.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
 const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
 
 let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, senast = [];
-let valt = null;          // {kalla: 'mina'|'bib', pass}
+let valt = null;          // {kalla: 'mina'|'bib', pass, slump?} – slump = det slumpade passet (K9, D61), sparas aldrig
 let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
@@ -168,7 +169,22 @@ function oppnaDetalj(k) {
   $('#dTaBortForslag').style.display = kalla === 'bib' ? '' : 'none';
   $('#dRedigera').textContent = kalla === 'mina' ? 'Redigera' : 'Redigera som eget pass';
   $('#dKopia').style.display = kalla === 'mina' && !kanAndraStruktur(p, skickade) ? '' : 'none';
+  $('#dSlumpa').style.display = kanSlumpas(p) ? '' : 'none';
   visa('detalj');
+}
+
+/* K9 (D61): Slumpa alla. Det slumpade passet läggs på valt (valt.pass förblir ursprunget, så tempot
+   förifylls och sparas på ursprungets nyckel); nytt tryck slumpar om från ursprunget. Bara namn,
+   informationsrad och segment ritas om – tempofälten, enhetsvalet och minnet står kvar. */
+const SLUMP_INFO = 'Slumpat pass – sparas inte i Mina pass';
+function slumpaValt() {
+  if (!valt || !kanSlumpas(valt.pass)) return;
+  try { valt.slump = slumpaPass(valt.pass, { befintliga: allaId(), ovningar: bib.ovningar }); } catch (e) { alert(e.message); return; }
+  const p = valt.slump;
+  $('#dNamn').textContent = p.namn;
+  $('#dInfo').textContent = SLUMP_INFO;
+  $('#dSegment').innerHTML = p.segment.map(segmentRad).join('');
+  for (const id of ['#dFast', '#dRedigera', '#dKopia', '#dTaBort', '#dTaBortForslag']) $(id).style.display = 'none';
 }
 
 /* Minnet {text, s} = det exakta tempot som programmet senast skrev i fältet (tempo.js lasTempo). */
@@ -411,17 +427,19 @@ const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
 function startaPass() {
   let val;
   try { val = lasVal(); } catch (e) { alert(e.message); return; }
-  const p = valt.pass;
+  const p = valt.slump ?? valt.pass;
   const b = bygg(p, val);
   if (b.fel.length) { alert(b.fel.map(f => f.text).join('\n')); return; }
   if (!b.faser.length) { alert('Passet har inga övningar.'); return; }
-  const k = { kalla: valt.kalla, id: p.id };
-  senast = [k, ...senast.filter(x => nyckel(x.kalla, x.id) !== nyckel(k.kalla, k.id))].slice(0, 5);
-  skrivMeta('senast', senast);
+  const k = { kalla: valt.kalla, id: valt.pass.id };
+  if (!valt.slump) {
+    senast = [k, ...senast.filter(x => nyckel(x.kalla, x.id) !== nyckel(k.kalla, k.id))].slice(0, 5);
+    skrivMeta('senast', senast);
+  }
   sparaTempoVal(k, val);
   const startDatum = new Date();
   kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
-    pass: { kalla: valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS };
+    pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS };
   ac = startaLjud(window, PIP.start, ac);
   visa('run'); vakna(true);
   rita();
@@ -435,6 +453,7 @@ function slut() {
   const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: performance.now(), uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
   kor = r.kor;
   if (r.ny && r.post) sparaPost(r.post);
+  if (valt?.slump) valt = null;   // D61: det slumpade passet finns inte i någon lista
   $('#totalTime').textContent = visning(kor.s, kor.ctx).totText;
   $('#summary').innerHTML = resultatrader(kor.s, kor.ctx).map(r => `<tr class="${r.j ? 'j' : ''}"><td class="lbl">${esc(r.label)}</td><td>${esc(r.val)}</td></tr>`).join('');
   visa('done');
@@ -513,10 +532,11 @@ function koppla() {
       if (b.dataset.flik === 'mer') ritaSynk();
     };
   });
-  $('#tillbaka').onclick = () => { visa('skal'); ritaListor(); };
+  $('#tillbaka').onclick = () => { if (valt?.slump) valt = null; visa('skal'); ritaListor(); };
   $('#sok').oninput = filtrera;
   $('#dRedigera').onclick = redigeraValt;
   $('#dKopia').onclick = kopieraValt;
+  $('#dSlumpa').onclick = slumpaValt;
   $('#synkSpara').onclick = sparaSynk;
   $('#synkTaBort').onclick = taBortSynk;
   $('#synkTesta').onclick = testaSynk;
@@ -531,6 +551,7 @@ function koppla() {
   $('#rSpara').onclick = sparaEditor;
   for (const typ of ['change', 'click', 'input']) $('#rForm').addEventListener(typ, ev => editorHandelse(ev, typ));
   $('#dFast').onclick = async () => {
+    if (!valt || valt.slump) return;
     fast = { kalla: valt.kalla, id: valt.pass.id };
     await skrivMeta('fast', fast);
     $('#dFast').textContent = 'Fäst som dagens pass ✓';
