@@ -74,7 +74,7 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 | D62 | När ett tempofält i min/km lämnas (change) skrivs läsbar text om till m:ss med tillMinKm (501 → 5:01, 1005 → 10:05, 5,01 → 5:01); oläsbar text och km/h orörda; ingen omskrivning vid input. Samma omskrivning vid Slumpa alla och Starta (före tolkningen), om fältet inte har lämnats. Minnet (data-minne*) får aldrig ge ett annat värde än texten: är texten samma som minnets gäller det exakta värdet (D25, D32), annars blir minnet {ny text, tolkat värde}. Varje fält följer sin egen enhet. (K9 8, 2026-12-23) |
 | D63 | En enda skrollning per vy, utom körvyn: #skal, #detalj, #redigera och #done får höjden calc(100dvh − safe-area top − bottom), så att dokumentet inte skrollar utöver vyns egen skrollning (body har safe-area-padding och .screen 100dvh). #run och v2:s regler är oförändrade (D15), klassisk.html orörd. node --test låser bara CSS-texten; beteendet provas i telefonen. (K9 7, 2026-12-23) |
 | D64 | Dagens pass hämtas från den externa tjänsten och kopplas till ett pass på namn. Ger namnet inte exakt ett pass väljer jag en gång, och appen minns valet för den titeln. (S, 2026-12-23) |
-| D65 | Övningar med mängd och vikt samt löpsplittar skickas med resultatet, även för slumpade pass. Ersätter D51, och D61 i den del som säger att övningarna aldrig skickas. (S, 2026-12-23) |
+| D65 | Övningar med mängd och vikt samt löpsplittar skickas med resultatet, även för slumpade pass. Ersätter D51, och D61 i den del som säger att övningarna aldrig skickas. Utförande S2: kuvertet får toppfälten `ovningar` och `lopsplittar` sist (format och formatversion 1 oförändrade; för stort kuvert tappar dem som andra okända fält). `ovningar` = en rad per övning i hela det planerade passet `{seg, rad, id, namn, mangd, enhet, max_enhet?, per_sida?, varv, klara, redskap?, antal?, kg?}`: mangd planerad per varv – alla varv lika ⇒ tal, annars lista, öppen stege `{start, okning}`, null vid max och partner; i amrap med lista gäller sista värdet för varv utöver listan; varv = segmentets planerade varv, null för amrap; klara uppmätt: faser avslutade med Klar eller sin egen tid (hoppad, avbruten och cap räknas inte), amrap ur {varv, ovningar}, EMOM-lucka när tiden gick ut eller med Klar ✓; redskap radens eget, annars övningens standard (id egen bara radens eget); antal och per_sida bara när de finns; kg per redskap efter könsval, utelämnat utan vikt. `lopsplittar` som i loggposten (bara löpfaser avslutade med Klar). Exempel: `tests/fixtures/kuvert-s2-klar.json` och `kuvert-s2-avbruten.json`. (S, 2026-12-23) |
 | Utseende | Logotyp: "SUFFR" i rubriken (`--disp`, versaler) med en rand under i `--warm`, `--amrap`, `--run`, `--hot`. Ikon: "S" på `--ink` med samma rand. v2:s färger oförändrade. Samma pip som v2. |
 | Standardval | Kön herr. |
 | Tempo | Löptempo lagras i s/km (0,1 s upplösning internt), visas som min/km med växel för löpband i km/h (km/h = 3600 / s/km, en decimal). Sparas per pass och föreslås nästa gång (K6); i K5 frågas tempo vid start. Erg: s/500 m. |
@@ -95,6 +95,8 @@ Styr Claude Code i repot `permattssongithub/hiit-run`. Svara på svenska.
 10. **Verifiering från Pers terminal.** Ange exakta kommandon (ett per kodblock). Windows PowerShell 5.1: `>` skriver UTF-16 – använd `cmd /c "… > fil"` för textfiler.
 11. Ändra inte filer utanför repot.
 12. **Bibliotekets pass-id (`pass/bibliotek.json`) byts aldrig och återanvänds aldrig.** (F5)
+13. **Övnings-id i `pass/ovningar.json` byts aldrig och återanvänds aldrig** (som regel 12); namnet får ändras. Låst av `tests/ovnings-id.test.js` mot `tests/fixtures/ovnings-id.json`; ett nytt id läggs i fixturen i samma commit som importen. (S2)
+14. **Redskapsvärdena är schemats fasta lista** (`$defs.redskap` i `pass/schema.json`); "Kroppsvikt" byter aldrig stavning eller språk. Låst av `tests/ovnings-id.test.js`. (S2)
 
 ## Struktur (mål)
 ```
@@ -114,7 +116,7 @@ lokalt/             Pers exporter, gitignorerad
 
 ## Passmotorn – semantik
 - `fortime`: listan i ordning, `varv` gånger, klockan räknar upp; `timecap_s` avbryter.
-- `amrap`: listan om och om igen under `tid_s`; utan `tid_s` = tills Per trycker *Klar*. Resultat = hela varv + övningar in i nästa.
+- `amrap`: listan om och om igen under `tid_s`; utan `tid_s` = tills Per trycker *Klar*. Resultat = hela varv + övningar in i nästa. Mängden för aktuellt varv (0-baserat): öppen stege start + okning × varv; lista värdet för varvet och sista värdet för extra varv. Fel i hiitrun-v18 och tidigare: körvyn visade "NaN ×" för öppen stege och lista i amrap (t.ex. Wall balls until death); rättat i S2.
 - `emom`: varje övning är en lucka på `intervall_s`; cykeln upprepas `varv` gånger. `enhet: "max"` = resten av luckan.
 - `intervall`: övningar i `s` räknar ned, övningar i `m`/`reps`/`kcal` räknar upp och avslutas med *Klar*.
 - `mangd` som lista = värde per varv. `{start, okning}` = öppen stege.

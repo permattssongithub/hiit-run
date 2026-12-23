@@ -44,11 +44,14 @@ test('avsluta: slumpade sist i posten bara för slumpat pass; vanlig post oför�
   assert.deepEqual(p.slumpade, slumpadeFalt(SLUMP));
 });
 
-test('kuvertsträngen har exakt samma fält för slumpat och vanligt pass; slumpade finns inte i strängen (D27, D51)', () => {
+test('kuvertsträngen har exakt samma fält för slumpat och vanligt pass; slumpade finns inte i strängen, de slumpade övningarna finns i ovningar (D27, D65)', () => {
   const vanlig = JSON.parse(kor(HR).strang), p = kor(SLUMP, { slumpade: slumpadeFalt(SLUMP) }), k = JSON.parse(p.strang);
   assert.deepEqual(Object.keys(k), Object.keys(vanlig));
   assert.equal(p.sandning.lage, 'vantar');
-  for (const s of ['slumpade', ...SLUMP.segment.filter(x => x.typ === 'amrap').flatMap(x => x.ovningar.map(o => o.namn))]) assert.ok(!p.strang.includes(s), s);
+  assert.ok(!p.strang.includes('slumpade'));
+  const amrap = SLUMP.segment.map((x, seg) => [x, seg]).filter(([x]) => x.typ === 'amrap');
+  assert.deepStrictEqual(k.ovningar.filter(r => r.varv === null).map(r => [r.seg, r.id, r.namn, r.mangd]),
+    amrap.flatMap(([x, seg]) => x.ovningar.map(o => [seg, o.id, o.namn, o.mangd])));
   assert.deepEqual(k.pass, { kalla: 'mina', id: SLUMP.id, namn: 'HIIT&Run (slumpad)' });
 });
 

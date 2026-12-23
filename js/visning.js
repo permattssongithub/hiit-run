@@ -20,6 +20,15 @@ const tal = x => String(Number(Number(x).toFixed(2)));
 const ovning = (ctx, id) => (ctx.ovningar ?? []).find(o => o.id === id);
 const namnPa = (ctx, o) => o.namn ?? ovning(ctx, o.id)?.namn ?? o.id;
 
+/** S2 (fel i hiitrun-v18: "NaN ×"): mängden i amrap för aktuellt varv (0-baserat). Lista: värdet för varvet,
+    sista värdet för extra varv. Öppen stege: start + okning × varv. Tal: talet. */
+export function amrapMangd(m, varv) {
+  if (Array.isArray(m)) return m[Math.min(varv, m.length - 1)];
+  if (m !== null && typeof m === 'object') return m.start + m.okning * varv;
+  return m;
+}
+const iVarv = (s, o) => ({ ...o, mangd: amrapMangd(o.mangd, s.amrap?.varv ?? 0) });
+
 function fore(o) {
   if (o.enhet === 'reps') return `${tal(o.mangd)} ×`;
   if (o.enhet === 'max') return `max ${o.max_enhet}`;
@@ -73,7 +82,7 @@ function v2Text(s, f, ctx) {
     const block = amrap.filter(i => i <= f.seg).length - 1;
     const lap = `Varv ${block + 1} av ${amrap.length}`;
     if (f.typ === 'amrap')
-      return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`, vad: f.ovningar.map(x => ({ fore: `${tal(x.mangd)} ×`, text: namnPa(ctx, x) })), spec: '', hint: 'Så många varv du hinner', farg: 'amrap' };
+      return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`, vad: f.ovningar.map(x => ({ fore: `${tal(iVarv(s, x).mangd)} ×`, text: namnPa(ctx, x) })), spec: '', hint: 'Så många varv du hinner', farg: 'amrap' };
     return { lap, fas: 'Löpning', vad: [{ fore: '', text: `${tal(o.mangd)} m` }], spec: '', hint: 'Tiden räknar upp', farg: 'run' };
   }
   const rader = pass.segment[f.seg].ovningar;
@@ -97,7 +106,7 @@ function generisk(s, f, ctx) {
   const namn = f.segNamn ?? TYPTEXT[f.segTyp];
   const lap = f.varvAv > 1 ? `Varv ${f.varv + 1} av ${f.varvAv}` : namn;
   const fas = f.typ === 'amrap' && nedrakning(f) ? `${tal(f.dur_s / 60)} min AMRAP` : namn;
-  const vad = f.ovningar.map(o => ({ fore: fore(o), text: namnPa(ctx, o) }));
+  const vad = f.ovningar.map(o => ({ fore: fore(f.typ === 'amrap' ? iVarv(s, o) : o), text: namnPa(ctx, o) }));
   const spec = f.typ === 'amrap' ? '' : [vikt(f.ovningar[0]), tempoText(ctx, f.ovningar[0])].filter(Boolean).join(' · ');
   const hint = f.typ === 'amrap' ? 'Så många varv du hinner'
     : f.typ === 'lucka' ? 'Utför – vila resten av luckan'

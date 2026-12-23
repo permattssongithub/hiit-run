@@ -27,7 +27,7 @@ const lopKlar = [['klar', 127.37], ['klar', 160], ['klar', 287.37], ['klar', 320
 
 test('kuvertet: fälten i formatets ordning, med rätt typer, och extrafälten sist', () => {
   const k = kuvert(kor(LOP, lopKlar));
-  assert.deepStrictEqual(Object.keys(k), ['format', 'formatversion', 'korning_id', 'appversion', 'start', 'slut', 'total_tid_s', 'avslut', 'tempo_s_per_km', 'paus_s', 'segment', 'pass']);
+  assert.deepStrictEqual(Object.keys(k), ['format', 'formatversion', 'korning_id', 'appversion', 'start', 'slut', 'total_tid_s', 'avslut', 'tempo_s_per_km', 'paus_s', 'segment', 'pass', 'ovningar', 'lopsplittar']);
   assert.equal(k.format, 'suffr-resultat');
   assert.equal(k.formatversion, 1);
   assert.equal(k.appversion, 'hiitrun-v11');
@@ -52,8 +52,10 @@ test('kuvertet: start och slut är toISOString av klämningens ms-värden (regel
 test('kuvertet: bara ändliga tal, och JSON-tur och retur ger samma objekt (regel 1)', () => {
   const k = kuvert(kor(LOP, lopKlar), { pausS: 33 });
   const tal = [];
-  (function gå(v) { if (typeof v === 'number') tal.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(gå); })(k);
-  assert.equal(tal.length, 4);   // formatversion, total, tempo, paus
+  const gå = v => { if (typeof v === 'number') tal.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(gå); };
+  gå({ ...k, ovningar: [], lopsplittar: [] });
+  assert.equal(tal.length, 4);   // formatversion, total, tempo, paus (utanför ovningar och lopsplittar, D65)
+  gå(k);
   assert.ok(tal.every(Number.isFinite));
   assert.deepStrictEqual(JSON.parse(JSON.stringify(k)), k);
 });
@@ -110,7 +112,7 @@ test('avslut (D22): segment-cap på sista segmentet ger klar', () => {
   assert.deepStrictEqual(kuvert(s).segment, [{ typ: 'fortime', resultat: 'tid', tid_s: 120, cap: true }]);
 });
 
-test('extrafälten (D23): segment per typ och pass {kalla, id, namn}; inga löpsplittar eller vikter', () => {
+test('extrafälten (D23, D65): segment per typ och pass {kalla, id, namn}; löpsplittar som i loggen, inga vikter, kg bara i ovningar', () => {
   const p = { id: 'x', namn: 'X', segment: [
     { typ: 'amrap', tid_s: 60, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }, { id: 'burpees', mangd: 5, enhet: 'reps', kg: 20 }] },
     { typ: 'fortime', resultat: 'summa', ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] },
@@ -126,8 +128,10 @@ test('extrafälten (D23): segment per typ och pass {kalla, id, namn}; inga löps
     { typ: 'emom', resultat: 'ingen' },
   ]);
   assert.deepStrictEqual(k.pass, { kalla: 'bib', id: 'syntetiskt-1', namn: 'Syntetiskt pass' });
-  assert.ok(!('lopsplittar' in k) && !('vikter' in k));
-  assert.ok(!JSON.stringify(k).includes('"kg"'));
+  assert.ok(!('vikter' in k));
+  assert.deepStrictEqual(k.lopsplittar, lopsplittar(s, OV));
+  assert.ok(!JSON.stringify({ ...k, ovningar: [] }).includes('"kg"'));
+  assert.deepStrictEqual(k.ovningar.filter(r => 'kg' in r).map(r => [r.seg, r.rad, r.kg]), [[0, 1, 20]]);
 });
 
 test('matris av syntetiska körningar: varje kuvert passerar kontrollspegeln', () => {

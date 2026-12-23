@@ -71,8 +71,52 @@ export function segmentFalt(s) {
   });
 }
 
+/* S2 (D65): fältet ovningar – en rad per övning i hela det planerade passet, ur motorns faser (kg efter
+   könsval). mangd = planerad mängd per varv: alla varv lika ⇒ tal, annars lista; öppen stege {start, okning};
+   null vid max och partner. varv = segmentets planerade varv, null för amrap. klara = uppmätt ur loggen. */
+const ARAD = (f, o) => (f.typ === 'amrap' ? f.ovningar.indexOf(o) : f.rad);
+const likaAlla = v => v.every(x => x === v[0]);
+function planerad(f, varden) {
+  if (f.typ === 'amrap') return Array.isArray(varden[0]) && likaAlla(varden[0]) ? varden[0][0] : (varden[0] ?? null);
+  if (varden[0] === undefined) return null;
+  return likaAlla(varden) ? varden[0] : varden;
+}
+/* Klara gånger för raden: klar eller egen tid räknas, hoppad/avbruten/cap inte; EMOM-luckan räknas även med
+   Klar ✓ (utford); amrap ur {varv, ovningar}: alla rader varv gånger, raderna före ovningar en gång till. */
+function klaraFor(s, f, r) {
+  if (f.typ === 'amrap') {
+    const a = s.logg.findLast(l => l.seg === f.seg && l.amrap)?.amrap;
+    return a ? a.varv + (r < a.ovningar ? 1 : 0) : 0;
+  }
+  return s.logg.filter(l => l.seg === f.seg && l.rad === r && (l.avslut === 'klar' || l.avslut === 'tid' || l.utford === true)).length;
+}
+
+export function ovningarFalt(s, ovningar) {
+  const rader = new Map();
+  for (const f of s.faser) {
+    for (const o of f.ovningar ?? []) {
+      const r = ARAD(f, o), nyckel = `${f.seg}/${r}`;
+      if (!rader.has(nyckel)) rader.set(nyckel, { f, o, r, varden: [] });
+      rader.get(nyckel).varden.push(o.mangd);
+    }
+  }
+  return [...rader.values()].map(({ f, o, r, varden }) => {
+    const std = (ovningar ?? []).find(x => x.id === o.id);
+    const ut = { seg: f.seg, rad: r, id: o.id, namn: o.namn ?? std?.namn ?? o.id, mangd: planerad(f, varden), enhet: o.enhet };
+    if (o.max_enhet !== undefined) ut.max_enhet = o.max_enhet;
+    if (o.per_sida !== undefined) ut.per_sida = o.per_sida;
+    ut.varv = f.typ === 'amrap' ? null : f.varvAv;
+    ut.klara = klaraFor(s, f, r);
+    const redskap = o.redskap ?? (o.id === 'egen' ? undefined : std?.redskap);
+    if (redskap !== undefined) ut.redskap = redskap;
+    if (o.antal !== undefined) ut.antal = o.antal;
+    if (o.kg !== undefined) ut.kg = o.kg;
+    return ut;
+  });
+}
+
 /** Kuvertet "suffr-resultat" v1. klamt = klam(...); pass = {kalla, id, namn}. Fältordning som i formatet,
-    sedan de okända fälten segment och pass (D23). */
+    sedan de okända fälten segment och pass (D23) och från S2 ovningar och lopsplittar (D65). */
 export function byggKuvert({ s, ovningar, pass, klamt, korning_id, appversion }) {
   return {
     format: 'suffr-resultat',
@@ -87,6 +131,8 @@ export function byggKuvert({ s, ovningar, pass, klamt, korning_id, appversion })
     paus_s: klamt.paus,
     segment: segmentFalt(s),
     pass: { kalla: pass.kalla, id: pass.id, namn: pass.namn },
+    ovningar: ovningarFalt(s, ovningar),
+    lopsplittar: lopsplittar(s, ovningar),
   };
 }
 
