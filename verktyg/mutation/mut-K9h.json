@@ -1,0 +1,11 @@
+[
+ {"kor": "node", "namn": "K9h: replace mot ./index.html", "fil": "klassisk.html", "fran": "location.replace('./');", "till": "location.replace('./index.html');"},
+ {"kor": "node", "namn": "K9h: meta refresh bort", "fil": "klassisk.html", "fran": "<meta http-equiv=\"refresh\" content=\"0; url=./\">\n", "till": ""},
+ {"kor": "node", "namn": "K9h: länken bort", "fil": "klassisk.html", "fran": "<p><a href=\"./\">Till SUFFR</a></p>\n", "till": ""},
+ {"kor": "node", "namn": "K9h: sidan läser localStorage", "fil": "klassisk.html", "fran": "<script>location.replace('./');", "till": "<script>localStorage.getItem('hiitrun2'); location.replace('./');"},
+ {"kor": "node", "namn": "K9h: modulskript i sidan", "fil": "klassisk.html", "fran": "</head>", "till": "<script type=\"module\" src=\"js/diagnos.js\"></script>\n</head>"},
+ {"kor": "node", "namn": "K9h: länken Klassisk vy tillbaka i Mer", "fil": "index.html", "fran": "  <div class=\"pane mer\" id=\"mer\">\n", "till": "  <div class=\"pane mer\" id=\"mer\">\n    <a class=\"pill ghost\" href=\"./klassisk.html\">Klassisk vy</a>\n"},
+ {"kor": "node", "namn": "K9h: klassisk.html bort ur FILES", "fil": "sw.js", "fran": "  './klassisk.html',\n", "till": ""},
+ {"kor": "node", "namn": "K9h: Klassisk vy tillbaka i vägran", "fil": "js/aterstall.js", "fran": "  hiitrun2: 'v2-data finns redan (hiitrun2)',", "till": "  hiitrun2: 'v2-data finns redan (hiitrun2). Klassisk vy får inte öppnas före återställningen',"},
+ {"kor": "node", "namn": "K9h: diagnos skriver hiitrun2 vid start", "fil": "js/diagnos.js", "fran": "  const dela = env.dela ?? webbDela(env);\n", "till": "  const dela = env.dela ?? webbDela(env);\n  try { env.localStorage.setItem('hiitrun2', lasKalla() ?? ''); } catch { /* */ }\n"}
+]

@@ -131,7 +131,7 @@ export async function aterstall({ text, lasKalla, lagring, logglagring, storage,
 
 /* Texter för Mer (krav 1, tillägg 2). */
 const KALLTEXT = {
-  hiitrun2: 'v2-data finns redan (hiitrun2). Klassisk vy får inte öppnas före återställningen – den sparar v2-data så fort den öppnas',
+  hiitrun2: 'v2-data finns redan (hiitrun2)',
   pass: 'egna pass finns redan (pass)',
   meta: 'metadata finns redan (meta), t.ex. efter Exportera, Fäst eller ett startat pass',
   logg: 'loggposter finns redan (logg)',

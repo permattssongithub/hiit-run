@@ -1,7 +1,7 @@
 /* Diagnosraden under Mer plus K3:s Exportera data och K6R:s Återställ från fil. Knappen
    Migrera v2-data togs bort i K9 9 (D60); raden visar bara Egna pass: n, utan migreringsläge.
-   Eget skript, skilt från v2: alla fel fångas här och visas på raden, så att v2-vyn aldrig
-   påverkas. hiitrun2 läses bara (getItem) och skrivs eller raderas aldrig. */
+   Eget skript: alla fel fångas här och visas på raden, så att appen aldrig påverkas.
+   hiitrun2 läses bara (getItem) och skrivs eller raderas aldrig. */
 import { laddaBibliotek, diagnosText } from './bibliotek.js';
 import { APPVERSION } from './version.js';
 
@@ -47,7 +47,7 @@ export async function starta(env = globalThis) {
     try { lagring = await oppna(env.indexedDB); } catch { lagring = null; }
   } catch { k3 = null; }
   /* K6: loggen och tempominnet följer med i exporten (D20). Går suffr-logg inte att öppna
-     blir fälten null – exporten fungerar ändå, även i Klassisk vy. */
+     blir fälten null – exporten fungerar ändå. */
   let logglagring = null;
   try { logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB); } catch { logglagring = null; }
 

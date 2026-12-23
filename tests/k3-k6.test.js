@@ -1,6 +1,6 @@
 /* K6 (D20): exporten tar med logg och tempo från suffr-logg som nya toppfält; befintlig import
    (verktyg/provmigrera.mjs) tål och ignorerar dem; exporten fungerar även om suffr-logg inte
-   går att öppna (Klassisk vy). Syntetiska data. */
+   går att öppna. Syntetiska data. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -96,7 +96,7 @@ test('Mer → Exportera data: loggen och tempot följer med', async () => {
   assert.deepStrictEqual(m.meddelanden, []);
 });
 
-test('Klassisk vy: går suffr-logg inte att öppna fungerar exporten ändå, med null', async () => {
+test('går suffr-logg inte att öppna fungerar exporten ändå, med null', async () => {
   const idb = new IDBFactory();
   const vakt = { open: (namn, v) => { if (namn === 'suffr-logg') throw new Error('kan inte öppna'); return idb.open(namn, v); } };
   const m = miljo(vakt);

@@ -68,8 +68,8 @@ export const registrerarSw = texter => texter.some(t => /navigator\.serviceWorke
 
 const alla = nadda();
 
-test('index.html och klassisk.html registrerar ./sw.js (inline eller i en modul som sidan laddar)', () => {
-  for (const sida of ['./index.html', './klassisk.html'])
+test('index.html registrerar ./sw.js (inline eller i en modul som sidan laddar); klassisk.html går direkt till ./', () => {
+  for (const sida of ['./index.html'])
     assert.ok(registrerarSw(sidansSkript(sida)), `${sida} registrerar inte sw.js – sidan fungerar inte offline`);
 });
 

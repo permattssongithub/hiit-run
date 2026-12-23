@@ -1,16 +1,13 @@
 /* K6R huvudtest (krav 4): export A → återställ i tom miljö → export B. B = A utom "skapad":
    hiitrun2_raw, hiitrun2_sha256, indexeddb, logg (strang byte för byte) och tempo. Exportmarkören
    (meta 'export') skrivs av exportera EFTER att filen byggts – rundturen blir ändå identisk.
-   Klassisk vy (krav 6) läser hiitrun2 som förut efteråt. Syntetiska data (F8). */
+   Syntetiska data (F8). (Krav 6, Klassisk vy läser hiitrun2 efteråt, föll bort i K9 10, D60.) */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { aterstall } from '../js/aterstall.js';
 import { exportera } from '../js/k3.js';
 import { miljo, fyll, RAW } from './hjalp/k6r.js';
 
-const KLASSISK_SHA256 = 'db05556d89c68d545ab38b88236213606c0a541b12fb844e6762995305034838';   // klassisk.html sedan 3e037ca (K5c)
 const TID_A = new Date(Date.UTC(2027, 4, 2, 6, 0));
 const TID_B = new Date(Date.UTC(2027, 4, 3, 7, 15));
 
@@ -77,15 +74,5 @@ test('återställningen skriver hiitrun2 exakt en gång, med exakt strängen', a
   const { ny } = await rundtur(RAW);
   assert.deepStrictEqual(ny.ls.anrop.filter(([f]) => f !== 'getItem'), [['setItem', 'hiitrun2']]);
   assert.equal(ny.ls.data.get('hiitrun2'), RAW);
-});
-
-test('Klassisk vy: läser hiitrun2 som förut efter återställningen; klassisk.html orörd', async () => {
-  const { ny } = await rundtur(RAW);
-  const store = { get: k => ny.ls.getItem(k) };   // klassisk.html:291 (store.get → localStorage.getItem)
-  assert.deepStrictEqual(JSON.parse(store.get('hiitrun2')), JSON.parse(RAW));   // klassisk.html:415
-  const html = readFileSync(new URL('../klassisk.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(html.includes("get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] ?? null; } },"));
-  assert.ok(html.includes("const d = JSON.parse(store.get('hiitrun2'));"));
-  assert.equal(createHash('sha256').update(html).digest('hex'), KLASSISK_SHA256, 'klassisk.html är låst');
 });
 

@@ -1,7 +1,6 @@
 /* K6R UI (krav 1, tillägg 2): "Återställ från fil" i Mer bredvid Exportera data. Filväljare →
    validering → bekräftelse med antal → återställning → besked. Vägran säger vilken källa som inte
-   är tom och, för hiitrun2, att Klassisk vy inte får öppnas före återställningen.
-   Fejkad DOM som i diagnos.test; klassisk.html saknar knappen och påverkas inte. */
+   är tom (Klassisk vy nämns inte sedan K9 10, D60). Fejkad DOM som i diagnos.test. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -41,14 +40,13 @@ async function innehall(u) {
 }
 const TOM = { ls: [], h3: { pass: [], meta: [] }, logg: { logg: [], tempo: [] } };
 
-test('Mer: knappen ligger bredvid Exportera data, filväljaren tar .json; Klassisk vy har ingen knapp', () => {
+test('Mer: knappen ligger bredvid Exportera data, filväljaren tar .json', () => {
   const index = las('index.html');
   assert.match(index, /<button class="pill ghost" id="k3Export">Exportera data<\/button><button class="pill ghost" id="k3Aterstall">Återställ från fil<\/button>/);
   assert.match(index, /<input type="file" id="k3Fil" accept="\.json,application\/json" hidden>/);
-  assert.ok(!las('klassisk.html').includes('k3Aterstall'));
 });
 
-test('Klassisk vy (ingen knapp): diagnos startar som förut och inget kastar', async () => {
+test('utan återställningsknapp: diagnos startar och inget kastar', async () => {
   const u = ui({ utanKnapp: true });
   await starta(u.env);
   assert.match(u.el.diag.textContent, /Egna pass: 0/);
@@ -99,23 +97,23 @@ test('lyckad återställning: datan på plats, beständig lagring begärd, beske
   assert.match(u.el.diag.textContent, /Egna pass: 2/);
 });
 
-test('icke-tom app (hiitrun2): beskedet nämner hiitrun2 och Klassisk vy, inget skrivs', async () => {
+test('icke-tom app (hiitrun2): beskedet nämner hiitrun2 men inte Klassisk vy, inget skrivs', async () => {
   const u = ui({ text: await exportfil(), ls: fejkLs('{"mode":"hiit"}') });
   await starta(u.env);
   await u.el.k3Fil.onchange();
   assert.equal(u.meddelanden.length, 1);
   assert.match(u.meddelanden[0], /hiitrun2/);
-  assert.match(u.meddelanden[0], /Klassisk vy/);
+  assert.doesNotMatch(u.meddelanden[0], /Klassisk vy/);
   assert.deepStrictEqual((await innehall(u)).h3, { pass: [], meta: [] });
   assert.deepStrictEqual(u.ls.anrop.filter(([f]) => f !== 'getItem'), []);
 });
 
-test('vägranmeddelandet säger vilken källa som inte är tom; bara hiitrun2 nämner Klassisk vy', () => {
+test('vägranmeddelandet säger vilken källa som inte är tom; ingen vägran nämner Klassisk vy', () => {
   for (const kalla of ['hiitrun2', 'pass', 'meta', 'logg', 'tempo', 'lagring']) {
     const t = resultatText({ ok: false, vagran: kalla });
     assert.ok(t.includes(`(${kalla})`), `${kalla}: ${t}`);
     assert.match(t, /Inget har skrivits/);
-    assert.equal(/Klassisk vy/.test(t), kalla === 'hiitrun2', kalla);
+    assert.doesNotMatch(t, /Klassisk vy/, kalla);
   }
 });
 

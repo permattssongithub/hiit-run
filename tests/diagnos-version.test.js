@@ -1,5 +1,5 @@
 /* K7 a: appversionen visas under Mer på en egen rad (#version) direkt under diagnosraden.
-   Jämförs med importerad APPVERSION (D43: inga versionsliteraler). #diag och Klassisk vy oförändrade. */
+   Jämförs med importerad APPVERSION (D43: inga versionsliteraler). #diag oförändrad. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -40,7 +40,7 @@ test('versionen syns även när biblioteket inte går att läsa', async () => {
   assert.match(m.el.diag.textContent, /^Bibliotek: kunde inte läsas/);
 });
 
-test('utan #version (Klassisk vy) fungerar diagnosraden som förut', async () => {
+test('utan #version fungerar diagnosraden som förut', async () => {
   const m = miljo({ ids: ['diag', 'k3Export', 'k3Migrera'] });
   await starta(m.env);
   assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig');
@@ -51,9 +51,8 @@ function kollaIndex(html) {
   assert.equal(html.split('id="version"').length - 1, 1);
 }
 
-test('index.html: #version direkt under #diag i Mer; klassisk.html har ingen', () => {
+test('index.html: #version direkt under #diag i Mer', () => {
   kollaIndex(fil('index.html'));
-  assert.ok(!fil('klassisk.html').includes('id="version"'));
 });
 
 test('index.html-kontrollen gäller med både LF och CRLF i arbetskopian (radslut bytta i minnet)', () => {
