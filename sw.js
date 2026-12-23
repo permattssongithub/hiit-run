@@ -37,6 +37,7 @@ const FILES = [
   './js/synkkonfig.js',
   './js/sandning.js',
   './js/slumpa.js',
+  './js/koppling.js',
   './pass/schema.json',
   './pass/ovningar.json',
   './pass/bibliotek.json',
