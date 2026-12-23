@@ -11,5 +11,5 @@
  {"kor": "node", "namn": "A: ingen redirect error", "fil": "js/sandning.js", "fran": "      redirect: 'error',\n", "till": ""},
  {"kor": "node", "namn": "A: token i query", "fil": "js/sandning.js", "fran": "await fetch(adress, {", "till": "await fetch(`${adress}?t=${token}`, {"},
  {"kor": "node", "namn": "A: lös jämförelse av konfigId", "fil": "js/sandning.js", "fran": "konfigId !== s.konfigId", "till": "konfigId != s.konfigId"},
- {"kor": "node", "namn": "A: torrkörningen utan K8", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[678]|V).*\\.json$/", "till": "/^mut-(K[67]|V).*\\.json$/"}
+ {"kor": "node", "namn": "A: torrkörningen utan K8", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[6789]|V).*\\.json$/", "till": "/^mut-(K[679]|V).*\\.json$/"}
 ]

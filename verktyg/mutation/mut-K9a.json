@@ -1,0 +1,19 @@
+[
+ {"kor": "node", "namn": "K9a: kanSlumpas struntar i forslagsId", "fil": "js/slumpa.js", "fran": "forslagsId(pass) === 'hiit-run' && (pass", "till": "(pass"},
+ {"kor": "node", "namn": "K9a: kanSlumpas struntar i amrap", "fil": "js/slumpa.js", "fran": "forslagsId(pass) === 'hiit-run' && (pass.segment ?? []).some(s => s.typ === 'amrap');", "till": "forslagsId(pass) === 'hiit-run';"},
+ {"kor": "node", "namn": "K9a: kanSlumpas bara fran_forslag", "fil": "js/slumpa.js", "fran": "forslagsId(pass) === 'hiit-run' &&", "till": "(pass.fran_forslag ?? pass.id) === 'hiit-run' &&"},
+ {"kor": "node", "namn": "K9a: randomBlock utan rng", "fil": "js/slumpa.js", "fran": "const ovn = randomBlock(rng).map(", "till": "const ovn = randomBlock().map("},
+ {"kor": "node", "namn": "K9a: bara första blocket slumpas", "fil": "js/slumpa.js", "fran": "    if (s.typ !== 'amrap') return structuredClone(s);\n", "till": "    if (s.typ !== 'amrap' || s.namn !== 'Block 1') return structuredClone(s);\n"},
+ {"kor": "node", "namn": "K9a: icke-amrap byts", "fil": "js/slumpa.js", "fran": "    if (s.typ !== 'amrap') return structuredClone(s);\n", "till": "    if (s.typ === 'intervall') return structuredClone(s);\n"},
+ {"kor": "node", "namn": "K9a: namnet fel", "fil": "js/slumpa.js", "fran": "export const SLUMP_NAMN = 'HIIT&Run (slumpad)';", "till": "export const SLUMP_NAMN = 'HIIT&Run';"},
+ {"kor": "node", "namn": "K9a: fran_forslag saknas", "fil": "js/slumpa.js", "fran": "namn: SLUMP_NAMN, fran_forslag: 'hiit-run', segment };", "till": "namn: SLUMP_NAMN, segment };"},
+ {"kor": "node", "namn": "K9a: id behålls", "fil": "js/slumpa.js", "fran": "id: nyttId(befintliga, slump), namn: SLUMP_NAMN", "till": "namn: SLUMP_NAMN"},
+ {"kor": "node", "namn": "K9a: id utan befintliga", "fil": "js/slumpa.js", "fran": "id: nyttId(befintliga, slump)", "till": "id: nyttId([], slump)"},
+ {"kor": "node", "namn": "K9a: indata muteras", "fil": "js/slumpa.js", "fran": "    return { ...structuredClone(s), ovningar: ovn };", "till": "    s.ovningar = ovn; return { ...structuredClone(s), ovningar: ovn };"},
+ {"kor": "node", "namn": "K9a: enhet fel", "fil": "js/slumpa.js", "fran": "mangd: b.reps, enhet: 'reps' };", "till": "mangd: b.reps, enhet: 'st' };"},
+ {"kor": "node", "namn": "K9a: mangd fast", "fil": "js/slumpa.js", "fran": "mangd: b.reps, enhet", "till": "mangd: 10, enhet"},
+ {"kor": "node", "namn": "K9a: namn v2-text saknas", "fil": "js/slumpa.js", "fran": "return { id, namn: b.name, mangd:", "till": "return { id, mangd:"},
+ {"kor": "node", "namn": "K9a: null-id godtas tyst", "fil": "js/slumpa.js", "fran": "      if (id === null) throw new Error('En övning i slumpningen saknas i biblioteket.');\n", "till": ""},
+ {"kor": "node", "namn": "K9a: fel text vid nekat pass", "fil": "js/slumpa.js", "fran": "throw new Error('Passet kan inte slumpas.');", "till": "throw new Error('Fel.');"},
+ {"kor": "node", "namn": "K9: torrkörningen utan K9", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[6789]|V).*\\.json$/", "till": "/^mut-(K[678]|V).*\\.json$/"}
+]
