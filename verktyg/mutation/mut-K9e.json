@@ -1,0 +1,13 @@
+[
+ {"kor": "node", "namn": "K9e: #done saknas", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc", "till": "#skal,#detalj,#redigera{height:calc"},
+ {"kor": "node", "namn": "K9e: #redigera saknas", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc", "till": "#skal,#detalj,#done{height:calc"},
+ {"kor": "node", "namn": "K9e: #skal saknas", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc", "till": "#detalj,#redigera,#done{height:calc"},
+ {"kor": "node", "namn": "K9e: #detalj saknas", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc", "till": "#skal,#redigera,#done{height:calc"},
+ {"kor": "node", "namn": "K9e: #run läggs till", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc", "till": "#skal,#detalj,#redigera,#done,#run{height:calc"},
+ {"kor": "node", "namn": "K9e: bottom-insetet saknas", "fil": "index.html", "fran": " - env(safe-area-inset-bottom))}", "till": ")}"},
+ {"kor": "node", "namn": "K9e: top-insetet saknas", "fil": "index.html", "fran": "(100dvh - env(safe-area-inset-top) - env", "till": "(100dvh - env"},
+ {"kor": "node", "namn": "K9e: 100dvh i stället för calc", "fil": "index.html", "fran": "{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}", "till": "{height:100dvh}"},
+ {"kor": "node", "namn": "K9e: regeln borttagen", "fil": "index.html", "fran": "#skal,#detalj,#redigera,#done{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}\n", "till": ""},
+ {"kor": "node", "namn": "K9e: regeln före SUFFR-markeringen", "fil": "index.html", "fran": "/* ---------- SUFFR ---------- */\n#skal,#detalj,#redigera,#done{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}\n", "till": "#skal,#detalj,#redigera,#done{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}\n/* ---------- SUFFR ---------- */\n"},
+ {"kor": "node", "namn": "K9e: .screen ändras i stället", "fil": "index.html", "fran": ".screen{display:none;height:100dvh;flex-direction:column}", "till": ".screen{display:none;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));flex-direction:column}"}
+]
