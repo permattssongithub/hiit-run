@@ -1,0 +1,7 @@
+[
+ {"kor": "node", "namn": "S1: 200 bort", "fil": "js/synk.js", "fran": "{ 200: 'Ansluten – token godtagen', ", "till": "{ "},
+ {"kor": "node", "namn": "S1: 200 annan text", "fil": "js/synk.js", "fran": "{ 200: 'Ansluten – token godtagen', ", "till": "{ 200: 'Ansluten', "},
+ {"kor": "node", "namn": "S1: 201 godtas", "fil": "js/synk.js", "fran": "{ 200: 'Ansluten – token godtagen', ", "till": "{ 200: 'Ansluten – token godtagen', 201: 'Ansluten – token godtagen', "},
+ {"kor": "node", "namn": "S1: alla 2xx godtas", "fil": "js/synk.js", "fran": "  return TEST_TEXT[status] ?? 'Oväntat svar från tjänsten';", "till": "  return TEST_TEXT[status] ?? (status >= 200 && status < 300 ? 'Ansluten – token godtagen' : 'Oväntat svar från tjänsten');"},
+ {"kor": "node", "namn": "S1: urvalet utan mut-S", "fil": "verktyg/mutation/torr.mjs", "fran": " || /^mut-S.*\\.json$/.test(f)", "till": ""}
+]

@@ -31,8 +31,9 @@ export async function aktivera({ konfigDb, loggDb, varden, fraga, nu = Date.now,
 }
 
 /* D52: Testa anslutning. GET mot adressen för test (inmatad hel), Bearer, ingen omdirigering, ingen
-   cache, ingen kropp. Fasta texter, ingen HTTP-status; ändrar aldrig någon post eller kön. */
-const TEST_TEXT = { 204: 'Ansluten – token godtagen', 401: 'Token avvisad', 403: 'Adressen eller appens ursprung avvisas', 405: 'Fel adress för test' };
+   cache, ingen kropp. Fasta texter, ingen HTTP-status; ändrar aldrig någon post eller kön.
+   S1 (D64): 200 godtas som 204 – tjänsten svarar med Dagens pass på samma adress. */
+const TEST_TEXT = { 200: 'Ansluten – token godtagen', 204: 'Ansluten – token godtagen', 401: 'Token avvisad', 403: 'Adressen eller appens ursprung avvisas', 405: 'Fel adress för test' };
 export async function testaAnslutning({ konfigDb, fetch }) {
   const k = await konfigDb.hamta();
   if (!konfigurerad(k) || !k.testadress) return 'Synken är inte konfigurerad.';

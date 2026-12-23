@@ -10,7 +10,7 @@ import { miljoK8, falskFetch, VARDEN } from './hjalp/k8.js';
 const FALL = [
   [204, 'Ansluten – token godtagen'], [401, 'Token avvisad'], [403, 'Adressen eller appens ursprung avvisas'],
   [405, 'Fel adress för test'], ['natfel', 'Nås inte – är WG eller hemmets wifi på?'],
-  [200, 'Oväntat svar från tjänsten'], [500, 'Oväntat svar från tjänsten'], [302, 'Oväntat svar från tjänsten'], [404, 'Oväntat svar från tjänsten'],
+  [200, 'Ansluten – token godtagen'], [500, 'Oväntat svar från tjänsten'], [302, 'Oväntat svar från tjänsten'], [404, 'Oväntat svar från tjänsten'],
 ];
 
 test('testaAnslutning: varje svar ger sin fasta text; anropet är exakt GET mot testadressen; inga värden i texten', async () => {

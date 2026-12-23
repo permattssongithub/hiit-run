@@ -1,6 +1,6 @@
 // Torrkörning (K7): varje mutant ska träffa sin fil exakt en gång, med samma regel som mutera2
 // (matcha.mjs, inklusive CRLF-fallbacken). Skriver ingenting och kör inga tester.
-//   node verktyg/mutation/torr.mjs .                 → alla verktyg/mutation/mut-K[6789]*.json och mut-V*.json
+//   node verktyg/mutation/torr.mjs .                 → alla verktyg/mutation/mut-K[6789]*.json, mut-V*.json och mut-S*.json
 //   node verktyg/mutation/torr.mjs . <mut-fil> ...   → bara de filerna
 // Kod 0 = alla träffar exakt en gång, kod 1 = minst en utan.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -23,8 +23,8 @@ export function torr(repo, filer) {
   return { antal, fel };
 }
 
-/** Mutationsfilerna som körs utan filargument: mut-K6*, mut-K7*, mut-K8* och mut-V*, sorterade. */
-export const standardFiler = mapp => readdirSync(mapp).filter(f => /^mut-(K[6789]|V).*\.json$/.test(f)).sort().map(f => join(mapp, f));
+/** Mutationsfilerna som körs utan filargument: mut-K6*–mut-K9*, mut-V* och mut-S*, sorterade. */
+export const standardFiler = mapp => readdirSync(mapp).filter(f => /^mut-(K[6789]|V).*\.json$/.test(f) || /^mut-S.*\.json$/.test(f)).sort().map(f => join(mapp, f));
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [repo = '.', ...givna] = process.argv.slice(2);
