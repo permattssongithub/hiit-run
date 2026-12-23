@@ -106,6 +106,11 @@ async function lasMina() {
   try { skickade = loggDb ? skickadePass(await loggDb.allaKorningar()) : null; } catch { skickade = null; }
   ritaBorttagna();
 }
+/* K9 enhet 4: diagnosraden (Egna pass: n) räknas om när passlistan lästs om efter en ändring.
+   Ett fel här får aldrig störa sparandet. */
+function meddelaPasslista() {
+  try { document.dispatchEvent?.(new Event('suffr-passlista')); } catch { /* diagnosraden uppdateras vid nästa start */ }
+}
 async function skrivMeta(namn, varde) {
   if (!lagring) return;
   try { await lagring.skrivAtomiskt({ meta: [{ namn, varde }] }); } catch { /* visas inte */ }
@@ -335,6 +340,7 @@ async function sparaEditor() {
   }
   red = null;
   await lasMina();
+  meddelaPasslista();
   ritaListor();
   oppnaDetalj(nyckel('mina', id));
 }
@@ -352,6 +358,7 @@ async function taBortValt() {
   }
   valt = null;
   await lasMina();
+  meddelaPasslista();
   ritaListor();
   visa('skal');
 }

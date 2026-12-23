@@ -1,0 +1,10 @@
+[
+ {"kor": "node", "namn": "K9d: händelsen skickas inte vid sparande", "fil": "js/app.js", "fran": "  red = null;\n  await lasMina();\n  meddelaPasslista();\n", "till": "  red = null;\n  await lasMina();\n"},
+ {"kor": "node", "namn": "K9d: händelsen skickas inte vid borttagning", "fil": "js/app.js", "fran": "  valt = null;\n  await lasMina();\n  meddelaPasslista();\n", "till": "  valt = null;\n  await lasMina();\n"},
+ {"kor": "node", "namn": "K9d: fel händelsenamn i appen", "fil": "js/app.js", "fran": "new Event('suffr-passlista')", "till": "new Event('suffr-pass')"},
+ {"kor": "node", "namn": "K9d: dispatch utan try", "fil": "js/app.js", "fran": "  try { document.dispatchEvent?.(new Event('suffr-passlista')); } catch { /* diagnosraden uppdateras vid nästa start */ }", "till": "  document.dispatchEvent?.(new Event('suffr-passlista'));"},
+ {"kor": "node", "namn": "K9d: diagnos lyssnar inte", "fil": "js/diagnos.js", "fran": "  env.document.addEventListener?.('suffr-passlista', () => { uppdatera().catch(() => {}); });\n", "till": ""},
+ {"kor": "node", "namn": "K9d: lyssnaren utan catch", "fil": "js/diagnos.js", "fran": "() => { uppdatera().catch(() => {}); });", "till": "() => { uppdatera(); });"},
+ {"kor": "node", "namn": "K9d: lyssnaren kräver addEventListener", "fil": "js/diagnos.js", "fran": "  env.document.addEventListener?.('suffr-passlista',", "till": "  env.document.addEventListener('suffr-passlista',"},
+ {"kor": "node", "namn": "K9d: fel händelsenamn i diagnos", "fil": "js/diagnos.js", "fran": "addEventListener?.('suffr-passlista'", "till": "addEventListener?.('passlista'"}
+]

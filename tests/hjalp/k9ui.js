@@ -5,9 +5,11 @@ import { readFileSync } from 'node:fs';
 
 const fil = u => readFileSync(new URL(`../../${u}`, import.meta.url), 'utf8');
 export const vanta = ms => new Promise(r => setTimeout(r, ms));
+/* Riktig tid även när klocka() har bytt ut Date och performance (annars blir väntan obegränsad). */
+const riktigMs = () => Number(process.hrtime.bigint() / 1000000n);
 export async function vantaTills(villkor, maxMs = 5000) {
-  const t0 = Date.now();
-  while (!(await villkor()) && Date.now() - t0 < maxMs) await vanta(10);
+  const t0 = riktigMs();
+  while (!(await villkor()) && riktigMs() - t0 < maxMs) await vanta(10);
   return villkor();
 }
 

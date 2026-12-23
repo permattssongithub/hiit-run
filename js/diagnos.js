@@ -66,6 +66,8 @@ export async function starta(env = globalThis) {
     visa();
   };
   await uppdatera();
+  /* K9 enhet 4: app.js meddelar när passlistan lästs om efter en ändring; fel stör aldrig appen. */
+  env.document.addEventListener?.('suffr-passlista', () => { uppdatera().catch(() => {}); });
 
   if (exportKnapp) exportKnapp.onclick = async () => {
     try {
