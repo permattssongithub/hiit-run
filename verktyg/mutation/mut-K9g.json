@@ -1,0 +1,8 @@
+[
+ {"kor": "node", "namn": "K9g: knappen tillbaka i index", "fil": "index.html", "fran": "<button class=\"pill ghost\" id=\"k3Aterstall\">Återställ från fil</button><input", "till": "<button class=\"pill ghost\" id=\"k3Aterstall\">Återställ från fil</button><button class=\"pill ghost\" id=\"k3Migrera\" disabled>Migrera v2-data</button><input"},
+ {"kor": "node", "namn": "K9g: raden visar migreringsstatus (statusText)", "fil": "js/diagnos.js", "fran": "        egnaText = `Egna pass: ${(await lagring.allaPass()).length}`;", "till": "        egnaText = k3.statusText(await k3.status({ lasKalla, lagring }));"},
+ {"kor": "node", "namn": "K9g: fast Egna pass: 0", "fil": "js/diagnos.js", "fran": "egnaText = `Egna pass: ${(await lagring.allaPass()).length}`;", "till": "egnaText = 'Egna pass: 0';"},
+ {"kor": "node", "namn": "K9g: raden räknas aldrig", "fil": "js/diagnos.js", "fran": "    if (k3 && lagring) {\n      try {\n        egnaText", "till": "    if (false) {\n      try {\n        egnaText"},
+ {"kor": "node", "namn": "K9g: hanteraren tillbaka", "fil": "js/diagnos.js", "fran": "  if (exportKnapp) exportKnapp.onclick = async () => {", "till": "  const mk = env.document.getElementById('k3Migrera');\n  if (mk) mk.onclick = async () => { await k3.korMigrering({ lasKalla, lagring, schema: {}, ovningar: [] }); };\n  if (exportKnapp) exportKnapp.onclick = async () => {"},
+ {"kor": "node", "namn": "K9g: knappen inaktiveras som förut", "fil": "js/diagnos.js", "fran": "  const visa = () => {", "till": "  const mk0 = env.document.getElementById('k3Migrera'); if (mk0) { mk0.disabled = true; mk0.style.opacity = '.4'; }\n  const visa = () => {"}
+]

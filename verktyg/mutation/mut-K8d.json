@@ -41,7 +41,5 @@
  {"kor": "node", "namn": "K8d: app: Spara utan spärr", "fil": "js/app.js", "fran": "  if (red.last && strukturAndrad(JSON.parse(red.gammal), red.utkast)) { alert(LAST_SPARA); return; }\n", "till": ""},
  {"kor": "node", "namn": "K8d: app: kopian skriver över originalet", "fil": "js/app.js", "fran": "oppnaEditor({ utkast: kopieraEget(valt.pass, allaId()), ny: true });", "till": "oppnaEditor({ utkast: { ...kopieraEget(valt.pass, allaId()), id: valt.pass.id }, ny: false, post: mina.find(x => x.id === valt.pass.id), gammal: JSON.stringify(valt.pass) });"},
  {"kor": "node", "namn": "K8d: migrering: låsta skrivs ändå", "fil": "js/k3.js", "fran": "    if (skickade.has(p.id)) {   // K8", "till": "    if (false) {   // K8"},
- {"kor": "node", "namn": "K8d: migrering: fel rapporttext", "fil": "js/k3.js", "fran": "text: 'skickat – ej överskrivet' });", "till": "text: 'redigerat – ej överskrivet' });"},
- {"kor": "node", "namn": "K8d: diagnos: migrerar utan läsbar logg", "fil": "js/diagnos.js", "fran": "    if (skickade === null) { env.alert?.('Loggen kunde inte läsas – migreringen görs inte.'); return; }\n", "till": ""},
- {"kor": "node", "namn": "K8d: diagnos: skickade skickas inte med", "fil": "js/diagnos.js", "fran": "ovningar, skickade });", "till": "ovningar });"}
+ {"kor": "node", "namn": "K8d: migrering: fel rapporttext", "fil": "js/k3.js", "fran": "text: 'skickat – ej överskrivet' });", "till": "text: 'redigerat – ej överskrivet' });"}
 ]

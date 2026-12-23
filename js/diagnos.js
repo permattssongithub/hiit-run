@@ -1,5 +1,5 @@
-/* Diagnosraden i byggvyn plus K3:s knappar (Exportera data, Migrera v2-data) och K6R:s
-   Återställ från fil (bara i SUFFR-skalet; Klassisk vy har ingen sådan knapp).
+/* Diagnosraden under Mer plus K3:s Exportera data och K6R:s Återställ från fil. Knappen
+   Migrera v2-data togs bort i K9 9 (D60); raden visar bara Egna pass: n, utan migreringsläge.
    Eget skript, skilt från v2: alla fel fångas här och visas på raden, så att v2-vyn aldrig
    påverkas. hiitrun2 läses bara (getItem) och skrivs eller raderas aldrig. */
 import { laddaBibliotek, diagnosText } from './bibliotek.js';
@@ -28,7 +28,6 @@ export async function starta(env = globalThis) {
   const versionRad = env.document.getElementById('version');
   if (versionRad) versionRad.textContent = `Version ${APPVERSION}`;
   const exportKnapp = env.document.getElementById('k3Export');
-  const migreraKnapp = env.document.getElementById('k3Migrera');
   const aterKnapp = env.document.getElementById('k3Aterstall');
   const filFalt = env.document.getElementById('k3Fil');
   const hamta = u => env.fetch(u);
@@ -39,8 +38,6 @@ export async function starta(env = globalThis) {
   try { bibText = diagnosText(await laddaBibliotek(hamta)); } catch { bibText = 'Bibliotek: kunde inte läsas'; }
   let k3 = null, lagring = null, lagringText = '', egnaText = 'Egna pass: kunde inte läsas';
   const visa = () => { rad.textContent = [bibText, egnaText, lagringText].filter(Boolean).join(' · '); };
-  const satt = (knapp, aktiv) => { if (knapp) { knapp.disabled = !aktiv; knapp.style.opacity = aktiv ? '' : '.4'; } };
-  satt(migreraKnapp, false);
 
   try {
     k3 = await import('./k3.js');
@@ -55,12 +52,9 @@ export async function starta(env = globalThis) {
   try { logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB); } catch { logglagring = null; }
 
   const uppdatera = async () => {
-    satt(migreraKnapp, false);
     if (k3 && lagring) {
       try {
-        const s = await k3.status({ lasKalla, lagring });
-        egnaText = k3.statusText(s);
-        satt(migreraKnapp, s.kanMigrera);
+        egnaText = `Egna pass: ${(await lagring.allaPass()).length}`;
       } catch { egnaText = 'Egna pass: kunde inte läsas'; }
     }
     visa();
@@ -99,25 +93,6 @@ export async function starta(env = globalThis) {
       await uppdatera();
     };
   }
-
-  if (migreraKnapp) migreraKnapp.onclick = async () => {
-    if (!env.confirm('Migrera v2-data till två egna pass? hiitrun2 lämnas orörd.')) return;
-    /* K8 (D49): låsta pass (skickade) skrivs aldrig; utan läsbar logg görs ingen migrering. */
-    let skickade;
-    try { skickade = logglagring ? (await import('./redigera.js')).skickadePass(await logglagring.allaKorningar()) : null; } catch { skickade = null; }
-    if (skickade === null) { env.alert?.('Loggen kunde inte läsas – migreringen görs inte.'); return; }
-    try {
-      const [schema, ovningar] = await Promise.all(['pass/schema.json', 'pass/ovningar.json'].map(async u => {
-        const s = await hamta(u);
-        if (!s.ok) throw new Error(`${u}: HTTP ${s.status}`);
-        return s.json();
-      }));
-      const r = await k3.korMigrering({ lasKalla, lagring, schema, ovningar, skickade });
-      const notiser = r.rapport.map(x => `• ${x.plats}: ${x.text}`).join('\n');
-      env.alert?.(r.status === 'migrerad' ? `Migrerat.${notiser ? `\n\n${notiser}` : ''}` : `Ingen migrering (${r.status}).`);
-    } catch (e) { env.alert?.(`Migreringen misslyckades: ${e?.message ?? e}`); }
-    await uppdatera();
-  };
 }
 
 if (globalThis.document) starta().catch(() => {});

@@ -1,8 +1,8 @@
 /* K8 commit 4 (D49): låset inkopplat i app.js, index.html och diagnos.js (statiskt).
    skickade läses i lasMina (null när loggen inte går att läsa ⇒ strukturen låst på alla egna pass);
    passdetaljen visar Redigera som kopia på låsta egna pass; editorn öppnas låst; Spara vägrar en
-   strukturändring på ett låst pass med fast text före kontrollen; migreringen får skickade och vägras
-   med fast text när loggen inte kan läsas. */
+   strukturändring på ett låst pass med fast text före kontrollen. (Migreringsknappen i diagnos.js och
+   dess test togs bort i K9 9, D60.) */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,6 @@ import { readFileSync } from 'node:fs';
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const app = las('js/app.js');
 const index = las('index.html');
-const diagnos = las('js/diagnos.js');
 
 function kropp(namn) {
   const m = app.match(new RegExp(`\\n(?:async )?function ${namn}\\([^)]*\\) \\{\\n([\\s\\S]*?)\\n\\}\\n`));
@@ -48,11 +47,4 @@ test('Spara: strukturändring på ett låst pass vägras med fast text, före ko
   const spar = k.indexOf('  if (red.last && strukturAndrad(JSON.parse(red.gammal), red.utkast)) { alert(LAST_SPARA); return; }');
   assert.ok(spar > 0 && spar < k.indexOf('kontrolleraEget') && spar < k.indexOf('skrivAtomiskt'));
   assert.match(app, /^const LAST_SPARA = 'Passet är skickat – strukturen kan inte ändras\. Använd Redigera som kopia\.';$/m);
-});
-
-test('diagnos: migreringen får skickade ur loggen och vägras med fast text när loggen inte kan läsas', () => {
-  const las0 = diagnos.indexOf("try { skickade = logglagring ? (await import('./redigera.js')).skickadePass(await logglagring.allaKorningar()) : null; } catch { skickade = null; }");
-  const vagra = diagnos.indexOf("if (skickade === null) { env.alert?.('Loggen kunde inte läsas – migreringen görs inte.'); return; }");
-  const mig = diagnos.indexOf('const r = await k3.korMigrering({ lasKalla, lagring, schema, ovningar, skickade });');
-  assert.ok(las0 > 0 && vagra > las0 && mig > vagra, `${las0} ${vagra} ${mig}`);
 });

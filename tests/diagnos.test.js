@@ -1,5 +1,5 @@
-/* js/diagnos.js: diagnosraden, exportknappen och migreringsknappen med fejkad DOM,
-   fejkad fetch och fake-indexeddb. Fel här får aldrig kasta (v2 ska vara opåverkad). */
+/* js/diagnos.js: diagnosraden och exportknappen med fejkad DOM, fejkad fetch och
+   fake-indexeddb. Fel här får aldrig kasta. Migreringsknappen togs bort i K9 9 (D60). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -34,52 +34,31 @@ function miljo({ kalla = KALLA, idb = new IDBFactory(), persist = true, dela = a
   };
 }
 
-test('startläge: biblioteket, egna pass 0, migrering väntar, lagring beständig; Migrera inaktiv', async () => {
+test('startläge: biblioteket, egna pass 0, lagring beständig', async () => {
   const m = miljo();
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Migrering väntar · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig');
   assert.equal(m.el.k3Export.disabled, false);
-  assert.equal(m.el.k3Migrera.disabled, true);
 });
 
-test('export → Migrera blir aktiv → migrering → 2 pass, Migrerat; hiitrun2 orörd', async () => {
+test('export → hiitrun2_raw i filen; hiitrun2 orörd och inget skrivs', async () => {
   const m = miljo({ persist: false });
   await starta(m.env);
   await m.el.k3Export.onclick();
   assert.equal(m.delat.length, 1);
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
-  assert.equal(m.el.k3Migrera.disabled, false);
-  await m.el.k3Migrera.onclick();
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 2 · Migrerat · Lagring: ej beständig');
-  assert.equal(m.el.k3Migrera.disabled, true);
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: ej beständig');
   assert.deepStrictEqual(m.skriv, []);
   assert.equal(m.data.get('hiitrun2'), KALLA);
 });
 
-test('avbruten export: Migrera förblir inaktiv', async () => {
-  const m = miljo({ dela: async () => false });
-  await starta(m.env);
-  await m.el.k3Export.onclick();
-  assert.equal(m.el.k3Migrera.disabled, true);
-});
-
-test('Migrera med Avbryt i bekräftelsen skriver inget', async () => {
-  const m = miljo({ bekrafta: false });
-  await starta(m.env);
-  await m.el.k3Export.onclick();
-  await m.el.k3Migrera.onclick();
-  assert.match(m.el.diag.textContent, /Egna pass: 0 · Migrering väntar/);
-  assert.equal(m.el.k3Migrera.disabled, false);
-});
-
-test('utan IndexedDB: raden säger det, exporten fungerar ändå, Migrera inaktiv, inget kastar', async () => {
+test('utan IndexedDB: raden säger det, exporten fungerar ändå, inget kastar', async () => {
   const m = miljo({ idb: null });
   await starta(m.env);
   assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: kunde inte läsas · Lagring: beständig');
   await m.el.k3Export.onclick();
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
   assert.equal(JSON.parse(m.delat[0].text).indexeddb, null);
-  assert.equal(m.el.k3Migrera.disabled, true);
 });
 
 test('IndexedDB som kastar vid öppning ger samma utfall', async () => {
@@ -88,12 +67,11 @@ test('IndexedDB som kastar vid öppning ger samma utfall', async () => {
   assert.match(m.el.diag.textContent, /Egna pass: kunde inte läsas/);
 });
 
-test('ingen hiitrun2 och blockerad localStorage: "Ingen v2-data"', async () => {
+test('ingen hiitrun2 och blockerad localStorage: raden visar Egna pass utan migreringsstatus', async () => {
   for (const o of [{ kalla: null }, { lsKastar: true }]) {
     const m = miljo(o);
     await starta(m.env);
-    assert.match(m.el.diag.textContent, /Egna pass: 0 · Ingen v2-data/, JSON.stringify(o));
-    assert.equal(m.el.k3Migrera.disabled, true);
+    assert.match(m.el.diag.textContent, /Egna pass: 0 · Lagring/, JSON.stringify(o));
   }
 });
 
@@ -101,14 +79,4 @@ test('utan diagnosrad gör starta ingenting och kastar inte', async () => {
   const m = miljo({ utanDiag: true });
   await starta(m.env);
   assert.equal(m.el.k3Export.onclick, null);
-});
-
-test('fel i migreringen visas på raden och i ett meddelande, kastar inte', async () => {
-  const m = miljo();
-  await starta(m.env);
-  await m.el.k3Export.onclick();
-  m.env.fetch = async () => { throw new TypeError('Failed to fetch'); };
-  await m.el.k3Migrera.onclick();
-  assert.match(m.meddelanden.at(-1), /Migreringen misslyckades/);
-  assert.match(m.el.diag.textContent, /Egna pass: 0 · Migrering väntar/);
 });

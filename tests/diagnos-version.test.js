@@ -43,7 +43,7 @@ test('versionen syns även när biblioteket inte går att läsa', async () => {
 test('utan #version (Klassisk vy) fungerar diagnosraden som förut', async () => {
   const m = miljo({ ids: ['diag', 'k3Export', 'k3Migrera'] });
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Ingen v2-data · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig');
 });
 
 function kollaIndex(html) {
