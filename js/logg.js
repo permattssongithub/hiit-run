@@ -47,6 +47,7 @@ export function avsluta(kor, { slutMs, tMs, uuid, appversion, ovningar }) {
     tempo_s_per_km: kuvert.tempo_s_per_km,
     strang,
     sandning: fel === null ? { lage: 'vantar' } : { lage: 'ogiltig', fel },
+    ...(kor.slumpade ? { slumpade: kor.slumpade } : {}),   // K9 (D61): bara lokalt, aldrig i strängen
   };
   return { kor: { ...kor, avslut: { post, felstart: false } }, post, ny: true };
 }

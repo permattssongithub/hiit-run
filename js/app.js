@@ -25,7 +25,7 @@ import { andra, handlingAv, editorHtml, traffHtml } from './editor.js';
 import { felTexter } from './editor.js';
 import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
-import { kanSlumpas, slumpaPass } from './slumpa.js';
+import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -439,7 +439,8 @@ function startaPass() {
   sparaTempoVal(k, val);
   const startDatum = new Date();
   kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
-    pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS };
+    pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
+    ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
   ac = startaLjud(window, PIP.start, ac);
   visa('run'); vakna(true);
   rita();

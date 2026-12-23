@@ -20,7 +20,7 @@ test('index.html: Slumpa alla efter #dVal och före Fäst som dagens pass, dold 
 test('oppnaDetalj visar Slumpa alla bara när kanSlumpas; koppla kopplar knappen', () => {
   assert.ok(kropp('oppnaDetalj').includes("  $('#dSlumpa').style.display = kanSlumpas(p) ? '' : 'none';"));
   assert.ok(kropp('koppla').includes("$('#dSlumpa').onclick = slumpaValt;"));
-  assert.match(app, /^import \{ kanSlumpas, slumpaPass \} from '\.\/slumpa\.js';$/m);
+  assert.match(app, /^import \{ kanSlumpas, slumpaPass, slumpadeFalt \} from '\.\/slumpa\.js';$/m);
 });
 
 test('startaPass: slumpat pass körs med nytt id och kalla mina; tempo på ursprunget; senast hoppas över', () => {

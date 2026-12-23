@@ -53,7 +53,10 @@ function tempoText(t) {
   return t >= 120 && t <= 1200 ? `Tempo: ${tillMinKm(t)} min/km` : 'Tempo: –';
 }
 
-/** Loggposter → [{id, datum, namn, tid, markering, segment: [text], vikter: [text], lage, tempo}], nyast först. ovningar ger namnen. */
+/* K9 (D61): ett slumpat pass har det lokala fältet slumpade – en rad per block. */
+const blockText = b => `${b.namn}: ${(b.ovningar ?? []).map(o => `${o.mangd} × ${o.namn ?? o.id}`).join(' · ')}`;
+
+/** Loggposter → [{id, datum, namn, tid, markering, segment: [text], vikter: [text], lage, tempo, slumpade?: [text]}], nyast först. ovningar ger namnen. */
 export function loggRader(poster, nu = new Date(), ovningar = []) {
   return [...poster]
     .sort((a, b) => (a.start < b.start ? 1 : a.start > b.start ? -1 : 0))
@@ -67,6 +70,7 @@ export function loggRader(poster, nu = new Date(), ovningar = []) {
       vikter: viktRader(p.vikter, ovningar),
       lage: lageText(p.sandning),
       tempo: tempoText(p.tempo_s_per_km),
+      ...(Array.isArray(p.slumpade) ? { slumpade: p.slumpade.map(blockText) } : {}),
     }));
 }
 
@@ -76,6 +80,7 @@ export function loggHtml(rader) {
   return rader.map(r => {
     const topp = `<b>${esc(r.namn)}</b><small>${esc(r.datum)} · ${esc(r.tid)}${r.markering ? ` · ${esc(r.markering)}` : ''}${r.lage ? ` · ${esc(r.lage)}` : ''}</small>`;
     const inne = r.segment.map(t => `<div class="ex">${esc(t)}</div>`).join('')
+      + (r.slumpade ?? []).map(t => `<div class="ex">${esc(t)}</div>`).join('')
       + (r.tempo ? `<div class="ex">${esc(r.tempo)}</div>` : '')
       + (r.vikter?.length ? `<div class="ex">Vikter: ${esc(r.vikter.join(' · '))}</div>` : '');
     if (!inne) return `<div class="logg">${topp}</div>`;

@@ -26,3 +26,7 @@ export function slumpaPass(pass, { befintliga = [], ovningar, rng = Math.random,
   });
   return { ...structuredClone(pass), id: nyttId(befintliga, slump), namn: SLUMP_NAMN, fran_forslag: 'hiit-run', segment };
 }
+
+/** K9 enhet 3: det lokala loggfältet slumpade – amrap-blockens övningar och mängder (aldrig i kuvertet). */
+export const slumpadeFalt = pass => pass.segment.filter(s => s.typ === 'amrap')
+  .map(s => ({ namn: s.namn, ovningar: s.ovningar.map(o => ({ id: o.id, namn: o.namn, mangd: o.mangd })) }));
