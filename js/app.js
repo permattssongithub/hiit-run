@@ -9,7 +9,7 @@ import { oppna } from './lagring.js';
 import { bygg, starta, hantera } from './faser.js';
 import { visning, resultatrader } from './visning.js';
 import { knappar, tryck, pipar, PIP } from './knappar.js';
-import { TEMPO_PLATS, lasTempo, omrakna } from './tempo.js';
+import { TEMPO_PLATS, lasTempo, omrakna, skrivOmMinKm } from './tempo.js';
 import { esc } from './v2/logik.js';
 import { synligaForslag } from './lista.js';
 import { startaLjud, pip } from './ljud.js';
@@ -167,6 +167,7 @@ function oppnaDetalj(k) {
     sel.dataset.fore = sel.value;
     sel.onchange = () => bytEnhet(sel);
   }
+  for (const inp of document.querySelectorAll('[data-tempo]')) inp.onchange = () => skrivOmTempo(inp);   // D62
   fyllTempo(valt, tempoIdn(p));
   $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
   $('#dFast').style.display = '';   // K9 C5: slumpaValt döljer Fäst; varje öppnat pass visar den igen
@@ -191,6 +192,7 @@ function slumpaValt() {
   $('#dInfo').textContent = SLUMP_INFO;
   $('#dSegment').innerHTML = p.segment.map(segmentRad).join('');
   for (const id of ['#dFast', '#dRedigera', '#dKopia', '#dTaBort', '#dTaBortForslag']) $(id).style.display = 'none';
+  skrivOmAllaTempo();
 }
 
 /* Minnet {text, s} = det exakta tempot som programmet senast skrev i fältet (tempo.js lasTempo). */
@@ -204,6 +206,18 @@ function satMinne(inp, minne) {
     delete inp.dataset.minneS;
   }
 }
+
+/* D62: läsbar min/km-text skrivs om till m:ss när fältet lämnas (change, aldrig input), vid Slumpa
+   alla och vid Starta; km/h och oläsbar text orörda; minnet följer texten (skrivOmMinKm). */
+function skrivOmTempo(inp) {
+  const sel = document.querySelector(`[data-enhet="${CSS.escape(inp.dataset.tempo)}"]`);
+  if (sel?.value === 'kmh') return;
+  const r = skrivOmMinKm(inp.value, minneAv(inp));
+  if (!r) return;
+  inp.value = r.text;
+  satMinne(inp, r.minne);
+}
+const skrivOmAllaTempo = () => { for (const inp of document.querySelectorAll('[data-tempo]')) skrivOmTempo(inp); };
 
 /* D32: byte min/km ⇄ km/h räknar om läsbar text, annars töms fältet; fore följer alltid select. */
 function bytEnhet(sel) {
@@ -433,6 +447,7 @@ function steg(f) {
 const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
 
 function startaPass() {
+  skrivOmAllaTempo();
   let val;
   try { val = lasVal(); } catch (e) { alert(e.message); return; }
   const p = valt.slump ?? valt.pass;

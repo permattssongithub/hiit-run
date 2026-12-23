@@ -50,6 +50,17 @@ export function lasTempo(text, enhet, minne = null) {
   return enhet === 'kmh' ? franKmh(t) : franMinKm(t);
 }
 
+/** D62: läsbar min/km-text → {text: "m:ss", minne}; oläsbar eller tom → null (fältet lämnas orört).
+    Samma text som minnet behåller det exakta värdet (D25, D32); annars blir minnet {ny text, s}. */
+export function skrivOmMinKm(text, minne = null) {
+  const t = typeof text === 'string' ? text.trim() : '';
+  if (minne && t !== '' && minne.text === t) return { text: minne.text, minne };
+  const s = franMinKm(t);
+  if (s === null) return null;
+  const ny = { text: tillMinKm(s), s };
+  return { text: ny.text, minne: ny };
+}
+
 /** Enhetsbyte (D32): läsbar text räknas om till den nya enheten, annars töms fältet. → {text, minne} */
 export function omrakna(text, fran, till, minne = null) {
   const s = lasTempo(text, fran, minne);

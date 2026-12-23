@@ -1,0 +1,14 @@
+[
+ {"kor": "node", "namn": "K9f: omskrivning även vid input", "fil": "js/app.js", "fran": "inp.onchange = () => skrivOmTempo(inp);   // D62\n", "till": "{ inp.onchange = () => skrivOmTempo(inp); inp.oninput = () => skrivOmTempo(inp); }   // D62\n"},
+ {"kor": "node", "namn": "K9f: change inte bunden", "fil": "js/app.js", "fran": "  for (const inp of document.querySelectorAll('[data-tempo]')) inp.onchange = () => skrivOmTempo(inp);   // D62\n", "till": ""},
+ {"kor": "node", "namn": "K9f: km/h skrivs om", "fil": "js/app.js", "fran": "  if (sel?.value === 'kmh') return;\n  const r = skrivOmMinKm", "till": "  const r = skrivOmMinKm"},
+ {"kor": "node", "namn": "K9f: fel enhetsfält (första i stället för fältets eget)", "fil": "js/app.js", "fran": "const sel = document.querySelector(`[data-enhet=\"${CSS.escape(inp.dataset.tempo)}\"]`);\n  if (sel?.value === 'kmh') return;", "till": "const sel = document.querySelector('[data-enhet]');\n  if (sel?.value === 'kmh') return;"},
+ {"kor": "node", "namn": "K9f: minnet töms vid omskrivning", "fil": "js/app.js", "fran": "  inp.value = r.text;\n  satMinne(inp, r.minne);\n}\nconst skrivOmAllaTempo", "till": "  inp.value = r.text;\n  satMinne(inp, null);\n}\nconst skrivOmAllaTempo"},
+ {"kor": "node", "namn": "K9f: ingen omskrivning i slumpaValt", "fil": "js/app.js", "fran": "$(id).style.display = 'none';\n  skrivOmAllaTempo();\n", "till": "$(id).style.display = 'none';\n"},
+ {"kor": "node", "namn": "K9f: ingen omskrivning i startaPass", "fil": "js/app.js", "fran": "function startaPass() {\n  skrivOmAllaTempo();\n", "till": "function startaPass() {\n"},
+ {"kor": "node", "namn": "K9f: startaPass skriver om efter lasVal", "fil": "js/app.js", "fran": "function startaPass() {\n  skrivOmAllaTempo();\n  let val;\n  try { val = lasVal(); } catch (e) { alert(e.message); return; }\n", "till": "function startaPass() {\n  let val;\n  try { val = lasVal(); } catch (e) { alert(e.message); return; }\n  skrivOmAllaTempo();\n"},
+ {"kor": "node", "namn": "K9f: oläsbar text töms", "fil": "js/tempo.js", "fran": "  if (s === null) return null;\n  const ny = { text: tillMinKm(s), s };", "till": "  if (s === null) return { text: '', minne: null };\n  const ny = { text: tillMinKm(s), s };"},
+ {"kor": "node", "namn": "K9f: minnet ignoreras", "fil": "js/tempo.js", "fran": "  if (minne && t !== '' && minne.text === t) return { text: minne.text, minne };\n", "till": ""},
+ {"kor": "node", "namn": "K9f: minnet behålls efter ändrad text", "fil": "js/tempo.js", "fran": "  return { text: ny.text, minne: ny };", "till": "  return { text: ny.text, minne: minne ?? ny };"},
+ {"kor": "node", "namn": "K9f: texten skrivs inte om (tillMinKm borta)", "fil": "js/tempo.js", "fran": "  const ny = { text: tillMinKm(s), s };", "till": "  const ny = { text: t, s };"}
+]
