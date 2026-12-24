@@ -9,6 +9,7 @@ export const DB_NAMN = 'suffr-synk';
 const VERSION = 1;
 const LAGER = 'konfig';
 const NYCKEL = 'synk';
+const DAGENS = 'dagens';   // S4 (D64): senast hämtade Dagens pass, samma lager, exporteras inte
 const MASK = '••••••••';
 
 const vanta = req => new Promise((ok, fel) => { req.onsuccess = () => ok(req.result); req.onerror = () => fel(req.error); });
@@ -50,6 +51,7 @@ function synkkonfig(db) {
     tx.oncomplete = () => ok(post);
     tx.onabort = () => fel(new Error('Konfigurationen kunde inte sparas.'));
     tx.objectStore(LAGER).put(post, NYCKEL);
+    if (post.adress === null) tx.objectStore(LAGER).delete(DAGENS);   // Ta bort tar även Dagens pass
   });
   return {
     db,
@@ -68,7 +70,23 @@ function synkkonfig(db) {
       return skriv({ ...ny, konfigId: samma ? fore.konfigId : uuid() });
     },
 
-    /** Ta bort: adresserna och token blir null, konfigId byts. */
+    /** S4: senast hämtade Dagens pass {datum, plan, pass}, eller null. */
+    hamtaDagens: async () => (await vanta(db.transaction(LAGER, 'readonly').objectStore(LAGER).get(DAGENS))) ?? null,
+
+    /** S4: sparar svaret bara om konfigurationen finns och har konfigId – kontroll och skrivning i EN
+        transaktion, så att ett svar aldrig skrivs efter Ta bort eller byte av adress eller token. → true | false */
+    sparaDagens: (svar, konfigId) => new Promise((ok, fel) => {
+      const tx = db.transaction(LAGER, 'readwrite'), lager = tx.objectStore(LAGER);
+      let sparat = false;
+      tx.oncomplete = () => ok(sparat);
+      tx.onabort = () => fel(new Error('Dagens pass kunde inte sparas.'));
+      const req = lager.get(NYCKEL);
+      req.onsuccess = () => {
+        if (konfigurerad(req.result) && req.result.konfigId === konfigId) { lager.put(svar, DAGENS); sparat = true; }
+      };
+    }),
+
+    /** Ta bort: adresserna och token blir null, konfigId byts; Dagens pass skrivs bort. */
     taBort: (uuid = () => crypto.randomUUID()) => skriv({ adress: null, testadress: null, token: null, konfigId: uuid() }),
   };
 }

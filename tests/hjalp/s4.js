@@ -1,0 +1,50 @@
+/* S4: falsk fetch för app.js – repots filer som repoFetch, adressen för test svarar ur en kö (status och
+   kropp), adressen för resultat med 201, allt annat avvisas. Bara syntetiska adresser under .invalid. */
+import { repoFetch } from './k9ui.js';
+import { VARDEN } from './k8.js';
+
+export function s4Fetch(svar = []) {
+  const repo = repoFetch(), test = [], ovrigt = [];
+  const f = async (url, init) => {
+    const u = String(url);
+    if (u === VARDEN.testadress) {
+      test.push({ url: u, init });
+      const s = svar.shift() ?? { status: 500 };
+      return { status: s.status, text: async () => s.kropp ?? '' };
+    }
+    if (u === VARDEN.adress) { ovrigt.push(u); return { status: 201 }; }
+    return repo(url);
+  };
+  f.test = test;
+  f.ovrigt = ovrigt;
+  f.ut = repo.ut;
+  return f;
+}
+
+export const dagens = (plan, pass, datum = '2026-12-23') => ({ status: 200, kropp: JSON.stringify({ format: 'dagens-pass', formatversion: 1, datum, plan, pass }) });
+
+/* Levande #dagens och #dagensVal: varje skrivning av innerHTML skapar NYA element för korten och
+   knapparna (som en riktig DOM), så att en bindning som gjordes före omritningen försvinner. Elementen
+   registreras under både den allmänna och den avgränsade selektorn. */
+import { element } from './k9ui.js';
+const attr = (html, namn) => [...html.matchAll(new RegExp(`${namn}="([^"]*)"`, 'g'))].map(m => m[1]);
+export function levandeHem(d) {
+  const skapa = (id, vidSkrivning) => {
+    let html = '';
+    const el = element(id);
+    Object.defineProperty(el, 'innerHTML', { get: () => html, set: v => { html = String(v); vidSkrivning(html); }, configurable: true });
+    d.el.set(id, el);
+    return el;
+  };
+  const reg = (sel, lista) => { for (const s of sel) d.reg.set(s, lista); };
+  skapa('dagens', html => {
+    reg(['.kort', '#dagens .kort'], attr(html, 'data-k').map(k => element('kort', { dataset: { k } })));
+    reg(['[data-valj]', '#dagens [data-valj]'], attr(html, 'data-valj').map(v => element('valj', { dataset: { valj: v } })));
+    reg(['[data-byt]', '#dagens [data-byt]'], attr(html, 'data-byt').map(v => element('byt', { dataset: { byt: v } })));
+  });
+  skapa('dagensVal', html => {
+    reg(['[data-valt]', '#dagensVal [data-valt]'], attr(html, 'data-valt').map(v => element('valt', { dataset: { valt: v }, style: {} })));
+    for (const id of ['dagensAvbryt', 'dagensSok']) if (html.includes(`id="${id}"`)) d.el.set(id, element(id)); else d.el.delete(id);
+  });
+  return { alla: s => d.document.querySelectorAll(s) };
+}

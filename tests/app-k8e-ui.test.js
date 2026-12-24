@@ -58,7 +58,7 @@ test('Spara med Nej, Skicka nu, Testa anslutning, export – inget skickas och i
 
   el('synkTesta').onclick();
   assert.ok(await vantaTills(() => el('synkSvar').textContent === 'Ansluten – token godtagen'));
-  assert.deepStrictEqual(fetch.ut().map(a => [a.url, a.init.method]), [[VARDEN.testadress, 'GET']]);
+  assert.deepStrictEqual(fetch.ut().map(a => [a.url, a.init.method]), [[VARDEN.testadress, 'GET'], [VARDEN.testadress, 'GET']]);   // S4 (D64): Dagens pass efter Spara, sedan Testa anslutning
 
   await el('k3Export').onclick();
   assert.ok(exporten, 'exporten byggdes');

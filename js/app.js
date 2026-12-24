@@ -3,7 +3,8 @@
    Klockan går på tidsstämplar (performance.now) och tickar var 250:e ms (D9, ⚑7).
    Egna pass och metadata (fäst, senast) ligger i IndexedDB; v2:s data rörs aldrig härifrån.
    K6: genomförda pass loggas och löptempot sparas i suffr-logg (logglagring.js); kuvertet byggs,
-   kontrolleras och sparas en gång vid avslutet (logg.js, D27/D28). */
+   kontrolleras och sparas en gång vid avslutet (logg.js, D27/D28).
+   S4 (D64): Dagens pass hämtas från den externa tjänsten (dagens.js) och kopplas till ett pass (koppling.js). */
 import { laddaBibliotek } from './bibliotek.js';
 import { oppna } from './lagring.js';
 import { bygg, starta, hantera } from './faser.js';
@@ -26,6 +27,8 @@ import { felTexter } from './editor.js';
 import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
 import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
+import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal } from './dagens.js';
+import { kandidater, koppla as kopplaTitel, valLista, sparaVal } from './koppling.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -40,6 +43,7 @@ let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen 
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
+let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValFor = null, dagensHamtar = false;   // S4 (D64)
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
@@ -66,9 +70,72 @@ function kort(kalla, p) {
   const taggar = (p.taggar ?? []).join(', ');
   return `<button class="kort" data-k="${esc(nyckel(kalla, p.id))}"><b>${esc(p.namn)}</b><small>${esc([typer, taggar].filter(Boolean).join(' – '))}</small></button>`;
 }
+/* ---------- Dagens pass (S4, D64) ---------- */
+/* Hem visar korten från tjänsten (kopplade öppnar passet) eller, utan svar för i dag, det fästa passet som
+   förut. Valet för en titel sparas i meta dagens_val och följer exporten; svaret ligger i suffr-synk. */
+const dagensKand = () => kandidater(mina.map(x => x.pass), bib.pass, borttagna);
+let dagensRader = null;
+function ritaDagens() {
+  const idag = idagLokal();
+  const vy = hemVy({ svar: dagensSvar, idag, forsok: dagensForsok?.datum === idag ? dagensForsok.lage : null });
+  $('#dagensRad').textContent = vy.rad;
+  $('#dagensRad').style.display = vy.rad ? '' : 'none';
+  dagensRader = vy.kort;
+  if (vy.kort) {
+    const kand = dagensKand();
+    $('#dagens').innerHTML = dagensHtml(vy.kort, vy.kort.map(r => {
+      const k = kopplaTitel(r.titel, kand, dagensVal);
+      return k.lage === 'kopplad' ? { ...k, namn: hitta(k)?.pass.namn } : k;
+    }));
+  } else {
+    const f = hitta(fast);
+    $('#dagens').innerHTML = f ? kort(f.kalla, f.pass) : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
+  }
+  /* Korten skapas på nytt vid varje omritning: binds här, efter den sista skrivningen (fynd S4). */
+  document.querySelectorAll('#dagens .kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
+  /* Välj pass (okopplat: träffarna eller alla) och Byt (kopplat: alltid alla, valLista ger alla utan träffar). */
+  document.querySelectorAll('#dagens [data-valj]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.valj); ritaVal(); }; });
+  document.querySelectorAll('#dagens [data-byt]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.byt); ritaVal(); }; });
+  ritaVal();
+}
+function ritaVal() {
+  const r = dagensValFor !== null ? dagensRader?.[dagensValFor] : null;
+  if (!r) { dagensValFor = null; $('#dagensVal').innerHTML = ''; return; }
+  const kand = dagensKand();
+  const lista = valLista(kopplaTitel(r.titel, kand, dagensVal), kand);
+  $('#dagensVal').innerHTML = valHtml(r.titel, lista);
+  const knappar = [...document.querySelectorAll('#dagensVal [data-valt]')];
+  knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });
+  /* Sökfältet filtrerar knapparna utan att något ritas om (fokus och tangentbord står kvar). */
+  const sok = $('#dagensSok');
+  if (sok) sok.oninput = () => { const syns = synligaVal(lista, sok.value, bib.ovningar); knappar.forEach((b, i) => { b.style.display = syns[i] ? '' : 'none'; }); };
+  $('#dagensAvbryt').onclick = () => { dagensValFor = null; ritaVal(); };
+}
+async function valjDagens(titel, k) {
+  const [kalla, ...rest] = k.split(':');
+  dagensVal = sparaVal(dagensVal, titel, { kalla, id: rest.join(':') });
+  dagensValFor = null;
+  await skrivMeta('dagens_val', dagensVal);
+  ritaListor();
+}
+/* Hämtar vid start, när appen blir synlig och vid online, högst var 15:e minut utom vid ny dag; aldrig
+   utan konfiguration eller under pågående pass. Fel stör aldrig kön, körningen eller starten. */
+async function hamtaDagensPass({ start = false } = {}) {
+  if (!konfigDb || dagensHamtar || (kor && !kor.s.klart)) return;
+  const idag = idagLokal();
+  if (!skaHamta({ forsok: dagensForsok, nu: Date.now(), idag, start })) return;
+  dagensHamtar = true;
+  try {
+    const r = await hamtaDagens({ konfigDb, fetch: (...a) => fetch(...a), idag });
+    if (r.lage !== 'ej-konfig') dagensForsok = { tid: Date.now(), datum: idag, lage: r.lage };
+    dagensSvar = await konfigDb.hamtaDagens();
+  } catch { /* nästa utlösare försöker igen */ }
+  dagensHamtar = false;
+  ritaDagens();
+}
+
 function ritaListor() {
-  const f = hitta(fast);
-  $('#dagens').innerHTML = f ? kort(f.kalla, f.pass) : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
+  ritaDagens();
   const s = senast.map(hitta).filter(Boolean);
   $('#senast').innerHTML = s.length ? s.map(x => kort(x.kalla, x.pass)).join('') : '<p class="sub">Inga pass valda ännu.</p>';
   $('#mina').innerHTML = mina.length ? mina.map(x => kort('mina', x.pass)).join('')
@@ -102,6 +169,7 @@ async function lasMina() {
     fast = await lagring.hamtaMeta('fast');
     senast = (await lagring.hamtaMeta('senast')) ?? [];
     borttagna = (await lagring.hamtaMeta(BORTTAGNA)) ?? [];
+    dagensVal = (await lagring.hamtaMeta('dagens_val')) ?? {};
   } catch { mina = []; }
   try { skickade = loggDb ? skickadePass(await loggDb.allaKorningar()) : null; } catch { skickade = null; }
   ritaBorttagna();
@@ -529,11 +597,14 @@ async function sparaSynk() {
   for (const id of ['#synkAdress', '#synkTestadress', '#synkToken']) $(id).value = '';
   await ritaSynk();
   korKo();
+  hamtaDagensPass({ start: true });
 }
 
 async function taBortSynk() {
   if (!konfigDb || !confirm('Ta bort synkens adresser och token? Loggen står kvar.')) return;
   try { await konfigDb.taBort(); } catch { alert('Konfigurationen kunde inte tas bort.'); }
+  dagensSvar = null; dagensForsok = null;
+  ritaDagens();
   await ritaSynk();
 }
 
@@ -567,6 +638,8 @@ function koppla() {
   $('#synkSkicka').onclick = () => korKo({ tvinga: true });
   globalThis.addEventListener?.('online', () => korKo());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) korKo(); });
+  globalThis.addEventListener?.('online', () => hamtaDagensPass());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) hamtaDagensPass(); });
   $('#dTaBort').onclick = taBortValt;
   $('#dTaBortForslag').onclick = taBortForslag;
   $('#visaForslag').onclick = visaBorttagna;
@@ -602,6 +675,9 @@ async function starta2() {
   ritaListor();
   try { konfigDb = await oppnaKonfig(); } catch { konfigDb = null; }
   if (konfigDb && loggDb) ko = skapaKo({ loggDb, konfigDb, fetch: (...a) => fetch(...a) });
+  try { dagensSvar = konfigDb ? await konfigDb.hamtaDagens() : null; } catch { dagensSvar = null; }
+  ritaDagens();
+  hamtaDagensPass();
   ritaSynk();
   korKo();
 }

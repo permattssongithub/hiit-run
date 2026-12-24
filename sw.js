@@ -38,6 +38,7 @@ const FILES = [
   './js/sandning.js',
   './js/slumpa.js',
   './js/koppling.js',
+  './js/dagens.js',
   './pass/schema.json',
   './pass/ovningar.json',
   './pass/bibliotek.json',
