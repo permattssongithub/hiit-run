@@ -19,7 +19,7 @@ test('bibliotek.json:s 20 första pass utan max_enhet är identiska med 3e3f56a'
   assert.equal(sha, '2ae60ca6f6f82d79adbf3d3de03bff86b4e9f881252d2de713e42fb1b93ab559');
 });
 
-test('max_enhet finns exakt i ram-session, survive-55 och vår27 C (dead hang)', () => {
+test('max_enhet finns exakt i ram-session, survive-55, vår27 C (dead hang) och importomgång 4–7', () => {
   const funna = [];
   bib.pass.forEach(p => p.segment.forEach((s, si) => s.ovningar.forEach(o => {
     if ('max_enhet' in o) funna.push(`${p.id}/${si + 1}/${o.id}/${o.max_enhet}`);
@@ -29,11 +29,14 @@ test('max_enhet finns exakt i ram-session, survive-55 och vår27 C (dead hang)',
     'ram-session/4/thrusters/reps', 'ram-session/5/hang-clean-press/reps', 'ram-session/6/devil-press/reps',
     'survive-55/1/skierg/kcal', 'survive-55/2/cykel/kcal', 'survive-55/3/lopning/kcal', 'survive-55/4/wall-balls/reps',
     'var27-c-grepp-bar-handstaende/4/dead-hang/s', 'var27-c-fran-v3/4/dead-hang/s',
+    'anaerob-troskel-4x10/1/lopning/m', 'anaerob-troskel-4x10/3/lopning/m', '60-min-engine-builder/2/lopning/m',
+    'you-go-i-go-3-rundor/1/lopning/m', 'e4mom-32/2/sled-push/m', 'e4mom-32/3/rodd/m', 'e4mom-32/4/skierg/m',
+    'e4mom-32/6/sled-push/m', 'e4mom-32/7/rodd/m', 'e4mom-32/8/skierg/m',
   ]);
 });
 
-test('ovningar.json: 66 övningar, de 32 gamla först i samma ordning', () => {
-  assert.equal(ovningar.length, 66);
+test('ovningar.json: 76 övningar, de 32 gamla först i samma ordning', () => {
+  assert.equal(ovningar.length, 76);
   assert.deepStrictEqual(ovningar.slice(0, 5).map(o => o.id), ['lopning', 'rodd', 'skierg', 'cykel', 'vila']);
   assert.equal(ovningar[31].id, 'devil-press');
 });

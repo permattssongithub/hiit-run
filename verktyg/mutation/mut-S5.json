@@ -1,0 +1,7 @@
+[
+ {"kor": "node", "namn": "S5: amrap-listan utan sista värdet (undefined ×)", "fil": "js/visning.js", "fran": "  if (Array.isArray(m)) return m[Math.min(varv, m.length - 1)];", "till": "  if (Array.isArray(m)) return m[varv];"},
+ {"kor": "node", "namn": "S5: max utan max_enhet (max undefined)", "fil": "js/visning.js", "fran": "  if (o.enhet === 'max') return `max ${o.max_enhet}`;", "till": "  if (o.enhet === 'max') return `max ${o.maxEnhet}`;"},
+ {"kor": "node", "namn": "S5: vikt utan antal-reserv (undefined × kg)", "fil": "js/visning.js", "fran": "  return `${o.antal ?? 1} × ${tal(o.kg)} kg`;", "till": "  return `${o.antal} × ${tal(o.kg)} kg`;"},
+ {"kor": "node", "namn": "S5: dam får ingen giltig vikt (NaN)", "fil": "js/faser.js", "fran": "const kg = typeof ov.kg === 'object' ? ov.kg[val.kon ?? 'herr'] : ov.kg;", "till": "const kg = typeof ov.kg === 'object' ? +ov.kg[val.kon === 'dam' ? 'damer' : 'herr'] : ov.kg;"},
+ {"kor": "node", "namn": "S5: gränsen klipper bort övningarna", "fil": "js/resultat.js", "fran": "export const MAX_BYTE = 262144;", "till": "export const MAX_BYTE = 2048;"}
+]

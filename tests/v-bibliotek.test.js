@@ -72,8 +72,8 @@ const FACIT = [
 
 const hamta = id => BIB.pass.find(p => p.id === id);
 
-test('de 7 vårpassen sist i bibliotek.json, exakt enligt facit', () => {
-  assert.deepEqual(BIB.pass.slice(-7).map(p => p.id), FACIT.map(p => p.id));
+test('de 7 vårpassen på plats 22–28 i bibliotek.json, exakt enligt facit', () => {
+  assert.deepEqual(BIB.pass.slice(22, 29).map(p => p.id), FACIT.map(p => p.id));
   for (const f of FACIT) assert.deepEqual(hamta(f.id), f, f.id);
 });
 

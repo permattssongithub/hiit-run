@@ -11,7 +11,7 @@ import { oppna as oppnaKonfig } from '../js/synkkonfig.js';
 import { byggExport } from '../js/k3.js';
 import { dom, element, klocka, miljo, vanta, vantaTills } from './hjalp/k9ui.js';
 import { VARDEN } from './hjalp/k8.js';
-import { s4Fetch, dagens } from './hjalp/s4.js';
+import { s4Fetch, dagens, ANTAL_PASS } from './hjalp/s4.js';
 
 test('Dagens pass på Hem: hämtning, kort, Välj pass, Byt, spärr, 204, pass pågår, export och Ta bort', { timeout: 60000 }, async () => {
   process.env.TZ = 'Europe/Stockholm';
@@ -42,7 +42,7 @@ test('Dagens pass på Hem: hämtning, kort, Välj pass, Byt, spärr, 204, pass p
   /* Välj pass: ingen träff ⇒ alla kandidater; valet sparas och kortet kopplas. */
   valj.onclick();
   assert.ok($('dagensVal').innerHTML.startsWith('<p class="sub">Välj pass för Syntetisk &lt;tävling&gt;</p>'));
-  assert.equal($('dagensVal').innerHTML.split('data-valt=').length - 1, 29);
+  assert.equal($('dagensVal').innerHTML.split('data-valt=').length - 1, ANTAL_PASS);
   valt.onclick();
   assert.ok(await vantaTills(async () => (await h3.hamtaMeta('dagens_val')) !== null));
   assert.deepStrictEqual(await h3.hamtaMeta('dagens_val'), { 'syntetisk tavling': { kalla: 'bib', id: 'nelson' } });
@@ -51,7 +51,7 @@ test('Dagens pass på Hem: hämtning, kort, Välj pass, Byt, spärr, 204, pass p
 
   /* Byt: alla pass, Avbryt stänger. */
   byt.onclick();
-  assert.equal($('dagensVal').innerHTML.split('data-valt=').length - 1, 29);
+  assert.equal($('dagensVal').innerHTML.split('data-valt=').length - 1, ANTAL_PASS);
   $('dagensAvbryt').onclick();
   assert.equal($('dagensVal').innerHTML, '');
 

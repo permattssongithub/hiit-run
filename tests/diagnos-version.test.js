@@ -7,6 +7,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { starta } from '../js/diagnos.js';
 import { APPVERSION } from '../js/version.js';
 
+const ANTAL = JSON.parse(readFileSync(new URL('../pass/bibliotek.json', import.meta.url), 'utf8')).pass.length;   // S5: antalet räknas ur filen
 const ra = u => readFileSync(new URL(`../${u}`, import.meta.url), 'utf8');
 const tillLf = t => t.replace(/\r\n/g, '\n');   // arbetskopian kan ha CRLF (core.autocrlf=true)
 const fil = u => tillLf(ra(u));
@@ -43,7 +44,7 @@ test('versionen syns även när biblioteket inte går att läsa', async () => {
 test('utan #version fungerar diagnosraden som förut', async () => {
   const m = miljo({ ids: ['diag', 'k3Export', 'k3Migrera'] });
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, `Bibliotek: ${ANTAL} pass · 0 fel · Egna pass: 0 · Lagring: beständig`);
 });
 
 function kollaIndex(html) {

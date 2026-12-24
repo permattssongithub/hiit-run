@@ -25,8 +25,8 @@ const NYA = {
   'wall-walks': ['Wall walks', 'Kroppsvikt', 'tryck', ['wall walk']],
 };
 
-test('de 12 nya övningarna sist i ovningar.json, med namn, redskap, typ och alias', () => {
-  assert.deepEqual(OVJ.ovningar.slice(-12).map(o => o.id), Object.keys(NYA));
+test('de 12 nya övningarna på plats 54–65 i ovningar.json, med namn, redskap, typ och alias', () => {
+  assert.deepEqual(OVJ.ovningar.slice(54, 66).map(o => o.id), Object.keys(NYA));
   for (const [id, [namn, redskap, typ, alias]] of Object.entries(NYA)) {
     assert.deepEqual([OV[id]?.namn, OV[id]?.redskap, OV[id]?.typ], [namn, redskap, typ], id);
     for (const a of alias) assert.ok(OV[id].alias.includes(a), `${id}: ${a}`);

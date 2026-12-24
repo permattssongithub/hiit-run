@@ -23,6 +23,9 @@ export function s4Fetch(svar = []) {
 
 export const dagens = (plan, pass, datum = '2026-12-23') => ({ status: 200, kropp: JSON.stringify({ format: 'dagens-pass', formatversion: 1, datum, plan, pass }) });
 
+import { readFileSync } from 'node:fs';
+export const ANTAL_PASS = JSON.parse(readFileSync(new URL('../../pass/bibliotek.json', import.meta.url), 'utf8')).pass.length;
+
 /* Levande #dagens och #dagensVal: varje skrivning av innerHTML skapar NYA element för korten och
    knapparna (som en riktig DOM), så att en bindning som gjordes före omritningen försvinner. Elementen
    registreras under både den allmänna och den avgränsade selektorn. */

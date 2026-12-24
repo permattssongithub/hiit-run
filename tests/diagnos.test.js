@@ -8,6 +8,7 @@ import { starta } from '../js/diagnos.js';
 import { ddStations } from '../js/v2/logik.js';
 
 const KALLA = JSON.stringify({ mode: 'hiit', cfg: { warm: 5, laps: 2, amrap: 4, dist: 800 }, blocks: [[{ reps: 10, name: 'Burpees' }]], scfg: { warm: 5, journey: 'Löpning', dist: 400, div: 'm' }, stations: ddStations('m') });
+const ANTAL = JSON.parse(readFileSync(new URL('../pass/bibliotek.json', import.meta.url), 'utf8')).pass.length;   // S5: antalet räknas ur filen
 const fil = u => readFileSync(new URL(`../${u}`, import.meta.url), 'utf8');
 
 function miljo({ kalla = KALLA, idb = new IDBFactory(), persist = true, dela = async () => true, bekrafta = true, utanDiag = false, lsKastar = false } = {}) {
@@ -37,7 +38,7 @@ function miljo({ kalla = KALLA, idb = new IDBFactory(), persist = true, dela = a
 test('startläge: biblioteket, egna pass 0, lagring beständig', async () => {
   const m = miljo();
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, `Bibliotek: ${ANTAL} pass · 0 fel · Egna pass: 0 · Lagring: beständig`);
   assert.equal(m.el.k3Export.disabled, false);
 });
 
@@ -47,7 +48,7 @@ test('export → hiitrun2_raw i filen; hiitrun2 orörd och inget skrivs', async 
   await m.el.k3Export.onclick();
   assert.equal(m.delat.length, 1);
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: ej beständig');
+  assert.equal(m.el.diag.textContent, `Bibliotek: ${ANTAL} pass · 0 fel · Egna pass: 0 · Lagring: ej beständig`);
   assert.deepStrictEqual(m.skriv, []);
   assert.equal(m.data.get('hiitrun2'), KALLA);
 });
@@ -55,7 +56,7 @@ test('export → hiitrun2_raw i filen; hiitrun2 orörd och inget skrivs', async 
 test('utan IndexedDB: raden säger det, exporten fungerar ändå, inget kastar', async () => {
   const m = miljo({ idb: null });
   await starta(m.env);
-  assert.equal(m.el.diag.textContent, 'Bibliotek: 29 pass · 0 fel · Egna pass: kunde inte läsas · Lagring: beständig');
+  assert.equal(m.el.diag.textContent, `Bibliotek: ${ANTAL} pass · 0 fel · Egna pass: kunde inte läsas · Lagring: beständig`);
   await m.el.k3Export.onclick();
   assert.equal(JSON.parse(m.delat[0].text).hiitrun2_raw, KALLA);
   assert.equal(JSON.parse(m.delat[0].text).indexeddb, null);

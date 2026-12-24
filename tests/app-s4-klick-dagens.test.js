@@ -8,7 +8,7 @@ import { oppna as oppnaH3 } from '../js/lagring.js';
 import { oppna as oppnaKonfig } from '../js/synkkonfig.js';
 import { dom, klocka, miljo, vanta, vantaTills } from './hjalp/k9ui.js';
 import { VARDEN } from './hjalp/k8.js';
-import { s4Fetch, dagens, levandeHem } from './hjalp/s4.js';
+import { s4Fetch, dagens, levandeHem, ANTAL_PASS } from './hjalp/s4.js';
 
 test('kopplat kort, Välj pass, sök i valistan, val och Byt med nya element efter varje omritning', { timeout: 60000 }, async () => {
   process.env.TZ = 'Europe/Stockholm';
@@ -32,12 +32,12 @@ test('kopplat kort, Välj pass, sök i valistan, val och Byt med nya element eft
   assert.equal($('dNamn').textContent, 'Vår27 E: Långpass');
   $('tillbaka').onclick();
 
-  /* Välj pass på det okopplade kortet: alla 29 pass, sökfält överst, Avbryt direkt under, före listan. */
+  /* Välj pass på det okopplade kortet: alla pass, sökfält överst, Avbryt direkt under, före listan. */
   const [valj] = hem.alla('#dagens [data-valj]');
   assert.equal(typeof valj?.onclick, 'function', 'Välj pass bundet');
   valj.onclick();
   const h = $('dagensVal').innerHTML;
-  assert.equal(hem.alla('#dagensVal [data-valt]').length, 29);
+  assert.equal(hem.alla('#dagensVal [data-valt]').length, ANTAL_PASS);
   assert.ok(h.indexOf('id="dagensSok"') > 0 && h.indexOf('id="dagensSok"') < h.indexOf('id="dagensAvbryt"') && h.indexOf('id="dagensAvbryt"') < h.indexOf('data-valt='));
   assert.ok(/<input[^>]*id="dagensSok"[^>]*class="sok"|<input[^>]*class="sok"[^>]*id="dagensSok"/.test(h));
 
@@ -51,7 +51,7 @@ test('kopplat kort, Välj pass, sök i valistan, val och Byt med nya element eft
   assert.deepStrictEqual(synliga, ['bib:nelson']);
   sok.value = '';
   sok.oninput();
-  assert.equal(knappar.filter(b => b.style.display !== 'none').length, 29);
+  assert.equal(knappar.filter(b => b.style.display !== 'none').length, ANTAL_PASS);
 
   /* Val: sparas, Hem ritas om och det nya kortet är bundet. */
   knappar.find(b => b.dataset.valt === 'bib:nelson').onclick();
@@ -64,7 +64,7 @@ test('kopplat kort, Välj pass, sök i valistan, val och Byt med nya element eft
   const [byt] = hem.alla('#dagens [data-byt]');
   assert.equal(typeof byt?.onclick, 'function', 'Byt bundet');
   byt.onclick();
-  assert.equal(hem.alla('#dagensVal [data-valt]').length, 29);
+  assert.equal(hem.alla('#dagensVal [data-valt]').length, ANTAL_PASS);
   assert.equal(typeof $('dagensAvbryt').onclick, 'function', 'Avbryt bundet');
   $('dagensAvbryt').onclick();
   assert.equal($('dagensVal').innerHTML, '');

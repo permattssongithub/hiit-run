@@ -14,13 +14,13 @@ test('hämtar exakt schema, övningar och bibliotek med relativa vägar', async 
   assert.deepStrictEqual([...logg].sort(), ['pass/bibliotek.json', 'pass/ovningar.json', 'pass/schema.json']);
 });
 
-test('de riktiga filerna: 29 pass, 66 övningar, 0 fel', async () => {
+test('de riktiga filerna: 93 pass, 76 övningar, 0 fel', async () => {
   const r = await laddaBibliotek(fejk());
-  assert.equal(r.pass.length, 29);
-  assert.equal(r.antal, 29);
-  assert.equal(r.ovningar.length, 66);
+  assert.equal(r.pass.length, 93);
+  assert.equal(r.antal, 93);
+  assert.equal(r.ovningar.length, 76);
   assert.deepStrictEqual(r.fel, []);
-  assert.equal(diagnosText(r), 'Bibliotek: 29 pass · 0 fel');
+  assert.equal(diagnosText(r), 'Bibliotek: 93 pass · 0 fel');
 });
 
 test('ett trasigt pass hoppas över och rapporteras, resten laddas', async () => {
@@ -28,11 +28,11 @@ test('ett trasigt pass hoppas över och rapporteras, resten laddas', async () =>
   const trasigt = bib.pass[3].id;
   bib.pass[3].segment[0].ovningar[0].id = 'flyga';
   const r = await laddaBibliotek(fejk({ ...riktiga, 'pass/bibliotek.json': bib }));
-  assert.equal(r.antal, 29);
-  assert.equal(r.pass.length, 28);
+  assert.equal(r.antal, bib.pass.length);
+  assert.equal(r.pass.length, bib.pass.length - 1);
   assert.ok(!r.pass.some(p => p.id === trasigt));
   assert.deepStrictEqual(r.fel.map(f => [f.sokvag, f.kod]), [['pass/3/segment/0/ovningar/0', 'okand-ovning']]);
-  assert.equal(diagnosText(r), 'Bibliotek: 28 pass · 1 fel');
+  assert.equal(diagnosText(r), `Bibliotek: ${bib.pass.length - 1} pass · 1 fel`);
 });
 
 test('pass 1 och pass 10 skiljs åt (pass/1 är inte pass/10)', async () => {
@@ -41,14 +41,14 @@ test('pass 1 och pass 10 skiljs åt (pass/1 är inte pass/10)', async () => {
   const r = await laddaBibliotek(fejk({ ...riktiga, 'pass/bibliotek.json': bib }));
   assert.deepStrictEqual(r.fel.map(f => f.sokvag), ['pass/10/namn']);
   assert.ok(r.pass.some(p => p.id === riktiga['pass/bibliotek.json'].pass[1].id));
-  assert.equal(r.pass.length, 28);
+  assert.equal(r.pass.length, bib.pass.length - 1);
 });
 
 test('fel utan passväg (övningsfilen) stoppar inga pass', async () => {
   const ov = structuredClone(riktiga['pass/ovningar.json']);
   ov.ovningar.push({ id: 'extra', namn: 'Extra', alias: ['löpning'], typ: 'x', redskap: 'Annat' });
   const r = await laddaBibliotek(fejk({ ...riktiga, 'pass/ovningar.json': ov }));
-  assert.equal(r.pass.length, 29);
+  assert.equal(r.pass.length, riktiga['pass/bibliotek.json'].pass.length);
   assert.deepStrictEqual(r.fel.map(f => f.kod), ['alias-krock']);
 });
 

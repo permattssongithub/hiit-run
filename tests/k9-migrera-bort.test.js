@@ -12,7 +12,8 @@ import { oppna as oppnaH3 } from '../js/lagring.js';
 import { RAW } from './hjalp/k6r.js';
 
 const fil = u => readFileSync(new URL(`../${u}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const RAD = 'Bibliotek: 29 pass · 0 fel · Egna pass: 0 · Lagring: beständig';
+const ANTAL = JSON.parse(readFileSync(new URL('../pass/bibliotek.json', import.meta.url), 'utf8')).pass.length;   // S5: antalet räknas ur filen
+const RAD = `Bibliotek: ${ANTAL} pass · 0 fel · Egna pass: 0 · Lagring: beständig`;
 
 function miljo({ kalla = RAW, idb = new IDBFactory(), lsKastar = false } = {}) {
   const el = Object.fromEntries(['diag', 'k3Export', 'k3Migrera'].map(id => [id, { id, textContent: '', disabled: 'orört', onclick: null, style: {} }]));

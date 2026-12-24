@@ -2076,6 +2076,5202 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hybrid-arena",
+      "namn": "Hybrid Arena",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stationer"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "cykel",
+              "namn": "Echo bike",
+              "mangd": 30,
+              "enhet": "kcal"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "box-step-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "thrusters",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 10,
+                "dam": 6
+              }
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 100,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 10
+              }
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 50,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lopning-ski-rodd-1000-250",
+      "namn": "Löpning, ski, rodd – 1000 till 250",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "stege"
+      ],
+      "timecap_s": 2400,
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 4,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": [
+                1000,
+                750,
+                500,
+                250
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": [
+                1000,
+                750,
+                500,
+                250
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": [
+                1000,
+                750,
+                500,
+                250
+              ],
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-go-you-go-2000",
+      "namn": "I go, you go – 2000 m",
+      "taggar": [
+        "partner",
+        "erg",
+        "löpning"
+      ],
+      "partner": true,
+      "not": "En arbetar, en vilar. Mängderna är parets totala.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-box-jumps",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anaerob-troskel-4x10",
+      "namn": "Anaerob tröskel – 4 × 10 min",
+      "taggar": [
+        "hyrox",
+        "amrap",
+        "löpning",
+        "släde"
+      ],
+      "not": "Set 1 och 3: löp resten av tiden. Set 2 och 4: upprepa i 10 min. Vila 4 min mellan seten.",
+      "segment": [
+        {
+          "typ": "amrap",
+          "namn": "Set 1",
+          "tid_s": 600,
+          "vila_efter_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 50,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Set 2",
+          "tid_s": 600,
+          "vila_efter_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Set 3",
+          "tid_s": 600,
+          "vila_efter_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "sled-pull",
+              "mangd": 50,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Set 4",
+          "tid_s": 600,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compromised-runs",
+      "namn": "Compromised runs",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stationer"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "goblet-squat",
+              "namn": "KB-knäböj",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "devil-press",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "goblet-squat",
+              "namn": "KB-knäböj",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "devil-press",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "goblet-squat",
+              "namn": "KB-knäböj",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 500,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unbroken-mission",
+      "namn": "Unbroken Mission",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "not": "SkiErg eller rodd. Sikta på obrutna wall balls.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 6,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": [
+                1000,
+                900,
+                800,
+                700,
+                600,
+                500
+              ],
+              "enhet": "m",
+              "alternativ": [
+                "rodd"
+              ]
+            },
+            {
+              "id": "wall-balls",
+              "mangd": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60
+              ],
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-wod",
+      "namn": "Christmas WOD",
+      "taggar": [
+        "kroppsvikt",
+        "stege"
+      ],
+      "not": "Varje runda lägger till en övning, som i The Twelve Days of Christmas.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Runda 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 4",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 5",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 6",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 7",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 8",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 8,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 9",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 9,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 10",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "high-knees",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 11",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "high-knees",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "dips",
+              "namn": "Dips på stol",
+              "mangd": 11,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 12",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 1,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-jacks",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "high-knees",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "dips",
+              "namn": "Dips på stol",
+              "mangd": 11,
+              "enhet": "reps"
+            },
+            {
+              "id": "hollow-rocks",
+              "mangd": 12,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sled-pull-test",
+      "namn": "Sled pull-test",
+      "taggar": [
+        "hyrox",
+        "släde",
+        "test"
+      ],
+      "not": "Gör om testet efter sju veckor och jämför tiden.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "kb-swings",
+              "namn": "American swings",
+              "mangd": 20,
+              "enhet": "reps",
+              "kg": {
+                "herr": 24,
+                "dam": 16
+              }
+            },
+            {
+              "id": "sled-pull",
+              "namn": "Släde – pull (tävlingsvikt)",
+              "mangd": 50,
+              "enhet": "m"
+            },
+            {
+              "id": "kb-swings",
+              "namn": "American swings",
+              "mangd": 20,
+              "enhet": "reps",
+              "kg": {
+                "herr": 24,
+                "dam": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lop-7x4-min",
+      "namn": "Löpning 7 × 4 min",
+      "taggar": [
+        "löpning",
+        "intervall"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 7,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 240,
+              "enhet": "s"
+            },
+            {
+              "id": "vila",
+              "mangd": 120,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lop-10x45-s-backe",
+      "namn": "Löpning 10 × 45 s backe",
+      "taggar": [
+        "löpning",
+        "intervall",
+        "backe"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 10,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "namn": "Backe upp",
+              "mangd": 45,
+              "enhet": "s"
+            },
+            {
+              "id": "lopning",
+              "namn": "Jogga ner",
+              "mangd": 90,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lop-12x1-km",
+      "namn": "Löpning 12 × 1 km",
+      "taggar": [
+        "löpning",
+        "intervall"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 12,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "vila",
+              "mangd": 60,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lop-16x400-m",
+      "namn": "Löpning 16 × 400 m",
+      "taggar": [
+        "löpning",
+        "intervall"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 16,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "vila",
+              "mangd": 50,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lop-8x2-2-min",
+      "namn": "Löpning 8 × 2 min på, 2 min av",
+      "taggar": [
+        "löpning",
+        "intervall"
+      ],
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 8,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "namn": "Snabbt",
+              "mangd": 120,
+              "enhet": "s"
+            },
+            {
+              "id": "lopning",
+              "namn": "Lugnt",
+              "mangd": 120,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erg-edition",
+      "namn": "Erg edition",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Runda 1 – SkiErg",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": [
+                500,
+                400,
+                300,
+                200,
+                100
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "namn": "Burpees to plate",
+              "mangd": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ],
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 2 – rodd",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": [
+                500,
+                400,
+                300,
+                200,
+                100
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": [
+                10,
+                20,
+                30,
+                40,
+                50
+              ],
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-pft",
+      "namn": "Hyrox PFT",
+      "taggar": [
+        "hyrox",
+        "test"
+      ],
+      "not": "Löpning ute eller på löpband med 2 % lutning. Burpee broad jumps 90 cm.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "namn": "Stillastående utfall",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "hrpu",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps",
+              "kg": {
+                "herr": 6,
+                "dam": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lopning-2-till-10-min",
+      "namn": "Löpning 2 till 10 min med wall balls, utfall och burpees",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": [
+                120,
+                240,
+                360,
+                480,
+                600
+              ],
+              "enhet": "s"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": [
+                50,
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": [
+                50,
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": [
+                50,
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-simulering-3x20",
+      "namn": "Hyrox-simulering 3 × 20 min",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stationer"
+      ],
+      "not": "1 km löpning och en ny station varje varv, halva tävlingsvolymen.",
+      "segment": [
+        {
+          "typ": "amrap",
+          "namn": "Block 1",
+          "tid_s": 1200,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 25,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 25,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 2",
+          "tid_s": 1200,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 100,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Block 3",
+          "tid_s": 1200,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 50,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-gladiator",
+      "namn": "Hyrox Gladiator",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "rundor"
+      ],
+      "timecap_s": 3600,
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 20,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-7-rundor-utan-redskap",
+      "namn": "Hyrox 7 rundor utan redskap",
+      "taggar": [
+        "hyrox",
+        "kroppsvikt",
+        "rundor"
+      ],
+      "timecap_s": 2100,
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 7,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "mountain-climbers",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-squats",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "plank-shoulder-taps",
+              "mangd": 25,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "v-ups",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "glute-bridges",
+              "mangd": 25,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 15,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-engine",
+      "namn": "Hyrox Engine",
+      "taggar": [
+        "hyrox",
+        "emom",
+        "löpning"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Start",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 500,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "emom",
+          "namn": "EMOM 25 min",
+          "varv": 5,
+          "intervall_s": 60,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 12,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "vila",
+              "mangd": 60,
+              "enhet": "s"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Avslutning",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12-days-of-hyrox",
+      "namn": "12 Days of Hyrox",
+      "taggar": [
+        "hyrox",
+        "stege"
+      ],
+      "timecap_s": 3600,
+      "not": "Varje runda lägger till en övning.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Runda 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 4",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 5",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 6",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 7",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 8",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 8,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 9",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 9,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 10",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 11",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-squats",
+              "mangd": 11,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 12",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 2,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 3,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 4,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 6,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 8,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 9,
+              "enhet": "reps"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "jumping-squats",
+              "mangd": 11,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 12,
+              "enhet": "kcal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-8x400-70",
+      "namn": "Hyrox 8 × 400 m och 70 reps",
+      "taggar": [
+        "hyrox",
+        "löpning"
+      ],
+      "timecap_s": 3000,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "mountain-climbers",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 70,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-endurance",
+      "namn": "Hyrox Endurance",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "kroppsvikt"
+      ],
+      "timecap_s": 3000,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 150,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 120,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 80,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 60,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-2027",
+      "namn": "Hyrox 2027",
+      "taggar": [
+        "hyrox",
+        "löpning"
+      ],
+      "timecap_s": 3600,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 27,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 27,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 27,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-2-rundor-800-400-800",
+      "namn": "Hyrox 2 rundor 800-400-800",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "kroppsvikt",
+        "rundor"
+      ],
+      "timecap_s": 2400,
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 2,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybridx",
+      "namn": "HybridX",
+      "taggar": [
+        "tävling",
+        "erg",
+        "styrka"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "marklyft",
+              "mangd": 25,
+              "enhet": "reps",
+              "kg": {
+                "herr": 90,
+                "dam": 60
+              }
+            },
+            {
+              "id": "reverse-lunges",
+              "mangd": 50,
+              "enhet": "reps",
+              "redskap": "Hantlar",
+              "antal": 2,
+              "kg": {
+                "herr": 15,
+                "dam": 10
+              }
+            },
+            {
+              "id": "skierg",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "sittande-axelpress",
+              "mangd": 25,
+              "enhet": "reps",
+              "antal": 2,
+              "kg": {
+                "herr": 15,
+                "dam": 10
+              }
+            },
+            {
+              "id": "burpees",
+              "namn": "HybridX burpees",
+              "mangd": 25,
+              "enhet": "reps"
+            },
+            {
+              "id": "cykel",
+              "namn": "BikeErg",
+              "mangd": 5000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "namn": "Löpning på curve",
+              "mangd": 2500,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wodla-x-my-race",
+      "namn": "WODLA X My Race – Open herr",
+      "taggar": [
+        "tävling",
+        "löpning",
+        "stationer",
+        "släde"
+      ],
+      "not": "8 stationer med 1000 m löpning efter varje.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 50,
+              "enhet": "m",
+              "kg": 150
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 50,
+              "enhet": "m",
+              "kg": 100
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 80,
+              "enhet": "m",
+              "kg": 20
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 200,
+              "enhet": "m",
+              "antal": 2,
+              "kg": 24
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 80,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "bear-hug-carry",
+              "mangd": 200,
+              "enhet": "m",
+              "kg": 50
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo-600-5k-100",
+      "namn": "Echo bike 600 kcal, 5 km och 100 wall balls",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "uthållighet"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "cykel",
+              "namn": "Echo bike eller Assault bike",
+              "mangd": 600,
+              "enhet": "kcal"
+            },
+            {
+              "id": "lopning",
+              "mangd": 5000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dubbel-amrap-30",
+      "namn": "2 × AMRAP 30 och 100 wall balls",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "amrap",
+        "släde"
+      ],
+      "not": "Ingen vila mellan delarna. Hantlarna är 40 lb, cirka 18 kg.",
+      "segment": [
+        {
+          "typ": "amrap",
+          "namn": "AMRAP 1",
+          "tid_s": 1800,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 10,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 10,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "AMRAP 2",
+          "tid_s": 1800,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 15,
+              "enhet": "m",
+              "redskap": "Hantlar",
+              "antal": 2,
+              "kg": 18
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 15,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Avslutning",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ski-600-kcal-slade",
+      "namn": "SkiErg 600 kcal med släde",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "släde"
+      ],
+      "not": "Var 20:e kcal: 10 m tung släde, varannan gång push och varannan pull.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 15,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 20,
+              "enhet": "kcal"
+            },
+            {
+              "id": "sled-push",
+              "namn": "Tung släde – push",
+              "mangd": 10,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 20,
+              "enhet": "kcal"
+            },
+            {
+              "id": "sled-pull",
+              "namn": "Tung släde – pull",
+              "mangd": 10,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Avslutning",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "100-100-100-skivstang",
+      "namn": "100-100-100 med skivstång",
+      "taggar": [
+        "styrka",
+        "test"
+      ],
+      "not": "Samma skivstång i alla tre övningarna.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "bankpress",
+              "mangd": 100,
+              "enhet": "reps",
+              "kg": {
+                "herr": 60,
+                "dam": 40
+              }
+            },
+            {
+              "id": "back-squat",
+              "mangd": 100,
+              "enhet": "reps",
+              "kg": {
+                "herr": 60,
+                "dam": 40
+              }
+            },
+            {
+              "id": "marklyft",
+              "mangd": 100,
+              "enhet": "reps",
+              "kg": {
+                "herr": 60,
+                "dam": 40
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aerob-pyramid-erg",
+      "namn": "Aerob pyramid – SkiErg eller rodd",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "not": "Jämn fart hela vägen. Wall balls i tävlingsvikt.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 10,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": [
+                1000,
+                900,
+                800,
+                700,
+                600,
+                500,
+                400,
+                300,
+                200,
+                100
+              ],
+              "enhet": "m",
+              "alternativ": [
+                "rodd"
+              ]
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "sandbag-lunges",
+              "namn": "Gående utfall (tävlingsvikt)",
+              "mangd": 15,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0-equipment-800",
+      "namn": "0 equipment = 0 excuses (800 m)",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "kroppsvikt"
+      ],
+      "timecap_s": 3000,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "jumping-squats",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "jumping-lunges",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erg-monster",
+      "namn": "Erg monster",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "timecap_s": 3000,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 1800,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1200,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 900,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 300,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-down-count-up",
+      "namn": "Count-down + count-up, wall balls",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stege"
+      ],
+      "not": "Mellan varje omgång wall balls: 10 burpee broad jumps och 400 m löpning.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 50,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-3-2-2-1",
+      "namn": "Engine builder 3-2-2-1 km",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 3000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-4-3-2-1",
+      "namn": "Engine builder 4-3-2-1 km",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 4000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 3000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 15,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 80,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 10,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 60,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2000-100-2000",
+      "namn": "2000 m, 100 burpees, 2000 m",
+      "taggar": [
+        "löpning",
+        "kroppsvikt"
+      ],
+      "timecap_s": 3000,
+      "not": "Klockan går hela tiden, även i vilan.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "vila",
+              "mangd": 300,
+              "enhet": "s"
+            },
+            {
+              "id": "burpees",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 300,
+              "enhet": "s"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-styrka-5x5",
+      "namn": "Hyrox styrka 5 × 5",
+      "taggar": [
+        "hyrox",
+        "styrka"
+      ],
+      "not": "Så tungt du kan med god teknik. 3 min vila mellan seten.",
+      "segment": [
+        {
+          "typ": "intervall",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "thrusters",
+              "namn": "Thrusters med skivstång",
+              "mangd": 5,
+              "enhet": "reps",
+              "redskap": "Skivstång"
+            },
+            {
+              "id": "vila",
+              "mangd": 180,
+              "enhet": "s"
+            }
+          ],
+          "namn": "Thrusters"
+        },
+        {
+          "typ": "intervall",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "db-deadlift",
+              "namn": "Suitcase deadlift",
+              "mangd": 5,
+              "enhet": "reps",
+              "antal": 2
+            },
+            {
+              "id": "vila",
+              "mangd": 180,
+              "enhet": "s"
+            }
+          ],
+          "namn": "Suitcase deadlift"
+        },
+        {
+          "typ": "intervall",
+          "varv": 5,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "back-squat",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "vila",
+              "mangd": 180,
+              "enhet": "s"
+            }
+          ],
+          "namn": "Knäböj"
+        }
+      ]
+    },
+    {
+      "id": "sled-push-pyramid",
+      "namn": "Pyramid löpning och sled push",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "släde",
+        "pyramid"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 10,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 15,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 25,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 15,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 10,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pairs-workout-3x5",
+      "namn": "Partnerpass 3 × 5 rundor",
+      "taggar": [
+        "partner",
+        "hyrox",
+        "erg"
+      ],
+      "partner": true,
+      "not": "En kör ergometern, den andra gör övningen tills distansen är klar. Byt varje runda. 2 min vila mellan delarna.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "SkiErg och wall balls",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 300,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "enhet": "partner"
+            }
+          ],
+          "vila_efter_s": 120
+        },
+        {
+          "typ": "fortime",
+          "namn": "Cykel och utfall",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "cykel",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "namn": "Utfall med vikt",
+              "enhet": "partner"
+            }
+          ],
+          "vila_efter_s": 120
+        },
+        {
+          "typ": "fortime",
+          "namn": "Rodd och burpees",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 300,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "namn": "Burpees to plate",
+              "enhet": "partner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "60-min-engine-builder",
+      "namn": "60 min engine builder",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stege",
+        "släde"
+      ],
+      "timecap_s": 3600,
+      "not": "Ner till 10 och upp igen, sedan löpning tills 60 min har gått.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 7,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "goblet-squat",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "reps"
+            },
+            {
+              "id": "sled-push",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "marklyft",
+              "namn": "KB-marklyft",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "reps",
+              "redskap": "Kettlebell"
+            },
+            {
+              "id": "lunges",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": [
+                25,
+                20,
+                15,
+                10,
+                15,
+                20,
+                25
+              ],
+              "enhet": "kcal"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Löpning resten av tiden",
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "200-push-ups",
+      "namn": "200 push-ups",
+      "taggar": [
+        "kroppsvikt",
+        "rundor"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 10,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "push-ups",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "pull-ups",
+              "mangd": 5,
+              "enhet": "reps"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 15,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-tre-block-med-vila",
+      "namn": "Engine builder 3 block med vila",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "släde"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Block 1",
+          "vila_efter_s": 180,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 3000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 20,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 2",
+          "vila_efter_s": 120,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 200,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 20,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-3x2000",
+      "namn": "Engine builder 3 × 2000 m",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "släde"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Block 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "sled-pull",
+              "mangd": 15,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 150,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skierg-16-till-2",
+      "namn": "SkiErg 16 till 2 kcal",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 8,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6,
+                4,
+                2
+              ],
+              "enhet": "kcal"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 20,
+              "enhet": "m"
+            },
+            {
+              "id": "db-snatch",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anaerob-troskel-5-rundor",
+      "namn": "Anaerob tröskel – 5 rundor",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "släde"
+      ],
+      "not": "5 min löpning efter varje station, 3 min vila mellan rundorna.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Runda 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ],
+          "vila_efter_s": 180
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "sled-pull",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ],
+          "vila_efter_s": 180
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ],
+          "vila_efter_s": 180
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 4",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 500,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ],
+          "vila_efter_s": 180
+        },
+        {
+          "typ": "fortime",
+          "namn": "Runda 5",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "sled-push",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 300,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "200-box-step-overs",
+      "namn": "200 box step overs",
+      "taggar": [
+        "hyrox",
+        "hantlar",
+        "rundor"
+      ],
+      "not": "Var 20:e: lägg ner hantlarna och gör hopp, armhävningar och längdhopp.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 10,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "box-step-overs",
+              "mangd": 20,
+              "enhet": "reps",
+              "redskap": "Hantlar",
+              "antal": 2
+            },
+            {
+              "id": "jumping-squats",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "push-ups",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "broad-jumps",
+              "mangd": 5,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-rundor-800-400",
+      "namn": "4 rundor – 800 m löpning, 400 m rodd",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "rundor"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 4,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "goblet-squat",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "burpees",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chipper-400-till-1000",
+      "namn": "Chipper 400 till 1000 till 600 m",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "släde",
+        "erg",
+        "pyramid"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 400,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 25,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 25,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 50,
+              "enhet": "kcal"
+            },
+            {
+              "id": "lopning",
+              "mangd": 800,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 30,
+              "enhet": "kcal"
+            },
+            {
+              "id": "lopning",
+              "mangd": 600,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 30,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chipper-100-100-100",
+      "namn": "Chipper 100-100-100",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-box-jumps",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ergathon",
+      "namn": "Ergathon",
+      "taggar": [
+        "erg",
+        "styrka",
+        "uthållighet"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "skierg",
+              "mangd": 100,
+              "enhet": "kcal"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 24,
+                "dam": 16
+              }
+            },
+            {
+              "id": "push-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "back-squat",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "skierg",
+              "mangd": 100,
+              "enhet": "kcal"
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "axelpress",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "bicepscurl",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "skierg",
+              "mangd": 100,
+              "enhet": "kcal"
+            },
+            {
+              "id": "bicepscurl",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "axelpress",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "sit-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 100,
+              "enhet": "kcal"
+            },
+            {
+              "id": "back-squat",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 20,
+                "dam": 15
+              }
+            },
+            {
+              "id": "push-ups",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 50,
+              "enhet": "reps",
+              "kg": {
+                "herr": 24,
+                "dam": 16
+              }
+            },
+            {
+              "id": "skierg",
+              "mangd": 100,
+              "enhet": "kcal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "you-go-i-go-3-rundor",
+      "namn": "You go, I go – 3 rundor",
+      "taggar": [
+        "partner",
+        "hyrox",
+        "emom"
+      ],
+      "partner": true,
+      "not": "3 min per station. Växla efter varje omgång: 15 wall balls, 10 m släde eller 100 m rodd var. Löpningen gör ni tillsammans.",
+      "segment": [
+        {
+          "typ": "emom",
+          "varv": 3,
+          "intervall_s": 180,
+          "resultat": "ingen",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 15,
+              "enhet": "reps"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 10,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "namn": "Löpning tillsammans",
+              "enhet": "max",
+              "max_enhet": "m"
+            },
+            {
+              "id": "vila",
+              "mangd": 180,
+              "enhet": "s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-rundor-25",
+      "namn": "5 rundor av 25",
+      "taggar": [
+        "hyrox",
+        "släde",
+        "rundor"
+      ],
+      "timecap_s": 3600,
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 5,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "goblet-squat",
+              "mangd": 25,
+              "enhet": "reps",
+              "kg": 12
+            },
+            {
+              "id": "lunges",
+              "mangd": 25,
+              "enhet": "m",
+              "redskap": "Hantlar",
+              "antal": 2,
+              "kg": 16
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 25,
+              "enhet": "m",
+              "kg": 100
+            },
+            {
+              "id": "sled-push",
+              "mangd": 25,
+              "enhet": "m",
+              "kg": 160
+            },
+            {
+              "id": "burpees",
+              "namn": "Burpees to plate",
+              "mangd": 25,
+              "enhet": "reps"
+            },
+            {
+              "id": "kb-swings",
+              "mangd": 25,
+              "enhet": "reps",
+              "kg": 20
+            },
+            {
+              "id": "marklyft",
+              "namn": "KB-marklyft",
+              "mangd": 25,
+              "enhet": "reps",
+              "redskap": "Kettlebell",
+              "kg": 24
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 25,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-valentine",
+      "namn": "Engine builder – Valentine’s Day",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "mangd": 3000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "cykel",
+              "mangd": 4000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e4mom-32",
+      "namn": "32 min – fyra stationer à 4 min",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "släde"
+      ],
+      "not": "Wall balls: 40 st, vila resten av tiden. Övriga: max under resten av tiden.",
+      "segment": [
+        {
+          "typ": "amrap",
+          "namn": "Runda 1 – wall balls",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 1 – sled push",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "sled-push",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 1 – utfall och rodd",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "sandbag-lunges",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 1 – armhävningar och SkiErg",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "hrpu",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 2 – wall balls",
+          "tid_s": 240,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 2 – sled push",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "sled-push",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 2 – utfall och rodd",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "sandbag-lunges",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "rodd",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 2 – armhävningar och SkiErg",
+          "tid_s": 240,
+          "resultat": "summa",
+          "ovningar": [
+            {
+              "id": "hrpu",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "enhet": "max",
+              "max_enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-sim-150-forsta-halvan",
+      "namn": "Hyrox-simulering 150 % – första halvan",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stationer",
+        "släde"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 75,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 75,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1500,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 120,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st-patricks-3x17",
+      "namn": "St. Patrick’s Day – 3 × 17 min",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "amrap",
+        "erg"
+      ],
+      "not": "3 min vila mellan rundorna.",
+      "segment": [
+        {
+          "typ": "amrap",
+          "namn": "Runda 1",
+          "tid_s": 1020,
+          "vila_efter_s": 180,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 700,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 700,
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": 70,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 2",
+          "tid_s": 1020,
+          "vila_efter_s": 180,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": 700,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": 35,
+              "enhet": "m"
+            },
+            {
+              "id": "sled-pull",
+              "mangd": 35,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "namn": "Burpees över roddmaskinen",
+              "mangd": 7,
+              "enhet": "reps"
+            }
+          ]
+        },
+        {
+          "typ": "amrap",
+          "namn": "Runda 3",
+          "tid_s": 1020,
+          "resultat": "varv",
+          "ovningar": [
+            {
+              "id": "cykel",
+              "namn": "Assault bike",
+              "mangd": 700,
+              "enhet": "m"
+            },
+            {
+              "id": "hrpu",
+              "mangd": 7,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 70,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "countdown-40-10",
+      "namn": "Countdown 40-30-20-10",
+      "taggar": [
+        "hyrox",
+        "släde",
+        "stege"
+      ],
+      "not": "Farmers carry i pro-vikt. Ingen vila.",
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 4,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "sled-pull",
+              "mangd": [
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "farmers-carry",
+              "mangd": [
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "sled-push",
+              "mangd": [
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": [
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "reps"
+            },
+            {
+              "id": "skierg",
+              "mangd": [
+                40,
+                30,
+                20,
+                10
+              ],
+              "enhet": "kcal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rodd-bbj-thrusters",
+      "namn": "Rodd, burpee broad jumps och thrusters",
+      "taggar": [
+        "hyrox",
+        "erg",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 4,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "rodd",
+              "mangd": [
+                1500,
+                1000,
+                500,
+                250
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": [
+                40,
+                50,
+                60,
+                70
+              ],
+              "enhet": "m"
+            },
+            {
+              "id": "thrusters",
+              "namn": "Thrusters med skivstång",
+              "mangd": 10,
+              "enhet": "reps",
+              "redskap": "Skivstång"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyrox-world",
+      "namn": "Hyrox World",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "ben"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "jumping-squats",
+              "mangd": 10,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "namn": "Wall balls (pro-vikt)",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "wall-balls",
+              "namn": "Wall balls (open-vikt)",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "goblet-squat",
+              "namn": "KB-knäböj",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "air-squats",
+              "mangd": 50,
+              "enhet": "reps"
+            },
+            {
+              "id": "squat-hold",
+              "mangd": 60,
+              "enhet": "s"
+            },
+            {
+              "id": "lopning",
+              "mangd": 3000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gymshark-3-rundor",
+      "namn": "Gymshark 3 rundor",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "rundor"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 3,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpees",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "marklyft",
+              "namn": "KB-marklyft",
+              "mangd": 20,
+              "enhet": "reps",
+              "redskap": "Kettlebell"
+            },
+            {
+              "id": "skierg",
+              "mangd": 250,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lunges",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-6x1",
+      "namn": "Engine builder 6 × 1 km",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "erg",
+        "stationer"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 60,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "skierg",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "rodd",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpees",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "lunges",
+              "mangd": 60,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-builder-1500-2000-2500",
+      "namn": "Engine builder 1500-2000-2500 m",
+      "taggar": [
+        "hyrox",
+        "löpning",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "namn": "Block 1",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "mangd": 50,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 40,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 1500,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 2",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 40,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 30,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            }
+          ]
+        },
+        {
+          "typ": "fortime",
+          "namn": "Block 3",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lunges",
+              "mangd": 30,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 20,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2500,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

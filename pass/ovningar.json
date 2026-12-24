@@ -706,6 +706,111 @@
       ],
       "typ": "tryck",
       "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "jumping-jacks",
+      "namn": "Jumping jacks",
+      "alias": [
+        "jumping jack",
+        "sprattelgubbe",
+        "sprattelhopp"
+      ],
+      "typ": "helkropp",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "high-knees",
+      "namn": "Höga knän",
+      "alias": [
+        "high knees",
+        "high knee"
+      ],
+      "typ": "helkropp",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "glute-bridges",
+      "namn": "Höftlyft",
+      "alias": [
+        "glute bridges",
+        "glute bridge",
+        "bäckenlyft"
+      ],
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "sittande-axelpress",
+      "namn": "Sittande axelpress",
+      "alias": [
+        "seated strict shoulder press",
+        "seated shoulder press"
+      ],
+      "typ": "tryck",
+      "redskap": "Hantlar"
+    },
+    {
+      "id": "bear-hug-carry",
+      "namn": "Bear hug carry",
+      "alias": [
+        "bear hug",
+        "sandbag carry",
+        "björnkram"
+      ],
+      "typ": "helkropp",
+      "redskap": "Sandsäck"
+    },
+    {
+      "id": "box-step-overs",
+      "namn": "Box step overs",
+      "alias": [
+        "box step over",
+        "weighted box step overs"
+      ],
+      "typ": "ben",
+      "redskap": "Annat"
+    },
+    {
+      "id": "broad-jumps",
+      "namn": "Längdhopp",
+      "alias": [
+        "broad jumps",
+        "broad jump",
+        "stående längdhopp"
+      ],
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
+    },
+    {
+      "id": "axelpress",
+      "namn": "Axelpress",
+      "alias": [
+        "shoulder press",
+        "strict press",
+        "militärpress"
+      ],
+      "typ": "tryck",
+      "redskap": "Skivstång"
+    },
+    {
+      "id": "bicepscurl",
+      "namn": "Bicepscurl",
+      "alias": [
+        "bicep curls",
+        "biceps curls",
+        "bicep curl"
+      ],
+      "typ": "drag",
+      "redskap": "Skivstång"
+    },
+    {
+      "id": "squat-hold",
+      "namn": "Statisk knäböj",
+      "alias": [
+        "squat hold"
+      ],
+      "typ": "ben",
+      "redskap": "Kroppsvikt"
     }
   ]
 }
