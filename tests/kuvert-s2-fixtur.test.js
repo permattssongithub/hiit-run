@@ -1,5 +1,6 @@
-/* S2 (D65): två syntetiska exempelkuvert (avslut klar och avbruten) som fixturer. Strängen som avsluta
-   bygger ska vara byte-lik fixturen och passera kontrollen. Passet och körningarna i tests/hjalp/s2.js. */
+/* S2 (D65): syntetiska exempelkuvert som fixturer – avslut klar och avbruten (S2) och EMOM + amrap (S5b,
+   godkänt av mottagaren; fixturen ändras aldrig). Strängen som avsluta bygger ska vara byte-lik fixturen
+   och passera kontrollen. Passen och körningarna i tests/hjalp/s2.js. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -9,15 +10,23 @@ import { kontrolleraResultat } from '../js/kontroll-resultat.js';
 const REDSKAP = JSON.parse(readFileSync(new URL('../pass/schema.json', import.meta.url), 'utf8')).$defs.redskap.enum;
 const fixtur = n => readFileSync(new URL(`./fixtures/kuvert-s2-${n}.json`, import.meta.url), 'utf8');
 
-for (const n of ['klar', 'avbruten']) {
-  test(`exempelkuvertet ${n}: byte-likt fixturen, passerar kontrollen, avslut ${n}`, () => {
+for (const [n, avslut] of [['klar', 'klar'], ['avbruten', 'avbruten'], ['emom-amrap', 'klar']]) {
+  test(`exempelkuvertet ${n}: byte-likt fixturen, passerar kontrollen, avslut ${avslut}`, () => {
     const p = korning(n);
     assert.equal(p.strang, fixtur(n));
     assert.equal(kontrolleraResultat(p.strang), null);
     assert.equal(p.sandning.lage, 'vantar');
-    assert.equal(JSON.parse(p.strang).avslut, n);
+    assert.equal(JSON.parse(p.strang).avslut, avslut);
   });
 }
+
+test('exempelkuvertet emom-amrap: EMOM-luckor med och utan Klar ✓, max kcal, lista i emom och amrap med kg per kön', () => {
+  const k = JSON.parse(fixtur('emom-amrap'));
+  assert.deepStrictEqual(k.segment, [{ typ: 'emom', resultat: 'ingen' }, { typ: 'amrap', resultat: 'varv', varv: 4, ovningar: 1 }]);
+  assert.deepStrictEqual(k.ovningar.map(r => [r.id, r.klara]), [['kb-swings', 2], ['burpees', 2], ['rodd', 2], ['wall-balls', 5], ['push-ups', 4]]);
+  assert.deepStrictEqual(k.lopsplittar, []);
+  assert.equal(k.tempo_s_per_km, null);
+});
 
 test('exempelkuverten täcker lista, per_sida, antal 2, kroppsvikt, max, amrap, egen utan redskap och redskap utan kg', () => {
   const rader = ['klar', 'avbruten'].flatMap(n => JSON.parse(fixtur(n)).ovningar);

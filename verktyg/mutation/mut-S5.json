@@ -3,5 +3,8 @@
  {"kor": "node", "namn": "S5: max utan max_enhet (max undefined)", "fil": "js/visning.js", "fran": "  if (o.enhet === 'max') return `max ${o.max_enhet}`;", "till": "  if (o.enhet === 'max') return `max ${o.maxEnhet}`;"},
  {"kor": "node", "namn": "S5: vikt utan antal-reserv (undefined × kg)", "fil": "js/visning.js", "fran": "  return `${o.antal ?? 1} × ${tal(o.kg)} kg`;", "till": "  return `${o.antal} × ${tal(o.kg)} kg`;"},
  {"kor": "node", "namn": "S5: dam får ingen giltig vikt (NaN)", "fil": "js/faser.js", "fran": "const kg = typeof ov.kg === 'object' ? ov.kg[val.kon ?? 'herr'] : ov.kg;", "till": "const kg = typeof ov.kg === 'object' ? +ov.kg[val.kon === 'dam' ? 'damer' : 'herr'] : ov.kg;"},
- {"kor": "node", "namn": "S5: gränsen klipper bort övningarna", "fil": "js/resultat.js", "fran": "export const MAX_BYTE = 262144;", "till": "export const MAX_BYTE = 2048;"}
+ {"kor": "node", "namn": "S5: gränsen klipper bort övningarna", "fil": "js/resultat.js", "fran": "export const MAX_BYTE = 262144;", "till": "export const MAX_BYTE = 2048;"},
+ {"kor": "node", "namn": "S5b: tempo 0 i st.f. null utan löpning", "fil": "js/resultat.js", "fran": "    tempo_s_per_km: lopTempo(lopsplittar(s, ovningar)),", "till": "    tempo_s_per_km: lopTempo(lopsplittar(s, ovningar)) ?? 0,"},
+ {"kor": "node", "namn": "S5b: lista i amrap blir första värdet", "fil": "js/resultat.js", "fran": "Array.isArray(varden[0]) && likaAlla(varden[0]) ?", "till": "Array.isArray(varden[0]) ?"},
+ {"kor": "node", "namn": "S5b: EMOM-lucka på tid räknas inte", "fil": "js/resultat.js", "fran": "(l.avslut === 'klar' || l.avslut === 'tid' || l.utford === true)).length;", "till": "(l.avslut === 'klar' || (l.avslut === 'tid' && f.typ !== 'lucka') || l.utford === true)).length;"}
 ]
