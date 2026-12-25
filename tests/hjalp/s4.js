@@ -54,6 +54,9 @@ export function levandeHem(d, { lista = [] } = {}) {
   skapa('dagensVal', html => {
     reg(['[data-valt]', '#dagensVal [data-valt]'], attr(html, 'data-valt').map(v => element('valt', { dataset: { valt: v }, style: {} })));
     for (const id of ['dagensAvbryt', 'dagensSok', 'dagensSokRensa']) if (html.includes(`id="${id}"`)) d.el.set(id, element(id)); else d.el.delete(id);
+    /* S8b: fokus mäts med document.activeElement och en räknare per sökruta. */
+    const sok = d.el.get('dagensSok');
+    if (sok) { sok.fokus = 0; sok.focus = () => { sok.fokus++; d.document.activeElement = sok; }; }
   });
   return { alla: s => d.document.querySelectorAll(s), lista: k => listkort.find(x => x.dataset.k === k) };
 }

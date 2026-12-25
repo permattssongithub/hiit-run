@@ -28,7 +28,7 @@ import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
 import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
 import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt, RAD_TOM } from './dagens.js';
-import { kandidater, koppla as kopplaTitel, valLista, sparaVal } from './koppling.js';
+import { kandidater, koppla as kopplaTitel, valLista, sparaVal, titelNyckel } from './koppling.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => performance.now() / 1000;
@@ -43,7 +43,8 @@ let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen 
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
-let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValFor = null, dagensHamtar = false;   // S4 (D64)
+let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = null, dagensHamtar = false;   // S4 (D64); S8b: titelNyckel för den öppna valistan
+let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVal
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
@@ -96,8 +97,9 @@ function ritaDagens() {
   /* Korten skapas på nytt vid varje omritning: binds här, efter den sista skrivningen (fynd S4). */
   document.querySelectorAll('#dagens .kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
   /* Välj pass (okopplat: träffarna eller alla) och Byt (kopplat: alltid alla, valLista ger alla utan träffar). */
-  document.querySelectorAll('#dagens [data-valj]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.valj); ritaVal(); }; });
-  document.querySelectorAll('#dagens [data-byt]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.byt); ritaVal(); }; });
+  /* S8b (D69): listan minns titeln, inte radens nummer (en ny hämtning kan ändra raderna). */
+  document.querySelectorAll('#dagens [data-valj]').forEach(b => { b.onclick = () => { dagensValTitel = titelNyckel(dagensRader[Number(b.dataset.valj)].titel); ritaVal(); }; });
+  document.querySelectorAll('#dagens [data-byt]').forEach(b => { b.onclick = () => { dagensValTitel = titelNyckel(dagensRader[Number(b.dataset.byt)].titel); ritaVal(); }; });
   ritaVal();
 }
 /* S7b (D67): det fästa passet under tjänstens kort, märkt "Fäst av dig"; samma pass som ett kopplat kort
@@ -112,10 +114,17 @@ function fastHtml(idag, vy, kopplingar) {
   return vy.kort || vy.rad === RAD_TOM ? '' : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
 }
 function ritaVal() {
-  const r = dagensValFor !== null ? dagensRader?.[dagensValFor] : null;
-  if (!r) { dagensValFor = null; $('#dagensVal').innerHTML = ''; return; }
+  const r = dagensValTitel !== null ? dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) : null;
+  if (!r) { dagensValTitel = null; valRitad = null; $('#dagensVal').innerHTML = ''; return; }   // titeln saknas: listan stängs
   const kand = dagensKand();
   const lista = valLista(kopplaTitel(r.titel, kand, dagensVal), kand);
+  /* S8b (D69): oförändrad lista (titeln som den visas, kalla, id och namn för varje pass) rörs inte – rutan,
+     texten, filtret och fokus står kvar. Ändrad lista för samma titel: ritas om med texten, filtret och fokus. */
+  const sig = JSON.stringify([r.titel, lista.map(k => [k.kalla, k.pass.id, k.pass.namn])]);
+  if (valRitad?.sig === sig) return;
+  const forra = valRitad?.titel === dagensValTitel ? $('#dagensSok') : null;
+  const text = forra?.value ?? '', fokus = !!forra && document.activeElement === forra;
+  valRitad = { titel: dagensValTitel, sig };
   $('#dagensVal').innerHTML = valHtml(r.titel, lista);
   const knappar = [...document.querySelectorAll('#dagensVal [data-valt]')];
   knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });
@@ -123,13 +132,15 @@ function ritaVal() {
   const sok = $('#dagensSok');
   if (sok) sok.oninput = () => { const syns = synligaVal(lista, sok.value, bib.ovningar); knappar.forEach((b, i) => { b.style.display = syns[i] ? '' : 'none'; }); $('#dagensSokRensa').hidden = !sok.value; };
   if (sok) rensknapp(sok, $('#dagensSokRensa'), () => sok.oninput());
+  if (sok && text) { sok.value = text; sok.oninput(); }   // texten och filtret kvar
   if (sok) $('#dagensSokRensa').hidden = !sok.value;   // när listan ritas
-  $('#dagensAvbryt').onclick = () => { dagensValFor = null; ritaVal(); };
+  if (sok && fokus) sok.focus();   // fokus kvar
+  $('#dagensAvbryt').onclick = () => { dagensValTitel = null; ritaVal(); };
 }
 async function valjDagens(titel, k) {
   const [kalla, ...rest] = k.split(':');
   dagensVal = sparaVal(dagensVal, titel, { kalla, id: rest.join(':') });
-  dagensValFor = null;
+  dagensValTitel = null;
   await skrivMeta('dagens_val', dagensVal);
   ritaListor();
 }
@@ -216,7 +227,8 @@ async function taBortMeta(namn) {
 /* Fästningen {kalla, id, datum} gäller bara den dag den gjordes; ett nytt tryck samma dag lossar. */
 const arFastIdag = k => { const f = fastIdag(fast, idagLokal()); return !!f && nyckel(f.kalla, f.id) === k; };
 const fastText = ar => (ar ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass');
-/* Ny dag: Hem, knappen i detaljvyn och hämtningen ritas om; aldrig under ett pågående pass (då vid Igen). */
+/* Ny dag: Hem, knappen i detaljvyn och hämtningen ritas om; aldrig under ett pågående pass (efter passet
+   hämtar Igen, S8b). */
 function nyDag() {
   if (kor && !kor.s.klart) return;
   if (idagLokal() === hemDag) return;
@@ -708,7 +720,7 @@ function koppla() {
   $('#tapvarv').onclick = () => steg(s => tryck(s, 'varv', nu()));
   $('#pause').onclick = () => steg(s => tryck(s, 'paus', nu()));
   $('#quit').onclick = () => { if (confirm('Avsluta passet?')) steg(s => tryck(s, 'sluta', nu())); };
-  $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); };
+  $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); };   // S8b (D69): utan await – skalet visas direkt, spärren avgör
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;
     tick();

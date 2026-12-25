@@ -1,0 +1,15 @@
+[
+ {"kor": "node", "namn": "S8b: Igen hämtar inte", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); };", "till": "visa('skal'); };"},
+ {"kor": "node", "namn": "S8b: Igen väntar in hämtningen", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); };", "till": "await hamtaDagensPass(); visa('skal'); };"},
+ {"kor": "node", "namn": "S8b: listan minns radnumret", "fil": "js/app.js", "fran": "  const r = dagensValTitel !== null ? dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) : null;", "till": "  const r = dagensValTitel !== null ? (dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) && dagensRader[0]) : null;"},
+ {"kor": "node", "namn": "S8b: listan stängs inte när titeln saknas", "fil": "js/app.js", "fran": "dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) : null;", "till": "(dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) ?? dagensRader?.[0]) : null;"},
+ {"kor": "node", "namn": "S8b: ritaVal ritar alltid om", "fil": "js/app.js", "fran": "  if (valRitad?.sig === sig) return;\n", "till": ""},
+ {"kor": "node", "namn": "S8b: jämförelsen bara på titeln", "fil": "js/app.js", "fran": "  const sig = JSON.stringify([r.titel, lista.map(k => [k.kalla, k.pass.id, k.pass.namn])]);", "till": "  const sig = JSON.stringify([r.titel]);"},
+ {"kor": "node", "namn": "S8b: jämförelsen utan namn", "fil": "js/app.js", "fran": "lista.map(k => [k.kalla, k.pass.id, k.pass.namn])", "till": "lista.map(k => [k.kalla, k.pass.id])"},
+ {"kor": "node", "namn": "S8b: texten läggs inte tillbaka", "fil": "js/app.js", "fran": "  if (sok && text) { sok.value = text; sok.oninput(); }   // texten och filtret kvar\n", "till": ""},
+ {"kor": "node", "namn": "S8b: filtret körs inte igen", "fil": "js/app.js", "fran": "{ sok.value = text; sok.oninput(); }", "till": "{ sok.value = text; }"},
+ {"kor": "node", "namn": "S8b: fokus återställs inte", "fil": "js/app.js", "fran": "  if (sok && fokus) sok.focus();   // fokus kvar\n", "till": ""},
+ {"kor": "node", "namn": "S8b: valet sparas på fel titel", "fil": "js/app.js", "fran": "  knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });", "till": "  knappar.forEach(b => { b.onclick = () => valjDagens(dagensRader[0].titel, b.dataset.valt); });"},
+ {"kor": "node", "namn": "S8b: Byt minns radnumret som titel", "fil": "js/app.js", "fran": "dagensValTitel = titelNyckel(dagensRader[Number(b.dataset.byt)].titel); ritaVal(); }; });", "till": "dagensValTitel = titelNyckel(dagensRader[0].titel); ritaVal(); }; });"},
+ {"kor": "node", "namn": "S8b: valistans knappar obundna efter omritning", "fil": "js/app.js", "fran": "  knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });", "till": "  if (!text) knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });"}
+]
