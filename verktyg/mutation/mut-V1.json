@@ -7,5 +7,5 @@
  {"kor": "node", "namn": "V1: fel id på wall walks", "fil": "pass/ovningar.json", "fran": "\"id\": \"wall-walks\",", "till": "\"id\": \"wall-walk\","},
  {"kor": "node", "namn": "V1: alias t2b saknas", "fil": "pass/ovningar.json", "fran": "\"ttb\",\n        \"t2b\",\n", "till": "\"ttb\",\n"},
  {"kor": "node", "namn": "V1: handstående som core", "fil": "pass/ovningar.json", "fran": "\"handstand hold\",\n        \"handstående\"\n      ],\n      \"typ\": \"tryck\",", "till": "\"handstand hold\",\n        \"handstående\"\n      ],\n      \"typ\": \"core\","},
- {"kor": "node", "namn": "V1: torrkörningen utan mut-V", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[6789]|V).*\\.json$/", "till": "/^mut-K[6789].*\\.json$/"}
+ {"kor": "node", "namn": "V1: torrkörningen utan mut-V", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-.*\\.json$/", "till": "/^mut-(?!V).*\\.json$/"}
 ]

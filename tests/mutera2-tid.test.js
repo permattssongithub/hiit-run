@@ -52,7 +52,7 @@ test('hängande mutant: FÄLLD (timeout) via --test-timeout, övriga som förut,
       'FÄLLD (timeout) | js | hänger | hänger vid 2',
       'FÄLLD | js | fälls | fäller 3',
       'ÖVERLEVER | js | överlever | ',
-      '# 3 mutanter: 2 fällda (varav 1 på timeout), 1 överlever, 0 !!',
+      '# 3 mutanter: 2 fällda (varav 1 på timeout), 1 överlever, 0 oavgjorda, 0 !!',   // S8c (D70)
     ]);
     assert.equal(r.status, 0);
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), ORIG);
@@ -60,14 +60,15 @@ test('hängande mutant: FÄLLD (timeout) via --test-timeout, övriga som förut,
   } finally { rmSync(rot, { recursive: true, force: true }); }
 });
 
-test('körningen själv hänger förbi spawnSync-gränsen: FÄLLD (timeout) utan testnamn, filen återställd', () => {
+test('körningen själv hänger förbi spawnSync-gränsen utan att något test har fallit: OAVGJORD (S8c, D70), kod 1, filen återställd', () => {
   const rot = falsktRepo([['hänger', 'x = 2']]);
   try {
     const r = kor(rot, { MUTERA2_TEST_TIMEOUT_MS: '600000', MUTERA2_KOR_TIMEOUT_MS: '2000' });
     assert.deepStrictEqual(r.stdout.trim().split(/\r?\n/), [
-      'FÄLLD (timeout) | js | hänger | ',
-      '# 1 mutanter: 1 fällda (varav 1 på timeout), 0 överlever, 0 !!',
+      'OAVGJORD | js | hänger | ',
+      '# 1 mutanter: 0 fällda (varav 0 på timeout), 0 överlever, 1 oavgjorda, 0 !!',
     ]);
+    assert.equal(r.status, 1);
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), ORIG);
     assert.equal(existsSync(join(rot, 'js', 'a.js.mut-orig')), false);
   } finally { rmSync(rot, { recursive: true, force: true }); }

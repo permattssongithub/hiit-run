@@ -1,0 +1,9 @@
+[
+ {"kor": "node", "namn": "S8c: oavgjord räknas som fälld", "fil": "verktyg/mutation/mutera2.mjs", "fran": "    const oavgjord = !overlever && !nagot;", "till": "    const oavgjord = false;"},
+ {"kor": "node", "namn": "S8c: oavgjord utan kod 1", "fil": "verktyg/mutation/mutera2.mjs", "fran": "{ raknat.oavgjorda++; process.exitCode ||= 1; }", "till": "{ raknat.oavgjorda++; }"},
+ {"kor": "node", "namn": "S8c: oavgjord saknas i slutraden", "fil": "verktyg/mutation/mutera2.mjs", "fran": "${raknat.oavgjorda} oavgjorda, ", "till": ""},
+ {"kor": "node", "namn": "S8c: timeout med ett fallet test blir oavgjord", "fil": "verktyg/mutation/mutera2.mjs", "fran": "    const oavgjord = !overlever && !nagot;", "till": "    const oavgjord = !overlever && (!nagot || timeout);"},
+ {"kor": "node", "namn": "S8c: not ok för en testfil räknas inte", "fil": "verktyg/mutation/mutera2.mjs", "fran": "      nagot = notOk.length > 0;", "till": "      nagot = fallda.length > 0;"},
+ {"kor": "node", "namn": "S8c: OAVGJORD-raden heter FÄLLD", "fil": "verktyg/mutation/mutera2.mjs", "fran": "oavgjord ? 'OAVGJORD' :", "till": "oavgjord ? 'FÄLLD' :"},
+ {"kor": "node", "namn": "S8c: urvalet utan K4 och K5", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-.*\\.json$/", "till": "/^mut-(?!K[45]).*\\.json$/"}
+]

@@ -1,6 +1,9 @@
 // Mutationsprov: varje mutation anger "kor": "node" (node --test) eller "py" (unittest).
 // Tidsgränser: node --test med --test-timeout (30000 ms) och --test-force-exit; varje körning med
-// spawnSync-timeout (600000 ms). En mutant som hänger räknas som FÄLLD med "(timeout)".
+// spawnSync-timeout (600000 ms). En mutant som hänger räknas som FÄLLD med "(timeout)" när något test har
+// fallit. S8c (D70): slutar körningen med felkod eller når den spawnSync-gränsen utan ett enda "not ok"
+// (varken för ett test eller en testfil; py: ingen FAIL/ERROR) är det inget bevis – OAVGJORD, räknas i
+// slutraden och ger kod 1 (så ser det ut när node dör av minnesbrist).
 // Reservfil: före mutationen skrivs <fil>.mut-orig (JSON: fil, sha256, original i base64); den tas
 // bort först när originalet är tillbaka med rätt sha256. Finns reservfiler vid start återställs
 // filerna, det redovisas och körningen slutar med kod 1 utan att köra någon mutant.
@@ -51,7 +54,7 @@ if (kvar.length) {
 }
 
 const py = join(repo, '.venv', 'Scripts', 'python.exe');
-const raknat = { mutanter: 0, fallda: 0, timeout: 0, overlever: 0, saknas: 0 };
+const raknat = { mutanter: 0, fallda: 0, timeout: 0, overlever: 0, oavgjorda: 0, saknas: 0 };
 for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
   raknat.mutanter++;
   const p = join(repo, m.fil), orig = readFileSync(p), text = orig.toString('utf8');
@@ -61,7 +64,7 @@ for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
   writeFileSync(reserv, JSON.stringify({ fil: relative(repo, p).split('\\').join('/'), sha256: hash, original: orig.toString('base64') }));
   writeFileSync(p, muterad);
   try {
-    let r, typ, fallda, timeout;
+    let r, typ, fallda, timeout, nagot;
     if (m.kor === 'py') {
       r = spawnSync(py, ['-B', '-m', 'unittest', 'discover', '-s', 'verktyg', '-p', 'test_*.py'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });
       typ = 'py';
@@ -69,17 +72,23 @@ for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
         .filter(l => /^(FAIL|ERROR): /.test(l))
         .map(l => { const f = l.match(/fall='([^']+)'/); return f ? f[1] : l.split(' ')[1]; });
       timeout = r.error?.code === 'ETIMEDOUT';
+      nagot = fallda.length > 0;
     } else {
       r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', `--test-timeout=${TEST_TIMEOUT_MS}`, '--test-force-exit'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });
       typ = 'js';
-      fallda = [...ut(r.stdout).matchAll(/^\s*not ok \d+ - (.+)$/gm)].map(x => x[1]).filter(x => !/^tests[\\/]/.test(x));
+      const notOk = [...ut(r.stdout).matchAll(/^\s*not ok \d+ - (.+)$/gm)].map(x => x[1]);
+      fallda = notOk.filter(x => !/^tests[\\/]/.test(x));
+      nagot = notOk.length > 0;   // även "not ok" för en testfil (som inte går att ladda) räknas
       timeout = r.error?.code === 'ETIMEDOUT' || /failureType: 'testTimeoutFailure'/.test(ut(r.stdout));
     }
     const overlever = r.status === 0 && !timeout;
-    if (overlever) raknat.overlever++; else { raknat.fallda++; if (timeout) raknat.timeout++; }
-    console.log(`${overlever ? 'ÖVERLEVER' : timeout ? 'FÄLLD (timeout)' : 'FÄLLD'} | ${typ} | ${m.namn} | ${fallda.join(' ; ')}`);
+    const oavgjord = !overlever && !nagot;
+    if (overlever) raknat.overlever++;
+    else if (oavgjord) { raknat.oavgjorda++; process.exitCode ||= 1; }
+    else { raknat.fallda++; if (timeout) raknat.timeout++; }
+    console.log(`${overlever ? 'ÖVERLEVER' : oavgjord ? 'OAVGJORD' : timeout ? 'FÄLLD (timeout)' : 'FÄLLD'} | ${typ} | ${m.namn} | ${fallda.join(' ; ')}`);
   } finally {
     if (!aterstall(p, reserv, orig, hash)) { console.log(`!! ${m.fil}: återställningen gav fel sha256; reservfilen står kvar`); process.exit(1); }
   }
 }
-console.log(`# ${raknat.mutanter} mutanter: ${raknat.fallda} fällda (varav ${raknat.timeout} på timeout), ${raknat.overlever} överlever, ${raknat.saknas} !!`);
+console.log(`# ${raknat.mutanter} mutanter: ${raknat.fallda} fällda (varav ${raknat.timeout} på timeout), ${raknat.overlever} överlever, ${raknat.oavgjorda} oavgjorda, ${raknat.saknas} !!`);

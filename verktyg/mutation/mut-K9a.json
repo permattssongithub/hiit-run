@@ -15,5 +15,5 @@
  {"kor": "node", "namn": "K9a: namn v2-text saknas", "fil": "js/slumpa.js", "fran": "return { id, namn: b.name, mangd:", "till": "return { id, mangd:"},
  {"kor": "node", "namn": "K9a: null-id godtas tyst", "fil": "js/slumpa.js", "fran": "      if (id === null) throw new Error('En övning i slumpningen saknas i biblioteket.');\n", "till": ""},
  {"kor": "node", "namn": "K9a: fel text vid nekat pass", "fil": "js/slumpa.js", "fran": "throw new Error('Passet kan inte slumpas.');", "till": "throw new Error('Fel.');"},
- {"kor": "node", "namn": "K9: torrkörningen utan K9", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-(K[6789]|V).*\\.json$/", "till": "/^mut-(K[678]|V).*\\.json$/"}
+ {"kor": "node", "namn": "K9: torrkörningen utan K9", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-.*\\.json$/", "till": "/^mut-(?!K9).*\\.json$/"}
 ]

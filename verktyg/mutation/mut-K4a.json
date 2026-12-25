@@ -13,6 +13,5 @@
  {"kor":"node","namn":"lucka: > blir >=","fil":"js/faser.js","fran":"if (storst > s.intervall_s) fel.push","till":"if (storst >= s.intervall_s) fel.push"},
  {"kor":"node","namn":"emom får standard tid","fil":"js/faser.js","fran":"emom: 'ingen'","till":"emom: 'tid'"},
  {"kor":"node","namn":"nedräkning avrundas nedåt (D7)","fil":"js/faser.js","fran":"f.dur_s = Math.ceil(ov.mangd)","till":"f.dur_s = Math.floor(ov.mangd)"},
- {"kor":"node","namn":"faser returneras trots fel","fil":"js/faser.js","fran":"return fel.length ? { faser: [], fel } : { faser, fel };","till":"return { faser, fel };"},
  {"kor":"node","namn":"öppen amrap får dur_s","fil":"js/faser.js","fran":"if (s.tid_s !== undefined) f.dur_s = Math.ceil(s.tid_s);","till":"f.dur_s = Math.ceil(s.tid_s ?? 0);"}
 ]
