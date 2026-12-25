@@ -21,6 +21,15 @@ const tva = n => String(n).padStart(2, '0');
 /** Telefonens lokala datum som ÅÅÅÅ-MM-DD. */
 export const idagLokal = (d = new Date()) => `${d.getFullYear()}-${tva(d.getMonth() + 1)}-${tva(d.getDate())}`;
 
+/** S7 (D67): en fästning gäller bara den dag den gjordes; utan datum (v19 och äldre) eller en annan dag = ej fäst. */
+export const fastIdag = (fast, idag) => (fast?.datum === idag ? fast : null);
+
+/** Millisekunder till nästa lokala midnatt (telefonens tid, även över sommartid). */
+export function msTillMidnatt(nu = new Date()) {
+  const midnatt = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + 1);
+  return midnatt.getTime() - nu.getTime();
+}
+
 /** HTML-escaping av opålitlig text (titlar från tjänsten, passnamn): & < > " ' blir entiteter. */
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

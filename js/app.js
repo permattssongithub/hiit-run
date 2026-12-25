@@ -27,7 +27,7 @@ import { felTexter } from './editor.js';
 import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
 import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
-import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal } from './dagens.js';
+import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt } from './dagens.js';
 import { kandidater, koppla as kopplaTitel, valLista, sparaVal } from './koppling.js';
 
 const $ = s => document.querySelector(s);
@@ -75,8 +75,10 @@ function kort(kalla, p) {
    förut. Valet för en titel sparas i meta dagens_val och följer exporten; svaret ligger i suffr-synk. */
 const dagensKand = () => kandidater(mina.map(x => x.pass), bib.pass, borttagna);
 let dagensRader = null;
+let hemDag = null;   // S7 (D67): dagen Hem senast ritades för
 function ritaDagens() {
   const idag = idagLokal();
+  hemDag = idag;
   const vy = hemVy({ svar: dagensSvar, idag, forsok: dagensForsok?.datum === idag ? dagensForsok.lage : null });
   $('#dagensRad').textContent = vy.rad;
   $('#dagensRad').style.display = vy.rad ? '' : 'none';
@@ -88,7 +90,7 @@ function ritaDagens() {
       return k.lage === 'kopplad' ? { ...k, namn: hitta(k)?.pass.namn } : k;
     }));
   } else {
-    const f = hitta(fast);
+    const f = hitta(fastIdag(fast, idag));   // D67: en fästning gäller bara den dag den gjordes
     $('#dagens').innerHTML = f ? kort(f.kalla, f.pass) : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
   }
   /* Korten skapas på nytt vid varje omritning: binds här, efter den sista skrivningen (fynd S4). */
@@ -183,6 +185,28 @@ async function skrivMeta(namn, varde) {
   if (!lagring) return;
   try { await lagring.skrivAtomiskt({ meta: [{ namn, varde }] }); } catch { /* visas inte */ }
 }
+async function taBortMeta(namn) {
+  if (!lagring) return;
+  try { await lagring.taBortMeta(namn); } catch { /* visas inte */ }
+}
+
+/* ---------- Fäst som dagens pass (S7, D67) ---------- */
+/* Fästningen {kalla, id, datum} gäller bara den dag den gjordes; ett nytt tryck samma dag lossar. */
+const arFastIdag = k => { const f = fastIdag(fast, idagLokal()); return !!f && nyckel(f.kalla, f.id) === k; };
+const fastText = ar => (ar ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass');
+/* Ny dag: Hem, knappen i detaljvyn och hämtningen ritas om; aldrig under ett pågående pass (då vid Igen). */
+function nyDag() {
+  if (kor && !kor.s.klart) return;
+  if (idagLokal() === hemDag) return;
+  ritaListor();
+  if (valt && !valt.slump) $('#dFast').textContent = fastText(arFastIdag(nyckel(valt.kalla, valt.pass.id)));
+  hamtaDagensPass();
+}
+/* Timern för midnatt (+1 s), satt på nytt varje dygn; unref så att den aldrig håller en process vid liv. */
+function planeraMidnatt() {
+  const t = setTimeout(() => { nyDag(); planeraMidnatt(); }, msTillMidnatt() + 1000);
+  t?.unref?.();
+}
 
 /* ---------- Logg (K7 b) ---------- */
 /* Fliken Logg: loggposterna ur suffr-logg, nyast först. Bara läsning. */
@@ -237,7 +261,7 @@ function oppnaDetalj(k) {
   }
   for (const inp of document.querySelectorAll('[data-tempo]')) inp.onchange = () => skrivOmTempo(inp);   // D62
   fyllTempo(valt, tempoIdn(p));
-  $('#dFast').textContent = fast && nyckel(fast.kalla, fast.id) === k ? 'Fäst som dagens pass ✓' : 'Fäst som dagens pass';
+  $('#dFast').textContent = fastText(arFastIdag(k));
   $('#dFast').style.display = '';   // K9 C5: slumpaValt döljer Fäst; varje öppnat pass visar den igen
   $('#dTaBort').style.display = kalla === 'mina' ? '' : 'none';
   $('#dRedigera').style.display = kanAndraBelastning(p) ? '' : 'none';
@@ -640,6 +664,7 @@ function koppla() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) korKo(); });
   globalThis.addEventListener?.('online', () => hamtaDagensPass());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) hamtaDagensPass(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nyDag(); });   // S7: även utan konfiguration
   $('#dTaBort').onclick = taBortValt;
   $('#dTaBortForslag').onclick = taBortForslag;
   $('#visaForslag').onclick = visaBorttagna;
@@ -649,9 +674,11 @@ function koppla() {
   for (const typ of ['change', 'click', 'input']) $('#rForm').addEventListener(typ, ev => editorHandelse(ev, typ));
   $('#dFast').onclick = async () => {
     if (!valt || valt.slump) return;
-    fast = { kalla: valt.kalla, id: valt.pass.id };
-    await skrivMeta('fast', fast);
-    $('#dFast').textContent = 'Fäst som dagens pass ✓';
+    fast = arFastIdag(nyckel(valt.kalla, valt.pass.id)) ? null : { kalla: valt.kalla, id: valt.pass.id, datum: idagLokal() };   // D67: ett nytt tryck lossar
+    if (fast) await skrivMeta('fast', fast);
+    else await taBortMeta('fast');   // borttagen, inte null (D35)
+    $('#dFast').textContent = fastText(!!fast);
+    ritaListor();   // Hem visar ändringen direkt
   };
   $('#go').onclick = startaPass;
   $('#next').onclick = () => steg(s => tryck(s, 'nasta', nu()));
@@ -678,6 +705,7 @@ async function starta2() {
   try { dagensSvar = konfigDb ? await konfigDb.hamtaDagens() : null; } catch { dagensSvar = null; }
   ritaDagens();
   hamtaDagensPass();
+  planeraMidnatt();
   ritaSynk();
   korKo();
 }

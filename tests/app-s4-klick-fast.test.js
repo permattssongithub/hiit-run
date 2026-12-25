@@ -10,7 +10,7 @@ import { s4Fetch, levandeHem } from './hjalp/s4.js';
 
 test('fäst pass utan konfiguration: kortet i #dagens öppnar passet efter start', { timeout: 30000 }, async () => {
   const idb = new IDBFactory();
-  await (await oppnaH3(idb)).skrivAtomiskt({ meta: [{ namn: 'fast', varde: { kalla: 'bib', id: 'nelson' } }] });
+  await (await oppnaH3(idb)).skrivAtomiskt({ meta: [{ namn: 'fast', varde: { kalla: 'bib', id: 'nelson', datum: '2026-12-23' } }] });   // S7 (D67): fäst i dag
   const d = dom();
   const hem = levandeHem(d);
   miljo({ idb, d, fetch: s4Fetch([]) });

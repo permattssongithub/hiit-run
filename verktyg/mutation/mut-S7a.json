@@ -1,0 +1,19 @@
+[
+ {"kor": "node", "namn": "S7a: datumet ignoreras (gammal fästning gäller)", "fil": "js/dagens.js", "fran": "(fast?.datum === idag ? fast : null)", "till": "(fast ?? null)"},
+ {"kor": "node", "namn": "S7a: inget datum skrivs", "fil": "js/app.js", "fran": "{ kalla: valt.kalla, id: valt.pass.id, datum: idagLokal() };   // D67", "till": "{ kalla: valt.kalla, id: valt.pass.id };   // D67"},
+ {"kor": "node", "namn": "S7a: lossa skriver null", "fil": "js/app.js", "fran": "    else await taBortMeta('fast');   // borttagen, inte null (D35)\n", "till": "    else await skrivMeta('fast', null);\n"},
+ {"kor": "node", "namn": "S7a: lossa tar inte bort posten", "fil": "js/app.js", "fran": "    else await taBortMeta('fast');   // borttagen, inte null (D35)\n", "till": ""},
+ {"kor": "node", "namn": "S7a: tryck på dagens fästa pass fäster igen", "fil": "js/app.js", "fran": "fast = arFastIdag(nyckel(valt.kalla, valt.pass.id)) ? null :", "till": "fast = false ? null :"},
+ {"kor": "node", "namn": "S7a: bocken utan datumkontroll", "fil": "js/app.js", "fran": "const arFastIdag = k => { const f = fastIdag(fast, idagLokal());", "till": "const arFastIdag = k => { const f = fast;"},
+ {"kor": "node", "namn": "S7a: Hem visar fästning utan datumkontroll", "fil": "js/app.js", "fran": "    const f = hitta(fastIdag(fast, idag));", "till": "    const f = hitta(fast);"},
+ {"kor": "node", "namn": "S7a: taBortMeta tar bort fel post", "fil": "js/lagring.js", "fran": "        tx.objectStore('meta').delete(namn);", "till": "        tx.objectStore('meta').delete('senast');"},
+ {"kor": "node", "namn": "S7a: Hem ritas inte om efter fäst och lossa", "fil": "js/app.js", "fran": "    ritaListor();   // Hem visar ändringen direkt\n", "till": ""},
+ {"kor": "node", "namn": "S7a: Hem ritas inte om efter lossning", "fil": "js/app.js", "fran": "    ritaListor();   // Hem visar ändringen direkt\n", "till": "    if (fast) ritaListor();\n"},
+ {"kor": "node", "namn": "S7a: synlig ny dag ritar inte om", "fil": "js/app.js", "fran": "  document.addEventListener('visibilitychange', () => { if (!document.hidden) nyDag(); });   // S7: även utan konfiguration\n", "till": ""},
+ {"kor": "node", "namn": "S7a: timern för midnatt sätts inte", "fil": "js/app.js", "fran": "  planeraMidnatt();\n  ritaSynk();\n", "till": "  ritaSynk();\n"},
+ {"kor": "node", "namn": "S7a: timern sätts inte på nytt", "fil": "js/app.js", "fran": "{ nyDag(); planeraMidnatt(); }", "till": "{ nyDag(); }"},
+ {"kor": "node", "namn": "S7a: timern utan +1 s", "fil": "js/app.js", "fran": "msTillMidnatt() + 1000);", "till": "msTillMidnatt());"},
+ {"kor": "node", "namn": "S7a: timern stör ett pågående pass", "fil": "js/app.js", "fran": "function nyDag() {\n  if (kor && !kor.s.klart) return;\n", "till": "function nyDag() {\n"},
+ {"kor": "node", "namn": "S7a: msTillMidnatt räknar i UTC", "fil": "js/dagens.js", "fran": "new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + 1);", "till": "new Date(Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth(), nu.getUTCDate() + 1));"},
+ {"kor": "node", "namn": "S7a: knappen i detaljvyn utan bock för dagens fästning", "fil": "js/app.js", "fran": "  $('#dFast').textContent = fastText(arFastIdag(k));\n", "till": "  $('#dFast').textContent = fastText(false);\n"}
+]

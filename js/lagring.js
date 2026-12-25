@@ -35,6 +35,15 @@ function lagring(db) {
     allaPass: () => las('pass', s => s.getAll()),
     hamtaMeta: async namn => (await las('meta', s => s.get(namn)))?.varde ?? null,
     dumpa: async () => ({ pass: await las('pass', s => s.getAll()), meta: await las('meta', s => s.getAll()) }),
+    /** S7 (D67): tar bort en metapost (inte null), så att D35:s tomkontroll blir som innan den skrevs. */
+    taBortMeta(namn) {
+      return new Promise((ok, fel) => {
+        const tx = db.transaction('meta', 'readwrite');
+        tx.oncomplete = () => ok();
+        tx.onabort = () => fel(tx.error ?? new Error('transaktionen avbröts'));
+        tx.objectStore('meta').delete(namn);
+      });
+    },
 
     /** Skriver pass och meta i EN transaktion: allt eller inget.
         villkor = {passId: JSON-sträng av väntat pass | null (får inte finnas)}; avviker

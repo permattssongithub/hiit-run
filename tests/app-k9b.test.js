@@ -34,7 +34,7 @@ test('startaPass: slumpat pass körs med nytt id och kalla mina; tempo på urspr
 test('Tillbaka och avslut sätter valt = null för ett slumpat pass; Fäst skriver aldrig ett slumpat pass', () => {
   assert.ok(app.includes("  $('#tillbaka').onclick = () => { if (valt?.slump) valt = null; visa('skal'); ritaListor(); };"));
   assert.ok(kropp('slut').includes('  if (valt?.slump) valt = null;   // D61: det slumpade passet finns inte i någon lista'));
-  assert.ok(app.includes("    if (!valt || valt.slump) return;\n    fast = { kalla: valt.kalla, id: valt.pass.id };"));
+  assert.ok(app.includes("    if (!valt || valt.slump) return;\n    fast = arFastIdag(nyckel(valt.kalla, valt.pass.id)) ? null : { kalla: valt.kalla, id: valt.pass.id, datum: idagLokal() };"));   // S7 (D67): datum och lossa
 });
 
 test('sw.js: FILES har slumpa.js', () => {
