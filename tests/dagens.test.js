@@ -152,7 +152,7 @@ test('hemVy: planlägena, gammalt datum och misslyckad hämtning', () => {
   const P = [{ titel: 'Långpass', start: '07:30' }];
   const v = (svar, forsok = null) => hemVy({ svar, idag: IDAG, forsok });
   assert.deepStrictEqual(v({ datum: IDAG, plan: 'ok', pass: P }), { rad: '', kort: P });
-  assert.deepStrictEqual(v({ datum: IDAG, plan: 'ok', pass: [] }), { rad: '', kort: null });
+  assert.deepStrictEqual(v({ datum: IDAG, plan: 'ok', pass: [] }), { rad: 'Inget pass planerat i dag', kort: null });   // S7b (D67)
   assert.deepStrictEqual(v({ datum: IDAG, plan: 'gammal', pass: P }), { rad: 'Planen kan vara inaktuell', kort: P });
   assert.deepStrictEqual(v({ datum: IDAG, plan: 'gammal', pass: [] }), { rad: 'Planen kan vara inaktuell', kort: null });
   assert.deepStrictEqual(v({ datum: IDAG, plan: 'saknas', pass: P }), { rad: 'Ingen plan hittades', kort: null });

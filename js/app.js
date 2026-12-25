@@ -27,7 +27,7 @@ import { felTexter } from './editor.js';
 import { oppna as oppnaKonfig, maskera, konfigurerad } from './synkkonfig.js';
 import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from './synk.js';
 import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
-import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt } from './dagens.js';
+import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt, RAD_TOM } from './dagens.js';
 import { kandidater, koppla as kopplaTitel, valLista, sparaVal } from './koppling.js';
 
 const $ = s => document.querySelector(s);
@@ -83,22 +83,33 @@ function ritaDagens() {
   $('#dagensRad').textContent = vy.rad;
   $('#dagensRad').style.display = vy.rad ? '' : 'none';
   dagensRader = vy.kort;
+  let html = '', kopplingar = [];
   if (vy.kort) {
     const kand = dagensKand();
-    $('#dagens').innerHTML = dagensHtml(vy.kort, vy.kort.map(r => {
+    kopplingar = vy.kort.map(r => {
       const k = kopplaTitel(r.titel, kand, dagensVal);
       return k.lage === 'kopplad' ? { ...k, namn: hitta(k)?.pass.namn } : k;
-    }));
-  } else {
-    const f = hitta(fastIdag(fast, idag));   // D67: en fästning gäller bara den dag den gjordes
-    $('#dagens').innerHTML = f ? kort(f.kalla, f.pass) : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
+    });
+    html = dagensHtml(vy.kort, kopplingar);
   }
+  $('#dagens').innerHTML = html + fastHtml(idag, vy, kopplingar);
   /* Korten skapas på nytt vid varje omritning: binds här, efter den sista skrivningen (fynd S4). */
   document.querySelectorAll('#dagens .kort').forEach(b => { b.onclick = () => oppnaDetalj(b.dataset.k); });
   /* Välj pass (okopplat: träffarna eller alla) och Byt (kopplat: alltid alla, valLista ger alla utan träffar). */
   document.querySelectorAll('#dagens [data-valj]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.valj); ritaVal(); }; });
   document.querySelectorAll('#dagens [data-byt]').forEach(b => { b.onclick = () => { dagensValFor = Number(b.dataset.byt); ritaVal(); }; });
   ritaVal();
+}
+/* S7b (D67): det fästa passet under tjänstens kort, märkt "Fäst av dig"; samma pass som ett kopplat kort
+   visas bara som tjänstens kort. Texten om att fästa bara utan fäst pass, utan kort och utan "Inget pass
+   planerat i dag". */
+function fastHtml(idag, vy, kopplingar) {
+  if (fast) {
+    const f = hitta(fastIdag(fast, idag));   // D67: en fästning gäller bara den dag den gjordes
+    if (f && kopplingar.some(k => k.lage === 'kopplad' && k.kalla === f.kalla && k.id === f.pass.id)) return '';
+    if (f) return '<p class="sub">Fäst av dig</p>' + kort(f.kalla, f.pass);
+  }
+  return vy.kort || vy.rad === RAD_TOM ? '' : '<p class="sub">Inget pass fäst. Välj ett pass och tryck Fäst som dagens pass.</p>';
 }
 function ritaVal() {
   const r = dagensValFor !== null ? dagensRader?.[dagensValFor] : null;

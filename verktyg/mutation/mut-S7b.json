@@ -1,0 +1,13 @@
+[
+ {"kor": "node", "namn": "S7b: raden för tom lista saknas", "fil": "js/dagens.js", "fran": "  if (svar.plan === 'ok' && !vy.kort) vy.rad = RAD_TOM;\n", "till": ""},
+ {"kor": "node", "namn": "S7b: raden för tom lista även vid gammal", "fil": "js/dagens.js", "fran": "if (svar.plan === 'ok' && !vy.kort) vy.rad", "till": "if (!vy.kort) vy.rad"},
+ {"kor": "node", "namn": "S7b: det fästa döljs när tjänsten har kort", "fil": "js/app.js", "fran": "$('#dagens').innerHTML = html + fastHtml(idag, vy, kopplingar);", "till": "$('#dagens').innerHTML = html || fastHtml(idag, vy, kopplingar);"},
+ {"kor": "node", "namn": "S7b: det fästa före tjänstens kort", "fil": "js/app.js", "fran": "$('#dagens').innerHTML = html + fastHtml(idag, vy, kopplingar);", "till": "$('#dagens').innerHTML = fastHtml(idag, vy, kopplingar) + html;"},
+ {"kor": "node", "namn": "S7b: Fäst av dig saknas", "fil": "js/app.js", "fran": "if (f) return '<p class=\"sub\">Fäst av dig</p>' + kort(f.kalla, f.pass);", "till": "if (f) return kort(f.kalla, f.pass);"},
+ {"kor": "node", "namn": "S7b: dubbletten visas två gånger", "fil": "js/app.js", "fran": "    if (f && kopplingar.some(k => k.lage === 'kopplad' && k.kalla === f.kalla && k.id === f.pass.id)) return '';\n", "till": ""},
+ {"kor": "node", "namn": "S7b: dubbletten döljs fast passen är olika", "fil": "js/app.js", "fran": "k.lage === 'kopplad' && k.kalla === f.kalla && k.id === f.pass.id", "till": "k.lage === 'kopplad'"},
+ {"kor": "node", "namn": "S7b: texten om att fästa vid 204", "fil": "js/app.js", "fran": "return vy.kort || vy.rad === RAD_TOM ? '' :", "till": "return vy.kort ? '' :"},
+ {"kor": "node", "namn": "S7b: texten om att fästa trots fäst pass", "fil": "js/app.js", "fran": "if (f) return '<p class=\"sub\">Fäst av dig</p>' + kort(f.kalla, f.pass);", "till": "if (f) return '<p class=\"sub\">Fäst av dig</p>' + kort(f.kalla, f.pass) + '<p class=\"sub\">Inget pass fäst.</p>';"},
+ {"kor": "node", "namn": "S7b: fästa kortet obundet", "fil": "js/app.js", "fran": "  document.querySelectorAll('#dagens .kort').forEach(b => {", "till": "  [...document.querySelectorAll('#dagens .kort')].slice(0, kopplingar.length).forEach(b => {"},
+ {"kor": "node", "namn": "S7b: texten om att fästa trots tjänstens kort", "fil": "js/app.js", "fran": "return vy.kort || vy.rad === RAD_TOM ? '' :", "till": "return vy.rad === RAD_TOM ? '' :"}
+]

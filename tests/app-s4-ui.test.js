@@ -65,8 +65,9 @@ test('Dagens pass på Hem: hämtning, kort, Välj pass, Byt, spärr, 204, pass p
   assert.equal(fetch.test.length, 1);
   ur.fram(60); synlig();
   assert.ok(await vantaTills(() => fetch.test.length === 2));
-  assert.ok(await vantaTills(() => $('dagens').innerHTML.includes('Inget pass fäst')), '204 visar det fästa passet');
-  assert.equal($('dagensRad').style.display, 'none');
+  assert.ok(await vantaTills(() => $('dagensRad').textContent === 'Inget pass planerat i dag'), '204: raden (S7b, D67)');
+  assert.equal($('dagensRad').style.display, '');
+  assert.equal($('dagens').innerHTML, '', '204 utan fäst pass: ingen text om att fästa (S7b)');
 
   /* Pågående pass: ingen hämtning. */
   kort.onclick();

@@ -99,13 +99,17 @@ export function skaHamta({ forsok, nu, idag, start = false }) {
 }
 
 const RAD = { gammal: 'Planen kan vara inaktuell', saknas: 'Ingen plan hittades', fel: 'Dagens pass kunde inte hämtas' };
+/** S7b (D67): dagens svar är ok med tom lista (204 ger samma svar). */
+export const RAD_TOM = 'Inget pass planerat i dag';
 
 /** Vad Hem visar: rad (fast text eller tom) och kort (raderna) eller null = det fästa passet som förut.
     forsok = läget för dagens senaste försök (fel och ignorerad syns bara utan sparat svar för i dag). */
 export function hemVy({ svar, idag, forsok = null }) {
   if (svar?.datum !== idag) return { rad: forsok === 'fel' || forsok === 'ignorerad' ? RAD.fel : '', kort: null };
   if (svar.plan === 'saknas') return { rad: RAD.saknas, kort: null };
-  return { rad: svar.plan === 'gammal' ? RAD.gammal : '', kort: svar.pass.length ? svar.pass : null };
+  const vy = { rad: svar.plan === 'gammal' ? RAD.gammal : '', kort: svar.pass.length ? svar.pass : null };
+  if (svar.plan === 'ok' && !vy.kort) vy.rad = RAD_TOM;
+  return vy;
 }
 
 const tidOch = r => (r.start ? `${r.start} · ` : '');
