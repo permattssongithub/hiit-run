@@ -192,7 +192,7 @@ test('valHtml: sökfält med klassen sok först vid fler än 10 pass, Avbryt dir
   assert.ok(!valHtml('T', lista(10)).includes('dagensSok'));
   const h = valHtml('T', lista(11));
   const sok = '<input id="dagensSok" class="sok" type="search" placeholder="Sök pass" autocomplete="off">';
-  assert.ok(h.startsWith(`<p class="sub">Välj pass för T</p>${sok}<button class="pill ghost" id="dagensAvbryt">Avbryt</button><button class="pill ghost" data-valt="bib:p0">`));
+  assert.ok(h.startsWith(`<p class="sub">Välj pass för T</p><div class="sokram">${sok}<button class="sokrensa" id="dagensSokRensa" type="button" aria-label="Rensa sökningen" hidden>×</button></div><button class="pill ghost" id="dagensAvbryt">Avbryt</button><button class="pill ghost" data-valt="bib:p0">`));   // S7c (D68)
   assert.equal(h.split('data-valt=').length - 1, 11);
 });
 

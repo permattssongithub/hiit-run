@@ -125,10 +125,13 @@ export function dagensHtml(rader, kopplingar) {
   }).join('');
 }
 
+/** S7c (D68): sökrutan i en ram med knappen som tömmer den (dold tills rutan har text). */
+const sokram = (ruta, id) => (ruta ? `<div class="sokram">${ruta}<button class="sokrensa" id="${id}" type="button" aria-label="Rensa sökningen" hidden>×</button></div>` : '');
+
 /** Valistan för en titel: rubrik, sökfält (fler än SOK_FRAN pass), Avbryt och en knapp per pass. */
 export function valHtml(titel, lista) {
   return `<p class="sub">Välj pass för ${esc(titel)}</p>`
-    + (lista.length > SOK_FRAN ? '<input id="dagensSok" class="sok" type="search" placeholder="Sök pass" autocomplete="off">' : '')
+    + sokram(lista.length > SOK_FRAN ? '<input id="dagensSok" class="sok" type="search" placeholder="Sök pass" autocomplete="off">' : '', 'dagensSokRensa')
     + '<button class="pill ghost" id="dagensAvbryt">Avbryt</button>'
     + lista.map(k => `<button class="pill ghost" data-valt="${esc(`${k.kalla}:${k.pass.id}`)}">${esc(k.pass.namn)}</button>`).join('');
 }

@@ -1,0 +1,18 @@
+[
+ {"kor": "node", "namn": "S7c: knappen syns alltid (Pass)", "fil": "js/app.js", "fran": "  if ($('#sokRensa')) $('#sokRensa').hidden = !q;", "till": "  if ($('#sokRensa')) $('#sokRensa').hidden = false;"},
+ {"kor": "node", "namn": "S7c: knappen syns aldrig (Pass)", "fil": "js/app.js", "fran": "  if ($('#sokRensa')) $('#sokRensa').hidden = !q;", "till": "  if ($('#sokRensa')) $('#sokRensa').hidden = true;"},
+ {"kor": "node", "namn": "S7c: knappen i valistan syns aldrig vid input", "fil": "js/app.js", "fran": "$('#dagensSokRensa').hidden = !sok.value; };", "till": "$('#dagensSokRensa').hidden = true; };"},
+ {"kor": "node", "namn": "S7c: valistans knapp kontrolleras inte när listan ritas", "fil": "js/app.js", "fran": "  if (sok) $('#dagensSokRensa').hidden = !sok.value;   // när listan ritas\n", "till": ""},
+ {"kor": "node", "namn": "S7c: tömningen uppdaterar inte listan", "fil": "js/app.js", "fran": "inp.value = ''; uppdatera(); inp.focus();", "till": "inp.value = ''; inp.focus();"},
+ {"kor": "node", "namn": "S7c: fokus återställs inte", "fil": "js/app.js", "fran": "inp.value = ''; uppdatera(); inp.focus();", "till": "inp.value = ''; uppdatera();"},
+ {"kor": "node", "namn": "S7c: preventDefault på pointerdown i st.f. mousedown", "fil": "js/app.js", "fran": "  knapp.onmousedown = e => e.preventDefault();", "till": "  knapp.onpointerdown = e => e.preventDefault();"},
+ {"kor": "node", "namn": "S7c: knappen obunden under Pass", "fil": "js/app.js", "fran": "  rensknapp($('#sok'), $('#sokRensa'), filtrera);\n", "till": ""},
+ {"kor": "node", "namn": "S7c: knappen obunden i valistan", "fil": "js/app.js", "fran": "  if (sok) rensknapp(sok, $('#dagensSokRensa'), () => sok.oninput());\n", "till": ""},
+ {"kor": "node", "namn": "S7c: fel aria-label i valistan", "fil": "js/dagens.js", "fran": "aria-label=\"Rensa sökningen\" hidden>×</button></div>", "till": "aria-label=\"Rensa\" hidden>×</button></div>"},
+ {"kor": "node", "namn": "S7c: fel aria-label under Pass", "fil": "index.html", "fran": "id=\"sokRensa\" type=\"button\" aria-label=\"Rensa sökningen\"", "till": "id=\"sokRensa\" type=\"button\" aria-label=\"Rensa\""},
+ {"kor": "node", "namn": "S7c: knappen i valistan saknas", "fil": "js/dagens.js", "fran": "    + sokram(lista.length > SOK_FRAN ?", "till": "    + (x => x)(lista.length > SOK_FRAN ?"},
+ {"kor": "node", "namn": "S7c: tryckytan mindre än 44 px", "fil": "index.html", "fran": "width:44px;height:44px;", "till": "width:32px;height:32px;"},
+ {"kor": "node", "namn": "S7c: webbläsarens egen knapp visas", "fil": "index.html", "fran": ".sok::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}\n", "till": ""},
+ {"kor": "node", "namn": "S7c: [hidden] döljer inte knappen", "fil": "index.html", "fran": ".sokrensa[hidden]{display:none}\n", "till": ""},
+ {"kor": "node", "namn": "S7c: marginalen kvar på rutan och ingen padding till höger", "fil": "index.html", "fran": "padding:11px 48px 11px 13px;margin:0;", "till": "padding:11px 13px;margin:0 0 16px;"}
+]

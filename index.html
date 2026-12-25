@@ -206,7 +206,11 @@ input:focus,select:focus{outline:none}
 #rForm .rad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
 #rForm .rad .field input{font-size:18px}
 #rForm .pill{padding:6px 10px;margin:2px}
-.sok{width:100%;background:var(--card);border:0;border-radius:12px;padding:11px 13px;margin:0 0 16px;color:var(--paper);font-size:16px}
+.sokram{position:relative;margin:0 0 16px}
+.sok{width:100%;background:var(--card);border:0;border-radius:12px;padding:11px 48px 11px 13px;margin:0;color:var(--paper);font-size:16px}
+.sok::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.sokrensa{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--paper);font-size:20px;padding:0}
+.sokrensa[hidden]{display:none}
 .sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .logg summary{list-style:none;cursor:pointer}
@@ -237,7 +241,10 @@ input:focus,select:focus{outline:none}
     <div id="senast"></div>
   </div>
   <div class="pane" id="pass">
+    <div class="sokram">
     <input id="sok" class="sok" type="search" placeholder="Sök pass, övning eller tagg" autocomplete="off">
+    <button class="sokrensa" id="sokRensa" type="button" aria-label="Rensa sökningen" hidden>×</button>
+    </div>
     <div class="rowhead"><h2>Mina pass</h2></div>
     <div id="mina"></div>
     <p class="sub" id="minaTom" style="display:none">Inga träffar.</p>

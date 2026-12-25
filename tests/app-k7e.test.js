@@ -16,7 +16,7 @@ function kropp(namn) {
 }
 
 test('index.html: sökfältet står först i fliken Pass', () => {
-  assert.match(index, /<div class="pane" id="pass">\n {4}<input id="sok" class="sok" type="search" placeholder="Sök pass, övning eller tagg" autocomplete="off">\n {4}<div class="rowhead"><h2>Mina pass<\/h2><\/div>/);
+  assert.match(index, /<div class="pane" id="pass">\n {4}<div class="sokram">\n {4}<input id="sok" class="sok" type="search" placeholder="Sök pass, övning eller tagg" autocomplete="off">\n {4}<button class="sokrensa" id="sokRensa" type="button" aria-label="Rensa sökningen" hidden>×<\/button>\n {4}<\/div>\n {4}<div class="rowhead"><h2>Mina pass<\/h2><\/div>/);   // S7c (D68): ramen och knappen
 });
 
 test('index.html: "Inga träffar." under Mina pass och Förslag, dolda från början', () => {

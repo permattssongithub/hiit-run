@@ -53,7 +53,7 @@ export function levandeHem(d, { lista = [] } = {}) {
   });
   skapa('dagensVal', html => {
     reg(['[data-valt]', '#dagensVal [data-valt]'], attr(html, 'data-valt').map(v => element('valt', { dataset: { valt: v }, style: {} })));
-    for (const id of ['dagensAvbryt', 'dagensSok']) if (html.includes(`id="${id}"`)) d.el.set(id, element(id)); else d.el.delete(id);
+    for (const id of ['dagensAvbryt', 'dagensSok', 'dagensSokRensa']) if (html.includes(`id="${id}"`)) d.el.set(id, element(id)); else d.el.delete(id);
   });
   return { alla: s => d.document.querySelectorAll(s), lista: k => listkort.find(x => x.dataset.k === k) };
 }

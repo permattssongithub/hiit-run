@@ -121,7 +121,9 @@ function ritaVal() {
   knappar.forEach(b => { b.onclick = () => valjDagens(r.titel, b.dataset.valt); });
   /* Sökfältet filtrerar knapparna utan att något ritas om (fokus och tangentbord står kvar). */
   const sok = $('#dagensSok');
-  if (sok) sok.oninput = () => { const syns = synligaVal(lista, sok.value, bib.ovningar); knappar.forEach((b, i) => { b.style.display = syns[i] ? '' : 'none'; }); };
+  if (sok) sok.oninput = () => { const syns = synligaVal(lista, sok.value, bib.ovningar); knappar.forEach((b, i) => { b.style.display = syns[i] ? '' : 'none'; }); $('#dagensSokRensa').hidden = !sok.value; };
+  if (sok) rensknapp(sok, $('#dagensSokRensa'), () => sok.oninput());
+  if (sok) $('#dagensSokRensa').hidden = !sok.value;   // när listan ritas
   $('#dagensAvbryt').onclick = () => { dagensValFor = null; ritaVal(); };
 }
 async function valjDagens(titel, k) {
@@ -158,9 +160,18 @@ function ritaListor() {
   filtrera();
 }
 
+/* S7c (D68): knappen som tömmer en sökruta. mousedown får preventDefault (det är mousedown som flyttar
+   fokus), så att rutan behåller fokus och tangentbordet står kvar; click tömmer rutan, uppdaterar listan
+   direkt (som döljer knappen) och ger rutan fokus. */
+function rensknapp(inp, knapp, uppdatera) {
+  knapp.onmousedown = e => e.preventDefault();
+  knapp.onclick = () => { inp.value = ''; uppdatera(); inp.focus(); };
+}
+
 /* K7 e: sökfältet döljer korten i Mina pass och Förslag som inte matchar (D4, D41); Hem filtreras inte. */
 function filtrera() {
   const q = $('#sok')?.value ?? '';
+  if ($('#sokRensa')) $('#sokRensa').hidden = !q;   // S7c: vid input, när listorna ritas och vid start
   for (const id of ['mina', 'forslag']) {
     const kortet = [...$(`#${id}`).querySelectorAll('.kort')];
     let syns = 0;
@@ -664,6 +675,7 @@ function koppla() {
   });
   $('#tillbaka').onclick = () => { if (valt?.slump) valt = null; visa('skal'); ritaListor(); };
   $('#sok').oninput = filtrera;
+  rensknapp($('#sok'), $('#sokRensa'), filtrera);
   $('#dRedigera').onclick = redigeraValt;
   $('#dKopia').onclick = kopieraValt;
   $('#dSlumpa').onclick = slumpaValt;
