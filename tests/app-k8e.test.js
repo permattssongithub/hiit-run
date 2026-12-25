@@ -35,7 +35,7 @@ test('sw.js: FILES har synk.js, synkkonfig.js och sandning.js (importeras via sy
   for (const f of ['./js/synk.js', './js/synkkonfig.js', './js/sandning.js']) assert.equal(filer.filter(x => x === f).length, 1, f);
   assert.match(app, /^import \{ oppna as oppnaKonfig, maskera, konfigurerad \} from '\.\/synkkonfig\.js';$/m);
   assert.match(app, /^import \{ skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu \} from '\.\/synk\.js';$/m);
-  assert.match(las('js/synk.js'), /^import \{ attSkicka, skicka, koStoppad \} from '\.\/sandning\.js';$/m);
+  assert.match(las('js/synk.js'), /^import \{ attSkicka, skicka, koStoppad, tidsgrans \} from '\.\/sandning\.js';$/m);   // S8a (D69)
 });
 
 test('start: suffr-synk öppnas, kön skapas med injicerad fetch, Synk ritas och kön körs', () => {

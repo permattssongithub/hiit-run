@@ -38,7 +38,9 @@ test('anropet: POST till adressen, Bearer-token, redirect error, kroppen exakt s
   assert.deepStrictEqual(m.fetch.anrop.map(a => a.init.body), poster.map(p => p.strang));
   for (const a of m.fetch.anrop) {
     assert.equal(a.url, VARDEN.adress);
-    assert.deepStrictEqual(a.init, { method: 'POST', headers: { Authorization: `Bearer ${VARDEN.token}`, 'Content-Type': 'application/json' }, redirect: 'error', body: a.init.body });
+    const { signal, ...init } = a.init;   // S8a (D69): tidsgräns
+    assert.deepStrictEqual(init, { method: 'POST', headers: { Authorization: `Bearer ${VARDEN.token}`, 'Content-Type': 'application/json' }, redirect: 'error', body: a.init.body });
+    assert.ok(signal instanceof AbortSignal);
     assert.ok(!a.url.includes(VARDEN.token));
   }
   const efter = await m.loggDb.allaKorningar();

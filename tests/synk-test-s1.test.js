@@ -18,7 +18,9 @@ test('S1: 200 och 204 är anslutna, andra 2xx oväntade; anropet oförändrat; i
     assert.equal(await testaAnslutning({ konfigDb: m.konfigDb, fetch }), text, String(svar));
     assert.equal(fetch.anrop.length, 1);
     assert.equal(fetch.anrop[0].url, VARDEN.testadress);
-    assert.deepStrictEqual(fetch.anrop[0].init, { method: 'GET', headers: { Authorization: `Bearer ${VARDEN.token}` }, redirect: 'error', cache: 'no-store' });
+    const { signal, ...init } = fetch.anrop[0].init;   // S8a (D69): tidsgräns
+    assert.deepStrictEqual(init, { method: 'GET', headers: { Authorization: `Bearer ${VARDEN.token}` }, redirect: 'error', cache: 'no-store' });
+    assert.ok(signal instanceof AbortSignal);
     for (const s of [VARDEN.adress, VARDEN.testadress, VARDEN.token, String(svar)]) assert.ok(!text.includes(s), s);
   }
 });

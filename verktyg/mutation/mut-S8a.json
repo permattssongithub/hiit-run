@@ -1,0 +1,10 @@
+[
+ {"kor": "node", "namn": "S8a: ingen signal i POST", "fil": "js/sandning.js", "fran": "      ...tidsgrans(SKICKA_TIMEOUT_MS),   // S8a (D69): tidsgräns = nätfel\n", "till": ""},
+ {"kor": "node", "namn": "S8a: ingen signal i Testa", "fil": "js/synk.js", "fran": "  fetch = (url, init) => f(url, { ...tidsgrans(TEST_TIMEOUT_MS), ...init });", "till": "  fetch = (url, init) => f(url, init);"},
+ {"kor": "node", "namn": "S8a: fel tidsgräns för POST", "fil": "js/sandning.js", "fran": "export const SKICKA_TIMEOUT_MS = 20000;", "till": "export const SKICKA_TIMEOUT_MS = 10000;"},
+ {"kor": "node", "namn": "S8a: fel tidsgräns för Testa", "fil": "js/synk.js", "fran": "export const TEST_TIMEOUT_MS = 10000;", "till": "export const TEST_TIMEOUT_MS = 20000;"},
+ {"kor": "node", "namn": "S8a: kraschar utan AbortSignal.timeout", "fil": "js/sandning.js", "fran": "globalThis.AbortSignal?.timeout?.(ms)", "till": "globalThis.AbortSignal.timeout(ms)"},
+ {"kor": "node", "namn": "S8a: signalen sätts även när den saknas", "fil": "js/sandning.js", "fran": "  return signal ? { signal } : {};", "till": "  return { signal };"},
+ {"kor": "node", "namn": "S8a: tidsgräns i POST ger stopp", "fil": "js/sandning.js", "fran": "  } catch { status = null; }", "till": "  } catch (e) { status = e?.name === 'TimeoutError' ? 400 : null; }"},
+ {"kor": "node", "namn": "S8a: Testa vid tidsgräns ger Oväntat svar", "fil": "js/synk.js", "fran": "  } catch { return 'Nås inte – är WG eller hemmets wifi på?'; }", "till": "  } catch (e) { if (e?.name === 'TimeoutError') return 'Oväntat svar från tjänsten'; return 'Nås inte – är WG eller hemmets wifi på?'; }"}
+]

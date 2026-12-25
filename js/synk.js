@@ -3,7 +3,7 @@
    första igen eller stopp avslutar körningen. En körning i taget: anrop under pågående körning ger
    exakt en körning till. Ingen konfiguration ⇒ ingen körning. Strängen skickas byte-identisk.
    Adresser och token lämnar aldrig modulen (F6): resultatet är bara antal. */
-import { attSkicka, skicka, koStoppad } from './sandning.js';
+import { attSkicka, skicka, koStoppad, tidsgrans } from './sandning.js';
 import { konfigurerad, giltigAdress } from './synkkonfig.js';
 
 /** D50: frågans text. */
@@ -34,7 +34,10 @@ export async function aktivera({ konfigDb, loggDb, varden, fraga, nu = Date.now,
    cache, ingen kropp. Fasta texter, ingen HTTP-status; ändrar aldrig någon post eller kön.
    S1 (D64): 200 godtas som 204 – tjänsten svarar med Dagens pass på samma adress. */
 const TEST_TEXT = { 200: 'Ansluten – token godtagen', 204: 'Ansluten – token godtagen', 401: 'Token avvisad', 403: 'Adressen eller appens ursprung avvisas', 405: 'Fel adress för test' };
+export const TEST_TIMEOUT_MS = 10000;
 export async function testaAnslutning({ konfigDb, fetch }) {
+  const f = fetch;
+  fetch = (url, init) => f(url, { ...tidsgrans(TEST_TIMEOUT_MS), ...init });   // S8a (D69): tidsgräns = nätfel; utan AbortSignal.timeout utan gräns
   const k = await konfigDb.hamta();
   if (!konfigurerad(k) || !k.testadress) return 'Synken är inte konfigurerad.';
   let status;

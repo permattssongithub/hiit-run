@@ -7,6 +7,13 @@
 
 export const BACKOFF_BAS_MS = 30000;
 export const BACKOFF_MAX_MS = 3600000;
+/** S8a (D69): tidsgräns för ett POST; tidsgräns = nätfel (igen med backoff). */
+export const SKICKA_TIMEOUT_MS = 20000;
+/** {signal} som avbryter efter ms, som i hamtaDagens; {} när AbortSignal.timeout saknas (då utan gräns, som förut). */
+export function tidsgrans(ms) {
+  const signal = globalThis.AbortSignal?.timeout?.(ms);
+  return signal ? { signal } : {};
+}
 
 /** Väntetid efter n tidigare misslyckade försök (n = 0 för det första). */
 export const backoff = n => Math.min(BACKOFF_BAS_MS * 2 ** n, BACKOFF_MAX_MS);
@@ -38,6 +45,7 @@ export async function skicka(post, { fetch, adress, token, nu, konfigId }) {
   let status = null;
   try {
     const svar = await fetch(adress, {
+      ...tidsgrans(SKICKA_TIMEOUT_MS),   // S8a (D69): tidsgräns = nätfel
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       redirect: 'error',
