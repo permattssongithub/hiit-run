@@ -1,9 +1,15 @@
 [
- {"kor": "node", "namn": "S8c: oavgjord räknas som fälld", "fil": "verktyg/mutation/mutera2.mjs", "fran": "    const oavgjord = !overlever && !nagot;", "till": "    const oavgjord = false;"},
+ {"kor": "node", "namn": "S8c: oavgjord räknas som fälld", "fil": "verktyg/mutation/bedom.mjs", "fran": "  const oavgjord = !overlever && !nagot;", "till": "  const oavgjord = false;"},
  {"kor": "node", "namn": "S8c: oavgjord utan kod 1", "fil": "verktyg/mutation/mutera2.mjs", "fran": "{ raknat.oavgjorda++; process.exitCode ||= 1; }", "till": "{ raknat.oavgjorda++; }"},
  {"kor": "node", "namn": "S8c: oavgjord saknas i slutraden", "fil": "verktyg/mutation/mutera2.mjs", "fran": "${raknat.oavgjorda} oavgjorda, ", "till": ""},
- {"kor": "node", "namn": "S8c: timeout med ett fallet test blir oavgjord", "fil": "verktyg/mutation/mutera2.mjs", "fran": "    const oavgjord = !overlever && !nagot;", "till": "    const oavgjord = !overlever && (!nagot || timeout);"},
- {"kor": "node", "namn": "S8c: not ok för en testfil räknas inte", "fil": "verktyg/mutation/mutera2.mjs", "fran": "      nagot = notOk.length > 0;", "till": "      nagot = fallda.length > 0;"},
- {"kor": "node", "namn": "S8c: OAVGJORD-raden heter FÄLLD", "fil": "verktyg/mutation/mutera2.mjs", "fran": "oavgjord ? 'OAVGJORD' :", "till": "oavgjord ? 'FÄLLD' :"},
- {"kor": "node", "namn": "S8c: urvalet utan K4 och K5", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-.*\\.json$/", "till": "/^mut-(?!K[45]).*\\.json$/"}
+ {"kor": "node", "namn": "S8c: timeout med ett fallet test blir oavgjord", "fil": "verktyg/mutation/bedom.mjs", "fran": "  const oavgjord = !overlever && !nagot;", "till": "  const oavgjord = !overlever && (!nagot || timeout);"},
+ {"kor": "node", "namn": "S8c: not ok för en testfil räknas inte", "fil": "verktyg/mutation/bedom.mjs", "fran": "    nagot = notOk.length > 0;", "till": "    nagot = fallda.length > 0;"},
+ {"kor": "node", "namn": "S8c: OAVGJORD-raden heter FÄLLD", "fil": "verktyg/mutation/bedom.mjs", "fran": "oavgjord ? 'OAVGJORD' :", "till": "oavgjord ? 'FÄLLD' :"},
+ {"kor": "node", "namn": "S8c: urvalet utan K4 och K5", "fil": "verktyg/mutation/torr.mjs", "fran": "/^mut-.*\\.json$/", "till": "/^mut-(?!K[45]).*\\.json$/"},
+ {"kor": "node", "namn": "S8c2: FÄLLD (timeout) skrivs som FÄLLD", "fil": "verktyg/mutation/mutera2.mjs", "fran": "${utfall === 'FÄLLD' && timeout ? 'FÄLLD (timeout)' : utfall}", "till": "${utfall}"},
+ {"kor": "node", "namn": "S8c2: py: ERROR räknas inte", "fil": "verktyg/mutation/bedom.mjs", "fran": ".filter(l => /^(FAIL|ERROR): /.test(l))", "till": ".filter(l => /^FAIL: /.test(l))"},
+ {"kor": "node", "namn": "S8c2: py: fall= används inte", "fil": "verktyg/mutation/bedom.mjs", "fran": "return f ? f[1] : l.split(' ')[1];", "till": "return l.split(' ')[1];"},
+ {"kor": "node", "namn": "S8c2: py: ETIMEDOUT räknas inte", "fil": "verktyg/mutation/bedom.mjs", "fran": "    timeout = felkod === 'ETIMEDOUT';\n    nagot = fallda.length > 0;", "till": "    timeout = false;\n    nagot = fallda.length > 0;"},
+ {"kor": "node", "namn": "S8c2: py: felkod utan FAIL/ERROR blir FÄLLD", "fil": "verktyg/mutation/bedom.mjs", "fran": "    nagot = fallda.length > 0;\n  } else {", "till": "    nagot = true;\n  } else {"},
+ {"kor": "node", "namn": "S8c2: py läser stdout i stället för stderr", "fil": "verktyg/mutation/bedom.mjs", "fran": "fallda = ut(stderr).split", "till": "fallda = ut(stdout).split"}
 ]

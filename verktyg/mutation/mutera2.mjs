@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ersatt } from './matcha.mjs';
+import { bedom } from './bedom.mjs';
 
 const TEST_TIMEOUT_MS = Number(process.env.MUTERA2_TEST_TIMEOUT_MS) || 30000;
 const KOR_TIMEOUT_MS = Number(process.env.MUTERA2_KOR_TIMEOUT_MS) || 600000;
@@ -19,7 +20,6 @@ const RESERV = '.mut-orig';
 const HOPPA = new Set(['node_modules', '.git', '.venv', 'lokalt', '__pycache__']);
 
 const sha = b => createHash('sha256').update(b).digest('hex');
-const ut = (t) => (t ?? '').toString();
 
 function reservfiler(mapp) {
   const funna = [];
@@ -64,29 +64,15 @@ for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
   writeFileSync(reserv, JSON.stringify({ fil: relative(repo, p).split('\\').join('/'), sha256: hash, original: orig.toString('base64') }));
   writeFileSync(p, muterad);
   try {
-    let r, typ, fallda, timeout, nagot;
-    if (m.kor === 'py') {
-      r = spawnSync(py, ['-B', '-m', 'unittest', 'discover', '-s', 'verktyg', '-p', 'test_*.py'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });
-      typ = 'py';
-      fallda = ut(r.stderr).split(/\r?\n/)
-        .filter(l => /^(FAIL|ERROR): /.test(l))
-        .map(l => { const f = l.match(/fall='([^']+)'/); return f ? f[1] : l.split(' ')[1]; });
-      timeout = r.error?.code === 'ETIMEDOUT';
-      nagot = fallda.length > 0;
-    } else {
-      r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', `--test-timeout=${TEST_TIMEOUT_MS}`, '--test-force-exit'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });
-      typ = 'js';
-      const notOk = [...ut(r.stdout).matchAll(/^\s*not ok \d+ - (.+)$/gm)].map(x => x[1]);
-      fallda = notOk.filter(x => !/^tests[\\/]/.test(x));
-      nagot = notOk.length > 0;   // även "not ok" för en testfil (som inte går att ladda) räknas
-      timeout = r.error?.code === 'ETIMEDOUT' || /failureType: 'testTimeoutFailure'/.test(ut(r.stdout));
-    }
-    const overlever = r.status === 0 && !timeout;
-    const oavgjord = !overlever && !nagot;
-    if (overlever) raknat.overlever++;
-    else if (oavgjord) { raknat.oavgjorda++; process.exitCode ||= 1; }
+    const typ = m.kor === 'py' ? 'py' : 'js';
+    const r = typ === 'py'
+      ? spawnSync(py, ['-B', '-m', 'unittest', 'discover', '-s', 'verktyg', '-p', 'test_*.py'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS })
+      : spawnSync(process.execPath, ['--test', '--test-reporter=tap', `--test-timeout=${TEST_TIMEOUT_MS}`, '--test-force-exit'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });
+    const { utfall, timeout, fallda } = bedom({ typ, status: r.status, felkod: r.error?.code, stdout: r.stdout, stderr: r.stderr });
+    if (utfall === 'ÖVERLEVER') raknat.overlever++;
+    else if (utfall === 'OAVGJORD') { raknat.oavgjorda++; process.exitCode ||= 1; }
     else { raknat.fallda++; if (timeout) raknat.timeout++; }
-    console.log(`${overlever ? 'ÖVERLEVER' : oavgjord ? 'OAVGJORD' : timeout ? 'FÄLLD (timeout)' : 'FÄLLD'} | ${typ} | ${m.namn} | ${fallda.join(' ; ')}`);
+    console.log(`${utfall === 'FÄLLD' && timeout ? 'FÄLLD (timeout)' : utfall} | ${typ} | ${m.namn} | ${fallda.join(' ; ')}`);
   } finally {
     if (!aterstall(p, reserv, orig, hash)) { console.log(`!! ${m.fil}: återställningen gav fel sha256; reservfilen står kvar`); process.exit(1); }
   }
