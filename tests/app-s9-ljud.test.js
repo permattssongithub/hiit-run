@@ -74,6 +74,6 @@ test('index.html: inställningen under Mer med texten, av från början', () => 
 });
 
 test('app.js: inställningen läses synkront i klicket och skickas till startaLjud', () => {
-  const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.ok(k.includes('  ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });\n'));
 });
