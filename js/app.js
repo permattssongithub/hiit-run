@@ -51,6 +51,7 @@ let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVa
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
 let ac = null;
+let pipTyst = false;   // S9f (D72 "b"): Pip även i tyst läge, inläst vid start och när den ändras; av från början
 /* S9b (D72): skärmlåset i skarm.js – begärs om när sidan blir synlig; nekat lås visar raden i körvyn. */
 let skarm = null;
 
@@ -594,7 +595,7 @@ function startaPass() {
   kor = { s: starta(b.faser, klocka.las(), b), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
-  ac = startaLjud(window, PIP.start, ac);
+  ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });
   visa('run'); skarm.pa();
   rita();
   kor.timer = setInterval(tick, 250);
@@ -729,7 +730,12 @@ function koppla() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;
     tick();
+    if (ac && ac.state !== 'running') { try { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } catch { /* inget ljud */ } }   // S9f: iOS avbryter vid appbyte
   });
+  $('#pipTyst').onchange = async () => {
+    pipTyst = $('#pipTyst').checked === true;
+    try { await loggDb?.sparaPip(pipTyst); } catch { /* värdet gäller ändå tills appen startas om */ }
+  };
 }
 
 async function starta2() {
@@ -737,6 +743,8 @@ async function starta2() {
   try { bib = await laddaBibliotek(); } catch { /* listan blir tom */ }
   try { lagring = await oppna(); } catch { lagring = null; }
   try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
+  try { pipTyst = loggDb ? await loggDb.hamtaPip() : false; } catch { pipTyst = false; }
+  $('#pipTyst').checked = pipTyst;
   await lasMina();
   ritaListor();
   try { konfigDb = await oppnaKonfig(); } catch { konfigDb = null; }

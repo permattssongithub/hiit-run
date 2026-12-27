@@ -7,6 +7,8 @@
 export const DB_NAMN = 'suffr-logg';
 const VERSION = 1;
 export const ENHET_NYCKEL = 'global:enhet';
+/* S9f (D72 "b"): inställningen Pip även i tyst läge, {nyckel: 'global:pip', pa}; saknas eller ogiltig = av. */
+export const PIP_NYCKEL = 'global:pip';
 const ENHETER = ['minkm', 'kmh'];
 
 const vanta = req => new Promise((ok, fel) => { req.onsuccess = () => ok(req.result); req.onerror = () => fel(req.error); });
@@ -74,6 +76,8 @@ function logglagring(db) {
       const e = (await las('tempo', s => s.get(ENHET_NYCKEL)))?.enhet;
       return ENHETER.includes(e) ? e : 'minkm';
     },
+    hamtaPip: async () => (await las('tempo', s => s.get(PIP_NYCKEL)))?.pa === true,
+    sparaPip: pa => (typeof pa === 'boolean' ? skriv('tempo', s => { s.put({ nyckel: PIP_NYCKEL, pa }); }) : Promise.reject(new Error('ogiltigt värde'))),
     sparaEnhet: enhet => (ENHETER.includes(enhet) ? skriv('tempo', s => { s.put({ nyckel: ENHET_NYCKEL, enhet }); }) : Promise.reject(new Error('okänd enhet'))),
 
     dumpa: async () => ({ logg: await las('logg', s => s.getAll()), tempo: await allaTempo() }),

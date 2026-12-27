@@ -37,23 +37,34 @@ export function pip(ac, { frek, len, vol = 0.5 }) {
   } catch { /* inget ljud */ }
 }
 
-/** Anropas synkront i klicket som startar passet. Ljudsessionen blir 'playback',
-    startpipet spelas som <audio> och AudioContext skapas (eller återanvänds) och
-    återupptas. Inget await före play()/resume(). Returnerar AudioContext (eller null). */
-export function startaLjud(env, ton, ac = null) {
-  try { if (env.navigator && env.navigator.audioSession) env.navigator.audioSession.type = 'playback'; } catch { /* stöds inte */ }
-  try {
+/* S9f (D72 "b"): läget som varje AudioContext skapades i. Byts läget stängs den gamla och en ny skapas. */
+const lagen = new WeakMap();
+
+/** Anropas synkront i klicket som startar passet. Inget await före play()/resume(). Returnerar
+    AudioContext (eller null).
+    tystLage PÅ (standard, som v21): ljudsessionen blir 'playback', startpipet spelas som <audio> och
+    AudioContext skapas (eller återanvänds) och återupptas.
+    tystLage AV (S9f): inget <audio>-klipp, ljudsessionen 'auto' (musik från andra appar fortsätter) och
+    startpipet via Web Audio på den återupptagna AudioContext. */
+export function startaLjud(env, ton, ac = null, { tystLage = true } = {}) {
+  try { if (env.navigator && env.navigator.audioSession) env.navigator.audioSession.type = tystLage ? 'playback' : 'auto'; } catch { /* stöds inte */ }
+  if (tystLage) try {
     const url = env.URL.createObjectURL(new env.Blob([wavPip(ton)], { type: 'audio/wav' }));
     const a = new env.Audio(url);
     a.addEventListener('ended', () => env.URL.revokeObjectURL(url));
     const p = a.play();
     if (p && p.catch) p.catch(() => pip(ac, ton));
   } catch { /* inget <audio> */ }
+  if (ac && lagen.has(ac) && lagen.get(ac) !== tystLage) {
+    try { const c = ac.close && ac.close(); if (c && c.catch) c.catch(() => {}); } catch { /* redan stängd */ }
+    ac = null;
+  }
   try {
     const AC = env.AudioContext || env.webkitAudioContext;
-    ac = ac || (AC ? new AC() : null);
+    if (!ac && AC) { ac = new AC(); lagen.set(ac, tystLage); }
     const r = ac && ac.resume && ac.resume();
     if (r && r.catch) r.catch(() => {});
   } catch { ac = ac || null; }
+  if (!tystLage) pip(ac, ton);
   return ac;
 }
