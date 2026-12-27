@@ -1,0 +1,13 @@
+[
+ {"kor": "node", "namn": "S9e: reservnyckeln bort", "fil": "js/koppling.js", "fran": "  return r ? `titel:${r}` : '';", "till": "  return '';"},
+ {"kor": "node", "namn": "S9e: samma reservnyckel för alla", "fil": "js/koppling.js", "fran": "  return r ? `titel:${r}` : '';", "till": "  return r ? 'titel:' : '';"},
+ {"kor": "node", "namn": "S9e: reservnyckeln utan NFC", "fil": "js/koppling.js", "fran": "const r = t.trim().normalize('NFC');", "till": "const r = t.trim();"},
+ {"kor": "node", "namn": "S9e: reservnyckeln utan trim", "fil": "js/koppling.js", "fran": "const r = t.trim().normalize('NFC');", "till": "const r = t.normalize('NFC');"},
+ {"kor": "node", "namn": "S9e: reservnyckeln utan prefix", "fil": "js/koppling.js", "fran": "  return r ? `titel:${r}` : '';", "till": "  return r;"},
+ {"kor": "node", "namn": "S9e: vanliga nycklar ändrade", "fil": "js/koppling.js", "fran": "  if (n) return n;\n", "till": "  if (n) return `titel:${n}`;\n"},
+ {"kor": "node", "namn": "S9e: titel utan ord faller igenom till ordmatchningen", "fil": "js/koppling.js", "fran": "  if (!ord.size) return { lage: 'ingen' };", "till": "  if (false) return { lage: 'ingen' };"},
+ {"kor": "node", "namn": "S9e: ingen ny hämtning", "fil": "js/app.js", "fran": "  if (dagensIgen) { dagensIgen = false; hamtaDagensPass({ start: true }); }\n", "till": ""},
+ {"kor": "node", "namn": "S9e: ny hämtning utan start", "fil": "js/app.js", "fran": "  if (dagensIgen) { dagensIgen = false; hamtaDagensPass({ start: true }); }", "till": "  if (dagensIgen) { dagensIgen = false; hamtaDagensPass(); }"},
+ {"kor": "node", "namn": "S9e: flaggan nollställs inte", "fil": "js/app.js", "fran": "  if (dagensIgen) { dagensIgen = false; hamtaDagensPass({ start: true }); }", "till": "  if (dagensIgen) { hamtaDagensPass({ start: true }); }"},
+ {"kor": "node", "namn": "S9e: flaggan sätts aldrig", "fil": "js/app.js", "fran": "  if (dagensHamtar && start) dagensIgen = true;\n", "till": ""}
+]

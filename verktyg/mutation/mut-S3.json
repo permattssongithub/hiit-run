@@ -7,7 +7,7 @@
  {"kor": "node", "namn": "S3: val ignoreras", "fil": "js/koppling.js", "fran": "  if (vald) return kopplad(vald, 'val');\n", "till": ""},
  {"kor": "node", "namn": "S3: borttagna med", "fil": "js/koppling.js", "fran": ".filter(p => !borttagna.includes(p.id))", "till": ""},
  {"kor": "node", "namn": "S3: synligaForslag bort", "fil": "js/koppling.js", "fran": "synligaForslag(bib, mina)", "till": "bib"},
- {"kor": "node", "namn": "S3: normalisering bort", "fil": "js/koppling.js", "fran": "normalisera(typeof titel === 'string' ? titel : String(titel ?? ''))", "till": "(typeof titel === 'string' ? titel : String(titel ?? '')).trim()"},
+ {"kor": "node", "namn": "S3: normalisering bort", "fil": "js/koppling.js", "fran": "  const n = normalisera(t);\n  if (n) return n;", "till": "  const n = t.trim();\n  if (n) return n;"},
  {"kor": "node", "namn": "S3: flera blir första", "fil": "js/koppling.js", "fran": "  if (fram.length > 1) return { lage: 'flera', traffar: fram };", "till": "  if (fram.length > 1) return kopplad(fram[0], 'namn');"},
  {"kor": "node", "namn": "S3: tom titel matchar", "fil": "js/koppling.js", "fran": "  if (!nyckel) return { lage: 'ingen' };\n", "till": ""},
  {"kor": "node", "namn": "S3: valLista: forslag utan övriga", "fil": "js/koppling.js", "fran": "  if (r.lage === 'flera') return r.traffar;", "till": "  if (r.lage === 'flera' || r.lage === 'forslag') return r.traffar;"},

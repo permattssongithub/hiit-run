@@ -6,9 +6,17 @@
 import { normalisera } from './ovningar.js';
 import { synligaForslag } from './lista.js';
 
-/** Nyckeln för en titel: normaliserad text (tom för allt utan bokstäver och siffror). */
-export const titelNyckel = titel => normalisera(typeof titel === 'string' ? titel : String(titel ?? ''));
-const ordAv = text => new Set(titelNyckel(text).split(' ').filter(Boolean));
+/** Nyckeln för en titel: normaliserad text. S9e (fynd 3): ger normaliseringen ingen text (emoji, kyrilliska,
+    grekiska) blir nyckeln "titel:" + titeln trimmad i NFC – kolon finns aldrig i en normaliserad nyckel, så
+    de krockar inte, och gamla nycklar är byte-lika. Tom bara när titeln saknar synliga tecken. */
+export function titelNyckel(titel) {
+  const t = typeof titel === 'string' ? titel : String(titel ?? '');
+  const n = normalisera(t);
+  if (n) return n;
+  const r = t.trim().normalize('NFC');
+  return r ? `titel:${r}` : '';
+}
+const ordAv = text => new Set(normalisera(typeof text === 'string' ? text : String(text ?? '')).split(' ').filter(Boolean));
 
 /** Kandidaterna: Mina pass och förslagen som syns i listan (utan borttagna), som {kalla, pass}. */
 export function kandidater(mina, bib, borttagna = []) {
@@ -31,6 +39,7 @@ export function koppla(titel, kand, val = {}) {
   if (exakt.length === 1) return kopplad(exakt[0], 'namn');
   if (exakt.length > 1) return { lage: 'flera', traffar: exakt };
   const ord = ordAv(titel);
+  if (!ord.size) return { lage: 'ingen' };   // S9e: titel utan ord – allaI av en tom mängd är sann för alla pass
   const fram = kand.filter(k => allaI(ord, ordAv(k.pass.namn)));
   if (fram.length === 1) return kopplad(fram[0], 'namn');
   if (fram.length > 1) return { lage: 'flera', traffar: fram };

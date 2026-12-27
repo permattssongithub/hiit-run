@@ -45,7 +45,7 @@ let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen 
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
 let schema = null;        // pass/schema.json, läses när ett pass sparas första gången
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
-let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = null, dagensHamtar = false;   // S4 (D64); S8b: titelNyckel för den öppna valistan
+let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = null, dagensHamtar = false, dagensIgen = false;   // S4 (D64); S8b: titelNyckel för den öppna valistan
 let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVal
 
 /* ---------- Ljud och skärm ---------- */
@@ -143,7 +143,10 @@ async function valjDagens(titel, k) {
 }
 /* Hämtar vid start, när appen blir synlig och vid online, högst var 15:e minut utom vid ny dag; aldrig
    utan konfiguration eller under pågående pass. Fel stör aldrig kön, körningen eller starten. */
+/* S9e (fynd 4): start (Spara) under en pågående hämtning ger exakt en ny hämtning med start efteråt; svaret
+   för den gamla konfigurationen sparas inte (sparaDagens, D64). */
 async function hamtaDagensPass({ start = false } = {}) {
+  if (dagensHamtar && start) dagensIgen = true;
   if (!konfigDb || dagensHamtar || (kor && !kor.s.klart)) return;
   const idag = idagLokal();
   if (!skaHamta({ forsok: dagensForsok, nu: Date.now(), idag, start })) return;
@@ -155,6 +158,7 @@ async function hamtaDagensPass({ start = false } = {}) {
   } catch { /* nästa utlösare försöker igen */ }
   dagensHamtar = false;
   ritaDagens();
+  if (dagensIgen) { dagensIgen = false; hamtaDagensPass({ start: true }); }
 }
 
 function ritaListor() {
