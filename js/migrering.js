@@ -1,6 +1,6 @@
 /* Migrering v2 → v3: hiitrun2 (rå sträng) → två egna pass i passmodellen (pass/schema.json).
    Ren funktion: läser ingen lagring, ändrar ingenting, ger samma utdata för samma indata.
-   Tolkningen följer v2:s load()/readCfg()/readScfg() i index.html; segmenten motsvarar
+   Tolkningen följer v2:s load()/readCfg()/readScfg() (v2:s index.html, i dag tests/fixtures/v2-index.html); segmenten motsvarar
    v2:s buildPhases en till en (warm → intervall, amrap → amrap, run → fortime,
    journey/labour → rader i ett fortime-segment). */
 import { normCfg, ddStations } from './v2/logik.js';

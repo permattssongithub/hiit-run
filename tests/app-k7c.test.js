@@ -69,7 +69,7 @@ test('koppla: knapparna och editorns händelser', () => {
   for (const r of [
     /\$\('#dRedigera'\)\.onclick = redigeraValt;/,
     /\$\('#dTaBort'\)\.onclick = taBortValt;/,
-    /\$\('#nyttPass'\)\.onclick = \(\) => oppnaEditor\(\{ utkast: nyttPass\(allaId\(\)\), ny: true \}\);/,
+    /\$\('#nyttPass'\)\.onclick = \(\) => \{ valt = null; oppnaEditor\(\{ utkast: nyttPass\(allaId\(\)\), ny: true \}\); \};/,   // S9h: valt = null (Avbryt går till listan)
     /\$\('#rSpara'\)\.onclick = sparaEditor;/,
     /for \(const typ of \['change', 'click', 'input'\]\) \$\('#rForm'\)\.addEventListener\(typ, ev => editorHandelse\(ev, typ\)\);/,
   ]) assert.match(k, r);

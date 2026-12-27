@@ -31,7 +31,7 @@ test('filtrera döljer korten i Mina pass och Förslag som inte matchar; Hem fil
   assert.match(k, /for \(const id of \['mina', 'forslag'\]\) \{/);
   assert.match(k, /const ja = !!t && matchar\(t\.pass, q, bib\.ovningar\);/);
   assert.match(k, /b\.style\.display = ja \? '' : 'none';/);
-  assert.match(k, /\$\(`#\$\{id\}Tom`\)\.style\.display = kortet\.length && !syns \? '' : 'none';/);
+  assert.match(k, /\$\(`#\$\{id\}Tom`\)\.style\.display = kortet\.length && !syns && q\.trim\(\) \? '' : 'none';/);   // S9h: bara när rutan har text
   assert.ok(!/dagens|senast/.test(k));
 });
 

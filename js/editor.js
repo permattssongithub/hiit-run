@@ -117,9 +117,11 @@ function radHtml(o, i, j, { ovningar, kon, last }) {
   const a = `data-h="ov" data-i="${i}" data-j="${j}"`;
   const av = last ? ' disabled' : '';
   const namn = o.namn ?? ovningar.find(x => x.id === o.id)?.namn ?? o.id;
+  /* S9h: max och partner har ingen mängd (schemat) – fältet är avstängt, i låst och olåst läge. */
+  const utanMangd = !ENHETER.includes(o.enhet) ? ' disabled' : '';
   const mangd = arStege(o.mangd)
     ? falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, `${o.mangd.start}+${o.mangd.okning}`, ' disabled')
-    : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mangdText(o.mangd));
+    : falt('Mängd', `${a} data-falt="mangd" inputmode="text"`, typeof o.mangd === 'string' ? o.mangd : mangdText(o.mangd), utanMangd);
   const enhet = ENHETER.includes(o.enhet)
     ? `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, ENHETER, o.enhet, x => x, av)}</div>`
     : `<div class="field"><label>Enhet</label>${val(`${a} data-falt="enhet"`, [o.enhet], o.enhet, x => x, ' disabled')}</div>`;

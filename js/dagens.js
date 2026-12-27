@@ -102,7 +102,7 @@ const RAD = { gammal: 'Planen kan vara inaktuell', saknas: 'Ingen plan hittades'
 /** S7b (D67): dagens svar är ok med tom lista (204 ger samma svar). */
 export const RAD_TOM = 'Inget pass planerat i dag';
 
-/** Vad Hem visar: rad (fast text eller tom) och kort (raderna) eller null = det fästa passet som förut.
+/** Vad Hem visar: rad (fast text eller tom) och kort (raderna, med det fästa passet under, D67) eller null = bara det fästa passet.
     forsok = läget för dagens senaste försök (fel och ignorerad syns bara utan sparat svar för i dag). */
 export function hemVy({ svar, idag, forsok = null }) {
   if (svar?.datum !== idag) return { rad: forsok === 'fel' || forsok === 'ignorerad' ? RAD.fel : '', kort: null };

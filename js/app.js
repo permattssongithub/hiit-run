@@ -70,8 +70,8 @@ function kort(kalla, p) {
   return `<button class="kort" data-k="${esc(nyckel(kalla, p.id))}"><b>${esc(p.namn)}</b><small>${esc([typer, taggar].filter(Boolean).join(' – '))}</small></button>`;
 }
 /* ---------- Dagens pass (S4, D64) ---------- */
-/* Hem visar korten från tjänsten (kopplade öppnar passet) eller, utan svar för i dag, det fästa passet som
-   förut. Valet för en titel sparas i meta dagens_val och följer exporten; svaret ligger i suffr-synk. */
+/* Hem visar korten från tjänsten (kopplade öppnar passet) och under dem det fästa passet (D67); utan svar
+   för i dag bara det fästa. Valet för en titel sparas i meta dagens_val och följer exporten; svaret ligger i suffr-synk. */
 const dagensKand = () => kandidater(mina.map(x => x.pass), bib.pass, borttagna);
 let dagensRader = null;
 let hemDag = null;   // S7 (D67): dagen Hem senast ritades för
@@ -195,7 +195,7 @@ function filtrera() {
       b.style.display = ja ? '' : 'none';
       if (ja) syns++;
     }
-    $(`#${id}Tom`).style.display = kortet.length && !syns ? '' : 'none';
+    $(`#${id}Tom`).style.display = kortet.length && !syns && q.trim() ? '' : 'none';   // S9h: bara när rutan har text
   }
 }
 
@@ -665,7 +665,7 @@ async function sparaSynk() {
 
 async function taBortSynk() {
   if (!konfigDb || !confirm('Ta bort synkens adresser och token? Loggen står kvar.')) return;
-  try { await konfigDb.taBort(); } catch { alert('Konfigurationen kunde inte tas bort.'); }
+  try { await konfigDb.taBort(); } catch { alert('Konfigurationen kunde inte tas bort.'); return; }   // S9h: inget annat ändras
   dagensSvar = null; dagensForsok = null;
   ritaDagens();
   await ritaSynk();
@@ -686,7 +686,7 @@ function koppla() {
     b.onclick = () => {
       document.querySelectorAll('#flikar button').forEach(x => x.classList.toggle('on', x === b));
       document.querySelectorAll('#skal .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.flik));
-      if (b.dataset.flik !== 'mer') lasMina().then(ritaListor);   // efter en migrering i Mer
+      if (b.dataset.flik !== 'mer') lasMina().then(ritaListor);   // efter en återställning i Mer
       if (b.dataset.flik === 'logg') ritaLogg();
       if (b.dataset.flik === 'mer') ritaSynk();
     };
@@ -709,7 +709,7 @@ function koppla() {
   $('#dTaBort').onclick = taBortValt;
   $('#dTaBortForslag').onclick = taBortForslag;
   $('#visaForslag').onclick = visaBorttagna;
-  $('#nyttPass').onclick = () => oppnaEditor({ utkast: nyttPass(allaId()), ny: true });
+  $('#nyttPass').onclick = () => { valt = null; oppnaEditor({ utkast: nyttPass(allaId()), ny: true }); };   // S9h: Avbryt går till listan
   $('#rAvbryt').onclick = () => { red = null; visa(valt ? 'detalj' : 'skal'); };
   $('#rSpara').onclick = sparaEditor;
   for (const typ of ['change', 'click', 'input']) $('#rForm').addEventListener(typ, ev => editorHandelse(ev, typ));

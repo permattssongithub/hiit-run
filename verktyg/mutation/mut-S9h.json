@@ -15,5 +15,13 @@
  {"kor": "node", "namn": "S9h: markeringen följer med till nästa begäran", "fil": "js/skarm.js", "fran": "        synligUnder = false;\n", "till": ""},
  {"kor": "node", "namn": "S9h: markeringen sätts även utan pågående begäran", "fil": "js/skarm.js", "fran": "    if (begaran) synligUnder = true;\n", "till": "    synligUnder = true;\n"},
  {"kor": "node", "namn": "S9h: inget nytt försök efter avslutad begäran", "fil": "js/skarm.js", "fran": "      if (igen) await begar();\n", "till": ""},
- {"kor": "node", "namn": "S9h: nytt försök i en loop", "fil": "js/skarm.js", "fran": "      if (igen) await begar();", "till": "      if (igen) { synligUnder = true; await begar(); }"}
+ {"kor": "node", "namn": "S9h: nytt försök i en loop", "fil": "js/skarm.js", "fran": "      if (igen) await begar();", "till": "      if (igen) { synligUnder = true; await begar(); }"},
+ {"kor": "node", "namn": "S9h: Nytt pass nollställer inte valt", "fil": "js/app.js", "fran": "() => { valt = null; oppnaEditor({ utkast: nyttPass(allaId()), ny: true }); }", "till": "() => { oppnaEditor({ utkast: nyttPass(allaId()), ny: true }); }"},
+ {"kor": "node", "namn": "S9h: Avbryt går alltid till listan", "fil": "js/app.js", "fran": "$('#rAvbryt').onclick = () => { red = null; visa(valt ? 'detalj' : 'skal'); };", "till": "$('#rAvbryt').onclick = () => { red = null; visa('skal'); };"},
+ {"kor": "node", "namn": "S9h: Ta bort fortsätter efter fel", "fil": "js/app.js", "fran": "alert('Konfigurationen kunde inte tas bort.'); return; }", "till": "alert('Konfigurationen kunde inte tas bort.'); }"},
+ {"kor": "node", "namn": "S9h: Mängd öppen för max och partner", "fil": "js/editor.js", "fran": "const utanMangd = !ENHETER.includes(o.enhet) ? ' disabled' : '';", "till": "const utanMangd = '';"},
+ {"kor": "node", "namn": "S9h: Mängd avstängd bara för max", "fil": "js/editor.js", "fran": "const utanMangd = !ENHETER.includes(o.enhet) ? ' disabled' : '';", "till": "const utanMangd = o.enhet === 'max' ? ' disabled' : '';"},
+ {"kor": "node", "namn": "S9h: Mängd avstängd för alla rader", "fil": "js/editor.js", "fran": "const utanMangd = !ENHETER.includes(o.enhet) ? ' disabled' : '';", "till": "const utanMangd = ' disabled';"},
+ {"kor": "node", "namn": "S9h: Inga träffar även med tom sökruta", "fil": "js/app.js", "fran": "kortet.length && !syns && q.trim() ? '' : 'none'", "till": "kortet.length && !syns ? '' : 'none'"},
+ {"kor": "node", "namn": "S9h: blanksteg räknas som text", "fil": "js/app.js", "fran": "!syns && q.trim() ?", "till": "!syns && q ?"}
 ]

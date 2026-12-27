@@ -17,7 +17,7 @@ export function klam({ startMs, slutMs, tickS, pausMs }) {
 
 export const NY_PAUS = Object.freeze({ pausMs: 0, sedan: null });
 
-/** Paustid ur motorns övergångar fore → efter vid tMs (performance.now-ms).
+/** Paustid ur motorns övergångar fore → efter vid tMs (passets klocka i ms, klocka.js; S9a).
     Paus börjar när pausad slår till, slutar när den släpper eller när passet tar slut. */
 export function pausRakna(acc, fore, efter, tMs) {
   const var_ = acc.sedan !== null;
