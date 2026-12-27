@@ -69,19 +69,41 @@ function klocka(s, f) {
   return nedrakning(f) ? Math.max(0, tak(f.dur_s - s.fasTid)) : golv(s.fasTid);
 }
 
-/* v2:s texter för de migrerade passen. Returnerar null för en fas som inte har en v2-motsvarighet. */
+/* S9d (fynd 1): vilken v2-fas f är i passet, eller null. Bara v2:s egna faser får v2:s texter; allt annat i
+   kopior av HIIT&Run och Deadly Dozen (vila efter, vilorader, tillagda rader, EMOM) går till generisk.
+   HIIT&Run: uppvärmning; amrap med tid och bara reps; fortime med exakt en rad löpning i m.
+   Deadly Dozen: uppvärmning; journey = rad utan namn, i m, med id i JOURNEYNAMN och en station (rad med
+   namn) efter sig i segmentet; labour = rad med namn (även nedräknad, v2-stationer i s). Inte amrap och EMOM.
+   Förloppsraden behöver inte v2Fas: v2:s löp- och journeyfaser (löpning, rodd, ski, cykel) är redan run i fargFor. */
+export function v2Fas(pass, f) {
+  const lage = v2Lage(pass);
+  if (!lage || f.typ === 'vila') return null;
+  const o = f.ovningar[0];
+  if (f.segTyp === 'intervall' && o?.id === 'uppvarmning') return 'uppvarmning';
+  if (lage === 'hiit') {
+    if (f.typ === 'amrap') return nedrakning(f) && f.ovningar.every(x => x.enhet === 'reps') ? 'amrap' : null;
+    const rader = pass.segment[f.seg].ovningar;
+    return f.segTyp === 'fortime' && rader.length === 1 && o?.id === 'lopning' && o.enhet === 'm' ? 'lopning' : null;
+  }
+  if (f.typ === 'amrap' || f.typ === 'lucka') return null;
+  if (o.namn !== undefined) return 'labour';
+  const station = pass.segment[f.seg].ovningar.slice(f.rad + 1).some(x => x.namn !== undefined);
+  return o.enhet === 'm' && Object.hasOwn(JOURNEYNAMN, o.id) && station ? 'journey' : null;
+}
+
+/* v2:s texter för de migrerade passen. Returnerar null för en fas som inte har en v2-motsvarighet (v2Fas). */
 function v2Text(s, f, ctx) {
   const pass = ctx.pass;
-  const lage = v2Lage(pass);
-  if (!lage) return null;
+  const typ = v2Fas(pass, f);
+  if (!typ) return null;
   const o = f.ovningar[0];
-  if (f.segTyp === 'intervall' && o?.id === 'uppvarmning')
+  if (typ === 'uppvarmning')
     return { lap: 'Start', fas: 'Uppvärmning', vad: [{ fore: '', text: 'Uppvärmning' }], spec: '', hint: 'Rörlighet, lätt jogg, teknik', farg: 'warm' };
-  if (lage === 'hiit') {
+  if (typ === 'amrap' || typ === 'lopning') {
     const amrap = pass.segment.map((g, i) => [g, i]).filter(([g]) => g.typ === 'amrap').map(([, i]) => i);
     const block = amrap.filter(i => i <= f.seg).length - 1;
     const lap = `Varv ${block + 1} av ${amrap.length}`;
-    if (f.typ === 'amrap')
+    if (typ === 'amrap')
       return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`, vad: f.ovningar.map(x => ({ fore: `${tal(iVarv(s, x).mangd)} ×`, text: namnPa(ctx, x) })), spec: '', hint: 'Så många varv du hinner', farg: 'amrap' };
     return { lap, fas: 'Löpning', vad: [{ fore: '', text: `${tal(o.mangd)} m` }], spec: '', hint: 'Tiden räknar upp', farg: 'run' };
   }
@@ -89,7 +111,7 @@ function v2Text(s, f, ctx) {
   const labour = rader.map((x, i) => [x, i]).filter(([x]) => x.namn !== undefined);
   const nr = labour.filter(([, i]) => i < f.rad).length;
   const lap = `Station ${Math.min(nr, labour.length - 1) + 1} av ${labour.length}`;
-  if (o.namn === undefined) {
+  if (typ === 'journey') {
     const nasta = labour[nr]?.[0];
     return { lap: `Station ${nr + 1} av ${labour.length}`, fas: 'Journey', vad: [{ fore: '', text: `${tal(o.mangd)} m ${JOURNEYNAMN[o.id] ?? namnPa(ctx, o)}` }],
       spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: 'Tiden räknar upp', farg: 'run' };
@@ -159,7 +181,7 @@ export function visning(s, ctx = {}) {
     nasta: nastaText(s, ctx),
     total,
     totText: fmt(total),
-    track: s.faser.map((x, i) => ({ run: fargFor(ctx, x) === 'run' || (v2Text(s, x, ctx)?.farg === 'run'), status: i < s.idx ? 'done' : i === s.idx ? 'now' : '' })),
+    track: s.faser.map((x, i) => ({ run: fargFor(ctx, x) === 'run', status: i < s.idx ? 'done' : i === s.idx ? 'now' : '' })),
   };
 }
 
@@ -167,20 +189,20 @@ export function visning(s, ctx = {}) {
     v2-passen får v2:s rader (logRow); övriga pass en rad per avslutad fas utom vila. */
 export function resultatrader(s, ctx = {}) {
   const pass = ctx.pass, ut = [];
-  const lage = v2Lage(pass);
   for (const post of s.logg) {
     const f = s.faser[post.nr];
     if (f.typ === 'vila') continue;
     const o = f.ovningar[0];
-    if (lage) {
-      if (f.segTyp === 'intervall' && o?.id === 'uppvarmning') continue;
-      if (lage === 'hiit') {
+    const typ = v2Fas(pass, f);
+    if (typ) {
+      if (typ === 'uppvarmning') continue;
+      if (typ === 'amrap' || typ === 'lopning') {
         const block = pass.segment.slice(0, f.seg + 1).filter(g => g.typ === 'amrap').length;
-        if (f.typ === 'amrap') ut.push({ label: `Block ${block}`, val: `${post.amrap.varv} varv` });
+        if (typ === 'amrap') ut.push({ label: `Block ${block}`, val: `${post.amrap.varv} varv` });
         else ut.push({ label: `Löpning ${block} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });
       } else {
         const nr = pass.segment[f.seg].ovningar.filter((x, i) => i < f.rad && x.namn !== undefined).length;
-        if (o.namn === undefined) ut.push({ label: `Journey ${nr + 1} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });
+        if (typ === 'journey') ut.push({ label: `Journey ${nr + 1} · ${tal(o.mangd)} m`, val: fmt(golv(post.tid_s)), j: true });
         else ut.push({ label: `${nr + 1}. ${o.namn}`, val: fmt(golv(post.tid_s)) });
       }
       continue;

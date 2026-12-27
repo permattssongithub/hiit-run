@@ -1,0 +1,1310 @@
+{
+ "hiit-run herr": {
+  "vyer": [
+   {
+    "lap": "Start",
+    "fas": "Uppvärmning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Uppvärmning"
+     }
+    ],
+    "spec": "",
+    "hint": "Rörlighet, lätt jogg, teknik",
+    "farg": "warm",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 1 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "10 ×",
+      "text": "Goblet squats"
+     },
+     {
+      "fore": "12 ×",
+      "text": "Gorilla rows"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 1 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 2 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "10 ×",
+      "text": "Weighted lunges"
+     },
+     {
+      "fore": "8 ×",
+      "text": "Burpee box jumps"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 2 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 3 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "12 ×",
+      "text": "Bent-over rows"
+     },
+     {
+      "fore": "10 ×",
+      "text": "Push-ups"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 3 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 4 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "8 ×",
+      "text": "Burpees"
+     },
+     {
+      "fore": "15 ×",
+      "text": "Sit-ups"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 4 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "klart": true
+   }
+  ],
+  "rader": [
+   {
+    "label": "Block 1",
+    "val": "80 varv"
+   },
+   {
+    "label": "Löpning 1 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 2",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 2 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 3",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 3 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 4",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 4 · 800 m",
+    "val": "00:00",
+    "j": true
+   }
+  ]
+ },
+ "hiit-run dam": {
+  "vyer": [
+   {
+    "lap": "Start",
+    "fas": "Uppvärmning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Uppvärmning"
+     }
+    ],
+    "spec": "",
+    "hint": "Rörlighet, lätt jogg, teknik",
+    "farg": "warm",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 1 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "10 ×",
+      "text": "Goblet squats"
+     },
+     {
+      "fore": "12 ×",
+      "text": "Gorilla rows"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 1 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 2 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "10 ×",
+      "text": "Weighted lunges"
+     },
+     {
+      "fore": "8 ×",
+      "text": "Burpee box jumps"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 2 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 3 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "12 ×",
+      "text": "Bent-over rows"
+     },
+     {
+      "fore": "10 ×",
+      "text": "Push-ups"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 3 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 4 av 4",
+    "fas": "4 min AMRAP",
+    "vad": [
+     {
+      "fore": "8 ×",
+      "text": "Burpees"
+     },
+     {
+      "fore": "15 ×",
+      "text": "Sit-ups"
+     }
+    ],
+    "spec": "",
+    "hint": "Så många varv du hinner",
+    "farg": "amrap",
+    "track": "--r-r-r-r"
+   },
+   {
+    "lap": "Varv 4 av 4",
+    "fas": "Löpning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "800 m"
+     }
+    ],
+    "spec": "",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "--r-r-r-r"
+   },
+   {
+    "klart": true
+   }
+  ],
+  "rader": [
+   {
+    "label": "Block 1",
+    "val": "80 varv"
+   },
+   {
+    "label": "Löpning 1 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 2",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 2 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 3",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 3 · 800 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "Block 4",
+    "val": "79 varv"
+   },
+   {
+    "label": "Löpning 4 · 800 m",
+    "val": "00:00",
+    "j": true
+   }
+  ]
+ },
+ "deadly-dozen herr": {
+  "vyer": [
+   {
+    "lap": "Start",
+    "fas": "Uppvärmning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Uppvärmning"
+     }
+    ],
+    "spec": "",
+    "hint": "Rörlighet, lätt jogg, teknik",
+    "farg": "warm",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 1 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Farmers carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 1 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Farmers carry"
+     }
+    ],
+    "spec": "240 m · 2 × 24 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 2 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Marklyft",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 2 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Marklyft"
+     }
+    ],
+    "spec": "60 reps · 1 × 32 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 3 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Lunges",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 3 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Lunges"
+     }
+    ],
+    "spec": "60 m · 2 × 12.5 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 4 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Snatch (alt.)",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 4 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Snatch (alt.)"
+     }
+    ],
+    "spec": "60 reps · 1 × 15 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 5 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Burpee broad jump",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 5 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Burpee broad jump"
+     }
+    ],
+    "spec": "60 m · Kroppsvikt",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 6 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Goblet squat",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 6 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Goblet squat"
+     }
+    ],
+    "spec": "60 reps · 1 × 16 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 7 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Front carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 7 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Front carry"
+     }
+    ],
+    "spec": "240 m · 1 × 25 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 8 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Push press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 8 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Push press"
+     }
+    ],
+    "spec": "60 reps · 2 × 12.5 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 9 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Bear crawl",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 9 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Bear crawl"
+     }
+    ],
+    "spec": "120 m · Kroppsvikt",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 10 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Clean & press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 10 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Clean & press"
+     }
+    ],
+    "spec": "60 reps · 1 × 15 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 11 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Overhead carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 11 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Overhead carry"
+     }
+    ],
+    "spec": "180 m · 1 × 15 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 12 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Devil press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 12 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Devil press"
+     }
+    ],
+    "spec": "20 reps · 2 × 10 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "klart": true
+   }
+  ],
+  "rader": [
+   {
+    "label": "Journey 1 · 400 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "1. Farmers carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 2 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "2. Marklyft",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 3 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "3. Lunges",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 4 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "4. Snatch (alt.)",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 5 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "5. Burpee broad jump",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 6 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "6. Goblet squat",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 7 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "7. Front carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 8 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "8. Push press",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 9 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "9. Bear crawl",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 10 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "10. Clean & press",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 11 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "11. Overhead carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 12 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "12. Devil press",
+    "val": "00:03"
+   }
+  ]
+ },
+ "deadly-dozen dam": {
+  "vyer": [
+   {
+    "lap": "Start",
+    "fas": "Uppvärmning",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Uppvärmning"
+     }
+    ],
+    "spec": "",
+    "hint": "Rörlighet, lätt jogg, teknik",
+    "farg": "warm",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 1 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Farmers carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 1 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Farmers carry"
+     }
+    ],
+    "spec": "240 m · 2 × 24 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 2 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Marklyft",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 2 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Marklyft"
+     }
+    ],
+    "spec": "60 reps · 1 × 32 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 3 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Lunges",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 3 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Lunges"
+     }
+    ],
+    "spec": "60 m · 2 × 12.5 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 4 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Snatch (alt.)",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 4 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Snatch (alt.)"
+     }
+    ],
+    "spec": "60 reps · 1 × 15 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 5 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Burpee broad jump",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 5 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Burpee broad jump"
+     }
+    ],
+    "spec": "60 m · Kroppsvikt",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 6 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Goblet squat",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 6 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Goblet squat"
+     }
+    ],
+    "spec": "60 reps · 1 × 16 kg · Kettlebell",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 7 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Front carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 7 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Front carry"
+     }
+    ],
+    "spec": "240 m · 1 × 25 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 8 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Push press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 8 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Push press"
+     }
+    ],
+    "spec": "60 reps · 2 × 12.5 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 9 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Bear crawl",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 9 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Bear crawl"
+     }
+    ],
+    "spec": "120 m · Kroppsvikt",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 10 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Clean & press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 10 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Clean & press"
+     }
+    ],
+    "spec": "60 reps · 1 × 15 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 11 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Overhead carry",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 11 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Overhead carry"
+     }
+    ],
+    "spec": "180 m · 1 × 15 kg · Viktskiva",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 12 av 12",
+    "fas": "Journey",
+    "vad": [
+     {
+      "fore": "",
+      "text": "400 m Löpning"
+     }
+    ],
+    "spec": "Nästa: Devil press",
+    "hint": "Tiden räknar upp",
+    "farg": "run",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "lap": "Station 12 av 12",
+    "fas": "Labour",
+    "vad": [
+     {
+      "fore": "",
+      "text": "Devil press"
+     }
+    ],
+    "spec": "20 reps · 2 × 10 kg · Hantlar",
+    "hint": "Tiden räknar upp",
+    "farg": "amrap",
+    "track": "-r-r-r-r-r-r-r-r-r-r-r-r-"
+   },
+   {
+    "klart": true
+   }
+  ],
+  "rader": [
+   {
+    "label": "Journey 1 · 400 m",
+    "val": "00:00",
+    "j": true
+   },
+   {
+    "label": "1. Farmers carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 2 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "2. Marklyft",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 3 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "3. Lunges",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 4 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "4. Snatch (alt.)",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 5 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "5. Burpee broad jump",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 6 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "6. Goblet squat",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 7 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "7. Front carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 8 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "8. Push press",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 9 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "9. Bear crawl",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 10 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "10. Clean & press",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 11 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "11. Overhead carry",
+    "val": "00:03"
+   },
+   {
+    "label": "Journey 12 · 400 m",
+    "val": "00:03",
+    "j": true
+   },
+   {
+    "label": "12. Devil press",
+    "val": "00:03"
+   }
+  ]
+ }
+}
