@@ -140,13 +140,13 @@ const kropp = (() => {
   return i < 0 ? '' : app.slice(i, app.indexOf('\n}\n', i));
 })();
 
-test('app.js: startaPass är synkron och anropar startaLjud före vakna, rita och första pip', () => {
+test('app.js: startaPass är synkron och anropar startaLjud före skärmlåset, rita och första pip', () => {
   assert.ok(kropp, 'function startaPass() { saknas (eller är async)');
   const i = kropp.indexOf('startaLjud(window, PIP.start');
   assert.ok(i > 0, 'startaLjud(window, PIP.start, …) anropas inte');
   const fore = kropp.slice(0, i);
   assert.doesNotMatch(fore, /\bawait\b|\.then\(|setTimeout|async/, 'asynkront steg före startaLjud');
-  for (const n of ['pip(', 'vakna(', 'rita(']) assert.ok(!fore.includes(n), `${n} före startaLjud`);
+  for (const n of ['pip(', 'skarm.pa(', 'rita(']) assert.ok(!fore.includes(n), `${n} före startaLjud`);
 });
 
 test('app.js: allt ljud via ljud.js, startpipet inte längre via Web Audio', () => {

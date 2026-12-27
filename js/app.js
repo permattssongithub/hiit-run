@@ -19,6 +19,7 @@ import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
 import { skapaKlocka } from './klocka.js';
+import { skapaSkarm } from './skarm.js';
 import { loggRader, loggHtml } from './loggvy.js';
 import { matchar } from './sok.js';
 import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
@@ -50,13 +51,8 @@ let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVa
 /* ---------- Ljud och skärm ---------- */
 /* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
 let ac = null;
-let wake = null;
-async function vakna(pa) {
-  try {
-    if (pa && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen');
-    else if (wake) { wake.release(); wake = null; }
-  } catch { /* stöds inte */ }
-}
+/* S9b (D72): skärmlåset i skarm.js – begärs om när sidan blir synlig; nekat lås visar raden i körvyn. */
+let skarm = null;
 
 function visa(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 
@@ -593,7 +589,7 @@ function startaPass() {
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
   ac = startaLjud(window, PIP.start, ac);
-  visa('run'); vakna(true);
+  visa('run'); skarm.pa();
   rita();
   kor.timer = setInterval(tick, 250);
 }
@@ -601,7 +597,7 @@ function startaPass() {
 /* Idempotent (D27): avsluta ger samma post vid nästa anrop och sparandet görs bara en gång. */
 function slut() {
   const slutDatum = new Date();
-  clearInterval(kor.timer); kor.timer = null; vakna(false);
+  clearInterval(kor.timer); kor.timer = null; skarm.av();
   const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: nu() * 1000, uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
   kor = r.kor;
   if (r.ny && r.post) sparaPost(r.post);
@@ -678,6 +674,7 @@ async function testaSynk() {
 
 /* ---------- Knappar ---------- */
 function koppla() {
+  skarm = skapaSkarm({ navigator: globalThis.navigator, document, nar: l => { $('#skarmRad').hidden = l !== 'kan-slackas'; } });
   document.querySelectorAll('#flikar button').forEach(b => {
     b.onclick = () => {
       document.querySelectorAll('#flikar button').forEach(x => x.classList.toggle('on', x === b));
@@ -726,7 +723,6 @@ function koppla() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;
     tick();
-    if (wake === null) vakna(true);
   });
 }
 

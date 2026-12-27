@@ -11,5 +11,5 @@
  {"kor":"node","namn":"L: AudioContext återanvänds inte","fil":"js/ljud.js","fran":"ac = ac || (AC ? new AC() : null);","till":"ac = AC ? new AC() : null;"},
  {"kor":"node","namn":"L: Blob-URL:en släpps aldrig","fil":"js/ljud.js","fran":"a.addEventListener('ended', () => env.URL.revokeObjectURL(url));","till":""},
  {"kor":"node","namn":"A: Web Audio-startpipet tillbaka före startaLjud","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);","till":"  pip(ac, PIP.start); ac = startaLjud(window, PIP.start, ac);"},
- {"kor":"node","namn":"A: vakna före startaLjud","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n  visa('run'); vakna(true);","till":"  vakna(true); ac = startaLjud(window, PIP.start, ac);\n  visa('run');"}
+ {"kor":"node","namn":"A: vakna före startaLjud","fil":"js/app.js","fran":"  ac = startaLjud(window, PIP.start, ac);\n  visa('run'); skarm.pa();","till":"  skarm.pa(); ac = startaLjud(window, PIP.start, ac);\n  visa('run');"}
 ]
