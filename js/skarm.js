@@ -4,10 +4,13 @@
    begärs det igen så länge läget gäller – även om låset finns kvar men har released === true (om
    händelsen uteblev). Släpps låset medan sidan är synlig görs ett enda försök direkt per synlig period,
    aldrig en loop. En pågående begäran återanvänds (inga dubbla lås), och ett lås som kommer efter av()
-   släpps direkt. nar(läge) meddelar vyn: 'tand', 'kan-slackas' (nekat eller saknas) eller 'av'. */
+   släpps direkt. nar(läge) meddelar vyn: 'tand', 'kan-slackas' (nekat eller saknas) eller 'av'.
+   S9h: nekas låset efter av() visas inte raden. Blir sidan synlig medan en begäran pågår och nekas den
+   begäran sedan, begärs låset en gång till (sidan kan ha varit dold när den nekades); markeringen gäller
+   bara den pågående begäran, så det blir aldrig en loop. */
 
 export function skapaSkarm({ navigator, document, nar = () => {} }) {
-  let onskas = false, las = null, begaran = null, direktForsokt = false;
+  let onskas = false, las = null, begaran = null, direktForsokt = false, synligUnder = false;
 
   function begar() {
     if (!onskas || document.hidden) return Promise.resolve();
@@ -16,6 +19,7 @@ export function skapaSkarm({ navigator, document, nar = () => {} }) {
     const wl = navigator?.wakeLock;
     if (!wl || typeof wl.request !== 'function') { nar('kan-slackas'); return Promise.resolve(); }
     begaran = (async () => {
+      let igen = false;
       try {
         const l = await wl.request('screen');
         if (!onskas) { try { await l.release(); } catch { /* redan släppt */ } return; }
@@ -24,10 +28,14 @@ export function skapaSkarm({ navigator, document, nar = () => {} }) {
         nar('tand');
       } catch {
         las = null;
-        nar('kan-slackas');
+        if (!onskas) return;
+        if (synligUnder && !document.hidden) igen = true;
+        else nar('kan-slackas');
       } finally {
         begaran = null;
+        synligUnder = false;
       }
+      if (igen) await begar();
     })();
     return begaran;
   }
@@ -43,6 +51,7 @@ export function skapaSkarm({ navigator, document, nar = () => {} }) {
   document.addEventListener?.('visibilitychange', () => {
     if (document.hidden) return;
     direktForsokt = false;
+    if (begaran) synligUnder = true;
     begar();
   });
 

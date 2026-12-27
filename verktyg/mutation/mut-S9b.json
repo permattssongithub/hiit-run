@@ -1,6 +1,6 @@
 [
  {"kor": "node", "namn": "S9b: ingen lyssnare på release", "fil": "js/skarm.js", "fran": "        l.addEventListener?.('release', () => { if (las === l) { las = null; slapptSynlig(); } });\n", "till": ""},
- {"kor": "node", "namn": "S9b: ingen ny begäran när sidan blir synlig", "fil": "js/skarm.js", "fran": "    direktForsokt = false;\n    begar();\n", "till": "    direktForsokt = false;\n"},
+ {"kor": "node", "namn": "S9b: ingen ny begäran när sidan blir synlig", "fil": "js/skarm.js", "fran": "    if (begaran) synligUnder = true;\n    begar();\n", "till": "    if (begaran) synligUnder = true;\n"},
  {"kor": "node", "namn": "S9b: released ignoreras", "fil": "js/skarm.js", "fran": "if (las && !las.released) return Promise.resolve();", "till": "if (las) return Promise.resolve();"},
  {"kor": "node", "namn": "S9b: inget direkt försök när låset släpps medan sidan är synlig", "fil": "js/skarm.js", "fran": "    direktForsokt = true;\n    begar();\n", "till": "    direktForsokt = true;\n"},
  {"kor": "node", "namn": "S9b: loop i stället för ett försök", "fil": "js/skarm.js", "fran": "    if (direktForsokt) { nar('kan-slackas'); return; }\n", "till": ""},
@@ -8,7 +8,7 @@
  {"kor": "node", "namn": "S9b: sent lås släpps inte", "fil": "js/skarm.js", "fran": "        if (!onskas) { try { await l.release(); } catch { /* redan släppt */ } return; }\n", "till": ""},
  {"kor": "node", "namn": "S9b: av tar inte bort läget", "fil": "js/skarm.js", "fran": "    av() {\n      onskas = false;\n", "till": "    av() {\n"},
  {"kor": "node", "namn": "S9b: av släpper inte låset", "fil": "js/skarm.js", "fran": "      if (l && !l.released) { try { l.release()?.catch?.(() => {}); } catch { /* redan släppt */ } }\n", "till": ""},
- {"kor": "node", "namn": "S9b: nekat lås ger inte raden", "fil": "js/skarm.js", "fran": "        las = null;\n        nar('kan-slackas');", "till": "        las = null;\n        nar('tand');"},
+ {"kor": "node", "namn": "S9b: nekat lås ger inte raden", "fil": "js/skarm.js", "fran": "        else nar('kan-slackas');", "till": "        else nar('tand');"},
  {"kor": "node", "namn": "S9b: raden visas aldrig", "fil": "js/app.js", "fran": "$('#skarmRad').hidden = l !== 'kan-slackas';", "till": "$('#skarmRad').hidden = true;"},
  {"kor": "node", "namn": "S9b: raden döljs aldrig", "fil": "js/app.js", "fran": "$('#skarmRad').hidden = l !== 'kan-slackas';", "till": "if (l === 'kan-slackas') $('#skarmRad').hidden = false;"},
  {"kor": "node", "namn": "S9b: inget lås vid start", "fil": "js/app.js", "fran": "  visa('run'); skarm.pa();", "till": "  visa('run');"},

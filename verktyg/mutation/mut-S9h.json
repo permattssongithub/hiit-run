@@ -7,5 +7,13 @@
  {"kor": "node", "namn": "S9h: texten för pip saknas", "fil": "js/aterstall.js", "fran": "  pip: 'Pip även i tyst läge är på (tempo) – stäng av den under Mer och försök igen',\n", "till": ""},
  {"kor": "node", "namn": "S9h: appen lyssnar inte efter återställningen", "fil": "js/app.js", "fran": "  document.addEventListener('suffr-aterstalld', () => { lasPip(); });\n", "till": ""},
  {"kor": "node", "namn": "S9h: återställningen ändrar bara kryssrutan", "fil": "js/app.js", "fran": "document.addEventListener('suffr-aterstalld', () => { lasPip(); });", "till": "document.addEventListener('suffr-aterstalld', () => { $('#pipTyst').checked = true; });"},
- {"kor": "node", "namn": "S9h: diagnos meddelar inte återställningen", "fil": "js/diagnos.js", "fran": "        if (r.ok) { try { env.document.dispatchEvent?.(new Event('suffr-aterstalld')); } catch { /* gäller efter omstart */ } }\n", "till": ""}
+ {"kor": "node", "namn": "S9h: diagnos meddelar inte återställningen", "fil": "js/diagnos.js", "fran": "        if (r.ok) { try { env.document.dispatchEvent?.(new Event('suffr-aterstalld')); } catch { /* gäller efter omstart */ } }\n", "till": ""},
+ {"kor": "node", "namn": "S9h: nekat efter av ger raden", "fil": "js/skarm.js", "fran": "        if (!onskas) return;\n", "till": ""},
+ {"kor": "node", "namn": "S9h: inget nytt försök efter synlig", "fil": "js/skarm.js", "fran": "if (synligUnder && !document.hidden) igen = true;", "till": "if (false) igen = true;"},
+ {"kor": "node", "namn": "S9h: nytt försök även när sidan är dold", "fil": "js/skarm.js", "fran": "if (synligUnder && !document.hidden) igen = true;", "till": "if (synligUnder) igen = true;"},
+ {"kor": "node", "namn": "S9h: raden visas även när ett nytt försök görs", "fil": "js/skarm.js", "fran": "        if (synligUnder && !document.hidden) igen = true;\n        else nar('kan-slackas');", "till": "        if (synligUnder && !document.hidden) igen = true;\n        nar('kan-slackas');"},
+ {"kor": "node", "namn": "S9h: markeringen följer med till nästa begäran", "fil": "js/skarm.js", "fran": "        synligUnder = false;\n", "till": ""},
+ {"kor": "node", "namn": "S9h: markeringen sätts även utan pågående begäran", "fil": "js/skarm.js", "fran": "    if (begaran) synligUnder = true;\n", "till": "    synligUnder = true;\n"},
+ {"kor": "node", "namn": "S9h: inget nytt försök efter avslutad begäran", "fil": "js/skarm.js", "fran": "      if (igen) await begar();\n", "till": ""},
+ {"kor": "node", "namn": "S9h: nytt försök i en loop", "fil": "js/skarm.js", "fran": "      if (igen) await begar();", "till": "      if (igen) { synligUnder = true; await begar(); }"}
 ]
