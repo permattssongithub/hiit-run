@@ -89,6 +89,8 @@ export async function starta(env = globalThis) {
         const { begarBestandig } = await import('./lagring.js');
         const r = await at.aterstall({ text, lasKalla, lagring, logglagring, storage: env.localStorage, begarBestandig: () => begarBestandig(env.navigator) });
         env.alert?.(at.resultatText(r));
+        /* S9h: app.js läser in inställningarna igen (Pip även i tyst läge gäller direkt). */
+        if (r.ok) { try { env.document.dispatchEvent?.(new Event('suffr-aterstalld')); } catch { /* gäller efter omstart */ } }
       } catch (e) { env.alert?.(`Återställningen misslyckades: ${e?.message ?? e}`); }
       await uppdatera();
     };

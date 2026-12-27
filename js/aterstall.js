@@ -1,6 +1,7 @@
 /* K6R: återställning från exportfil (D34–D36). Bara till en tom app, ingen sammanslagning.
    Hela filen valideras innan något skrivs. */
 import { sha256 } from './k3.js';
+import { PIP_NYCKEL } from './logglagring.js';
 
 /** Exportfilens toppfält (k3.byggExport med logglagring), exakt dessa. */
 export const FALT = ['format', 'version', 'skapad', 'hiitrun2_raw', 'hiitrun2_sha256', 'indexeddb', 'logg', 'tempo'];
@@ -56,7 +57,8 @@ export async function lasAterstallning(text) {
 }
 
 /** Tom-kontrollen (D35). → null när appen är tom, annars den första icke-tomma källan:
-    'hiitrun2' | 'pass' | 'meta' | 'logg' | 'tempo', eller 'lagring' om något inte går att läsa. */
+    'hiitrun2' | 'pass' | 'meta' | 'logg' | 'tempo', eller 'lagring' om något inte går att läsa.
+    S9h: 'pip' när den enda posten i tempo är inställningen Pip även i tyst läge (den finns bara när valet är på). */
 export async function tomOrsak({ lasKalla, lagring, logglagring }) {
   let raw;
   try { raw = lasKalla(); } catch { return 'lagring'; }
@@ -67,7 +69,7 @@ export async function tomOrsak({ lasKalla, lagring, logglagring }) {
   if (h3.pass.length) return 'pass';
   if (h3.meta.length) return 'meta';
   if (lg.logg.length) return 'logg';
-  if (lg.tempo.length) return 'tempo';
+  if (lg.tempo.length) return lg.tempo.every(t => t.nyckel === PIP_NYCKEL) ? 'pip' : 'tempo';
   return null;
 }
 
@@ -136,6 +138,7 @@ const KALLTEXT = {
   meta: 'metadata finns redan (meta), t.ex. efter Exportera, Fäst eller ett startat pass',
   logg: 'loggposter finns redan (logg)',
   tempo: 'tempo eller enhetsval finns redan (tempo)',
+  pip: 'Pip även i tyst läge är på (tempo) – stäng av den under Mer och försök igen',
   lagring: 'lagringen går inte att läsa (lagring)',
 };
 

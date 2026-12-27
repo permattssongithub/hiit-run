@@ -732,10 +732,18 @@ function koppla() {
     tick();
     if (ac && ac.state !== 'running') { try { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } catch { /* inget ljud */ } }   // S9f: iOS avbryter vid appbyte
   });
+  document.addEventListener('suffr-aterstalld', () => { lasPip(); });
   $('#pipTyst').onchange = async () => {
     pipTyst = $('#pipTyst').checked === true;
     try { await loggDb?.sparaPip(pipTyst); } catch { /* värdet gäller ändå tills appen startas om */ }
   };
+}
+
+/* S9f: inställningen läses vid start. S9h: och efter en återställning i Mer (diagnos.js meddelar),
+   så att en återställd inställning gäller direkt i kryssrutan och vid nästa start av pass. */
+async function lasPip() {
+  try { pipTyst = loggDb ? await loggDb.hamtaPip() : false; } catch { pipTyst = false; }
+  $('#pipTyst').checked = pipTyst;
 }
 
 async function starta2() {
@@ -743,8 +751,7 @@ async function starta2() {
   try { bib = await laddaBibliotek(); } catch { /* listan blir tom */ }
   try { lagring = await oppna(); } catch { lagring = null; }
   try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
-  try { pipTyst = loggDb ? await loggDb.hamtaPip() : false; } catch { pipTyst = false; }
-  $('#pipTyst').checked = pipTyst;
+  await lasPip();
   await lasMina();
   ritaListor();
   try { konfigDb = await oppnaKonfig(); } catch { konfigDb = null; }

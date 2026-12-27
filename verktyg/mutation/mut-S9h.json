@@ -1,0 +1,11 @@
+[
+ {"kor": "node", "namn": "S9h: AV skriver posten som förut", "fil": "js/logglagring.js", "fran": "if (pa) s.put({ nyckel: PIP_NYCKEL, pa }); else s.delete(PIP_NYCKEL);", "till": "s.put({ nyckel: PIP_NYCKEL, pa });"},
+ {"kor": "node", "namn": "S9h: AV tar inte bort posten", "fil": "js/logglagring.js", "fran": "if (pa) s.put({ nyckel: PIP_NYCKEL, pa }); else s.delete(PIP_NYCKEL);", "till": "if (pa) s.put({ nyckel: PIP_NYCKEL, pa });"},
+ {"kor": "node", "namn": "S9h: AV tömmer hela tempo", "fil": "js/logglagring.js", "fran": "else s.delete(PIP_NYCKEL);", "till": "else s.clear();"},
+ {"kor": "node", "namn": "S9h: ingen egen vägran för pip", "fil": "js/aterstall.js", "fran": "return lg.tempo.every(t => t.nyckel === PIP_NYCKEL) ? 'pip' : 'tempo';", "till": "return 'tempo';"},
+ {"kor": "node", "namn": "S9h: pip även med annat i tempo", "fil": "js/aterstall.js", "fran": "lg.tempo.every(t => t.nyckel === PIP_NYCKEL)", "till": "lg.tempo.some(t => t.nyckel === PIP_NYCKEL)"},
+ {"kor": "node", "namn": "S9h: texten för pip saknas", "fil": "js/aterstall.js", "fran": "  pip: 'Pip även i tyst läge är på (tempo) – stäng av den under Mer och försök igen',\n", "till": ""},
+ {"kor": "node", "namn": "S9h: appen lyssnar inte efter återställningen", "fil": "js/app.js", "fran": "  document.addEventListener('suffr-aterstalld', () => { lasPip(); });\n", "till": ""},
+ {"kor": "node", "namn": "S9h: återställningen ändrar bara kryssrutan", "fil": "js/app.js", "fran": "document.addEventListener('suffr-aterstalld', () => { lasPip(); });", "till": "document.addEventListener('suffr-aterstalld', () => { $('#pipTyst').checked = true; });"},
+ {"kor": "node", "namn": "S9h: diagnos meddelar inte återställningen", "fil": "js/diagnos.js", "fran": "        if (r.ok) { try { env.document.dispatchEvent?.(new Event('suffr-aterstalld')); } catch { /* gäller efter omstart */ } }\n", "till": ""}
+]
