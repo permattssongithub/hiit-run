@@ -142,7 +142,9 @@ function generisk(s, f, ctx) {
    och varv är den fasens egna (bygg() har redan räknat dem per varv och kön). Decimalkomma. */
 const arVila = f => f.typ === 'vila' || (f.typ !== 'amrap' && f.ovningar[0]?.id === 'vila');
 const komma = x => tal(x).replace('.', ',');
-const mangdNasta = o => (o.enhet === 'max' || o.enhet === 'partner' ? fore(o) : `${komma(o.mangd)} ${o.enhet}`);
+/* S9c2: hela minuter från 120 s skrivs i minuter ("15 min"), övriga tider som förut ("90 s"). Bara i Nästa. */
+const minuter = o => o.enhet === 's' && o.mangd >= 120 && o.mangd % 60 === 0;
+const mangdNasta = o => (o.enhet === 'max' || o.enhet === 'partner' ? fore(o) : minuter(o) ? `${o.mangd / 60} min` : `${komma(o.mangd)} ${o.enhet}`);
 const viktNasta = o => (typeof o.kg === 'number' ? `${(o.antal ?? 1) > 1 ? `${o.antal} × ` : ''}${komma(o.kg)} kg` : '');
 
 /** "Nästa: …" under vila, "Sista vilan" när ingen fas följer, annars null. */

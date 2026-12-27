@@ -1,5 +1,5 @@
 /* S9c (D72 "3 a"): körvyn visar Nästa under vila i #nasta och döljer raden annars. Layouten: raden ligger
-   i .mid, högst två rader (line-clamp) och .mid klipper överskott, så att knapparna aldrig flyttas eller
+   i .mid, högst fem rader (line-clamp, S9c2) och .mid klipper överskott, så att knapparna aldrig flyttas eller
    täcks; beteendet på 393 × 852 provas i Chromium och i telefonen. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,13 +33,13 @@ test('S9c: #nasta visas under vilan med nästa set och döljs utanför vila', { 
   assert.ok(await vantaTills(() => d.skarm() === 'done'));
 });
 
-test('S9c: index.html – #nasta i .mid före knapparna, två rader, .mid klipper; [hidden] döljer den', () => {
+test('S9c: index.html – #nasta i .mid före knapparna, fem rader, .mid klipper; [hidden] döljer den', () => {
   const h = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const run = h.slice(h.indexOf('<section id="run"'), h.indexOf('</section>', h.indexOf('<section id="run"')));
   const mid = run.slice(run.indexOf('<div class="mid">'), run.indexOf('<div class="ctrl">'));
   assert.match(mid, /<div class="nasta" id="nasta" hidden><\/div>/);
   const stil = h.slice(h.indexOf('/* ---------- SUFFR ---------- */'), h.indexOf('</style>'));
-  assert.match(stil, /\n\.nasta\{[^}]*display:-webkit-box;[^}]*-webkit-box-orient:vertical;[^}]*-webkit-line-clamp:2;[^}]*overflow:hidden[^}]*\}\n/);
+  assert.match(stil, /\n\.nasta\{[^}]*display:-webkit-box;[^}]*-webkit-box-orient:vertical;[^}]*-webkit-line-clamp:5;[^}]*overflow:hidden[^}]*\}\n/);
   assert.match(stil, /\n#run \.mid\{overflow:hidden\}\n/);
   assert.match(stil, /\n#skarmRad\[hidden\],#nasta\[hidden\]\{display:none\}\n/);
 });
