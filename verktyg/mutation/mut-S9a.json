@@ -1,0 +1,16 @@
+[
+ {"kor": "node", "namn": "S9a: tröskeln ignoreras (alltid performance)", "fil": "js/klocka.js", "fran": "ms += dd > dp + troskelMs ? dd : Math.max(dp, 0);", "till": "ms += Math.max(dp, 0);"},
+ {"kor": "node", "namn": "S9a: alltid Date", "fil": "js/klocka.js", "fran": "ms += dd > dp + troskelMs ? dd : Math.max(dp, 0);", "till": "ms += dd;"},
+ {"kor": "node", "namn": "S9a: jämförelsen åt fel håll", "fil": "js/klocka.js", "fran": "dd > dp + troskelMs ?", "till": "dd < dp + troskelMs ?"},
+ {"kor": "node", "namn": "S9a: tröskeln noll", "fil": "js/klocka.js", "fran": "dd > dp + troskelMs ?", "till": "dd > dp ?"},
+ {"kor": "node", "namn": "S9a: tröskeln 20 s", "fil": "js/klocka.js", "fran": "export const TROSKEL_MS = 2000;", "till": "export const TROSKEL_MS = 20000;"},
+ {"kor": "node", "namn": "S9a: performance bakåt flyttar klockan bakåt", "fil": "js/klocka.js", "fran": ": Math.max(dp, 0);", "till": ": dp;"},
+ {"kor": "node", "namn": "S9a: nu() tillbaka på performance.now", "fil": "js/app.js", "fran": "const nu = () => kor.klocka.las();", "till": "const nu = () => performance.now() / 1000;"},
+ {"kor": "node", "namn": "S9a: starta på performance.now", "fil": "js/app.js", "fran": "starta(b.faser, klocka.las(), b)", "till": "starta(b.faser, performance.now() / 1000, b)"},
+ {"kor": "node", "namn": "S9a: tick på performance.now", "fil": "js/app.js", "fran": "steg(s => hantera(s, { typ: 'tick', t: nu() }))", "till": "steg(s => hantera(s, { typ: 'tick', t: performance.now() / 1000 }))"},
+ {"kor": "node", "namn": "S9a: paus-tryck på performance.now", "fil": "js/app.js", "fran": "steg(s => tryck(s, 'paus', nu()))", "till": "steg(s => tryck(s, 'paus', performance.now() / 1000))"},
+ {"kor": "node", "namn": "S9a: pausRakna på performance.now", "fil": "js/app.js", "fran": "kor.paus = pausRakna(kor.paus, fore, kor.s, nu() * 1000);", "till": "kor.paus = pausRakna(kor.paus, fore, kor.s, performance.now());"},
+ {"kor": "node", "namn": "S9a: avsluta på performance.now", "fil": "js/app.js", "fran": "tMs: nu() * 1000, uuid:", "till": "tMs: performance.now(), uuid:"},
+ {"kor": "node", "namn": "S9a: ett pip per passerad fas", "fil": "js/knappar.js", "fran": "if (efter.idx !== fore.idx) return [visning(efter, ctx).farg === 'run' ? PIP.fasLop : PIP.fas];", "till": "if (efter.idx !== fore.idx) return Array.from({ length: efter.idx - fore.idx }, () => PIP.fas);"},
+ {"kor": "node", "namn": "S9a: klocka.js saknas i FILES", "fil": "sw.js", "fran": "  './js/klocka.js',\n", "till": ""}
+]

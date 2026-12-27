@@ -19,7 +19,7 @@ function kropp(namn) {
 
 test('startaPass: Date-värdet tas direkt före starta och ger startMs', () => {
   const k = kropp('startaPass');
-  assert.match(k, /\n\s*const startDatum = new Date\(\);\n\s*kor = \{ s: starta\(b\.faser, nu\(\), b\)/);
+  assert.match(k, /\n\s*const startDatum = new Date\(\);\n\s*const klocka = skapaKlocka\(\);\n\s*kor = \{ s: starta\(b\.faser, klocka\.las\(\), b\)/);
   assert.match(k, /startMs: startDatum\.getTime\(\)/);
   assert.match(k, /paus: NY_PAUS/);
   assert.match(k, /pass: \{ kalla: valt\.slump \? 'mina' : valt\.kalla, id: p\.id, namn: p\.namn \}/);
@@ -28,7 +28,7 @@ test('startaPass: Date-värdet tas direkt före starta och ger startMs', () => {
 test('steg: paustiden räknas på varje övergång, efter motorn och före slut', () => {
   const k = kropp('steg');
   const i = k.indexOf('kor.s = f(fore);');
-  const j = k.indexOf('kor.paus = pausRakna(kor.paus, fore, kor.s, performance.now());');
+  const j = k.indexOf('kor.paus = pausRakna(kor.paus, fore, kor.s, nu() * 1000);');
   const s = k.indexOf('slut()');
   assert.ok(i >= 0 && j > i && s > j, 'ordningen motor → pausRakna → slut');
 });
@@ -36,7 +36,7 @@ test('steg: paustiden räknas på varje övergång, efter motorn och före slut'
 test('slut: slut-Date först, sedan avsluta (idempotent) och sparande bara av en ny post', () => {
   const k = kropp('slut');
   assert.match(k, /^\s*const slutDatum = new Date\(\);\n/);
-  assert.match(k, /const r = avsluta\(kor, \{ slutMs: slutDatum\.getTime\(\), tMs: performance\.now\(\), uuid: \(\) => crypto\.randomUUID\(\), appversion: APPVERSION, ovningar: bib\.ovningar \}\);/);
+  assert.match(k, /const r = avsluta\(kor, \{ slutMs: slutDatum\.getTime\(\), tMs: nu\(\) \* 1000, uuid: \(\) => crypto\.randomUUID\(\), appversion: APPVERSION, ovningar: bib\.ovningar \}\);/);
   assert.match(k, /\n\s*kor = r\.kor;\n/);
   assert.match(k, /\n\s*if \(r\.ny && r\.post\) sparaPost\(r\.post\);\n/);
   assert.ok(k.indexOf('avsluta(') < k.indexOf('sparaPost('));

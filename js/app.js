@@ -1,6 +1,6 @@
 /* SUFFR-skalet (K5): flikar Hem/Pass/Logg/Mer, passdetalj, körvy och resultat.
    DOM-delen; logiken ligger i faser.js (motor), visning.js, knappar.js och tempo.js.
-   Klockan går på tidsstämplar (performance.now) och tickar var 250:e ms (D9, ⚑7).
+   Klockan går på klocka.js (verklig tid även när telefonen sover, S9a) och tickar var 250:e ms (D9, ⚑7).
    Egna pass och metadata (fäst, senast) ligger i IndexedDB; v2:s data rörs aldrig härifrån.
    K6: genomförda pass loggas och löptempot sparas i suffr-logg (logglagring.js); kuvertet byggs,
    kontrolleras och sparas en gång vid avslutet (logg.js, D27/D28).
@@ -18,6 +18,7 @@ import { oppna as oppnaLogg } from './logglagring.js';
 import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
 import { APPVERSION } from './version.js';
+import { skapaKlocka } from './klocka.js';
 import { loggRader, loggHtml } from './loggvy.js';
 import { matchar } from './sok.js';
 import { BORTTAGNA, laggTillBorttagen, forslagAvEget } from './lista.js';
@@ -31,12 +32,12 @@ import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVa
 import { kandidater, koppla as kopplaTitel, valLista, sparaVal, titelNyckel } from './koppling.js';
 
 const $ = s => document.querySelector(s);
-const nu = () => performance.now() / 1000;
+const nu = () => kor.klocka.las();   // S9a (D72): passets klocka, bara under en körning
 const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
 
 let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, senast = [];
 let valt = null;          // {kalla: 'mina'|'bib', pass, slump?} – slump = det slumpade passet (K9, D61), sparas aldrig
-let kor = null;           // {s, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
+let kor = null;           // {s, klocka, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
 let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
@@ -566,7 +567,7 @@ function steg(f) {
   if (!kor || kor.s.klart) return;
   const fore = kor.s;
   kor.s = f(fore);
-  kor.paus = pausRakna(kor.paus, fore, kor.s, performance.now());
+  kor.paus = pausRakna(kor.paus, fore, kor.s, nu() * 1000);
   for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);
   if (kor.s.klart) slut(); else rita();
 }
@@ -587,7 +588,8 @@ function startaPass() {
   }
   sparaTempoVal(k, val);
   const startDatum = new Date();
-  kor = { s: starta(b.faser, nu(), b), ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
+  const klocka = skapaKlocka();
+  kor = { s: starta(b.faser, klocka.las(), b), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
   ac = startaLjud(window, PIP.start, ac);
@@ -600,7 +602,7 @@ function startaPass() {
 function slut() {
   const slutDatum = new Date();
   clearInterval(kor.timer); kor.timer = null; vakna(false);
-  const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: performance.now(), uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
+  const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: nu() * 1000, uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
   kor = r.kor;
   if (r.ny && r.post) sparaPost(r.post);
   if (valt?.slump) valt = null;   // D61: det slumpade passet finns inte i någon lista

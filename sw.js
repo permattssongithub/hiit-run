@@ -39,6 +39,7 @@ const FILES = [
   './js/slumpa.js',
   './js/koppling.js',
   './js/dagens.js',
+  './js/klocka.js',
   './pass/schema.json',
   './pass/ovningar.json',
   './pass/bibliotek.json',
