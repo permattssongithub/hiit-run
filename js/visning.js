@@ -115,6 +115,34 @@ function generisk(s, f, ctx) {
   return { lap, fas, vad, spec, hint, farg: fargFor(ctx, f) };
 }
 
+/* S9c (D72 "3 a"): Nästa under vila – fasen vila (vila_efter_s) och rader med övnings-id vila, i alla
+   passtyper. Texten kommer från närmaste följande fas som inte är vila, även i nästa segment; mängd, vikt
+   och varv är den fasens egna (bygg() har redan räknat dem per varv och kön). Decimalkomma. */
+const arVila = f => f.typ === 'vila' || (f.typ !== 'amrap' && f.ovningar[0]?.id === 'vila');
+const komma = x => tal(x).replace('.', ',');
+const mangdNasta = o => (o.enhet === 'max' || o.enhet === 'partner' ? fore(o) : `${komma(o.mangd)} ${o.enhet}`);
+const viktNasta = o => (typeof o.kg === 'number' ? `${(o.antal ?? 1) > 1 ? `${o.antal} × ` : ''}${komma(o.kg)} kg` : '');
+
+/** "Nästa: …" under vila, "Sista vilan" när ingen fas följer, annars null. */
+export function nastaText(s, ctx = {}) {
+  const f = s.faser[s.idx];
+  if (!f || !arVila(f)) return null;
+  const n = s.faser.slice(s.idx + 1).find(x => !arVila(x));
+  if (!n) return 'Sista vilan';
+  if (n.typ === 'amrap') {
+    const rubrik = nedrakning(n) ? `${komma(n.dur_s / 60)} min AMRAP` : 'AMRAP';
+    return [`Nästa: ${rubrik}`, ...n.ovningar.map(o => `${namnPa(ctx, o)} ${mangdNasta({ ...o, mangd: amrapMangd(o.mangd, 0) })}`)].join(' · ');
+  }
+  const o = n.ovningar[0];
+  const bitar = [namnPa(ctx, o)];
+  if (n.varvAv > 1) bitar.push(`varv ${n.varv + 1} av ${n.varvAv}`);
+  bitar.push(mangdNasta(o));
+  if (o.per_sida) bitar.push('per sida');
+  if (viktNasta(o)) bitar.push(viktNasta(o));
+  if (tempoText(ctx, o)) bitar.push(tempoText(ctx, o));
+  return `Nästa: ${bitar.join(' · ')}`;
+}
+
 /** → visningsmodellen för körvyn, eller {klart, total, totText} när passet är slut. */
 export function visning(s, ctx = {}) {
   const total = golv(s.total);
@@ -128,6 +156,7 @@ export function visning(s, ctx = {}) {
     klockText: fmt(k),
     varning: nedrakning(f) && k <= 5 && k > 0,
     raknare: f.typ === 'amrap' ? { n: s.amrap.varv } : null,
+    nasta: nastaText(s, ctx),
     total,
     totText: fmt(total),
     track: s.faser.map((x, i) => ({ run: fargFor(ctx, x) === 'run' || (v2Text(s, x, ctx)?.farg === 'run'), status: i < s.idx ? 'done' : i === s.idx ? 'now' : '' })),

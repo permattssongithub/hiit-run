@@ -212,6 +212,8 @@ input:focus,select:focus{outline:none}
 .sokrensa{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--paper);font-size:20px;padding:0}
 .sokrensa[hidden]{display:none}
 #skarmRad[hidden],#nasta[hidden]{display:none}
+.nasta{margin-top:14px;max-width:100%;font-family:var(--disp);text-transform:uppercase;letter-spacing:.03em;font-size:clamp(17px,5.2vw,24px);line-height:1.2;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#run .mid{overflow:hidden}
 .sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .logg summary{list-style:none;cursor:pointer}
@@ -310,6 +312,7 @@ input:focus,select:focus{outline:none}
     <div class="what" id="what"></div>
     <div class="spec" id="spec"></div>
     <div class="hint" id="hint"></div>
+    <div class="nasta" id="nasta" hidden></div>
     <div class="hint" id="skarmRad" hidden>Skärmen kan släckas</div>
     <div class="laps" id="counter" style="display:none">
       <button class="tapvarv" id="tapvarv">+ Varv</button>

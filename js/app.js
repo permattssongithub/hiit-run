@@ -550,6 +550,8 @@ function rita() {
   $('#what').innerHTML = v.vad.map(r => (r.fore ? `<div><span>${esc(r.fore)}</span> ${esc(r.text)}</div>` : `<div>${esc(r.text)}</div>`)).join('');
   $('#spec').textContent = v.spec;
   $('#hint').textContent = v.hint;
+  $('#nasta').textContent = v.nasta ?? '';
+  $('#nasta').hidden = !v.nasta;
   $('#counter').style.display = v.raknare ? 'flex' : 'none';
   if (v.raknare) $('#varvN').textContent = v.raknare.n;
   const k = knappar(s);
