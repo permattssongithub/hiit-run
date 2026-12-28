@@ -16,5 +16,11 @@
  {"kor": "node", "namn": "S10e: vikter med kg null", "fil": "js/logg.js", "fran": "typeof r.kg === 'number'", "till": "r.kg !== undefined"},
  {"kor": "node", "namn": "S10e: vikter utan rader", "fil": "js/logg.js", "fran": "(rader ?? [])", "till": "rader"},
  {"kor": "node", "namn": "S10e: lopsplittar i posten tomma", "fil": "js/logg.js", "fran": "    lopsplittar: kuvert.lopsplittar,", "till": "    lopsplittar: [],"},
- {"kor": "node", "namn": "S10e: utkastet utan slumpade", "fil": "js/logg.js", "fran": ", s: kor.s, ...(kor.slumpade ? { slumpade: kor.slumpade } : {}) };", "till": ", s: kor.s };"}
+ {"kor": "node", "namn": "S10e: utkastet utan slumpade", "fil": "js/logg.js", "fran": ", s: kor.s, ...(kor.slumpade ? { slumpade: kor.slumpade } : {}) };", "till": ", s: kor.s };"},
+ {"kor": "node", "namn": "S10e: hel tid räknas inte som gjord", "fil": "js/utfort.js", "fran": "avslutad || ((f.typ === 'nedrakning' || ov.id === 'vila') && tid_s >= ov.mangd)", "till": "avslutad"},
+ {"kor": "node", "namn": "S10e: hel tid: bara nedräkning", "fil": "js/utfort.js", "fran": "(f.typ === 'nedrakning' || ov.id === 'vila') && tid_s", "till": "(f.typ === 'nedrakning') && tid_s"},
+ {"kor": "node", "namn": "S10e: hel tid: bara vila", "fil": "js/utfort.js", "fran": "(f.typ === 'nedrakning' || ov.id === 'vila') && tid_s", "till": "(ov.id === 'vila') && tid_s"},
+ {"kor": "node", "namn": "S10e: hel tid: strikt större", "fil": "js/utfort.js", "fran": "tid_s >= ov.mangd", "till": "tid_s > ov.mangd"},
+ {"kor": "node", "namn": "S10e: hel tid: utan gräns", "fil": "js/utfort.js", "fran": "&& tid_s >= ov.mangd", "till": "&& true"},
+ {"kor": "node", "namn": "S10e: vila på 0 s räknas som gjord", "fil": "js/utfort.js", "fran": "gjord: gjordNu && tid_s > 0 };", "till": "gjord: gjordNu };"}
 ]

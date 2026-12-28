@@ -118,3 +118,14 @@ test('kuvertets ovningar: ingen rad för bytet', () => {
   assert.equal(s.klart, true);
   assert.deepStrictEqual(ovningarFalt(s, OV).map(r => [r.seg, r.rad, r.id, r.klara]), [[0, 0, 'uppvarmning', 1], [1, 0, 'burpees', 2]]);
 });
+
+test('klar avslutar bytet men aldrig en vanlig vila efter ett block', () => {
+  const b = bygg({ id: 'p', namn: 'P', segment: [
+    { typ: 'fortime', vila_efter_s: 60, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] },
+    { typ: 'fortime', ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }] });
+  const vila = hantera(starta(b.faser, 0, b), { typ: 'klar', t: 10 });
+  assert.equal(vila.faser[vila.idx].typ, 'vila');
+  const efter = hantera(vila, { typ: 'klar', t: 20 });
+  assert.deepStrictEqual([efter.idx, efter.logg.length], [vila.idx, 1]);
+  assert.equal(hantera(vila, { typ: 'hoppa', t: 20 }).idx, vila.idx + 1);
+});

@@ -14,7 +14,7 @@
  {"kor":"node","namn":"tid bakåt godtas","fil":"js/faser.js","fran":"if (t <= s.senast) return s;","till":""},
  {"kor":"node","namn":"ogiltig tid godtas","fil":"js/faser.js","fran":"if (!giltigTid(h.t)) return s;","till":"if (h.t === undefined) return s;"},
  {"kor":"node","namn":"hoppa loggas som klar","fil":"js/faser.js","fran":"case 'hoppa': return stang(s, 'hoppad');","till":"case 'hoppa': return stang(s, 'klar');"},
- {"kor":"node","namn":"klar avslutar nedräkning","fil":"js/faser.js","fran":"      return s;\n    case 'varv'","till":"      return stang(s, 'klar');\n    case 'varv'"},
+ {"kor":"node","namn":"klar avslutar vila efter ett block","fil":"js/faser.js","fran":"      return s;\n    case 'varv'","till":"      return stang(s, 'klar');\n    case 'varv'"},
  {"kor":"node","namn":"händelser efter slut behandlas","fil":"js/faser.js","fran":"  if (s.klart) return s;\n  if (h.typ === 'summa')","till":"  if (h.typ === 'summa')"},
  {"kor":"node","namn":"hantera muterar tillståndet","fil":"js/faser.js","fran":"  if (s.klart) return s;\n  if (h.typ === 'summa')","till":"  s.senast = s.senast;\n  if (s.klart) return s;\n  if (h.typ === 'summa')"},
  {"kor":"node","namn":"resultat tid räknar med vila","fil":"js/faser.js","fran":"poster.filter(l => l.typ !== 'vila').reduce(","till":"poster.reduce("},

@@ -13,8 +13,11 @@ const typAv = (ovningar, id) => (ovningar ?? []).find(o => o.id === id)?.typ;
 export function setFor(s, post) {
   const f = s.faser[post.nr], ov = f.ovningar[0];
   const tid_s = tiondel(post.tid_s);
-  const gjordNu = f.typ === 'lucka' ? post.avslut === 'tid' || post.utford === true : post.avslut === 'klar' || post.avslut === 'tid';
-  if (ov.id === 'vila') return { varv: f.varv, mangd: tid_s, tid_s, gjord: gjordNu };
+  const avslutad = f.typ === 'lucka' ? post.avslut === 'tid' || post.utford === true : post.avslut === 'klar' || post.avslut === 'tid';
+  /* Hela den planerade tiden kördes: gjort även när en timecap, Sluta eller Hoppa över avslutade fasen (E6). */
+  const gjordNu = avslutad || ((f.typ === 'nedrakning' || ov.id === 'vila') && tid_s >= ov.mangd);
+  /* Vilan sänkt till 0 är inte gjord (E5). */
+  if (ov.id === 'vila') return { varv: f.varv, mangd: tid_s, tid_s, gjord: gjordNu && tid_s > 0 };
   const a = aktuellt(s, post.nr);
   const rattad = (s.rattade ?? []).includes(post.nr);
   const matt = f.typ === 'nedrakning' || (ov.enhet === 'max' && ov.max_enhet === 's' && f.typ !== 'lucka');

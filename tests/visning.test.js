@@ -36,7 +36,7 @@ test('uppräkning: ⌊fasTid⌋, generiska texter; v2-löpning, journey och labo
   assert.deepStrictEqual([v.vad, v.spec, v.farg], [[{ fore: '500 m', text: 'Rodd' }], '1:50 /500 m', 'run']);
 
   ({ s, ctx } = kla(HIIT));
-  s = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'hoppa', t: 2 });   // uppvärmning och block 1 hoppas över
+  s = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'klar', t: 1 }, { typ: 'hoppa', t: 2 });   // uppvärmning, bytet och block 1 hoppas över
   v = visning(s, ctx);
   assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.hint, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], '', 'Tiden räknar upp', 'run']);
 
@@ -61,7 +61,7 @@ test('nedräkning: ⌈dur_s − fasTid⌉; v2-uppvärmning som i v2', () => {
 
 test('amrap med tid räknar ned, utan tid räknar upp; v2-blocket som i v2; räknaren visar varv', () => {
   let { s, ctx } = kla(HIIT);
-  s = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'hoppa', t: 2 }, { typ: 'klar', t: 3 }, { typ: 'varv', t: 4 }, { typ: 'varv', t: 5 }, tick(63.5));
+  s = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'klar', t: 1 }, { typ: 'hoppa', t: 2 }, { typ: 'klar', t: 3 }, { typ: 'varv', t: 4 }, { typ: 'varv', t: 5 }, tick(63.5));
   let v = visning(s, ctx);
   assert.deepStrictEqual([v.klocka, v.lap, v.fas, v.vad, v.hint, v.farg, v.raknare],
     [180, 'Varv 2 av 2', '4 min AMRAP', [{ fore: '12 ×', text: 'Dips' }], 'Så många varv du hinner', 'amrap', { n: 2 }]);

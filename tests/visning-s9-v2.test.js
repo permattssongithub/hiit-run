@@ -92,7 +92,7 @@ test('vila efter ett segment i båda kopiorna: ingen krasch, generisk vila med N
     assert.ok(v.nasta.startsWith('Nästa: '));
   }
   const sist = kopia(DD, q => { q.segment[1].vila_efter_s = 60; return q; });
-  assert.ok(!bygg(sist, {}).faser.some(x => x.typ === 'vila'), 'vila efter sista segmentet stryks');
+  assert.ok(!bygg(sist, {}).faser.some(x => x.typ === 'vila' && !x.byte), 'vila efter sista segmentet stryks');
 });
 
 test('EMOM i en HIIT&Run-kopia: generisk, inte "Löpning"', () => {

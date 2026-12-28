@@ -38,8 +38,8 @@ test('fälten ovningar och lopsplittar ligger sist i kuvertet, i den ordningen',
 test('nyckelordningen i en rad med alla fält', () => {
   const p = seg('intervall', [{ id: 'hantelrodd-en-arm', mangd: 8, enhet: 'reps', kg: 30, antal: 2, per_sida: true, redskap: 'Kettlebell' }, { id: 'dead-hang', enhet: 'max', max_enhet: 's' }, { id: 'vila', mangd: 60, enhet: 's' }], { varv: 2 });
   const s = kor(p);
-  assert.deepStrictEqual(Object.keys(rad(s, 0, 0)), ['seg', 'rad', 'id', 'namn', 'mangd', 'enhet', 'per_sida', 'varv', 'klara', 'redskap', 'antal', 'kg']);
-  assert.deepStrictEqual(Object.keys(rad(s, 0, 1)), ['seg', 'rad', 'id', 'namn', 'mangd', 'enhet', 'max_enhet', 'varv', 'klara', 'redskap']);
+  assert.deepStrictEqual(Object.keys(rad(s, 0, 0)), ['seg', 'rad', 'id', 'namn', 'mangd', 'enhet', 'per_sida', 'varv', 'klara', 'redskap', 'antal', 'kg', 'set']);
+  assert.deepStrictEqual(Object.keys(rad(s, 0, 1)), ['seg', 'rad', 'id', 'namn', 'mangd', 'enhet', 'max_enhet', 'varv', 'klara', 'redskap', 'set']);
 });
 
 test('mangd: tal, stege som lista, lika stege som tal, öppen stege, max och partner null', () => {

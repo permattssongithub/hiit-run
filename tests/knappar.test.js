@@ -51,11 +51,11 @@ test('lucka: Klar ✓ markerar utförd och blir inaktiv; luckan slutar på tid',
 });
 
 test('vila: Hoppa över → hoppa; klart pass: alla knappar inaktiva och utan verkan', () => {
-  const { s } = kla(P({ typ: 'fortime', vila_efter_s: 30, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }));
+  const { s } = kla(P({ typ: 'fortime', vila_efter_s: 30, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }, { typ: 'fortime', ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }));
   const v = tryck(s, 'nasta', 10);
   assert.deepStrictEqual(vy(knappar(v)), ['Hoppa över', true, false, 'Paus', true]);
-  const slut = tryck(v, 'nasta', 12);
-  assert.deepStrictEqual([logg(slut), slut.klart], [[[0, 'klar'], [1, 'hoppad']], true]);
+  const slut = tryck(tryck(v, 'nasta', 12), 'nasta', 14);
+  assert.deepStrictEqual([logg(slut), slut.klart], [[[0, 'klar'], [1, 'hoppad'], [2, 'klar']], true]);
   assert.deepStrictEqual(vy(knappar(slut)), ['', false, false, 'Paus', false]);
   for (const k of ['nasta', 'varv', 'paus', 'sluta']) assert.equal(tryck(slut, k, 20), slut, k);
 });

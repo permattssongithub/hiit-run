@@ -28,6 +28,8 @@ const FILES = [
   './js/version.js',
   './js/resultat.js',
   './js/kontroll-resultat.js',
+  './js/kontroll-set.js',
+  './js/utfort.js',
   './js/logg.js',
   './js/loggvy.js',
   './js/sok.js',

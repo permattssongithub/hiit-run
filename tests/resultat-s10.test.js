@@ -177,7 +177,7 @@ function korBib(pass, kon, variant) {
     if (s.klart || s.faser[s.idx] !== f) continue;
     if (f.resultat === 'summa' && !(f.seg in s.summa)) h({ typ: 'summa', varde: 7 });
     if (f.typ === 'amrap') { h({ typ: 'varv', t }); if (f.dur_s === undefined) h({ typ: 'segmentKlar', t }); }
-    else if (f.typ === 'upprakning' || f.byte) h({ typ: steg % 4 === 0 ? 'hoppa' : 'klar', t });
+    else if (f.typ === 'upprakning' || f.byte) { t += 30; h({ typ: steg % 4 === 0 ? 'hoppa' : 'klar', t }); }
     else if (f.typ === 'lucka' && steg % 2 === 0) h({ typ: 'klar', t });
     else if (f.typ === 'nedrakning' && steg % 3 === 0) h({ typ: 'klar', t });
   }
@@ -211,4 +211,26 @@ test('alla pass i biblioteket × herr/dam × till slutet/avbrutet/rättat: kuver
   }
   assert.ok(fall >= BIB.length * 4, `${fall} kuvert`);
   t.diagnostic(`största kuvertet ${storst} byte av ${MAX_BYTE}`);
+});
+
+/* Granskningen 2026-12-28: hela den planerade tiden kördes men fasen avslutades av en timecap, Sluta eller Hoppa över –
+   tid_s blir lika med planen, och med gjord false fällde E6 hela kuvertet. */
+test('nedräkning och vila som kördes hela tiden är gjorda även när timecap, Sluta eller Hoppa över avslutade', () => {
+  const ned = (id, mangd) => ({ id, mangd, enhet: 's' });
+  const fall = [
+    ['passets timecap', { ...P({ typ: 'fortime', varv: 2, ovningar: [ned('burpees', 60)] }), timecap_s: 120 }, [['tick', 130]], [[true, true]]],
+    ['segmentets timecap', P({ typ: 'fortime', varv: 2, timecap_s: 120, ovningar: [ned('burpees', 60)] }, { typ: 'fortime', ovningar: [ned('dead-hang', 30)] }), [['tick', 160]], [[true, true], [true]]],
+    ['Sluta', P({ typ: 'fortime', ovningar: [ned('rodd', 300)] }), [['tick', 299.9], ['avsluta', 299.97]], [[true]]],
+    ['Sluta före', P({ typ: 'fortime', ovningar: [ned('rodd', 300)] }), [['tick', 299], ['avsluta', 299.9]], [[false]]],
+    ['vilan förlängd och hoppad vid planen', P({ typ: 'fortime', varv: 2, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }, ned('vila', 60)] }), [['klar', 40], ['andra', 41, { falt: 'vila', steg: 1 }], ['hoppa', 100], ['klar', 130]], [[true, true], [true]]],
+    ['vilan sänkt till 0 gäller även nästa varv', P({ typ: 'fortime', varv: 3, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }, ned('vila', 30)] }), [['klar', 40], ['andra', 41, { falt: 'vila', steg: -1 }], ['andra', 42, { falt: 'vila', steg: -1 }], ['klar', 60], ['tick', 61], ['klar', 80]], [[true, true, true], [true, false]]],
+    ['EMOM-vila avbruten vid planen', P({ typ: 'emom', intervall_s: 90, varv: 1, ovningar: [ned('vila', 60), ned('burpees', 30)] }), [['tick', 59], ['avsluta', 60]], [[true], []]],
+  ];
+  for (const [namn, pass, h, facit] of fall) {
+    const s = kor(start(pass), ...h);
+    assert.equal(s.klart, true, namn);
+    const { post } = avsluta(korning(s), opt(s));
+    godkand(post.strang, namn);
+    assert.deepStrictEqual(post.ovningar.map(r => r.set.map(x => x.gjord)), facit, namn);
+  }
 });

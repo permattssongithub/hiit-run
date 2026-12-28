@@ -24,6 +24,7 @@ test('vila som rad, vila efter ett block och uppvärmning: Hoppa över skickar h
   assert.deepStrictEqual(nasta(s), ['Hoppa över', 'hoppa'], 'uppvärmning');
   s = tryck(s, 'nasta', 10);
   assert.equal(s.logg[0].avslut, 'hoppad');
+  s = tryck(s, 'nasta', 15);   // bytet
   s = tryck(s, 'nasta', 20);
   assert.equal(s.faser[s.idx].ovningar[0].id, 'vila');
   assert.deepStrictEqual(nasta(s), ['Hoppa över', 'hoppa'], 'vila som rad');

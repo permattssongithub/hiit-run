@@ -14,10 +14,11 @@ export function genomkor(pass, ovningar, kon = 'herr') {
     t += 3;
     h({ typ: 'tick', t });
     if (s.klart) break;
+    if (s.faser[s.idx].byte) h({ typ: 'klar', t });   // S10c3: bytet tar ingen tid, nästa fas börjar vid samma t
     const f = s.faser[s.idx];
     if (f.resultat === 'summa' && !(f.seg in s.summa)) h({ typ: 'summa', varde: 7 });
     if (f.typ === 'amrap') { h({ typ: 'varv', t }); if (f.dur_s === undefined) h({ typ: 'segmentKlar', t }); }
-    else if (f.typ === 'upprakning' || f.typ === 'lucka' || f.byte) h({ typ: 'klar', t });
+    else if (f.typ === 'upprakning' || f.typ === 'lucka') h({ typ: 'klar', t });
   }
   if (!s.klart) throw new Error(`${pass.id}: tar inte slut`);
   return { vyer, rader: resultatrader(s, ctx) };
