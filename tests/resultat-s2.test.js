@@ -182,7 +182,7 @@ test('för stort kuvert: ovningar och lopsplittar tas bort med de andra okända 
   assert.equal(kontrolleraResultat(text), null);
 });
 
-test('avsluta: strängen har ovningar och lopsplittar, byggs en gång (D27); loggposten oförändrad', () => {
+test('avsluta: strängen har ovningar och lopsplittar, byggs en gång (D27); loggposten får ovningar (S10e)', () => {
   const p = seg('fortime', [{ id: 'lopning', mangd: 400, enhet: 'm' }, { id: 'kb-swings', mangd: 10, enhet: 'reps', kg: 24 }]);
   const s = kor(p, [['klar', 100], ['klar', 140]]);
   const k0 = { s, pass: REF, startMs: T0, paus: { pausMs: 0, sedan: null } };
@@ -192,6 +192,6 @@ test('avsluta: strängen har ovningar och lopsplittar, byggs en gång (D27); log
   const k = JSON.parse(a.post.strang);
   assert.deepStrictEqual(k.ovningar, ovningarFalt(s, OV));
   assert.deepStrictEqual(k.lopsplittar, a.post.lopsplittar);
-  assert.deepStrictEqual(Object.keys(a.post), ['korning_id', 'start', 'slut', 'pass', 'total_tid_s', 'paus_s', 'avslut', 'segment', 'vikter', 'lopsplittar', 'tempo_s_per_km', 'strang', 'sandning']);
+  assert.deepStrictEqual(Object.keys(a.post), ['korning_id', 'start', 'slut', 'pass', 'total_tid_s', 'paus_s', 'avslut', 'segment', 'ovningar', 'vikter', 'lopsplittar', 'tempo_s_per_km', 'strang', 'sandning']);   // S10e: ovningar (lokalt) före vikter
   assert.deepStrictEqual(a.post.vikter, [{ seg: 0, rad: 1, id: 'kb-swings', kg: 24, antal: 1 }]);
 });

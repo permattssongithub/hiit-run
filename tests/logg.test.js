@@ -30,7 +30,7 @@ const opt = (o = {}) => ({ slutMs: T0 + 400000, uuid: uuidRaknare(), appversion:
 
 test('loggposten: fälten, kuvertets värden och sandning vantar', () => {
   const { post } = avsluta(korning(ALLT), opt());
-  assert.deepStrictEqual(Object.keys(post), ['korning_id', 'start', 'slut', 'pass', 'total_tid_s', 'paus_s', 'avslut', 'segment', 'vikter', 'lopsplittar', 'tempo_s_per_km', 'strang', 'sandning']);
+  assert.deepStrictEqual(Object.keys(post), ['korning_id', 'start', 'slut', 'pass', 'total_tid_s', 'paus_s', 'avslut', 'segment', 'ovningar', 'vikter', 'lopsplittar', 'tempo_s_per_km', 'strang', 'sandning']);   // S10e: ovningar (lokalt) före vikter
   assert.equal(post.korning_id, '0b5c6d7e-8f90-4a1b-9c2d-000000000001');
   assert.equal(post.start, '2027-05-02T04:30:00.000Z');
   assert.equal(post.slut, '2027-05-02T04:36:40.000Z');
@@ -43,7 +43,7 @@ test('loggposten: fälten, kuvertets värden och sandning vantar', () => {
 test('loggposten: vikter efter könsval, en rad per övningsrad', () => {
   const { post } = avsluta(korning(ALLT, { kon: 'dam' }), opt());
   assert.deepStrictEqual(post.vikter, [{ seg: 0, rad: 1, id: 'kettlebell-swing', kg: 16, antal: 1 }]);
-  assert.deepStrictEqual(vikter(korning(ALLT).s), [{ seg: 0, rad: 1, id: 'kettlebell-swing', kg: 24, antal: 1 }]);
+  assert.deepStrictEqual(vikter(avsluta(korning(ALLT), opt()).post.ovningar), [{ seg: 0, rad: 1, id: 'kettlebell-swing', kg: 24, antal: 1 }]);   // S10e: ur raderna (förut vikter(s))
 });
 
 test('loggposten: löpsplittar per varv', () => {

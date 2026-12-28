@@ -1,0 +1,20 @@
+[
+ {"kor": "node", "namn": "S10e: ingen vila_tid_s", "fil": "js/resultat.js", "fran": "    if (r.seg in u.vila_tid_s) ut.vila_tid_s = u.vila_tid_s[r.seg];\n", "till": ""},
+ {"kor": "node", "namn": "S10e: inga set", "fil": "js/resultat.js", "fran": "    if (f.typ !== 'amrap') ut.set = u.rader[`${f.seg}/${r}`]?.set ?? [];", "till": ""},
+ {"kor": "node", "namn": "S10e: set även i AMRAP", "fil": "js/resultat.js", "fran": "    if (f.typ !== 'amrap') ut.set", "till": "    ut.set"},
+ {"kor": "node", "namn": "S10e: aldrig påbörjad rad utan set", "fil": "js/resultat.js", "fran": "?.set ?? [];", "till": "?.set;"},
+ {"kor": "node", "namn": "S10e: klara ur loggen", "fil": "js/resultat.js", "fran": "  return u.rader[`${f.seg}/${r}`]?.klara ?? 0;", "till": "  return s.logg.filter(l => l.seg === f.seg && l.rad === r).length;"},
+ {"kor": "node", "namn": "S10e: klara saknas för aldrig påbörjad", "fil": "js/resultat.js", "fran": "?.klara ?? 0;", "till": "?.klara;"},
+ {"kor": "node", "namn": "S10e: kuvertet utan övningarnas typer", "fil": "js/resultat.js", "fran": "  const u = utfort(s, ovningar);\n  return {", "till": "  const u = utfort(s);\n  return {"},
+ {"kor": "node", "namn": "S10e: lopsplittar utan övningarnas typer", "fil": "js/resultat.js", "fran": "  return utfort(s, ovningar).lopsplittar;", "till": "  return utfort(s).lopsplittar;"},
+ {"kor": "node", "namn": "S10e: utkastet inte idempotent", "fil": "js/logg.js", "fran": "  if (kor.utkast !== undefined) return { kor, utkast: kor.utkast, ny: false };\n", "till": ""},
+ {"kor": "node", "namn": "S10e: felstart görs om", "fil": "js/logg.js", "fran": "  if (kor.utkast !== undefined) return", "till": "  if (kor.utkast) return"},
+ {"kor": "node", "namn": "S10e: andra utkastet markeras som nytt", "fil": "js/logg.js", "fran": "utkast: kor.utkast, ny: false }", "till": "utkast: kor.utkast, ny: true }"},
+ {"kor": "node", "namn": "S10e: felstart utan utkast null", "fil": "js/logg.js", "fran": "{ kor: { ...kor, utkast: null }, utkast: null, ny: true }", "till": "{ kor, utkast: null, ny: true }"},
+ {"kor": "node", "namn": "S10e: seten kontrolleras inte (T8)", "fil": "js/logg.js", "fran": "kontrolleraResultat(strang) ?? kontrolleraSet(strang)", "till": "kontrolleraResultat(strang)"},
+ {"kor": "node", "namn": "S10e: posten utan ovningar", "fil": "js/logg.js", "fran": "    ovningar: kuvert.ovningar,\n    vikter", "till": "    vikter"},
+ {"kor": "node", "namn": "S10e: vikter med kg null", "fil": "js/logg.js", "fran": "typeof r.kg === 'number'", "till": "r.kg !== undefined"},
+ {"kor": "node", "namn": "S10e: vikter utan rader", "fil": "js/logg.js", "fran": "(rader ?? [])", "till": "rader"},
+ {"kor": "node", "namn": "S10e: lopsplittar i posten tomma", "fil": "js/logg.js", "fran": "    lopsplittar: kuvert.lopsplittar,", "till": "    lopsplittar: [],"},
+ {"kor": "node", "namn": "S10e: utkastet utan slumpade", "fil": "js/logg.js", "fran": ", s: kor.s, ...(kor.slumpade ? { slumpade: kor.slumpade } : {}) };", "till": ", s: kor.s };"}
+]

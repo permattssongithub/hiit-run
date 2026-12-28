@@ -1,19 +1,30 @@
 /* S2 (D65): syntetiska exempelkuvert som fixturer – avslut klar och avbruten (S2) och EMOM + amrap (S5b,
    godkänt av mottagaren; fixturen ändras aldrig). Strängen som avsluta bygger ska vara byte-lik fixturen
-   och passera kontrollen. Passen och körningarna i tests/hjalp/s2.js. */
+   och passera kontrollen. Passen och körningarna i tests/hjalp/s2.js. S10e (D78 tillägg 7): strängen har nu
+   set på raderna och kan ha vila_tid_s på segmenten; den jämförs med dem borttagna, och seten kontrolleras
+   med kontrolleraSet. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { korning } from './hjalp/s2.js';
 import { kontrolleraResultat } from '../js/kontroll-resultat.js';
+import { kontrolleraSet } from '../js/kontroll-set.js';
 
 const REDSKAP = JSON.parse(readFileSync(new URL('../pass/schema.json', import.meta.url), 'utf8')).$defs.redskap.enum;
 const fixtur = n => readFileSync(new URL(`./fixtures/kuvert-s2-${n}.json`, import.meta.url), 'utf8');
+const utanV23 = text => {
+  const k = JSON.parse(text);
+  for (const r of k.ovningar ?? []) delete r.set;
+  for (const g of k.segment ?? []) delete g.vila_tid_s;
+  return JSON.stringify(k);
+};
 
 for (const [n, avslut] of [['klar', 'klar'], ['avbruten', 'avbruten'], ['emom-amrap', 'klar']]) {
   test(`exempelkuvertet ${n}: byte-likt fixturen, passerar kontrollen, avslut ${avslut}`, () => {
     const p = korning(n);
-    assert.equal(p.strang, fixtur(n));
+    assert.equal(utanV23(p.strang), fixtur(n));   // förut: assert.equal(p.strang, fixtur(n))
+    assert.ok(JSON.parse(p.strang).ovningar.some(r => Array.isArray(r.set)), 'set finns');
+    assert.equal(kontrolleraSet(p.strang), null);
     assert.equal(kontrolleraResultat(p.strang), null);
     assert.equal(p.sandning.lage, 'vantar');
     assert.equal(JSON.parse(p.strang).avslut, avslut);
