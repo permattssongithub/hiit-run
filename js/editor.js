@@ -4,7 +4,7 @@
    Öppna stegar {start, okning} och enheterna max/partner visas men låses; alternativ och andra
    fält som formuläret inte visar följer med orörda. Ingen DOM och ingen lagring här. */
 import { normalisera } from './ovningar.js';
-import { satKg, visaKg, mangdFranText, mangdText, flytta, taBort } from './redigera.js';
+import { satKg, visaKg, mangdFranText, mangdText, flytta, taBort, OPPNA } from './redigera.js';
 
 export const TYPER = ['fortime', 'amrap', 'emom', 'intervall'];
 export const ENHETER = ['reps', 'm', 'kcal', 's'];
@@ -52,12 +52,11 @@ export function handlingAv(d, varde, kon) {
   return { typ: d.h, i: tal(d.i), j: tal(d.j), steg: tal(d.steg), falt: d.falt, id: d.id, varde, kon };
 }
 
-/* K8 (D49): på ett låst pass är bara dessa handlingar öppna. */
-const OPPET = { pass: ['taggar'], seg: ['varv'], ov: ['mangd', 'kg'] };
+/* K8 (D49): på ett låst pass är bara fälten i OPPNA (redigera.js) öppna; not och tempo_s har ingen handling här. */
 
 /** Utkast + handling → nytt utkast. Med last görs bara de öppna ändringarna (D49). */
 export function andra(utkast, h, { last = false } = {}) {
-  if (last && !OPPET[h.typ]?.includes(h.falt)) return djup(utkast);
+  if (last && !OPPNA[h.typ]?.includes(h.falt)) return djup(utkast);
   const u = djup(utkast);
   const seg = u.segment?.[h.i];
   const rad = seg?.ovningar?.[h.j];

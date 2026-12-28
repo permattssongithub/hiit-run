@@ -8,6 +8,7 @@
 import { fmt } from './v2/logik.js';
 import { tillMinKm, tillMin500 } from './tempo.js';
 import { forslagsId } from './lista.js';
+import { mangdFor } from './faser.js';
 
 const V2 = { hiit: 'hiit-run', dd: 'deadly-dozen' };
 /** 'hiit' | 'dd' | null: vilket v2-läge passet visas som. */
@@ -20,13 +21,9 @@ const tal = x => String(Number(Number(x).toFixed(2)));
 const ovning = (ctx, id) => (ctx.ovningar ?? []).find(o => o.id === id);
 const namnPa = (ctx, o) => o.namn ?? ovning(ctx, o.id)?.namn ?? o.id;
 
-/** S2 (fel i hiitrun-v18: "NaN ×"): mängden i amrap för aktuellt varv (0-baserat). Lista: värdet för varvet,
-    sista värdet för extra varv. Öppen stege: start + okning × varv. Tal: talet. */
-export function amrapMangd(m, varv) {
-  if (Array.isArray(m)) return m[Math.min(varv, m.length - 1)];
-  if (m !== null && typeof m === 'object') return m.start + m.okning * varv;
-  return m;
-}
+/** S2 (fel i hiitrun-v18: "NaN ×"): mängden i amrap för aktuellt varv (0-baserat). Tolkningen ligger i
+    faser.js mangdFor (S10b, D75): lista med sista värdet för extra varv, öppen stege, tal. */
+export const amrapMangd = (m, varv) => mangdFor({ mangd: m }, varv);
 const iVarv = (s, o) => ({ ...o, mangd: amrapMangd(o.mangd, s.amrap?.varv ?? 0) });
 
 function fore(o) {

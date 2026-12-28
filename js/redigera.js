@@ -21,15 +21,14 @@ export const kanAndraStruktur = (pass, skickade) => (skickade === undefined ? tr
 /** Belastningen (mängd, kg, not, tempo_s, varv) och taggarna får alltid ändras. */
 export const kanAndraBelastning = _pass => true;
 
-const OPPNA_OVNING = ['mangd', 'kg', 'not', 'tempo_s'];
+/** De öppna fälten på ett låst pass (D49), på ett ställe: editorn och strukturAndrad läser härifrån (S10b). */
+export const OPPNA = Object.freeze({ pass: ['taggar'], seg: ['varv'], ov: ['mangd', 'kg', 'not', 'tempo_s'] });
+const utan = (o, falt) => Object.fromEntries(Object.entries(o).filter(([k]) => !falt.includes(k)));
 const kanon = x => (Array.isArray(x) ? x.map(kanon)
   : x !== null && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, kanon(x[k])])) : x);
 function struktur(pass) {
-  const { taggar: _t, ...p } = djup(pass);
-  p.segment = (p.segment ?? []).map(({ varv: _v, ...s }) => ({
-    ...s,
-    ovningar: (s.ovningar ?? []).map(o => Object.fromEntries(Object.entries(o).filter(([k]) => !OPPNA_OVNING.includes(k)))),
-  }));
+  const p = utan(djup(pass), OPPNA.pass);
+  p.segment = (p.segment ?? []).map(s => ({ ...utan(s, OPPNA.seg), ovningar: (s.ovningar ?? []).map(o => utan(o, OPPNA.ov)) }));
   return kanon(p);
 }
 

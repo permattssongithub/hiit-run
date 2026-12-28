@@ -1,0 +1,8 @@
+[
+ {"kor": "node", "namn": "S10b: amrapMangd tolkar själv", "fil": "js/visning.js", "fran": "export const amrapMangd = (m, varv) => mangdFor({ mangd: m }, varv);", "till": "export const amrapMangd = (m, varv) => (Array.isArray(m) ? m[varv] : m);"},
+ {"kor": "node", "namn": "S10b: utan tar inte bort fälten", "fil": "js/redigera.js", "fran": "filter(([k]) => !falt.includes(k))", "till": "filter(() => true)"},
+ {"kor": "node", "namn": "S10b: OPPNA inte fryst", "fil": "js/redigera.js", "fran": "Object.freeze({ pass:", "till": "({ pass:"},
+ {"kor": "node", "namn": "S10b: övningarna räknas inte i strukturen", "fil": "js/redigera.js", "fran": "ovningar: (s.ovningar ?? []).map(o => utan(o, OPPNA.ov)) }", "till": "ovningar: [] }"},
+ {"kor": "node", "namn": "S10b: segmentets fält räknas inte", "fil": "js/redigera.js", "fran": "({ ...utan(s, OPPNA.seg), ovningar", "till": "({ ovningar"},
+ {"kor": "node", "namn": "S10b: extra varv utanför listan ger undefined", "fil": "js/faser.js", "fran": "m[Math.min(varv, m.length - 1)]", "till": "m[varv]"}
+]

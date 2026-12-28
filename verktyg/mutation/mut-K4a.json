@@ -1,6 +1,6 @@
 [
  {"kor":"node","namn":"varv ignoreras","fil":"js/faser.js","fran":"const varvAv = s.typ === 'amrap' ? null : (s.varv ?? 1);","till":"const varvAv = s.typ === 'amrap' ? null : 1;"},
- {"kor":"node","namn":"stege tar fel index","fil":"js/faser.js","fran":"if (Array.isArray(m)) return m[varv];","till":"if (Array.isArray(m)) return m[0];"},
+ {"kor": "node", "namn": "stege tar fel index", "fil": "js/faser.js", "fran": "if (Array.isArray(m)) return m[Math.min(varv, m.length - 1)];", "till": "if (Array.isArray(m)) return m[0];"},
  {"kor":"node","namn":"amrap delas per rad","fil":"js/faser.js","fran":"if (s.typ === 'amrap') {","till":"if (false) {"},
  {"kor":"node","namn":"okning ignoreras","fil":"js/faser.js","fran":"return m.start + m.okning * varv;","till":"return m.start;"},
  {"kor":"node","namn":"emom-luckan blir mängden","fil":"js/faser.js","fran":"dur_s: Math.ceil(s.intervall_s)","till":"dur_s: Math.ceil(mangdFor(o, v) ?? s.intervall_s)"},

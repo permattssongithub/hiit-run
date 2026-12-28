@@ -10,10 +10,11 @@
 
 export const STANDARDRESULTAT = { fortime: 'tid', amrap: 'varv', emom: 'ingen', intervall: 'ingen' };
 
-/** Mängden för ett visst varv (0-baserat): tal, lista (stege) eller {start, okning} (öppen stege). */
+/** Mängden för ett visst varv (0-baserat): tal, lista (stege; sista värdet för extra varv, som i amrap)
+    eller {start, okning} (öppen stege). Den enda tolkningen av mängd per varv (S10b, D75). */
 export function mangdFor(ov, varv) {
   const m = ov.mangd;
-  if (Array.isArray(m)) return m[varv];
+  if (Array.isArray(m)) return m[Math.min(varv, m.length - 1)];
   if (m !== null && typeof m === 'object') return m.start + m.okning * varv;
   return m;
 }
