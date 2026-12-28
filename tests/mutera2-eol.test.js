@@ -49,7 +49,7 @@ test('mutera2: flerradig mutant i en CRLF-fil körs, och filen återställs byte
     const verktyg = fileURLToPath(new URL('../verktyg/mutation/mutera2.mjs', import.meta.url));
     const r = spawnSync(process.execPath, [verktyg, rot, join(rot, 'mut.json')], { encoding: 'utf8' });
     assert.doesNotMatch(r.stdout, /^!!/m);
-    assert.match(r.stdout, /\| js \| crlf \|/);
+    assert.match(r.stdout, /\| js hela \| crlf \|/);   // M1 (D77): inga testfiler ⇒ hela sviten
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), orig);
   } finally { rmSync(rot, { recursive: true, force: true }); }
 });

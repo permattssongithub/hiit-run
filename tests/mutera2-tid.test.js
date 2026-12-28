@@ -49,10 +49,11 @@ test('hängande mutant: FÄLLD (timeout) via --test-timeout, övriga som förut,
     assert.ok(Date.now() - t0 < 15000, 'tog för lång tid: --test-timeout och --test-force-exit ska avsluta på sekunder');
     const rader = r.stdout.trim().split(/\r?\n/);
     assert.deepStrictEqual(rader, [
+      '# baslinje grön',   // M1 (D77)
       'FÄLLD (timeout) | js | hänger | hänger vid 2',
       'FÄLLD | js | fälls | fäller 3',
-      'ÖVERLEVER | js | överlever | ',
-      '# 3 mutanter: 2 fällda (varav 1 på timeout), 1 överlever, 0 oavgjorda, 0 !!',   // S8c (D70)
+      'ÖVERLEVER | js hela | överlever | ',
+      '# 3 mutanter: 2 fällda (varav 1 på timeout), 1 överlever, 0 oavgjorda, 0 !! · 2 i urvalet, 1 med hela sviten',   // S8c (D70), M1 (D77)
     ]);
     assert.equal(r.status, 0);
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), ORIG);
@@ -65,8 +66,9 @@ test('körningen själv hänger förbi spawnSync-gränsen utan att något test h
   try {
     const r = kor(rot, { MUTERA2_TEST_TIMEOUT_MS: '600000', MUTERA2_KOR_TIMEOUT_MS: '2000' });
     assert.deepStrictEqual(r.stdout.trim().split(/\r?\n/), [
-      'OAVGJORD | js | hänger | ',
-      '# 1 mutanter: 0 fällda (varav 0 på timeout), 0 överlever, 1 oavgjorda, 0 !!',
+      '# baslinje grön',   // M1 (D77)
+      'OAVGJORD | js hela | hänger | ',
+      '# 1 mutanter: 0 fällda (varav 0 på timeout), 0 överlever, 1 oavgjorda, 0 !! · 0 i urvalet, 1 med hela sviten',
     ]);
     assert.equal(r.status, 1);
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), ORIG);

@@ -1,7 +1,7 @@
 [
  {"kor": "node", "namn": "K8t: ingen --test-timeout", "fil": "verktyg/mutation/mutera2.mjs", "fran": ", `--test-timeout=${TEST_TIMEOUT_MS}`", "till": ""},
- {"kor": "node", "namn": "K8t: ingen --test-force-exit", "fil": "verktyg/mutation/mutera2.mjs", "fran": ", '--test-force-exit'], { cwd", "till": "], { cwd"},
- {"kor": "node", "namn": "K8t: ingen spawnSync-timeout för node", "fil": "verktyg/mutation/mutera2.mjs", "fran": "'--test-force-exit'], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });", "till": "'--test-force-exit'], { cwd: repo, encoding: 'utf8' });"},
+ {"kor": "node", "namn": "K8t: ingen --test-force-exit", "fil": "verktyg/mutation/mutera2.mjs", "fran": ", '--test-force-exit', ...filer], { cwd", "till": ", ...filer], { cwd"},
+ {"kor": "node", "namn": "K8t: ingen spawnSync-timeout för node", "fil": "verktyg/mutation/mutera2.mjs", "fran": "...filer], { cwd: repo, encoding: 'utf8', timeout: KOR_TIMEOUT_MS });", "till": "...filer], { cwd: repo, encoding: 'utf8' });"},
  {"kor": "node", "namn": "K8t: timeout i TAP räknas inte", "fil": "verktyg/mutation/bedom.mjs", "fran": " || /failureType: 'testTimeoutFailure'/.test(ut(stdout))", "till": ""},
  {"kor": "node", "namn": "K8t: ETIMEDOUT räknas inte (node)", "fil": "verktyg/mutation/bedom.mjs", "fran": "timeout = felkod === 'ETIMEDOUT' || /failureType", "till": "timeout = /failureType"},
  {"kor": "node", "namn": "K8t: timeout räknas som överlever", "fil": "verktyg/mutation/bedom.mjs", "fran": "const overlever = status === 0 && !timeout;", "till": "const overlever = status === 0 || timeout;"},

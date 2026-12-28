@@ -38,10 +38,11 @@ test('runnern dör utan "not ok": OAVGJORD, räknas i slutraden, kod 1; fälld o
   try {
     const r = kor(rot, { MUTERA2_KOR_TIMEOUT_MS: '30000' });
     assert.deepStrictEqual(r.stdout.trim().split(/\r?\n/), [
-      'OAVGJORD | js | dör | ',
+      '# baslinje grön',   // M1 (D77)
+      'OAVGJORD | js hela | dör | ',
       'FÄLLD | js | fälls | fäller 3',
-      'ÖVERLEVER | js | överlever | ',
-      '# 3 mutanter: 1 fällda (varav 0 på timeout), 1 överlever, 1 oavgjorda, 0 !!',
+      'ÖVERLEVER | js hela | överlever | ',
+      '# 3 mutanter: 1 fällda (varav 0 på timeout), 1 överlever, 1 oavgjorda, 0 !! · 1 i urvalet, 2 med hela sviten',
     ]);
     assert.equal(r.status, 1, 'en oavgjord ger kod 1');
     assert.equal(readFileSync(join(rot, 'js', 'a.js'), 'utf8'), ORIG);
@@ -54,8 +55,9 @@ test('testfilen går inte att ladda: FÄLLD (bara "not ok" för filen), kod 0', 
   try {
     const r = kor(rot, { MUTERA2_KOR_TIMEOUT_MS: '30000' });
     assert.deepStrictEqual(r.stdout.trim().split(/\r?\n/), [
+      '# baslinje grön',   // M1 (D77)
       'FÄLLD | js | laddas inte | ',
-      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !!',
+      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !! · 1 i urvalet, 0 med hela sviten',
     ]);
     assert.equal(r.status, 0);
   } finally { rmSync(rot, { recursive: true, force: true }); }
