@@ -169,7 +169,7 @@ input:focus,select:focus{outline:none}
 .count{font-family:var(--disp);font-size:50px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .count small{display:block;font-size:11px;letter-spacing:.12em;opacity:.65;font-weight:400}
 
-.ctrl{flex:none;display:flex;gap:10px;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+.ctrl{flex:none;display:flex;gap:10px;padding:16px 14px 20px}
 .ctrl button{
   border-radius:13px;padding:17px 0;font-family:var(--disp);text-transform:uppercase;
   letter-spacing:.09em;font-size:18px;font-weight:700;background:rgba(255,255,255,.16);
@@ -188,7 +188,7 @@ input:focus,select:focus{outline:none}
 .total{font-family:var(--disp);font-size:72px;font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
 
 /* ---------- SUFFR ---------- */
-#skal,#detalj,#redigera,#done{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#skal,#detalj,#redigera,#done,#run{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 #skal,#detalj{overflow-y:auto;padding:18px 16px 40px}
 #detalj{padding-bottom:118px}
 .logo{font-family:var(--disp);font-size:42px;line-height:.9;margin:6px 0 0;letter-spacing:.06em;font-weight:700}
@@ -216,6 +216,25 @@ input:focus,select:focus{outline:none}
 .val input{width:22px;height:22px;margin:0}
 .nasta{margin-top:14px;max-width:100%;font-family:var(--disp);text-transform:uppercase;letter-spacing:.03em;font-size:clamp(17px,5.2vw,24px);line-height:1.2;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 #run .mid{overflow:hidden}
+/* S10g (D78, D79, skissen B): reglagen i körvyn. Vikt och mängd minst 56 px, övriga knappar minst 44 px; −15/+15 på var
+   sin sida om klockan. Den nedre safe area räknas bara i body (inte i .ctrl), och #run har samma höjd som övriga vyer. */
+.klockrad{position:relative;width:100%;display:flex;justify-content:center}
+.vilaknapp{position:absolute;top:50%;transform:translateY(-50%);min-width:48px;min-height:44px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.16);font-family:var(--disp);font-size:16px;font-weight:700}
+#vilaMinus{left:0}
+#vilaPlus{right:0}
+.ruta{width:100%;max-width:440px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 12px}
+.rutrubrik{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:12px;opacity:.75;text-align:center}
+.rutnamn{font-family:var(--disp);text-transform:uppercase;font-size:clamp(18px,5.4vw,24px);font-weight:700;line-height:1.15;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reglage{display:flex;align-items:center;gap:10px;min-height:56px}
+.reglage span{flex:1;text-align:center;font-family:var(--disp);font-size:clamp(20px,6vw,26px);font-weight:700;font-variant-numeric:tabular-nums}
+.reglage .steg{width:56px;height:56px;flex:none;border-radius:12px;background:rgba(255,255,255,.18);font-size:28px;font-weight:700}
+.reglage .steg:disabled{visibility:hidden}
+.rutinfo{font-size:13px;opacity:.75;text-align:center;margin-top:2px}
+.forrarad{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.forrarad span{font-size:15px}
+.forrarad .andra{min-height:44px;min-width:76px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:700}
+.nasta.enrad{-webkit-line-clamp:1}
+.ruta[hidden],.vilaknapp[hidden],#hint[hidden]{display:none}
 .sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .logg summary{list-style:none;cursor:pointer}
@@ -316,11 +335,13 @@ input:focus,select:focus{outline:none}
   </div>
   <div class="mid">
     <div class="phase" id="phaseLabel"></div>
-    <div class="clock" id="clock">00:00</div>
+    <div class="klockrad"><button class="vilaknapp" id="vilaMinus" hidden>−15</button><div class="clock" id="clock">00:00</div><button class="vilaknapp" id="vilaPlus" hidden>+15</button></div>
     <div class="what" id="what"></div>
     <div class="spec" id="spec"></div>
     <div class="hint" id="hint"></div>
     <div class="nasta" id="nasta" hidden></div>
+    <div class="ruta" id="ruta" hidden></div>
+    <div class="ruta" id="forra" hidden></div>
     <div class="hint" id="skarmRad" hidden>Skärmen kan släckas</div>
     <div class="laps" id="counter" style="display:none">
       <button class="tapvarv" id="tapvarv">+ Varv</button>

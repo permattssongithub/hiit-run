@@ -22,8 +22,16 @@ test('S9c: #nasta visas under vilan med nästa set och döljs utanför vila', { 
   kort.onclick(); d.$('go').onclick();
   assert.equal(d.$('nasta').hidden, true, 'bänkpress: ingen Nästa');
   d.$('next').onclick();   // Klar → vilan
-  assert.equal(d.$('nasta').hidden, false);
+  /* S10g (skissen B): rutan för nästa set ersätter raden under vilan (förut: #nasta synlig); texten finns kvar
+     och visas på en rad när Förra setet öppnas. */
+  assert.equal(d.$('nasta').hidden, true);
   assert.equal(d.$('nasta').textContent, 'Nästa: Bänkpress · varv 2 av 2 · 5 reps · 77,5 kg');
+  assert.equal(d.$('ruta').hidden, false);
+  assert.ok(d.$('ruta').innerHTML.startsWith('<div class="rutrubrik">Nästa · varv 2 av 2</div><div class="rutnamn">Bänkpress</div>'));
+  d.$('forra').onclick({ target: { closest: () => ({ dataset: { vaxla: '1' }, disabled: false }) } });
+  assert.equal(d.$('nasta').hidden, false, 'Förra setet öppet: Nästa på en rad');
+  assert.equal(d.$('nasta').classList.contains('enrad'), true);
+  assert.equal(d.$('ruta').hidden, true);
   d.$('next').onclick();   // Hoppa över vilan → bänkpress varv 2
   assert.equal(d.$('nasta').hidden, true);
   assert.equal(d.$('nasta').textContent, '');
@@ -46,5 +54,5 @@ test('S9c: rita() skriver #nasta och döljer den utan text', () => {
   const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
   const rita = k.slice(k.indexOf('\nfunction rita() {'), k.indexOf('\n}\n', k.indexOf('\nfunction rita() {')));
   assert.ok(rita.includes("$('#nasta').textContent = v.nasta ?? '';"));
-  assert.ok(rita.includes("$('#nasta').hidden = !v.nasta;"));
+  assert.ok(rita.includes("$('#nasta').hidden = !v.nasta || Boolean(ruta?.rubrik);"));   // S10g: förut "= !v.nasta;"
 });

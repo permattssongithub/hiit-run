@@ -4,13 +4,13 @@
                                                uppvärmningsrader: Hoppa över → hoppa, D78 T2)
      amrap m. tid Hoppa över → hoppa          amrap u. tid Klar →     → segmentKlar
      lucka        Klar ✓      → klar (utförd; luckan slutar på tid)
-     vila         Hoppa över → hoppa
+     vila         Hoppa över → hoppa          bytet efter uppvärmningen  Starta → → klar (S10g, D79 "3")
    + Varv → varv (bara amrap). Paus/Kör → paus/fortsatt. Sluta → avsluta (vyn frågar först).
    Som i v2: Nästa under paus går vidare och släpper pausen; + Varv under paus räknar och pausen står kvar. */
 import { hantera } from './faser.js';
 import { visning } from './visning.js';
 
-const KLAR = 'Klar →', HOPPA = 'Hoppa över', UTFORD = 'Klar ✓';
+const KLAR = 'Klar →', HOPPA = 'Hoppa över', UTFORD = 'Klar ✓', STARTA = 'Starta →';
 
 function nastaFor(s) {
   const f = s.faser[s.idx];
@@ -20,7 +20,7 @@ function nastaFor(s) {
     case 'lucka': return { text: UTFORD, aktiv: !s.utford, handelse: 'klar' };
     case 'nedrakning':
       return ['vila', 'uppvarmning'].includes(f.ovningar[0]?.id) ? { text: HOPPA, aktiv: true, handelse: 'hoppa' } : { text: KLAR, aktiv: true, handelse: 'klar' };
-    default: return { text: HOPPA, aktiv: true, handelse: 'hoppa' };   // vila efter ett block
+    default: return f.byte ? { text: STARTA, aktiv: true, handelse: 'klar' } : { text: HOPPA, aktiv: true, handelse: 'hoppa' };   // vila efter ett block
   }
 }
 

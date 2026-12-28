@@ -7,8 +7,8 @@
    S4 (D64): Dagens pass hämtas från den externa tjänsten (dagens.js) och kopplas till ett pass (koppling.js). */
 import { laddaBibliotek } from './bibliotek.js';
 import { oppna } from './lagring.js';
-import { bygg, starta, hantera } from './faser.js';
-import { visning, resultatrader } from './visning.js';
+import { bygg, starta, hantera, ratta } from './faser.js';
+import { visning, resultatrader, reglage, rutaHtml, forraHtml } from './visning.js';
 import { knappar, tryck, pipar, PIP } from './knappar.js';
 import { TEMPO_PLATS, lasTempo, omrakna, skrivOmMinKm } from './tempo.js';
 import { esc } from './v2/logik.js';
@@ -17,6 +17,8 @@ import { startaLjud, pip } from './ljud.js';
 import { oppna as oppnaLogg } from './logglagring.js';
 import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
+import { senastUrLoggen } from './logg.js';
+import { rattaSteg } from './utfort.js';
 import { APPVERSION } from './version.js';
 import { skapaKlocka } from './klocka.js';
 import { skapaSkarm } from './skarm.js';
@@ -42,6 +44,8 @@ let valt = null;          // {kalla: 'mina'|'bib', pass, slump?} – slump = det
 let kor = null;           // {s, klocka, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let utkastDb = null;      // suffr-utkast (S10f); null om den inte går att öppna
+let senastLogg = {};      // S10g: "Senast" per övning ur loggen, läst när passet öppnas (aldrig i klicket)
+let forraOppen = false, forraFas = -1;   // S10g: Förra setet öppet (Ändra/Färdig), stängs vid nästa fas
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
 let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
@@ -307,8 +311,17 @@ function oppnaDetalj(k) {
   $('#dRedigera').textContent = kalla === 'mina' ? 'Redigera' : 'Redigera som eget pass';
   $('#dKopia').style.display = kalla === 'mina' && !kanAndraStruktur(p, skickade) ? '' : 'none';
   $('#dSlumpa').style.display = kanSlumpas(p) ? '' : 'none';
+  lasSenast();
   visa('detalj');
 }
+
+/* S10g (D78 9, T10): "Senast" läses när passet öppnas, aldrig i klicket som startar det. */
+function lasSenast() {
+  senastLogg = {};
+  if (!loggDb) return;
+  loggDb.allaKorningar().then(p => { senastLogg = senastUrLoggen(p); }, () => {});
+}
+const redskapAv = () => Object.fromEntries(bib.ovningar.map(o => [o.id, o.redskap]));
 
 /* K9 (D61): Slumpa alla. Det slumpade passet läggs på valt (valt.pass förblir ursprunget, så tempot
    förifylls och sparas på ursprungets nyckel); nytt tryck slumpar om från ursprunget. Bara namn,
@@ -554,11 +567,26 @@ function rita() {
   $('#phaseLabel').textContent = v.fas;
   $('#clock').textContent = v.klockText;
   $('#clock').classList.toggle('warn', v.varning);
-  $('#what').innerHTML = v.vad.map(r => (r.fore ? `<div><span>${esc(r.fore)}</span> ${esc(r.text)}</div>` : `<div>${esc(r.text)}</div>`)).join('');
-  $('#spec').textContent = v.spec;
+  /* S10g (skissen B): under ett vanligt set namnet och reglagen (v2-texterna orörda, D15); under vilan rutan för
+     nästa set i stället för raden Nästa, utom när Förra setet är öppet – då står Nästa på en rad. */
+  const r = reglage(s, kor.ctx);
+  if (s.idx !== forraFas) { forraOppen = false; forraFas = s.idx; }
+  const oppen = forraOppen && Boolean(r.forra);
+  const ruta = oppen ? null : r.ruta;
+  const egetSet = Boolean(ruta && !ruta.rubrik && !ruta.v2);
+  $('#what').innerHTML = egetSet ? `<div>${esc(ruta.namn)}</div>` : v.vad.map(r => (r.fore ? `<div><span>${esc(r.fore)}</span> ${esc(r.text)}</div>` : `<div>${esc(r.text)}</div>`)).join('');
+  $('#spec').textContent = egetSet ? ruta.extra : v.spec;
   $('#hint').textContent = v.hint;
+  $('#hint').hidden = !v.hint;
   $('#nasta').textContent = v.nasta ?? '';
-  $('#nasta').hidden = !v.nasta;
+  $('#nasta').hidden = !v.nasta || Boolean(ruta?.rubrik);
+  $('#nasta').classList.toggle('enrad', oppen);
+  $('#vilaMinus').hidden = !r.vila;
+  $('#vilaPlus').hidden = !r.vila;
+  $('#ruta').innerHTML = ruta ? rutaHtml(ruta) : '';
+  $('#ruta').hidden = !ruta;
+  $('#forra').innerHTML = r.forra ? forraHtml(r.forra, oppen) : '';
+  $('#forra').hidden = !r.forra;
   $('#counter').style.display = v.raknare ? 'flex' : 'none';
   if (v.raknare) $('#varvN').textContent = v.raknare.n;
   const k = knappar(s);
@@ -594,7 +622,8 @@ function startaPass() {
   sparaTempoVal(k, val);
   const startDatum = new Date();
   const klocka = skapaKlocka();
-  kor = { s: starta(b.faser, klocka.las(), b), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
+  forraOppen = false; forraFas = -1;
+  kor = { s: starta(b.faser, klocka.las(), { ...b, senast: senastLogg, redskap: redskapAv() }), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
   ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });
@@ -728,6 +757,25 @@ function koppla() {
   $('#tapvarv').onclick = () => steg(s => tryck(s, 'varv', nu()));
   $('#pause').onclick = () => steg(s => tryck(s, 'paus', nu()));
   $('#quit').onclick = () => { if (confirm('Avsluta passet?')) steg(s => tryck(s, 'sluta', nu())); };
+  /* S10g (D78): − och + går till motorn (andra), ±15 på vilan likaså; förra setet rättas med ratta (utanför
+     hantera, D12) och gäller bara det setet. */
+  const andraTryck = (falt, riktning) => steg(s => tryck(s, 'andra', nu(), { falt, steg: riktning }));
+  $('#vilaMinus').onclick = () => andraTryck('vila', -1);
+  $('#vilaPlus').onclick = () => andraTryck('vila', 1);
+  $('#ruta').onclick = e => {
+    const b = e.target?.closest?.('button[data-falt]');
+    if (b && !b.disabled) andraTryck(b.dataset.falt, Number(b.dataset.steg));
+  };
+  $('#forra').onclick = e => {
+    const b = e.target?.closest?.('button');
+    if (!b || b.disabled || !kor || kor.s.klart) return;
+    if (b.dataset.vaxla) { forraOppen = !forraOppen; rita(); return; }
+    const f = reglage(kor.s, kor.ctx).forra;
+    const varde = f && b.dataset.falt ? rattaSteg(kor.s, f.nr, b.dataset.falt, Number(b.dataset.steg)) : undefined;
+    if (varde === undefined) return;
+    kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });
+    rita();
+  };
   $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); };   // S8b (D69): utan await – skalet visas direkt, spärren avgör
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;

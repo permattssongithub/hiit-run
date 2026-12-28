@@ -17,7 +17,7 @@
  {"kor": "node", "namn": "S9c: nasta även utanför vila", "fil": "js/visning.js", "fran": "  if (!f || !arVila(f)) return null;", "till": "  if (!f) return null;"},
  {"kor": "node", "namn": "S9c: nasta-fältet saknas i visningen", "fil": "js/visning.js", "fran": "    nasta: nastaText(s, ctx),\n", "till": ""},
  {"kor": "node", "namn": "S9c: #nasta skrivs inte", "fil": "js/app.js", "fran": "  $('#nasta').textContent = v.nasta ?? '';\n", "till": ""},
- {"kor": "node", "namn": "S9c: #nasta döljs aldrig", "fil": "js/app.js", "fran": "  $('#nasta').hidden = !v.nasta;\n", "till": "  $('#nasta').hidden = false;\n"},
+ {"kor": "node", "namn": "S9c: #nasta döljs aldrig", "fil": "js/app.js", "fran": "  $('#nasta').hidden = !v.nasta || Boolean(ruta?.rubrik);\n", "till": "  $('#nasta').hidden = false;\n"},
  {"kor": "node", "namn": "S9c: line-clamp bort", "fil": "index.html", "fran": "-webkit-line-clamp:5;", "till": ""},
  {"kor": "node", "namn": "S9c2: line-clamp tillbaka till två rader", "fil": "index.html", "fran": "-webkit-line-clamp:5;", "till": "-webkit-line-clamp:2;"},
  {"kor": "node", "namn": "S9c2: minuterna bort", "fil": "js/visning.js", "fran": " : minuter(o) ? `${o.mangd / 60} min` : ", "till": " : "},

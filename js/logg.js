@@ -64,6 +64,34 @@ export function avsluta(kor, opt) {
   return sparaUtkast(utkastVidSlut(kor, opt).kor, opt);
 }
 
+/* S10g (D78 9, T7, T10): "Senast" per övnings-id ur det senaste loggade passet som innehåller övningen: kg och
+   mängd ur det sista gjorda setet; utan gjort set ingenting (äldre pass räknas inte). AMRAP-rader (inga set):
+   radens kg när raden kördes. Äldre poster utan ovningar: kg ur vikter. Bara tal större än 0. Läses före passet. */
+const positiv = v => typeof v === 'number' && Number.isFinite(v) && v > 0;
+const senastVarde = (kg, mangd) => ({ ...(positiv(kg) ? { kg } : {}), ...(positiv(mangd) ? { mangd } : {}) });
+
+/** Loggposter (valfri ordning) → {övnings-id: {kg?, mangd?}}. */
+export function senastUrLoggen(poster) {
+  const ut = {};
+  const nyastForst = (Array.isArray(poster) ? poster : []).filter(p => p !== null && typeof p === 'object')
+    .sort((a, b) => (a.start < b.start ? 1 : a.start > b.start ? -1 : 0));
+  for (const p of nyastForst) {
+    const fran = {};
+    if (Array.isArray(p.ovningar)) {
+      for (const r of p.ovningar) {
+        if (!r || typeof r.id !== 'string') continue;
+        if (!Array.isArray(r.set)) { fran[r.id] = r.klara > 0 ? senastVarde(r.kg) : fran[r.id] ?? {}; continue; }
+        const sista = r.set.filter(x => x?.gjord === true).at(-1);
+        fran[r.id] = sista ? senastVarde(sista.kg, sista.mangd) : fran[r.id] ?? {};
+      }
+    } else {
+      for (const v of Array.isArray(p.vikter) ? p.vikter : []) if (v && typeof v.id === 'string') fran[v.id] = senastVarde(v.kg);
+    }
+    for (const [id, v] of Object.entries(fran)) if (!(id in ut)) ut[id] = v;
+  }
+  return ut;
+}
+
 /** Förslag till tempofältet ur sparat tempo (s/km per övnings-id) i vald enhet ('minkm' | 'kmh'). */
 export function tempoForslag(sparat, id, enhet) {
   const s = sparat?.[id];

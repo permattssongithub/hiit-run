@@ -3,7 +3,7 @@
    Planen står kvar i faserna; ändringar under passet och rättningar efteråt ligger i s.faktiskt, och de rättade
    faserna i s.rattade (faser.js). Bara stängda faser (motorns logg) ger set; vila efter blocket och bytet efter
    uppvärmningen ger vila_tid_s på segmentet i stället för en rad. */
-import { aktuellt } from './faser.js';
+import { aktuellt, stegKg, stegMangd, forstaMangd } from './faser.js';
 
 const tiondel = x => Math.round(x * 10) / 10;
 const UTAN_MANGD = ['max', 'partner'];
@@ -48,4 +48,19 @@ export function utfort(s, ovningar) {
   }
   const vila_tid_s = Object.fromEntries(Object.entries(vila).map(([seg, t]) => [seg, tiondel(t)]));
   return { rader, vila_tid_s, lopsplittar };
+}
+
+/** S10g (D78): nästa värde när ett stängt set rättas (Förra setet under vilan, slutvyn); ratta i faser.js gör
+    ändringen. Mängd ur setet (det uppmätta eller ifyllda) med motorns steg och minst 0; från tomt ger + planen
+    (max i reps: senast loggade antal, annars 10). kg med viktsteg, ned till ingen vikt (null).
+    undefined = inget steg: vila, AMRAP, partner, Kroppsvikt, okänt fält eller ett set som inte stängts. */
+export function rattaSteg(s, nr, falt, steg) {
+  const f = s.faser[nr], post = s.logg.findLast(l => l.nr === nr);
+  if (!f || !post || f.typ === 'amrap' || f.typ === 'vila' || f.ovningar[0]?.id === 'vila') return undefined;
+  const ov = f.ovningar[0];
+  if (falt === 'kg') return stegKg(ov.redskap ?? s.redskap?.[ov.id], aktuellt(s, nr).kg, steg, s.senastLogg?.[ov.id]?.kg);
+  if (falt !== 'mangd' || ov.enhet === 'partner') return undefined;
+  const nu = setFor(s, post).mangd;
+  if (nu === null) return steg > 0 ? forstaMangd(s, nr) ?? undefined : undefined;
+  return stegMangd(ov.enhet === 'max' ? ov.max_enhet : ov.enhet, nu, steg, { min: 0 });
 }

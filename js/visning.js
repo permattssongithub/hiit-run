@@ -5,10 +5,11 @@
      egna pass som härstammar från dem (forslagsId i lista.js: fran_forslag, annars V2_FORSLAG);
      övriga pass får generiska texter ur segment och övningar.
    ctx = {pass, ovningar: [övningar ur ovningar.json]}. */
-import { fmt } from './v2/logik.js';
+import { fmt, esc } from './v2/logik.js';
 import { tillMinKm, tillMin500 } from './tempo.js';
 import { forslagsId } from './lista.js';
-import { mangdFor } from './faser.js';
+import { mangdFor, aktuellt, stegKg, stegMangd } from './faser.js';
+import { setFor, rattaSteg } from './utfort.js';
 
 const V2 = { hiit: 'hiit-run', dd: 'deadly-dozen' };
 /** 'hiit' | 'dd' | null: vilket v2-läge passet visas som. */
@@ -120,7 +121,11 @@ function v2Text(s, f, ctx) {
   return { lap, fas: 'Labour', vad: [{ fore: '', text: o.namn }], spec: bitar.join(' · '), hint: 'Tiden räknar upp', farg: 'amrap' };
 }
 
+/* S10g (D79 "3"): bytet efter uppvärmningen – vilans färg, klocka uppåt (ingen längd), Nästa och knappen Starta →. */
+const BYTE = { lap: 'Byt plats', fas: 'Byt plats', vad: [], spec: '', hint: '', farg: 'warm' };
+
 function generisk(s, f, ctx) {
+  if (f.byte) return BYTE;
   if (f.typ === 'vila') return { lap: 'Vila', fas: 'Vila', vad: [], spec: '', hint: 'Vila', farg: 'warm' };
   const namn = f.segNamn ?? TYPTEXT[f.segTyp];
   const lap = f.varvAv > 1 ? `Varv ${f.varv + 1} av ${f.varvAv}` : namn;
@@ -130,7 +135,7 @@ function generisk(s, f, ctx) {
   const hint = f.typ === 'amrap' ? 'Så många varv du hinner'
     : f.typ === 'lucka' ? 'Utför – vila resten av luckan'
     : f.ovningar[0]?.partner ? 'Tills partnern är klar'
-    : nedrakning(f) ? 'Tiden räknar ned' : 'Tiden räknar upp';
+    : '';   // S10g (D79 "1"): "Tiden räknar ned/upp" borta; körvyn döljer raden
   return { lap, fas, vad, spec, hint, farg: fargFor(ctx, f) };
 }
 
@@ -162,6 +167,100 @@ export function nastaText(s, ctx = {}) {
   if (viktNasta(o)) bitar.push(viktNasta(o));
   if (tempoText(ctx, o)) bitar.push(tempoText(ctx, o));
   return `Nästa: ${bitar.join(' · ')}`;
+}
+
+/* S10g (D78, skissen B): reglagen i körvyn. Ändringarna går till motorn (hantera andra, faser.js); rättningen av
+   förra setet går till ratta med värdet ur rattaSteg (utfort.js). Raderna följer motorns regler, så att en knapp
+   som syns alltid gör något: kg inte för Kroppsvikt, utan vikt bara +; mängd inte för partner, − och + bara för
+   reps, m och kcal (T4: inte tid, max eller partner under passet). Inget reglage i AMRAP, uppvärmning och bytet. */
+const utanReglage = f => f.typ === 'amrap' || f.ovningar[0]?.id === 'uppvarmning';
+const UNDER_PASSET = ['reps', 'm', 'kcal'];
+const matt = (enhet, m) => (enhet === 's' && m >= 120 && m % 60 === 0 ? `${m / 60} min` : `${komma(m)} ${enhet}`);
+const kgText = (kg, antal) => (kg === null || kg === undefined ? 'Ingen vikt' : `${(antal ?? 1) > 1 ? `${antal} × ` : ''}${komma(kg)} kg`);
+
+function raderFor(s, g) {
+  const ov = g.ovningar[0], a = aktuellt(s, g.nr), redskap = ov.redskap ?? s.redskap?.[ov.id], ut = [];
+  if (redskap !== 'Kroppsvikt')
+    ut.push({ falt: 'kg', text: kgText(a.kg, ov.antal), minus: stegKg(redskap, a.kg, -1) !== undefined, plus: stegKg(redskap, a.kg, 1, s.senastLogg?.[ov.id]?.kg) !== a.kg });
+  if (ov.enhet !== 'partner') {
+    const kan = UNDER_PASSET.includes(ov.enhet) && typeof a.mangd === 'number';
+    ut.push({ falt: 'mangd', text: ov.enhet === 'max' ? `max ${ov.max_enhet}` : matt(ov.enhet, a.mangd),
+      minus: kan && stegMangd(ov.enhet, a.mangd, -1) !== a.mangd, plus: kan && stegMangd(ov.enhet, a.mangd, 1) !== a.mangd });
+  }
+  return ut;
+}
+
+function rutaFor(s, ctx, g, underVila) {
+  const ov = g.ovningar[0], rader = raderFor(s, g), senast = s.senastLogg?.[ov.id]?.kg;
+  return {
+    nr: g.nr,
+    rubrik: underVila ? (g.varvAv > 1 ? `Nästa · varv ${g.varv + 1} av ${g.varvAv}` : 'Nästa') : null,
+    namn: namnPa(ctx, ov),
+    v2: v2Fas(ctx.pass, g) !== null,
+    rader,
+    senast: rader.some(r => r.falt === 'kg') && typeof senast === 'number' && senast > 0 ? `Senast: ${komma(senast)} kg` : null,
+    galler: rader.some(r => r.minus || r.plus) ? (underVila ? 'Gäller resten av seten' : 'Gäller det här setet och resten') : null,
+    extra: [ov.per_sida ? 'per sida' : '', tempoText(ctx, ov)].filter(Boolean).join(' · '),
+  };
+}
+
+const setText = (ov, set) => {
+  if (set.mangd === null) return !set.gjord ? 'ej gjort' : ov.enhet === 'partner' ? 'partner' : 'max';
+  const enhet = ov.enhet === 'max' ? ov.max_enhet : ov.enhet;
+  if (enhet === 'reps' && set.kg !== undefined) return `${komma(set.mangd)} × ${komma(set.kg)} kg`;
+  return [matt(enhet, set.mangd), set.kg !== undefined ? `${komma(set.kg)} kg` : ''].filter(Boolean).join(' · ');
+};
+
+/* Förra setet: det senast stängda setet som inte är vila – inget när det var AMRAP eller uppvärmning. */
+function forraFor(s) {
+  const post = s.logg.findLast(l => !arVila(s.faser[l.nr]));
+  if (!post || utanReglage(s.faser[post.nr])) return null;
+  const nr = post.nr, ov = s.faser[nr].ovningar[0], set = setFor(s, post), redskap = ov.redskap ?? s.redskap?.[ov.id], rader = [];
+  const andras = (falt, steg, nu) => { const v = rattaSteg(s, nr, falt, steg); return v !== undefined && v !== nu; };
+  if (redskap !== 'Kroppsvikt') {
+    const kg = set.kg ?? null;
+    rader.push({ falt: 'kg', text: kgText(kg), minus: andras('kg', -1, kg), plus: andras('kg', 1, kg) });
+  }
+  if (ov.enhet !== 'partner') {
+    const kan = (ov.enhet === 'max' ? ov.max_enhet : ov.enhet) !== 's';
+    rader.push({ falt: 'mangd', text: set.mangd === null ? (set.gjord ? 'max' : 'ej gjort') : setText(ov, { mangd: set.mangd, gjord: true }),
+      minus: kan && andras('mangd', -1, set.mangd), plus: kan && andras('mangd', 1, set.mangd) });
+  }
+  return { nr, text: `Förra setet: ${setText(ov, set)}`, rader };
+}
+
+/** → {vila: {minus, plus} | null, ruta, forra} för körvyn (skissen B); allt null när passet är slut. */
+export function reglage(s, ctx = {}) {
+  const tom = { vila: null, ruta: null, forra: null };
+  if (s.klart) return tom;
+  const f = s.faser[s.idx];
+  if (arVila(f)) {
+    const g = s.faser.slice(s.idx + 1).find(x => !arVila(x));
+    return {
+      vila: !f.byte && f.segTyp !== 'emom' ? { minus: true, plus: true } : null,
+      ruta: !f.byte && g && !utanReglage(g) ? rutaFor(s, ctx, g, true) : null,
+      forra: forraFor(s),
+    };
+  }
+  if (utanReglage(f)) return tom;
+  return { vila: null, ruta: rutaFor(s, ctx, f, false), forra: null };
+}
+
+const stegKnapp = (falt, steg, aktiv) => `<button class="steg" data-falt="${falt}" data-steg="${steg}"${aktiv ? '' : ' disabled'}>${steg < 0 ? '−' : '+'}</button>`;
+const radHtml = r => (r.minus || r.plus
+  ? `<div class="reglage">${stegKnapp(r.falt, -1, r.minus)}<span>${esc(r.text)}</span>${stegKnapp(r.falt, 1, r.plus)}</div>`
+  : `<div class="reglage"><span>${esc(r.text)}</span></div>`);
+const info = t => (t ? `<div class="rutinfo">${esc(t)}</div>` : '');
+
+/** Rutan: under vilan rubrik och namn överst; raderna; per sida och tempo, Senast och Gäller. */
+export const rutaHtml = r => (r.rubrik ? `<div class="rutrubrik">${esc(r.rubrik)}</div><div class="rutnamn">${esc(r.namn)}</div>` : '')
+  + r.rader.map(radHtml).join('') + info(r.extra) + info(r.senast) + info(r.galler);
+
+/** Förra setet: raden med Ändra (Färdig när den är öppen) och, öppen, raderna. Utan något att ändra ingen knapp. */
+export function forraHtml(f, oppen) {
+  const kan = f.rader.some(r => r.minus || r.plus);
+  return `<div class="forrarad"><span>${esc(f.text)}</span>${kan ? `<button class="andra" data-vaxla="1">${oppen ? 'Färdig' : 'Ändra'}</button>` : ''}</div>`
+    + (oppen && kan ? f.rader.map(radHtml).join('') : '');
 }
 
 /** → visningsmodellen för körvyn, eller {klart, total, totText} när passet är slut. */

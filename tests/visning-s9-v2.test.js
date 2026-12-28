@@ -31,7 +31,7 @@ const v2Delar = (p, kon) => { const r = genomkor(p, OV, kon); return { vyer: uni
 const medByte = fix => {
   const spar = t => `${t[0]}-${t.slice(1)}`;
   const vyer = fix.vyer.map(v => (v.track === undefined ? v : { ...v, track: spar(v.track) }));
-  vyer.splice(1, 0, { lap: 'Vila', fas: 'Vila', vad: [], spec: '', hint: 'Vila', farg: 'warm', track: vyer[0].track });
+  vyer.splice(1, 0, { lap: 'Byt plats', fas: 'Byt plats', vad: [], spec: '', hint: '', farg: 'warm', track: vyer[0].track });   // S10g (D79 "3"): förut lap/fas 'Vila', hint 'Vila'
   return { ...fix, vyer };
 };
 
@@ -78,7 +78,7 @@ test('Per 4: Deadly Dozen-kopia med vilorad 60 s – vila med Nästa, inte "60 m
   const v = visning(s, ctx);
   assert.notEqual(v.fas, 'Journey');
   assert.ok(!JSON.stringify(v.vad).includes('60 m'));
-  assert.equal(v.hint, 'Tiden räknar ned');
+  assert.equal(v.hint, '');   // S10g (D79 "1"): förut 'Tiden räknar ned'
   assert.equal(v.nasta, 'Nästa: Löpning · 400 m');
 });
 

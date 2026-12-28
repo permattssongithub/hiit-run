@@ -31,7 +31,7 @@ test('uppräkning: ⌊fasTid⌋, generiska texter; v2-löpning, journey och labo
   let { s, ctx } = kla(P({ typ: 'fortime', namn: 'Hyrox', varv: 2, ovningar: [{ id: 'burpees', mangd: 20, enhet: 'reps' }, { id: 'rodd', mangd: 500, enhet: 'm', tempo_s: 110 }] }));
   let v = visning(kor(s, tick(12.7)), ctx);
   assert.deepStrictEqual([v.klocka, v.klockText, v.lap, v.fas, v.vad, v.spec, v.hint, v.farg, v.varning, v.raknare],
-    [12, '00:12', 'Varv 1 av 2', 'Hyrox', [{ fore: '20 ×', text: 'Burpees' }], '', 'Tiden räknar upp', 'amrap', false, null]);
+    [12, '00:12', 'Varv 1 av 2', 'Hyrox', [{ fore: '20 ×', text: 'Burpees' }], '', '', 'amrap', false, null]);   // S10g (D79 "1"): förut 'Tiden räknar upp'
   v = visning(kor(s, { typ: 'klar', t: 5 }), ctx);
   assert.deepStrictEqual([v.vad, v.spec, v.farg], [[{ fore: '500 m', text: 'Rodd' }], '1:50 /500 m', 'run']);
 
@@ -56,7 +56,7 @@ test('nedräkning: ⌈dur_s − fasTid⌉; v2-uppvärmning som i v2', () => {
   assert.deepStrictEqual([v.klockText, v.lap, v.fas, v.vad, v.hint, v.farg, v.raknare], ['05:00', 'Start', 'Uppvärmning', [{ fore: '', text: 'Uppvärmning' }], 'Rörlighet, lätt jogg, teknik', 'warm', null]);
   const g = kla(P({ typ: 'intervall', ovningar: [{ id: 'burpees', mangd: 30, enhet: 's' }] }));
   const w = visning(kor(g.s, tick(10.5)), g.ctx);
-  assert.deepStrictEqual([w.klocka, w.fas, w.vad, w.hint], [20, 'Intervall', [{ fore: '30 s', text: 'Burpees' }], 'Tiden räknar ned']);
+  assert.deepStrictEqual([w.klocka, w.fas, w.vad, w.hint], [20, 'Intervall', [{ fore: '30 s', text: 'Burpees' }], '']);   // S10g: förut 'Tiden räknar ned'
 });
 
 test('amrap med tid räknar ned, utan tid räknar upp; v2-blocket som i v2; räknaren visar varv', () => {
@@ -128,7 +128,7 @@ for (const [namn, pass, arV2] of VARIANTER(HIIT, 'hiit-run', 'v2-hiit-run')) {
       assert.deepStrictEqual([v.lap, v.fas, v.vad, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], 'run']);
       assert.deepStrictEqual(rader, ['Block 1', 'Löpning 1 · 800 m']);
     } else {
-      assert.deepStrictEqual([u.lap, u.fas, u.hint], ['Uppvärmning', 'Uppvärmning', 'Tiden räknar ned']);
+      assert.deepStrictEqual([u.lap, u.fas, u.hint], ['Uppvärmning', 'Uppvärmning', '']);   // S10g: förut 'Tiden räknar ned'
       assert.deepStrictEqual([v.lap, v.fas, v.vad], ['Löpning 1', 'Löpning 1', [{ fore: '800 m', text: 'Löpning' }]]);
       assert.deepStrictEqual(rader, ['Uppvärmning', 'Block 1', 'Löpning']);
     }
