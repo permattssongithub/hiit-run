@@ -103,7 +103,7 @@ function v2Text(s, f, ctx) {
     const lap = `Varv ${block + 1} av ${amrap.length}`;
     if (typ === 'amrap')
       return { lap, fas: `${tal(f.dur_s / 60)} min AMRAP`, vad: f.ovningar.map(x => ({ fore: `${tal(iVarv(s, x).mangd)} ×`, text: namnPa(ctx, x) })), spec: '', hint: 'Så många varv du hinner', farg: 'amrap' };
-    return { lap, fas: 'Löpning', vad: [{ fore: '', text: `${tal(o.mangd)} m` }], spec: '', hint: 'Tiden räknar upp', farg: 'run' };
+    return { lap, fas: 'Löpning', vad: [{ fore: '', text: `${tal(o.mangd)} m` }], spec: '', hint: '', farg: 'run' };   // S10g3 (D79 "1"): v2:s "Tiden räknar upp" borta
   }
   const rader = pass.segment[f.seg].ovningar;
   const labour = rader.map((x, i) => [x, i]).filter(([x]) => x.namn !== undefined);
@@ -112,13 +112,13 @@ function v2Text(s, f, ctx) {
   if (typ === 'journey') {
     const nasta = labour[nr]?.[0];
     return { lap: `Station ${nr + 1} av ${labour.length}`, fas: 'Journey', vad: [{ fore: '', text: `${tal(o.mangd)} m ${JOURNEYNAMN[o.id] ?? namnPa(ctx, o)}` }],
-      spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: 'Tiden räknar upp', farg: 'run' };
+      spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: '', farg: 'run' };
   }
   const redskap = o.redskap ?? ovning(ctx, o.id)?.redskap ?? 'Annat';
   const bitar = [o.mangd === undefined ? 'max' : `${tal(o.mangd)} ${ENHETTEXT[o.enhet] ?? o.enhet}`];
   if (redskap === 'Kroppsvikt') bitar.push('Kroppsvikt');
   else { if (o.kg) bitar.push(vikt(o)); bitar.push(redskap); }
-  return { lap, fas: 'Labour', vad: [{ fore: '', text: o.namn }], spec: bitar.join(' · '), hint: 'Tiden räknar upp', farg: 'amrap' };
+  return { lap, fas: 'Labour', vad: [{ fore: '', text: o.namn }], spec: bitar.join(' · '), hint: '', farg: 'amrap' };
 }
 
 /* S10g (D79 "3"): bytet efter uppvärmningen – vilans färg, klocka uppåt (ingen längd), Nästa och knappen Starta →. */
@@ -136,7 +136,7 @@ function generisk(s, f, ctx) {
   const hint = f.typ === 'amrap' ? 'Så många varv du hinner'
     : f.typ === 'lucka' ? 'Utför – vila resten av luckan'
     : f.ovningar[0]?.partner ? 'Tills partnern är klar'
-    : '';   // S10g (D79 "1"): "Tiden räknar ned/upp" borta; körvyn döljer raden
+    : '';   // S10g (D79 "1"): "Tiden räknar ned/upp" borta, även i v2-texterna (S10g3); körvyn döljer raden
   return { lap, fas, vad, spec, hint, farg: fargFor(ctx, f) };
 }
 

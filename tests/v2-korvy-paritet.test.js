@@ -6,7 +6,8 @@
    (2) work 0: v2 "0 reps", v3 "max" (D8); (3) sek-station räknar ned i v3 (⚑5) – sedan S10c (D73) heter knappen Klar → som i v2, ingen avvikelse;
    (4) sammanfattningen för en namnlös station: v2 "N. Station", v3 "N. Station N";
    (5) S10c3 (D79 "3"): efter uppvärmningen väntar v3 på Starta (bytet) – skärmen hoppas över och fasen
-   räknas inte i spåret. */
+   räknas inte i spåret;
+   (6) S10g3 (D79 "1", avsteg från D15): v2:s hint "Tiden räknar upp" är tom i v3 – räknas i upp, utanför summa. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,6 +34,7 @@ function skarmV3(s, ctx) {
   };
 }
 
+let upp = 0;   // avvikelse 6, räknas för sig så att summa nedan står
 /* Kör läget i båda och jämför. → antal normaliserade avvikelser per sort. */
 function jamfor(d, fall) {
   const avvik = [0, 0, 0, 0, 0];
@@ -47,6 +49,7 @@ function jamfor(d, fall) {
     delete vantat.typ;
     if (/^Nästa: station \d+$/.test(vantat.spec)) { vantat.spec = vantat.spec.replace('station', 'Station'); avvik[0]++; }
     if (v.typ === 'labour' && /^0 \S+/.test(vantat.spec)) { vantat.spec = vantat.spec.replace(/^0 \S+/, 'max'); avvik[1]++; }
+    if (vantat.hint === 'Tiden räknar upp') { vantat.hint = ''; upp++; }
     assert.deepStrictEqual(skarmV3(s, ctx), vantat, `${fall}, fas ${i} (${v.typ})`);
     if (s.faser[s.idx].typ === 'amrap') for (let k = 0; k < varvFor(s.logg.filter(l => l.amrap).length); k++) s = tryck(s, 'varv', 0);
     s = tryck(s, 'nasta', 0);
@@ -81,6 +84,7 @@ test('K1-fallen och v2-standardläget: körvyn och sammanfattningen som i v2', (
      Bytet (5) kommer när uppvärmningen finns: hiit med warm 5 (1 cfg × 3 scfg × 2 stationslistor) och stationer
      med warm 5 (3 cfg × 1 scfg × 2) → 12; tomma stationer blir ddStations, så blocket efter finns alltid. */
   assert.deepStrictEqual(summa, [6, 9, 0, 9, 12]);   // förut [6, 9, 0, 9]
+  assert.ok(upp > 0, 'avvikelse 6 har normaliserats');
 });
 
 /* Samma generator och frön som tests/v2-orakel.test.js (slumpaLage); blocken dras ur ett eget frö. */

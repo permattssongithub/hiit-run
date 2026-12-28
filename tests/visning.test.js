@@ -38,13 +38,13 @@ test('uppräkning: ⌊fasTid⌋, generiska texter; v2-löpning, journey och labo
   ({ s, ctx } = kla(HIIT));
   s = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'klar', t: 1 }, { typ: 'hoppa', t: 2 });   // uppvärmning, bytet och block 1 hoppas över
   v = visning(s, ctx);
-  assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.hint, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], '', 'Tiden räknar upp', 'run']);
+  assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.hint, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], '', '', 'run']);   // S10g3 (D79 "1", avsteg från D15): förut 'Tiden räknar upp'
 
   ({ s, ctx } = kla(DD));
   v = visning(s, ctx);
   assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.farg], ['Station 1 av 2', 'Journey', [{ fore: '', text: '250 m Rodd' }], 'Nästa: Farmers carry', 'run']);
   v = visning(kor(s, { typ: 'klar', t: 1 }), ctx);
-  assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.hint, v.farg], ['Station 1 av 2', 'Labour', [{ fore: '', text: 'Farmers carry' }], '240 m · 2 × 24 kg · Kettlebell', 'Tiden räknar upp', 'amrap']);
+  assert.deepStrictEqual([v.lap, v.fas, v.vad, v.spec, v.hint, v.farg], ['Station 1 av 2', 'Labour', [{ fore: '', text: 'Farmers carry' }], '240 m · 2 × 24 kg · Kettlebell', '', 'amrap']);   // S10g3: förut 'Tiden räknar upp'
   v = visning(kor(s, { typ: 'klar', t: 1 }, { typ: 'klar', t: 2 }, { typ: 'klar', t: 3 }), ctx);
   assert.deepStrictEqual([v.lap, v.fas, v.spec], ['Station 2 av 2', 'Labour', '20 reps · Kroppsvikt']);
 });

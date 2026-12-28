@@ -6,7 +6,7 @@
      Ingen ruta i AMRAP, uppvärmning och bytet, eller när nästa fas är sådan.
    - forra: under vila och bytet det senaste setet som inte är vila, AMRAP eller uppvärmning: "Förra setet: 5 × 77,5 kg"
      med rättning (ratta, bara det setet; mängd till 0, inte på tid under passet, T4).
-   Decimalkomma. Hinttexterna "Tiden räknar ned/upp" borta i de generiska texterna (v2-texterna orörda, D15).
+   Decimalkomma. Hinttexterna "Tiden räknar ned/upp" borta, även i v2-texterna (S10g3, D79 "1", avsteg från D15).
    Bytet: "Byt plats", vilans färg, klocka uppåt, Nästa, knappen "Starta →". senastUrLoggen: "Senast" ur loggen (T7, T10). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -185,7 +185,7 @@ test('förra setet med vikt: steg 2,5/1 kg, ned till ingen vikt; reps utan vikt;
   assert.equal(reglage(bv, ctx).forra.text, 'Förra setet: 5 × 77,5 kg', 'vilaraden är inget förra set');
 });
 
-test('generiska texter: hinten "Tiden räknar ned/upp" borta, övriga hinttexter kvar; v2-texterna orörda (D15)', () => {
+test('hinten "Tiden räknar ned/upp" borta, även i v2-texterna (S10g3); övriga hinttexter kvar', () => {
   const p = P({ typ: 'intervall', ovningar: [{ id: 'skierg', mangd: 60, enhet: 's' }, { id: 'burpees', mangd: 5, enhet: 'reps' }, { id: 'burpees', enhet: 'partner' }] },
     { typ: 'emom', intervall_s: 60, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }, { typ: 'fortime', vila_efter_s: 30, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] }, { typ: 'amrap', tid_s: 60, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] });
   const { s, ctx } = start(p);
@@ -197,7 +197,7 @@ test('generiska texter: hinten "Tiden räknar ned/upp" borta, övriga hinttexter
   const h = start(hiit);
   const lop = kor(h.s, ['tick', hiit.segment[0].ovningar[0].mangd], ['klar', 400], ['tick', 1000]);
   const v = visning(lop, h.ctx);
-  assert.deepStrictEqual([v.fas, v.hint], ['Löpning', 'Tiden räknar upp'], 'v2-löpningen behåller sin text');
+  assert.deepStrictEqual([v.fas, v.hint], ['Löpning', ''], 'S10g3: v2-löpningen utan "Tiden räknar upp" (förut kvar enligt D15)');
 });
 
 test('bytet efter uppvärmningen: "Byt plats", vilans färg, klocka uppåt, Nästa, knappen "Starta →" som skickar klar', () => {

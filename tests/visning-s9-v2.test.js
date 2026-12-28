@@ -27,10 +27,12 @@ function fas(pass, villkor) {
 }
 const v2Delar = (p, kon) => { const r = genomkor(p, OV, kon); return { vyer: unika(r.vyer.map(v2Del)), rader: r.rader }; };
 /* S10c3 (D79 "3"): fixturen är oförändrad; bytet efter uppvärmningen läggs till här – en generisk vilovy direkt
-   efter uppvärmningen och ett tecken (vila, inte löpning) på plats 2 i förloppsraden. Sammanfattningen oförändrad. */
+   efter uppvärmningen och ett tecken (vila, inte löpning) på plats 2 i förloppsraden. Sammanfattningen oförändrad.
+   S10g3 (D79 "1", avsteg från D15): hinten "Tiden räknar upp" (Löpning, Journey, Labour) tas bort här; fixturen är oförändrad. */
+const utanUpp = v => (v.hint === 'Tiden räknar upp' ? { ...v, hint: '' } : v);
 const medByte = fix => {
   const spar = t => `${t[0]}-${t.slice(1)}`;
-  const vyer = fix.vyer.map(v => (v.track === undefined ? v : { ...v, track: spar(v.track) }));
+  const vyer = fix.vyer.map(utanUpp).map(v => (v.track === undefined ? v : { ...v, track: spar(v.track) }));
   vyer.splice(1, 0, { lap: 'Byt plats', fas: 'Byt plats', vad: [], spec: '', hint: '', farg: 'warm', track: vyer[0].track });   // S10g (D79 "3"): förut lap/fas 'Vila', hint 'Vila'
   return { ...fix, vyer };
 };

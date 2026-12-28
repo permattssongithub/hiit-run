@@ -1,0 +1,5 @@
+[
+ {"kor": "node", "namn": "S10g3: v2-löpningen med Tiden räknar upp", "fil": "js/visning.js", "fran": "text: `${tal(o.mangd)} m` }], spec: '', hint: '', farg: 'run' };", "till": "text: `${tal(o.mangd)} m` }], spec: '', hint: 'Tiden räknar upp', farg: 'run' };"},
+ {"kor": "node", "namn": "S10g3: Journey med Tiden räknar upp", "fil": "js/visning.js", "fran": "spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: '', farg: 'run' };", "till": "spec: nasta ? `Nästa: ${nasta.namn}` : '', hint: 'Tiden räknar upp', farg: 'run' };"},
+ {"kor": "node", "namn": "S10g3: Labour med Tiden räknar upp", "fil": "js/visning.js", "fran": "spec: bitar.join(' · '), hint: '', farg: 'amrap' };", "till": "spec: bitar.join(' · '), hint: 'Tiden räknar upp', farg: 'amrap' };"}
+]
