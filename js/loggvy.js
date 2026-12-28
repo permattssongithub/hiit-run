@@ -53,34 +53,61 @@ function tempoText(t) {
   return t >= 120 && t <= 1200 ? `Tempo: ${tillMinKm(t)} min/km` : 'Tempo: –';
 }
 
+/* S10i (D78): set för set ur postens lokala fält ovningar (samma rader som kuvertets, D75): "Bänkpress: 5 × 77,5 ·
+   4 × 77,5 · 5 × 75 kg" – kg efter det sista setet med vikt, hoppade set "hoppat", reps utan enhet, tid i s under
+   2 min och annars m:ss, meter med tiden, annan enhet med vikt "med 24 kg". Vila och rader utan set (AMRAP, ej nådda)
+   visas inte. Per sida och antal står inte i raden. */
+const komma = x => String(Number(Number(x).toFixed(2))).replace('.', ',');
+const sTid = t => (t < 120 ? `${komma(t)} s` : tidText(t));
+function setText(rad, x) {
+  if (!x.gjord) return 'hoppat';
+  if (x.mangd === null) return rad.enhet === 'partner' ? 'partner' : 'max';
+  const enhet = rad.enhet === 'max' ? rad.max_enhet : rad.enhet;
+  if (enhet === 'reps') return x.kg !== undefined ? `${komma(x.mangd)} × ${komma(x.kg)}` : komma(x.mangd);
+  const bas = enhet === 's' ? sTid(x.mangd) : enhet === 'm' ? `${komma(x.mangd)} m (${tidText(x.tid_s)})` : `${komma(x.mangd)} ${enhet}`;
+  return x.kg !== undefined ? `${bas} med ${komma(x.kg)} kg` : bas;
+}
+function setRad(rad) {
+  const delar = rad.set.map(x => setText(rad, x));
+  const reps = (rad.enhet === 'max' ? rad.max_enhet : rad.enhet) === 'reps';
+  const sista = reps ? rad.set.findLastIndex(x => x.gjord && x.mangd !== null && x.kg !== undefined) : -1;
+  if (sista >= 0) delar[sista] += ' kg';
+  return `${rad.namn ?? rad.id}: ${delar.join(' · ')}`;
+}
+const medSet = p => (Array.isArray(p.ovningar) ? p.ovningar.filter(r => r.id !== 'vila' && Array.isArray(r.set) && r.set.length) : []);
+
 /* K9 (D61): ett slumpat pass har det lokala fältet slumpade – en rad per block. */
 const blockText = b => `${b.namn}: ${(b.ovningar ?? []).map(o => `${o.mangd} × ${o.namn ?? o.id}`).join(' · ')}`;
 
-/** Loggposter → [{id, datum, namn, tid, markering, segment: [text], vikter: [text], lage, tempo, slumpade?: [text]}], nyast först. ovningar ger namnen. */
+/** Loggposter → [{id, datum, namn, tid, markering, segment: [text], vikter: [text], lage, tempo, slumpade?: [text], set?: [text]}],
+    nyast först. ovningar ger namnen. set bara för poster med set (S10i); där står vikterna i seten och vikter är tom. */
 export function loggRader(poster, nu = new Date(), ovningar = []) {
   return [...poster]
     .sort((a, b) => (a.start < b.start ? 1 : a.start > b.start ? -1 : 0))
-    .map(p => ({
+    .map(p => ({ p, set: medSet(p) }))
+    .map(({ p, set }) => ({
       id: p.korning_id,
       datum: datumText(p.start, nu),
       namn: p.pass?.namn ?? 'Okänt pass',
       tid: tidText(p.total_tid_s),
       markering: MARK[p.avslut] ?? '',
       segment: (p.segment ?? []).map(segmentText).filter(t => t !== null),
-      vikter: viktRader(p.vikter, ovningar),
+      vikter: set.length ? [] : viktRader(p.vikter, ovningar),
       lage: lageText(p.sandning),
       tempo: tempoText(p.tempo_s_per_km),
       ...(Array.isArray(p.slumpade) ? { slumpade: p.slumpade.map(blockText) } : {}),
+      ...(set.length ? { set: set.map(setRad) } : {}),
     }));
 }
 
-/** Rader → HTML: en <details> per post (tryck för segmentraderna och vikterna); utan båda en vanlig rad (F3). */
+/** Rader → HTML: en <details> per post (tryck för segmentraderna, seten och vikterna); utan dem en vanlig rad (F3). */
 export function loggHtml(rader) {
   if (!rader.length) return '<p class="sub">Inga pass loggade ännu.</p>';
   return rader.map(r => {
     const topp = `<b>${esc(r.namn)}</b><small>${esc(r.datum)} · ${esc(r.tid)}${r.markering ? ` · ${esc(r.markering)}` : ''}${r.lage ? ` · ${esc(r.lage)}` : ''}</small>`;
     const inne = r.segment.map(t => `<div class="ex">${esc(t)}</div>`).join('')
       + (r.slumpade ?? []).map(t => `<div class="ex">${esc(t)}</div>`).join('')
+      + (r.set ?? []).map(t => `<div class="ex">${esc(t)}</div>`).join('')
       + (r.tempo ? `<div class="ex">${esc(r.tempo)}</div>` : '')
       + (r.vikter?.length ? `<div class="ex">Vikter: ${esc(r.vikter.join(' · '))}</div>` : '');
     if (!inne) return `<div class="logg">${topp}</div>`;

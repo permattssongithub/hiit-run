@@ -1,5 +1,5 @@
 [
- {"kor": "node", "namn": "V3: vikterna läggs inte i raden", "fil": "js/loggvy.js", "fran": "      vikter: viktRader(p.vikter, ovningar),\n", "till": "      vikter: [],\n"},
+ {"kor": "node", "namn": "V3: vikterna läggs inte i raden", "fil": "js/loggvy.js", "fran": "      vikter: set.length ? [] : viktRader(p.vikter, ovningar),\n", "till": "      vikter: [],\n"},
  {"kor": "node", "namn": "V3: samma text flera gånger", "fil": "js/loggvy.js", "fran": "=> [...new Set((vikter ?? []).filter(v => typeof v.kg === 'number').map(v => viktText(v, ovningar)))];", "till": "=> (vikter ?? []).filter(v => typeof v.kg === 'number').map(v => viktText(v, ovningar));"},
  {"kor": "node", "namn": "V3: kg som objekt godtas", "fil": "js/loggvy.js", "fran": ".filter(v => typeof v.kg === 'number')", "till": ".filter(v => v.kg !== undefined)"},
  {"kor": "node", "namn": "V3: antal visas inte", "fil": "js/loggvy.js", "fran": "${v.antal > 1 ? `${v.antal} × ` : ''}", "till": ""},
