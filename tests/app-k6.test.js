@@ -19,7 +19,7 @@ function kropp(namn) {
 
 test('startaPass: Date-värdet tas direkt före starta och ger startMs', () => {
   const k = kropp('startaPass');
-  assert.match(k, /\n\s*const startDatum = new Date\(\);\n\s*const klocka = skapaKlocka\(\);\n\s*kor = \{ s: starta\(b\.faser, klocka\.las\(\), b\)/);
+  assert.match(k, /\n\s*const startDatum = new Date\(\);\n\s*const klocka = skapaKlocka\(\);\n\s*forraOppen = false; forraFas = -1;\n\s*kor = \{ s: starta\(b\.faser, klocka\.las\(\), \{ \.\.\.b, senast: senastLogg, redskap: redskapAv\(\) \}\)/);
   assert.match(k, /startMs: startDatum\.getTime\(\)/);
   assert.match(k, /paus: NY_PAUS/);
   assert.match(k, /pass: \{ kalla: valt\.slump \? 'mina' : valt\.kalla, id: p\.id, namn: p\.namn \}/);

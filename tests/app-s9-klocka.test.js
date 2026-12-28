@@ -95,5 +95,5 @@ test('S9a: app.js räknar inget pass på performance.now direkt – all tid via 
   assert.match(k, /import \{ skapaKlocka \} from '\.\/klocka\.js';/);
   assert.match(k, /const nu = \(\) => kor\.klocka\.las\(\);/);
   assert.match(k, /const klocka = skapaKlocka\(\);/);
-  assert.match(k, /kor = \{ s: starta\(b\.faser, klocka\.las\(\), b\), klocka,/);
+  assert.match(k, /kor = \{ s: starta\(b\.faser, klocka\.las\(\), \{ \.\.\.b, senast: senastLogg, redskap: redskapAv\(\) \}\), klocka,/);
 });

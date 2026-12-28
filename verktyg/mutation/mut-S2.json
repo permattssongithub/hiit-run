@@ -28,7 +28,7 @@
  {"kor": "node", "namn": "S2: körvy: varvet ignoreras", "fil": "js/faser.js", "fran": "return m.start + m.okning * varv;", "till": "return m.start;"},
  {"kor": "node", "namn": "S2: körvy: fel startvärde", "fil": "js/faser.js", "fran": "return m.start + m.okning * varv;", "till": "return m.start + m.okning * (varv + 1);"},
  {"kor": "node", "namn": "S2: körvy: lista utan sista värdet", "fil": "js/faser.js", "fran": "m[Math.min(varv, m.length - 1)]", "till": "m[varv]"},
- {"kor": "node", "namn": "S2: körvy: generisk utan varvsmängd", "fil": "js/visning.js", "fran": "fore(f.typ === 'amrap' ? iVarv(s, o) : o)", "till": "fore(o)"},
+ {"kor": "node", "namn": "S2: körvy: generisk utan varvsmängd", "fil": "js/visning.js", "fran": "(f.typ === 'amrap' ? iVarv(s, o) : f.typ === 'nedrakning'", "till": "(f.typ === 'nedrakning'"},
  {"kor": "node", "namn": "S2: körvy: HIIT&Run utan varvsmängd", "fil": "js/visning.js", "fran": "${tal(iVarv(s, x).mangd)} ×", "till": "${tal(x.mangd)} ×"},
  {"kor": "node", "namn": "S2: regel 13: övnings-id bytt", "fil": "pass/ovningar.json", "fran": "\"id\": \"dead-hang\"", "till": "\"id\": \"dead-hang-2\""},
  {"kor": "node", "namn": "S2: regel 14: Kroppsvikt byter stavning", "fil": "pass/schema.json", "fran": "\"enum\": [\"Kroppsvikt\", \"Kettlebell\"", "till": "\"enum\": [\"Bodyweight\", \"Kettlebell\""}

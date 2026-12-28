@@ -11,7 +11,7 @@
  {"kor": "node", "namn": "S10f: med pagaende", "fil": "js/utkastlagring.js", "fran": "s.put({ version: UTKAST_VERSION, ...utkast }, NYCKEL)", "till": "s.put({ version: UTKAST_VERSION, ...utkast, pagaende: false }, NYCKEL)"},
  {"kor": "node", "namn": "S10f: tomt blir oläsbart", "fil": "js/utkastlagring.js", "fran": "      if (p === undefined) return { lage: 'tom' };\n", "till": ""},
  {"kor": "node", "namn": "S10f: version följer med", "fil": "js/utkastlagring.js", "fran": "      const { version, ...utkast } = p;\n      return { lage: 'ok', utkast };", "till": "      return { lage: 'ok', utkast: p };"},
- {"kor": "node", "namn": "S10f: ett misslyckat försök stoppar nästa", "fil": "js/utkastlagring.js", "fran": "const p = ko.then(f, f);", "till": "const p = ko.then(f);"},
+ {"kor": "node", "namn": "S10f: ett misslyckat försök stoppar nästa", "fil": "js/utkastlagring.js", "fran": "ko = p.catch(() => {});", "till": "ko = p; p.catch(() => {});"},
  {"kor": "node", "namn": "S10f: taBort tar inte bort", "fil": "js/utkastlagring.js", "fran": "s => s.delete(NYCKEL)", "till": "s => s.get(NYCKEL)"},
  {"kor": "node", "namn": "S10f: oläsbart sparas", "fil": "js/utkastlagring.js", "fran": "if (r.lage !== 'ok') return { lage: r.lage };", "till": "if (r.lage === 'tom') return { lage: r.lage };"},
  {"kor": "node", "namn": "S10f: fanns utan borttagning", "fil": "js/utkastlagring.js", "fran": "      await utkastlagring.taBort();\n      return { lage: 'fanns' };", "till": "      return { lage: 'fanns' };"},

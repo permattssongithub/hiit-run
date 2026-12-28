@@ -23,6 +23,8 @@ test('S10g: reglagen i körvyn – Senast ur loggen, + på vikten, ±15 på vila
   d.reg.set('.kort', [kort]);
   miljo({ idb, d, fetch: repoFetch() });
   klockaIsar();
+  const riktig = globalThis.setInterval;   // passets klocka får inte hålla processen vid liv när ett assert faller
+  globalThis.setInterval = (...a) => { const x = riktig(...a); x.unref?.(); return x; };
   await import('../js/app.js');
   assert.ok(await vantaTills(() => kort.onclick));
   await vanta(50);
@@ -86,8 +88,9 @@ test('S10g: index.html – klockraden med −15/+15, rutorna i .mid, måtten, #r
   assert.ok(stil.includes('#skal,#detalj,#redigera,#done,#run{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}'));
   assert.ok(stil.includes('\n.reglage .steg{width:56px;height:56px;'), 'vikt- och mängdknappar 56 px');
   assert.ok(stil.includes('\n.reglage{display:flex;align-items:center;gap:10px;min-height:56px}\n'));
+  assert.ok(stil.includes('\n.reglage + .reglage,.forrarad + .reglage{margin-top:8px}\n'), 'luft mellan raderna');
   assert.match(stil, /\n\.vilaknapp\{[^}]*min-height:44px/);
   assert.match(stil, /\n\.forrarad \.andra\{min-height:44px;/);
   assert.ok(stil.includes('\n.ruta[hidden],.vilaknapp[hidden],#hint[hidden]{display:none}\n'));
-  assert.ok(stil.includes('\n.nasta.enrad{-webkit-line-clamp:1}\n'));
+  assert.ok(stil.includes('\n.nasta.enrad{-webkit-line-clamp:1;font-size:15px}\n'));
 });

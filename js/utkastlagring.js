@@ -51,7 +51,7 @@ function utkastlagring(db) {
   });
   let ko = Promise.resolve();
   const iTur = f => {
-    const p = ko.then(f, f);
+    const p = ko.then(f);   // ko förkastas aldrig (raden under)
     ko = p.catch(() => {});
     return p;
   };

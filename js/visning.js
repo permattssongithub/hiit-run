@@ -64,7 +64,7 @@ const golv = x => Math.floor(x + EPS);
 const tak = x => Math.ceil(x - EPS);
 
 function klocka(s, f) {
-  return nedrakning(f) ? Math.max(0, tak(f.dur_s - s.fasTid)) : golv(s.fasTid);
+  return nedrakning(f) ? Math.max(0, tak(aktuellt(s, f.nr).dur_s - s.fasTid)) : golv(s.fasTid);   // S10g: vilan kan vara ändrad med ±15
 }
 
 /* S9d (fynd 1): vilken v2-fas f är i passet, eller null. Bara v2:s egna faser får v2:s texter; allt annat i
@@ -130,7 +130,8 @@ function generisk(s, f, ctx) {
   const namn = f.segNamn ?? TYPTEXT[f.segTyp];
   const lap = f.varvAv > 1 ? `Varv ${f.varv + 1} av ${f.varvAv}` : namn;
   const fas = f.typ === 'amrap' && nedrakning(f) ? `${tal(f.dur_s / 60)} min AMRAP` : namn;
-  const vad = f.ovningar.map(o => ({ fore: fore(f.typ === 'amrap' ? iVarv(s, o) : o), text: namnPa(ctx, o) }));
+  const visad = o => (f.typ === 'amrap' ? iVarv(s, o) : f.typ === 'nedrakning' && o.id === 'vila' ? { ...o, mangd: aktuellt(s, f.nr).dur_s } : o);
+  const vad = f.ovningar.map(o => ({ fore: fore(visad(o)), text: namnPa(ctx, o) }));
   const spec = f.typ === 'amrap' ? '' : [vikt(f.ovningar[0]), tempoText(ctx, f.ovningar[0])].filter(Boolean).join(' · ');
   const hint = f.typ === 'amrap' ? 'Så många varv du hinner'
     : f.typ === 'lucka' ? 'Utför – vila resten av luckan'
@@ -159,7 +160,8 @@ export function nastaText(s, ctx = {}) {
     const rubrik = nedrakning(n) ? `${komma(n.dur_s / 60)} min AMRAP` : 'AMRAP';
     return [`Nästa: ${rubrik}`, ...n.ovningar.map(o => `${namnPa(ctx, o)} ${mangdNasta({ ...o, mangd: amrapMangd(o.mangd, 0) })}`)].join(' · ');
   }
-  const o = n.ovningar[0];
+  const a = aktuellt(s, n.nr);   // S10g: det som gäller nu, inte planen
+  const o = { ...n.ovningar[0], kg: a.kg, mangd: a.mangd };
   const bitar = [namnPa(ctx, o)];
   if (n.varvAv > 1) bitar.push(`varv ${n.varv + 1} av ${n.varvAv}`);
   bitar.push(mangdNasta(o));
@@ -252,9 +254,9 @@ const radHtml = r => (r.minus || r.plus
   : `<div class="reglage"><span>${esc(r.text)}</span></div>`);
 const info = t => (t ? `<div class="rutinfo">${esc(t)}</div>` : '');
 
-/** Rutan: under vilan rubrik och namn överst; raderna; per sida och tempo, Senast och Gäller. */
+/** Rutan: under vilan rubrik och namn överst; raderna; per sida och tempo (under setet står de i #spec), Senast och Gäller. */
 export const rutaHtml = r => (r.rubrik ? `<div class="rutrubrik">${esc(r.rubrik)}</div><div class="rutnamn">${esc(r.namn)}</div>` : '')
-  + r.rader.map(radHtml).join('') + info(r.extra) + info(r.senast) + info(r.galler);
+  + r.rader.map(radHtml).join('') + info(r.rubrik ? r.extra : '') + info(r.senast) + info(r.galler);
 
 /** Förra setet: raden med Ändra (Färdig när den är öppen) och, öppen, raderna. Utan något att ändra ingen knapp. */
 export function forraHtml(f, oppen) {

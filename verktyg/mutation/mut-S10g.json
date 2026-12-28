@@ -40,7 +40,7 @@
  {"kor": "node", "namn": "S10g: knappar utan att kunna ändra", "fil": "js/visning.js", "fran": "const radHtml = r => (r.minus || r.plus\n", "till": "const radHtml = r => (true\n"},
  {"kor": "node", "namn": "S10g: rutan utan escape", "fil": "js/visning.js", "fran": "<span>${esc(r.text)}</span>${stegKnapp(r.falt, 1, r.plus)}", "till": "<span>${r.text}</span>${stegKnapp(r.falt, 1, r.plus)}"},
  {"kor": "node", "namn": "S10g: namnet utan escape", "fil": "js/visning.js", "fran": "<div class=\"rutnamn\">${esc(r.namn)}</div>", "till": "<div class=\"rutnamn\">${r.namn}</div>"},
- {"kor": "node", "namn": "S10g: Senast före extra", "fil": "js/visning.js", "fran": "+ info(r.extra) + info(r.senast) + info(r.galler)", "till": "+ info(r.senast) + info(r.extra) + info(r.galler)"},
+ {"kor": "node", "namn": "S10g: Senast före extra", "fil": "js/visning.js", "fran": "+ info(r.rubrik ? r.extra : '') + info(r.senast) + info(r.galler)", "till": "+ info(r.senast) + info(r.rubrik ? r.extra : '') + info(r.galler)"},
  {"kor": "node", "namn": "S10g: Färdig fel", "fil": "js/visning.js", "fran": "${oppen ? 'Färdig' : 'Ändra'}", "till": "${'Ändra'}"},
  {"kor": "node", "namn": "S10g: Ändra utan något att ändra", "fil": "js/visning.js", "fran": "  const kan = f.rader.some(r => r.minus || r.plus);\n  return `<div class=\"forrarad\">", "till": "  const kan = true;\n  return `<div class=\"forrarad\">"},
  {"kor": "node", "namn": "S10g: öppen utan rader", "fil": "js/visning.js", "fran": "+ (oppen && kan ? f.rader.map(radHtml).join('') : '');", "till": "+ '';"},
@@ -77,5 +77,10 @@
  {"kor": "node", "namn": "S10g: index .ctrl med safe area", "fil": "index.html", "fran": ".ctrl{flex:none;display:flex;gap:10px;padding:16px 14px 20px}", "till": ".ctrl{flex:none;display:flex;gap:10px;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}"},
  {"kor": "node", "namn": "S10g: index 44 px på vikt och mängd", "fil": "index.html", "fran": ".reglage .steg{width:56px;height:56px;", "till": ".reglage .steg{width:44px;height:44px;"},
  {"kor": "node", "namn": "S10g: index hidden döljer inte rutan", "fil": "index.html", "fran": ".ruta[hidden],.vilaknapp[hidden],#hint[hidden]{display:none}", "till": ".vilaknapp[hidden],#hint[hidden]{display:none}"},
- {"kor": "node", "namn": "S10g: index ingen ruta för förra", "fil": "index.html", "fran": "    <div class=\"ruta\" id=\"forra\" hidden></div>\n", "till": ""}
+ {"kor": "node", "namn": "S10g: index ingen ruta för förra", "fil": "index.html", "fran": "    <div class=\"ruta\" id=\"forra\" hidden></div>\n", "till": ""},
+ {"kor": "node", "namn": "S10g: klockan läser planens vila", "fil": "js/visning.js", "fran": "tak(aktuellt(s, f.nr).dur_s - s.fasTid)", "till": "tak(f.dur_s - s.fasTid)"},
+ {"kor": "node", "namn": "S10g: vilans text visar planen", "fil": "js/visning.js", "fran": "{ ...o, mangd: aktuellt(s, f.nr).dur_s }", "till": "o"},
+ {"kor": "node", "namn": "S10g: Nästa visar planens vikt", "fil": "js/visning.js", "fran": "kg: a.kg, mangd: a.mangd };", "till": "mangd: a.mangd };"},
+ {"kor": "node", "namn": "S10g: Nästa visar planens mängd", "fil": "js/visning.js", "fran": "kg: a.kg, mangd: a.mangd };", "till": "kg: a.kg };"},
+ {"kor": "node", "namn": "S10g: extra två gånger under setet", "fil": "js/visning.js", "fran": "info(r.rubrik ? r.extra : '')", "till": "info(r.extra)"}
 ]

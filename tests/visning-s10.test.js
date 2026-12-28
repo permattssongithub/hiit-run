@@ -262,6 +262,8 @@ test('rutaHtml och forraHtml: knappar med data-falt och data-steg, avstängda n�
     + '<div class="rutinfo">per sida</div><div class="rutinfo">Senast: 75 kg</div><div class="rutinfo">Gäller resten av seten</div>');
   assert.equal(rutaHtml({ ...ruta, rubrik: null, senast: null, galler: null, extra: '' }),
     '<div class="reglage"><button class="steg" data-falt="kg" data-steg="-1" disabled>−</button><span>Ingen vikt</span><button class="steg" data-falt="kg" data-steg="1">+</button></div><div class="reglage"><span>15 min</span></div>');
+  const farlig = { ...ruta, rader: [{ falt: 'kg', text: '1<b>', minus: true, plus: true }, { falt: 'mangd', text: '2<i>', minus: false, plus: false }] };
+  assert.ok(!/<b>|<i>/.test(rutaHtml(farlig)), 'radernas text escapas');
   const forra = { nr: 0, text: 'Förra setet: 5 × 75 kg', rader: [{ falt: 'kg', text: '75 kg', minus: true, plus: true }] };
   assert.equal(forraHtml(forra, false), '<div class="forrarad"><span>Förra setet: 5 × 75 kg</span><button class="andra" data-vaxla="1">Ändra</button></div>');
   assert.equal(forraHtml(forra, true), '<div class="forrarad"><span>Förra setet: 5 × 75 kg</span><button class="andra" data-vaxla="1">Färdig</button></div>'
@@ -300,4 +302,21 @@ test('exempel 1: reglaget efter den sista ändringen visar det som skickades (77
   const s = EXEMPEL['andrad-vikt'].s();
   assert.equal(s.klart, true);
   assert.deepStrictEqual(reglage(s, { pass: P(), ovningar: OV }), { vila: null, ruta: null, forra: null }, 'klart pass: inget reglage');
+});
+
+/* Granskningen 2026-12-28: klockan, vilans text och raden Nästa läste planen, inte det som ändrats under passet. */
+test('ändringar under vilan syns: klockan och texten följer ±15, Nästa följer vikt och mängd; tempot står bara en gång', () => {
+  const pass = { id: 'egen-g', namn: 'G', segment: [{ typ: 'intervall', varv: 3, ovningar: [{ id: 'bankpress', mangd: 5, enhet: 'reps', kg: 77.5 }, { id: 'vila', mangd: 150, enhet: 's' }] },
+    { typ: 'fortime', ovningar: [{ id: 'lopning', mangd: 1000, enhet: 'm', tempo_s: 245 }] }] };
+  const ctx = { pass, ovningar: OV }, b = bygg(pass, {});
+  let s = starta(b.faser, 0, { ...b, redskap: REDSKAP });
+  const h = (typ, t, falt, steg) => { s = hantera(s, { typ, t, falt, steg }); };
+  h('klar', 10);
+  assert.equal(visning(s, ctx).klockText, '02:30');
+  h('andra', 10, 'vila', 1); h('andra', 10, 'kg', 1); h('andra', 10, 'mangd', -1);
+  const v = visning(s, ctx);
+  assert.deepStrictEqual([v.klockText, v.vad[0].fore, v.nasta], ['02:45', '165 s', 'Nästa: Bänkpress · varv 2 av 3 · 4 reps · 80 kg']);
+  while (s.faser[s.idx].seg === 0) h('hoppa', s.senast + 1);
+  assert.equal(visning(s, ctx).spec, '4:05 /km');
+  assert.ok(!rutaHtml(reglage(s, ctx).ruta).includes('4:05'), 'tempot står i #spec');
 });
