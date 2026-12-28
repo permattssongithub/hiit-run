@@ -78,8 +78,9 @@ test('Slumpa alla: detaljvy, tempofält, Tillbaka, två körningar, inget i hiit
     ur.fram(61);
     await vanta(400);
     $('quit').onclick();
+    assert.equal(d.skarm(), 'done');   // S10h: före Spara pass (förut efter att posten sparats)
+    await $('sparaPass').onclick();   // S10h (D78 "6"): posten sparas vid Spara pass (förut direkt när passet slutade)
     assert.ok(await vantaTills(async () => (await lg.allaKorningar()).length === n + 1), `post ${n}`);
-    assert.equal(d.skarm(), 'done');
     await $('again').onclick();
     $('nyttPass').onclick();
     $('rAvbryt').onclick();

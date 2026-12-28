@@ -14,13 +14,13 @@ import { setFor, rattaSteg } from './utfort.js';
 const V2 = { hiit: 'hiit-run', dd: 'deadly-dozen' };
 /** 'hiit' | 'dd' | null: vilket v2-läge passet visas som. */
 const v2Lage = pass => (!pass ? null : forslagsId(pass) === V2.hiit ? 'hiit' : forslagsId(pass) === V2.dd ? 'dd' : null);
-const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
+export const TYPTEXT = { fortime: 'For time', amrap: 'AMRAP', emom: 'EMOM', intervall: 'Intervall' };
 const JOURNEYNAMN = { lopning: 'Löpning', rodd: 'Rodd', skierg: 'Ski', cykel: 'Cykel' };
 const ENHETTEXT = { reps: 'reps', m: 'm', kcal: 'kcal', s: 'sek' };
-const tal = x => String(Number(Number(x).toFixed(2)));
+export const tal = x => String(Number(Number(x).toFixed(2)));
 
 const ovning = (ctx, id) => (ctx.ovningar ?? []).find(o => o.id === id);
-const namnPa = (ctx, o) => o.namn ?? ovning(ctx, o.id)?.namn ?? o.id;
+export const namnPa = (ctx, o) => o.namn ?? ovning(ctx, o.id)?.namn ?? o.id;
 
 /** S2 (fel i hiitrun-v18: "NaN ×"): mängden i amrap för aktuellt varv (0-baserat). Tolkningen ligger i
     faser.js mangdFor (S10b, D75): lista med sista värdet för extra varv, öppen stege, tal. */
@@ -144,7 +144,7 @@ function generisk(s, f, ctx) {
    passtyper. Texten kommer från närmaste följande fas som inte är vila, även i nästa segment; mängd, vikt
    och varv är den fasens egna (bygg() har redan räknat dem per varv och kön). Decimalkomma. */
 const arVila = f => f.typ === 'vila' || (f.typ !== 'amrap' && f.ovningar[0]?.id === 'vila');
-const komma = x => tal(x).replace('.', ',');
+export const komma = x => tal(x).replace('.', ',');
 /* S9c2: hela minuter från 120 s skrivs i minuter ("15 min"), övriga tider som förut ("90 s"). Bara i Nästa. */
 const minuter = o => o.enhet === 's' && o.mangd >= 120 && o.mangd % 60 === 0;
 const mangdNasta = o => (o.enhet === 'max' || o.enhet === 'partner' ? fore(o) : minuter(o) ? `${o.mangd / 60} min` : `${komma(o.mangd)} ${o.enhet}`);
@@ -178,7 +178,7 @@ export function nastaText(s, ctx = {}) {
 const utanReglage = f => f.typ === 'amrap' || f.ovningar[0]?.id === 'uppvarmning';
 const UNDER_PASSET = ['reps', 'm', 'kcal'];
 const matt = (enhet, m) => (enhet === 's' && m >= 120 && m % 60 === 0 ? `${m / 60} min` : `${komma(m)} ${enhet}`);
-const kgText = (kg, antal) => (kg === null || kg === undefined ? 'Ingen vikt' : `${(antal ?? 1) > 1 ? `${antal} × ` : ''}${komma(kg)} kg`);
+export const kgText = (kg, antal) => (kg === null || kg === undefined ? 'Ingen vikt' : `${(antal ?? 1) > 1 ? `${antal} × ` : ''}${komma(kg)} kg`);
 
 function raderFor(s, g) {
   const ov = g.ovningar[0], a = aktuellt(s, g.nr), redskap = ov.redskap ?? s.redskap?.[ov.id], ut = [];
@@ -249,7 +249,7 @@ export function reglage(s, ctx = {}) {
 }
 
 const stegKnapp = (falt, steg, aktiv) => `<button class="steg" data-falt="${falt}" data-steg="${steg}"${aktiv ? '' : ' disabled'}>${steg < 0 ? '−' : '+'}</button>`;
-const radHtml = r => (r.minus || r.plus
+export const radHtml = r => (r.minus || r.plus
   ? `<div class="reglage">${stegKnapp(r.falt, -1, r.minus)}<span>${esc(r.text)}</span>${stegKnapp(r.falt, 1, r.plus)}</div>`
   : `<div class="reglage"><span>${esc(r.text)}</span></div>`);
 const info = t => (t ? `<div class="rutinfo">${esc(t)}</div>` : '');

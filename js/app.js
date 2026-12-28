@@ -16,7 +16,8 @@ import { synligaForslag } from './lista.js';
 import { ljudstyrning, ljudText } from './ljud.js';
 import { oppna as oppnaLogg } from './logglagring.js';
 import { NY_PAUS, pausRakna } from './resultat.js';
-import { avsluta, tempoForslag } from './logg.js';
+import { utkastVidSlut, sparaUtkast, tempoForslag } from './logg.js';
+import { slutvy, slutHtml } from './slutvy.js';
 import { senastUrLoggen } from './logg.js';
 import { rattaSteg } from './utfort.js';
 import { APPVERSION } from './version.js';
@@ -46,6 +47,7 @@ let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
 let utkastDb = null;      // suffr-utkast (S10f); null om den inte går att öppna
 let senastLogg = {};      // S10g: "Senast" per övning ur loggen, läst när passet öppnas (aldrig i klicket)
 let forraOppen = false, forraFas = -1;   // S10g: Förra setet öppet (Ändra/Färdig), stängs vid nästa fas
+let slutVald = null, kastaFraga = false, sparar = false;   // S10h: valt set i slutvyn, frågan Kasta passet?, Spara pass pågår
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
 let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
@@ -411,7 +413,8 @@ async function sparaPost(post) {
     loggDb ??= await oppnaLogg();
     await loggDb.sparaKorning(post);
     korKo();
-  } catch { /* posten sparas inte */ }
+    return true;
+  } catch { return false; /* posten sparas inte; utkastet står kvar (S10h) */ }
 }
 
 function lasVal() {
@@ -642,18 +645,87 @@ function startaPass() {
   kor.timer = setInterval(tick, 250);
 }
 
-/* Idempotent (D27): avsluta ger samma post vid nästa anrop och sparandet görs bara en gång. */
+/* S10h (D78 "6", "7"; D27): passets slut drar korning_id, start, slut, total och paus en gång (utkastVidSlut) och
+   skriver utkastet; slutvyn visar alla set och rättningarna skrivs i utkastet. Spara pass bygger kuvertet en gång
+   (sparaUtkast), sparar posten och tar sedan bort utkastet; Spara inte frågar först. Felstart (D16): inget utkast,
+   vyn Klart med sammanfattningen och Tillbaka som förut. */
 function slut() {
   const slutDatum = new Date();
   clearInterval(kor.timer); kor.timer = null; skarm.av();
-  const r = avsluta(kor, { slutMs: slutDatum.getTime(), tMs: nu() * 1000, uuid: () => crypto.randomUUID(), appversion: APPVERSION, ovningar: bib.ovningar });
+  const r = utkastVidSlut(kor, { slutMs: slutDatum.getTime(), tMs: nu() * 1000, uuid: () => crypto.randomUUID(), appversion: APPVERSION });
   kor = r.kor;
-  if (r.ny && r.post) sparaPost(r.post);
+  if (r.ny && r.utkast) skrivUtkast();
   if (valt?.slump) valt = null;   // D61: det slumpade passet finns inte i någon lista
+  slutVald = null; kastaFraga = false;
   $('#totalTime').textContent = visning(kor.s, kor.ctx).totText;
-  $('#summary').innerHTML = resultatrader(kor.s, kor.ctx).map(r => `<tr class="${r.j ? 'j' : ''}"><td class="lbl">${esc(r.label)}</td><td>${esc(r.val)}</td></tr>`).join('');
+  ritaSlut();
   visa('done');
 }
+
+/* Utkastet skrivs i turordning (utkastlagring.js): en senare rättning sparas aldrig före en tidigare. */
+function skrivUtkast() {
+  if (!utkastDb || !kor?.utkast) return;
+  utkastDb.skriv(kor.utkast).catch(() => { /* står kvar som förut; nästa skrivning eller start försöker igen */ });
+}
+
+function ritaSlut() {
+  const u = kor?.utkast ?? null;
+  $('#summary').innerHTML = u ? '' : resultatrader(kor.s, kor.ctx).map(r => `<tr class="${r.j ? 'j' : ''}"><td class="lbl">${esc(r.label)}</td><td>${esc(r.val)}</td></tr>`).join('');
+  $('#summary').hidden = Boolean(u);
+  $('#slutHint').hidden = !u;
+  $('#slutLista').innerHTML = u ? slutHtml(slutvy(u, kor.ctx, { vald: slutVald })) : '';
+  $('#slutLista').hidden = !u;
+  $('#again').hidden = Boolean(u);
+  $('#slutKnappar').hidden = !u || kastaFraga;
+  $('#kasta').hidden = !u || !kastaFraga;
+}
+
+/* En rättning i slutvyn: bara det valda setet (ratta, faser.js), aldrig tiderna; skrivs i utkastet direkt. */
+function slutTryck(e) {
+  const b = e.target?.closest?.('button');
+  if (!b || b.disabled || !kor?.utkast || kor.avslut) return;
+  if (b.dataset.nr !== undefined) {
+    const nr = Number(b.dataset.nr);
+    slutVald = slutVald === nr ? null : nr;
+    ritaSlut();
+    return;
+  }
+  if (!b.dataset.falt || slutVald === null) return;
+  const u = kor.utkast;
+  const varde = rattaSteg(u.s, slutVald, b.dataset.falt, Number(b.dataset.steg));
+  if (varde === undefined) return;
+  const s = ratta(u.s, { nr: slutVald, falt: b.dataset.falt, varde });
+  if (s === u.s) return;
+  kor = { ...kor, utkast: { ...u, s, andrade: [...new Set([...(u.andrade ?? []), slutVald])] } };
+  skrivUtkast();
+  ritaSlut();
+}
+
+/* Spara pass: knappen stängs av direkt, kuvertet byggs en gång av det senaste värdet (dubbeltryck ger en post),
+   posten sparas och sedan tas utkastet bort (bakom skrivningarna i kön); misslyckas sparandet står utkastet kvar
+   och sparas vid nästa start. */
+async function sparaPass() {
+  if (sparar || !kor?.utkast || kor.avslut) return;
+  sparar = true;
+  $('#sparaPass').disabled = true;
+  try {
+    const r = sparaUtkast(kor, { ovningar: bib.ovningar });
+    kor = r.kor;
+    if (r.ny && r.post && await sparaPost(r.post)) { try { await utkastDb?.taBort(); } catch { /* sparas inte igen: korning_id finns i loggen */ } }
+  } finally {
+    sparar = false;
+    $('#sparaPass').disabled = false;
+  }
+  await tillHem();
+}
+
+async function kastaPass() {
+  kastaFraga = false;
+  try { await utkastDb?.taBort(); } catch { /* står kvar och sparas vid nästa start */ }
+  await tillHem();
+}
+
+async function tillHem() { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); }   // S8b (D69): utan await – skalet visas direkt, spärren avgör
 
 /* ---------- Synk (K8, D45–D52) ---------- */
 /* F6: adresser och token visas aldrig – fälten töms efter Spara, statusraden visar bara läget och
@@ -788,7 +860,12 @@ function koppla() {
     kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });
     rita();
   });
-  $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); };   // S8b (D69): utan await – skalet visas direkt, spärren avgör
+  $('#again').onclick = tillHem;
+  $('#slutLista').onclick = slutTryck;
+  $('#sparaPass').onclick = sparaPass;
+  $('#sparaInte').onclick = () => { kastaFraga = true; ritaSlut(); };
+  $('#behall').onclick = () => { kastaFraga = false; ritaSlut(); };
+  $('#kastaPass').onclick = kastaPass;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;
     tick();

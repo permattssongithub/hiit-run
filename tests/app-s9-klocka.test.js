@@ -24,7 +24,8 @@ test('S9a: klockan i app.js räknar verklig tid efter sömn, i paus och när vä
   assert.ok(await vantaTills(() => kSki.onclick && kFlera.onclick));
   await vanta(50);
   const lg = await oppnaLogg(idb);
-  const sista = async n => { await vantaTills(async () => (await lg.allaKorningar()).length === n); const a = await lg.allaKorningar(); return a.at(-1); };
+  /* S10h (D78 "6"): posten sparas vid Spara pass (förut direkt när passet slutade). */
+  const sista = async n => { await d.$('sparaPass').onclick(); await vantaTills(async () => (await lg.allaKorningar()).length === n); const a = await lg.allaKorningar(); return a.at(-1); };
   const tick = () => vanta(400);   // appens egen tick (250 ms riktig tid) läser klockan
   const tillbaka = async () => { await d.$('again').onclick(); await vanta(50); };
 

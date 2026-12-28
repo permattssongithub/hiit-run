@@ -236,6 +236,27 @@ input:focus,select:focus{outline:none}
 .forrarad .andra{min-height:44px;min-width:76px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:700}
 .nasta.enrad{-webkit-line-clamp:1;font-size:15px}
 .ruta[hidden],.vilaknapp[hidden],#hint[hidden]{display:none}
+/* S10h (D78 tillägg 1): slutvyn – listan rullar, Spara inte och Spara pass står alltid längst ned. Setknappar minst
+   44 px; ej gjort nedtonat, valt ljust, rättat blått. */
+.slutlista{flex:1 1 auto;min-height:0;overflow-y:auto;margin:12px 0}
+.slutblock{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.slutrubrik{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--dim);margin-bottom:6px}
+.slutamrap{font-family:var(--disp);font-size:18px;font-weight:700}
+.slutovning + .slutovning{margin-top:10px}
+.slutnamn{font-size:15px;margin-bottom:6px}
+.slutset{display:flex;flex-wrap:wrap;gap:6px}
+.setk{min-height:44px;min-width:64px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.12);font-family:var(--disp);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.setk.ej{opacity:.45;font-weight:400}
+.setk.andrad{background:var(--amrap);opacity:1}
+.setk.vald{background:var(--paper);color:var(--ink)}
+.slutovning .reglage{margin-top:8px}
+.slutknappar{flex:none;display:flex;gap:10px;align-items:stretch}
+.slutknappar .pill{flex:1;min-height:56px;font-size:15px}
+.slutknappar .start{flex:2;padding:16px}
+.kasta{flex:none}
+.kasta p{margin:0 0 10px;font-size:16px}
+.start.fara{background:var(--hot)}
+.slutlista[hidden],.slutknappar[hidden],.kasta[hidden],#slutHint[hidden],#again[hidden],#summary[hidden]{display:none}
 .sok:focus{outline:none;box-shadow:0 0 0 2px var(--run)}
 .logg{background:var(--card);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .logg summary{list-style:none;cursor:pointer}
@@ -362,8 +383,12 @@ input:focus,select:focus{outline:none}
   <h1>Klart</h1>
   <div class="total" id="totalTime">00:00</div>
   <p class="sub" style="margin-top:6px">total tid</p>
+  <p class="sub" id="slutHint" hidden>Tryck på ett set för att rätta. Blå set är ändrade.</p>
   <table class="sum" id="summary"></table>
+  <div class="slutlista" id="slutLista" hidden></div>
   <button class="start" id="again">Tillbaka</button>
+  <div class="slutknappar" id="slutKnappar" hidden><button class="pill ghost" id="sparaInte">Spara inte</button><button class="start" id="sparaPass">Spara pass</button></div>
+  <div class="kasta" id="kasta" hidden><p>Kasta passet? Det går inte att ångra.</p><div class="slutknappar"><button class="pill ghost" id="behall">Behåll passet</button><button class="start fara" id="kastaPass">Kasta passet</button></div></div>
 </section>
 
 <script type="module" src="js/app.js"></script>

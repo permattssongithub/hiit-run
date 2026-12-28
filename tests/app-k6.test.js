@@ -33,20 +33,24 @@ test('steg: paustiden räknas på varje övergång, efter motorn och före slut'
   assert.ok(i >= 0 && j > i && s > j, 'ordningen motor → pausRakna → slut');
 });
 
-test('slut: slut-Date först, sedan avsluta (idempotent) och sparande bara av en ny post', () => {
+/* S10h (D78 "6", D27 omskrivet): slut drar korning_id och tiderna en gång och skriver utkastet; Spara pass bygger
+   kuvertet en gång och sparar. Förut: slut anropade avsluta(…, ovningar) och sparaPost(r.post) direkt. */
+test('slut: slut-Date först, sedan utkastVidSlut (idempotent) och utkastet skrivs bara när det är nytt; Spara pass sparar', () => {
   const k = kropp('slut');
   assert.match(k, /^\s*const slutDatum = new Date\(\);\n/);
-  assert.match(k, /const r = avsluta\(kor, \{ slutMs: slutDatum\.getTime\(\), tMs: nu\(\) \* 1000, uuid: \(\) => crypto\.randomUUID\(\), appversion: APPVERSION, ovningar: bib\.ovningar \}\);/);
+  assert.match(k, /const r = utkastVidSlut\(kor, \{ slutMs: slutDatum\.getTime\(\), tMs: nu\(\) \* 1000, uuid: \(\) => crypto\.randomUUID\(\), appversion: APPVERSION \}\);/);
   assert.match(k, /\n\s*kor = r\.kor;\n/);
-  assert.match(k, /\n\s*if \(r\.ny && r\.post\) sparaPost\(r\.post\);\n/);
-  assert.ok(k.indexOf('avsluta(') < k.indexOf('sparaPost('));
+  assert.match(k, /\n\s*if \(r\.ny && r\.utkast\) skrivUtkast\(\);\n/);
+  assert.ok(!k.includes('sparaPost('), 'slut sparar ingen post');
+  const spara = kropp('sparaPass');
+  assert.match(spara, /const r = sparaUtkast\(kor, \{ ovningar: bib\.ovningar \}\);\n\s*kor = r\.kor;\n\s*if \(r\.ny && r\.post && await sparaPost\(r\.post\)\)/);
 });
 
 test('app.js drar inga egna id och sparar bara poster från avsluta (kontrollen körs i logg.js)', () => {
   assert.equal(app.split('randomUUID').length - 1, 1, 'randomUUID bara som uuid till avsluta');
   assert.equal(app.split('sparaKorning(').length - 1, 1);
   assert.match(kropp('sparaPost'), /\.sparaKorning\(post\)/);
-  assert.match(app, /^import \{ avsluta, tempoForslag \} from '\.\/logg\.js';$/m);
+  assert.match(app, /^import \{ utkastVidSlut, sparaUtkast, tempoForslag \} from '\.\/logg\.js';$/m);   // S10h: förut { avsluta, tempoForslag }
   assert.match(app, /^import \{ APPVERSION \} from '\.\/version\.js';$/m);
   assert.doesNotMatch(app, /sandning|kontroll-resultat|hiitrun2/);
 });

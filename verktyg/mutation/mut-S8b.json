@@ -1,6 +1,6 @@
 [
- {"kor": "node", "namn": "S8b: Igen hämtar inte", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); };", "till": "visa('skal'); };"},
- {"kor": "node", "namn": "S8b: Igen väntar in hämtningen", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); };", "till": "await hamtaDagensPass(); visa('skal'); };"},
+ {"kor": "node", "namn": "S8b: Igen hämtar inte", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); }", "till": "visa('skal'); }"},
+ {"kor": "node", "namn": "S8b: Igen väntar in hämtningen", "fil": "js/app.js", "fran": "visa('skal'); hamtaDagensPass(); }", "till": "await hamtaDagensPass(); visa('skal'); }"},
  {"kor": "node", "namn": "S8b: listan minns radnumret", "fil": "js/app.js", "fran": "  const r = dagensValTitel !== null ? dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) : null;", "till": "  const r = dagensValTitel !== null ? (dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) && dagensRader[0]) : null;"},
  {"kor": "node", "namn": "S8b: listan stängs inte när titeln saknas", "fil": "js/app.js", "fran": "dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) : null;", "till": "(dagensRader?.find(x => titelNyckel(x.titel) === dagensValTitel) ?? dagensRader?.[0]) : null;"},
  {"kor": "node", "namn": "S8b: ritaVal ritar alltid om", "fil": "js/app.js", "fran": "  if (valRitad?.sig === sig) return;\n", "till": ""},

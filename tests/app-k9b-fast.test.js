@@ -59,6 +59,7 @@ test('efter en slumpning: Fäst och de fyra knapparna i rätt läge – direkt, 
   ur.fram(61);
   await vanta(400);
   $('quit').onclick();
+  await $('sparaPass').onclick();   // S10h (D78 "6"): posten sparas vid Spara pass (förut direkt när passet slutade)
   assert.ok(await vantaTills(async () => (await lg.allaKorningar()).length === 2), 'körningen loggades');
   await $('again').onclick();
   kontrollera('efter avslut');

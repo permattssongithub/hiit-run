@@ -46,6 +46,7 @@ test('midnatt under ett pass: inget ändras, ingen hämtning; efter passet visar
 
   $('quit').onclick();
   assert.equal(d.skarm(), 'done');
+  await $('sparaPass').onclick();   // S10h (D78 "6"): posten sparas vid Spara pass (förut direkt när passet slutade)
   const logg = await oppnaLogg(idb);
   assert.ok(await vantaTills(async () => (await logg.allaKorningar()).length === 1));
   const [post] = await logg.allaKorningar();

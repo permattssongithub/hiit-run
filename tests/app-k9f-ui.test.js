@@ -104,6 +104,7 @@ test('D62: tempotexten skrivs om när fältet lämnas, vid Slumpa alla och vid S
   ur.fram(61);
   await vanta(400);
   $('quit').onclick();
+  await $('sparaPass').onclick();   // S10h (D78 "6"): posten sparas vid Spara pass (förut direkt när passet slutade)
   assert.ok(await vantaTills(async () => (await lg.allaKorningar()).length === 1), 'posten sparades');
   const tempo = (await lg.dumpa()).tempo.filter(t => !t.nyckel.startsWith('global:'));
   assert.deepEqual(tempo.map(t => [t.nyckel, t.tempo.lopning]), [['bib:hiit-run', 605]]);
