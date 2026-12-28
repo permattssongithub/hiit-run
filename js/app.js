@@ -13,7 +13,7 @@ import { knappar, tryck, pipar, PIP } from './knappar.js';
 import { TEMPO_PLATS, lasTempo, omrakna, skrivOmMinKm } from './tempo.js';
 import { esc } from './v2/logik.js';
 import { synligaForslag } from './lista.js';
-import { startaLjud, pip } from './ljud.js';
+import { ljudstyrning, ljudText } from './ljud.js';
 import { oppna as oppnaLogg } from './logglagring.js';
 import { NY_PAUS, pausRakna } from './resultat.js';
 import { avsluta, tempoForslag } from './logg.js';
@@ -55,8 +55,9 @@ let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = nul
 let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVal
 
 /* ---------- Ljud och skärm ---------- */
-/* Ljudkontexten (ac) skapas av startaLjud i klicket som startar passet (K5e, tyst läge på iOS). */
-let ac = null;
+/* Ljudet (K5e, S10g2): ljudstyrning skapar ett nytt AudioContext i varje klick som startar ett pass och stänger
+   det när slutpipet spelats färdigt; knapptryck och synlig sida väcker det (D79 "5"). */
+let ljud = null;
 let pipTyst = false;   // S9f (D72 "b"): Pip även i tyst läge, inläst vid start och när den ändras; av från början
 /* S9b (D72): skärmlåset i skarm.js – begärs om när sidan blir synlig; nekat lås visar raden i körvyn. */
 let skarm = null;
@@ -601,8 +602,15 @@ function steg(f) {
   const fore = kor.s;
   kor.s = f(fore);
   kor.paus = pausRakna(kor.paus, fore, kor.s, nu() * 1000);
-  for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);
-  if (kor.s.klart) slut(); else rita();
+  for (const p of pipar(fore, kor.s, kor.ctx)) ljud.pip(p);
+  if (kor.s.klart) { ljud.avsluta(PIP.slut); slut(); } else rita();
+  ritaLjud();
+}
+/* S10g2: raden under Mer om senaste passets ljud. */
+function ritaLjud() {
+  const t = ljudText(ljud?.status() ?? null);
+  $('#ljudStatus').textContent = t;
+  $('#ljudStatus').hidden = !t;
 }
 const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
 
@@ -626,7 +634,9 @@ function startaPass() {
   kor = { s: starta(b.faser, klocka.las(), { ...b, senast: senastLogg, redskap: redskapAv() }), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
-  ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });
+  ljud ??= ljudstyrning(window);
+  ljud.starta(PIP.start, { tystLage: pipTyst });
+  ritaLjud();
   visa('run'); skarm.pa();
   rita();
   kor.timer = setInterval(tick, 250);
@@ -753,20 +763,22 @@ function koppla() {
     ritaListor();   // Hem visar ändringen direkt
   };
   $('#go').onclick = startaPass;
-  $('#next').onclick = () => steg(s => tryck(s, 'nasta', nu()));
-  $('#tapvarv').onclick = () => steg(s => tryck(s, 'varv', nu()));
-  $('#pause').onclick = () => steg(s => tryck(s, 'paus', nu()));
-  $('#quit').onclick = () => { if (confirm('Avsluta passet?')) steg(s => tryck(s, 'sluta', nu())); };
+  /* S10g2 (D79 "5"): varje knapptryck i körvyn väcker ljudet först – bara ett klick får starta ljud på iOS. */
+  const klick = f => (...a) => { ljud?.vakna(); return f(...a); };
+  $('#next').onclick = klick(() => steg(s => tryck(s, 'nasta', nu())));
+  $('#tapvarv').onclick = klick(() => steg(s => tryck(s, 'varv', nu())));
+  $('#pause').onclick = klick(() => steg(s => tryck(s, 'paus', nu())));
+  $('#quit').onclick = klick(() => { if (confirm('Avsluta passet?')) steg(s => tryck(s, 'sluta', nu())); });
   /* S10g (D78): − och + går till motorn (andra), ±15 på vilan likaså; förra setet rättas med ratta (utanför
      hantera, D12) och gäller bara det setet. */
   const andraTryck = (falt, riktning) => steg(s => tryck(s, 'andra', nu(), { falt, steg: riktning }));
-  $('#vilaMinus').onclick = () => andraTryck('vila', -1);
-  $('#vilaPlus').onclick = () => andraTryck('vila', 1);
-  $('#ruta').onclick = e => {
+  $('#vilaMinus').onclick = klick(() => andraTryck('vila', -1));
+  $('#vilaPlus').onclick = klick(() => andraTryck('vila', 1));
+  $('#ruta').onclick = klick(e => {
     const b = e.target?.closest?.('button[data-falt]');
     if (b && !b.disabled) andraTryck(b.dataset.falt, Number(b.dataset.steg));
-  };
-  $('#forra').onclick = e => {
+  });
+  $('#forra').onclick = klick(e => {
     const b = e.target?.closest?.('button');
     if (!b || b.disabled || !kor || kor.s.klart) return;
     if (b.dataset.vaxla) { forraOppen = !forraOppen; rita(); return; }
@@ -775,12 +787,13 @@ function koppla() {
     if (varde === undefined) return;
     kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });
     rita();
-  };
+  });
   $('#again').onclick = async () => { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); };   // S8b (D69): utan await – skalet visas direkt, spärren avgör
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !kor || kor.s.klart) return;
     tick();
-    if (ac && ac.state !== 'running') { try { const r = ac.resume(); if (r && r.catch) r.catch(() => {}); } catch { /* inget ljud */ } }   // S9f: iOS avbryter vid appbyte
+    ljud?.vakna();   // S9f: iOS avbryter vid appbyte; S10g2: via ljudstyrning
+    ritaLjud();
   });
   document.addEventListener('suffr-aterstalld', () => { lasPip(); });
   $('#pipTyst').onchange = async () => {

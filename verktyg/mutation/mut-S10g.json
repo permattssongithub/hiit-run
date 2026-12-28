@@ -71,7 +71,7 @@
  {"kor": "node", "namn": "S10g: app rutan kvar när förra öppnas", "fil": "js/app.js", "fran": "  const ruta = oppen ? null : r.ruta;", "till": "  const ruta = r.ruta;"},
  {"kor": "node", "namn": "S10g: app what med mängd under setet", "fil": "js/app.js", "fran": "$('#what').innerHTML = egetSet ? `<div>${esc(ruta.namn)}</div>` :", "till": "$('#what').innerHTML = false ? `<div>${esc(ruta.namn)}</div>` :"},
  {"kor": "node", "namn": "S10g: app ±15 dolda", "fil": "js/app.js", "fran": "  $('#vilaPlus').hidden = !r.vila;\n", "till": "  $('#vilaPlus').hidden = true;\n"},
- {"kor": "node", "namn": "S10g: app +15 gör −15", "fil": "js/app.js", "fran": "  $('#vilaPlus').onclick = () => andraTryck('vila', 1);", "till": "  $('#vilaPlus').onclick = () => andraTryck('vila', -1);"},
+ {"kor": "node", "namn": "S10g: app +15 gör −15", "fil": "js/app.js", "fran": "  $('#vilaPlus').onclick = klick(() => andraTryck('vila', 1));", "till": "  $('#vilaPlus').onclick = klick(() => andraTryck('vila', -1));"},
  {"kor": "node", "namn": "S10g: app växla ritar inte", "fil": "js/app.js", "fran": "    if (b.dataset.vaxla) { forraOppen = !forraOppen; rita(); return; }", "till": "    if (b.dataset.vaxla) { forraOppen = !forraOppen; return; }"},
  {"kor": "node", "namn": "S10g: app rättning ritar inte", "fil": "js/app.js", "fran": "    kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });\n    rita();", "till": "    kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });"},
  {"kor": "node", "namn": "S10g: index .ctrl med safe area", "fil": "index.html", "fran": ".ctrl{flex:none;display:flex;gap:10px;padding:16px 14px 20px}", "till": ".ctrl{flex:none;display:flex;gap:10px;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}"},

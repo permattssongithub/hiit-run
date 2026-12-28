@@ -30,7 +30,10 @@ test('AV från början, PÅ efter ändring, AV igen; resume vid synlig när kont
   const korPass = async () => {
     env.logg.length = 0;
     kort.onclick(); $('go').onclick();
-    const ut = [...typer()];
+    /* S10g2: det förra passets AudioContext stängs efter slutpipet (en timer) eller senast här; när det sker beror på
+       tiden, så 'close' jämförs inte (förut med), men det förra ska vara stängt. Ordningen med close: ljud-s10. */
+    const ut = typer().filter(t => t !== 'close');
+    if (env.kontexter.length > 1) assert.equal(env.kontexter.at(-2).state, 'closed', 'det förra passets ljud är stängt');
     ur.fram(1); $('next').onclick();
     assert.ok(await vantaTills(() => d.skarm() === 'done'));
     $('again').onclick(); await vanta(50);
@@ -44,11 +47,11 @@ test('AV från början, PÅ efter ändring, AV igen; resume vid synlig när kont
 
   $('pipTyst').checked = true; await $('pipTyst').onchange();
   assert.equal(await (await oppnaLogg(idb)).hamtaPip(), true, 'sparat');
-  assert.deepStrictEqual(await korPass(), ['blob', 'url', 'audio', 'play', 'close', 'ac', 'resume'], 'PÅ: klippet som v21');
+  assert.deepStrictEqual(await korPass(), ['blob', 'url', 'audio', 'play', 'ac', 'resume'], 'PÅ: klippet som v21');   // S10g2: utan 'close'
   assert.equal(env.navigator.audioSession.type, 'playback');
 
   $('pipTyst').checked = false; await $('pipTyst').onchange();
-  assert.deepStrictEqual(await korPass(), ['close', 'ac', 'resume', 'osc'], 'AV igen: inget klipp');
+  assert.deepStrictEqual(await korPass(), ['ac', 'resume', 'osc'], 'AV igen: inget klipp');   // S10g2: utan 'close'
   assert.equal(env.navigator.audioSession.type, 'auto');
 
   env.logg.length = 0;
@@ -73,7 +76,7 @@ test('index.html: inställningen under Mer med texten, av från början', () => 
   assert.ok(!/id="pipTyst"[^>]*checked/.test(mer));
 });
 
-test('app.js: inställningen läses synkront i klicket och skickas till startaLjud', () => {
+test('app.js: inställningen läses synkront i klicket och skickas till ljudstyrningen (S10g2; förut startaLjud direkt)', () => {
   const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(k.includes('  ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });\n'));
+  assert.ok(k.includes('  ljud.starta(PIP.start, { tystLage: pipTyst });\n'));   // förut '  ac = startaLjud(window, PIP.start, ac, { tystLage: pipTyst });'
 });

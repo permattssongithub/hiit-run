@@ -133,7 +133,8 @@ test('pip: Web Audio som i dag (fyrkant, frek, utklingning), utan ac händer ing
   assert.doesNotThrow(() => pip(null, PIP.fas));
 });
 
-/* Statisk kontroll av app.js: startaLjud är första ljudåtgärden i klicket. */
+/* Statisk kontroll av app.js: startaLjud är första ljudåtgärden i klicket. S10g2: via ljudstyrning – app.js anropar
+   ljud.starta(PIP.start, …), som anropar startaLjud (förut startaLjud(window, PIP.start, ac, …) direkt i app.js). */
 const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const kropp = (() => {
   const i = app.indexOf('\nfunction startaPass() {\n');
@@ -142,15 +143,15 @@ const kropp = (() => {
 
 test('app.js: startaPass är synkron och anropar startaLjud före skärmlåset, rita och första pip', () => {
   assert.ok(kropp, 'function startaPass() { saknas (eller är async)');
-  const i = kropp.indexOf('startaLjud(window, PIP.start');
-  assert.ok(i > 0, 'startaLjud(window, PIP.start, …) anropas inte');
+  const i = kropp.indexOf('ljud.starta(PIP.start');   // S10g2: förut 'startaLjud(window, PIP.start'
+  assert.ok(i > 0, 'ljud.starta(PIP.start, …) anropas inte');
   const fore = kropp.slice(0, i);
   assert.doesNotMatch(fore, /\bawait\b|\.then\(|setTimeout|async/, 'asynkront steg före startaLjud');
   for (const n of ['pip(', 'skarm.pa(', 'rita(']) assert.ok(!fore.includes(n), `${n} före startaLjud`);
 });
 
 test('app.js: allt ljud via ljud.js, startpipet inte längre via Web Audio', () => {
-  assert.match(app, /^import \{[^}]*\bstartaLjud\b[^}]*\bpip\b[^}]*\} from '\.\/ljud\.js';$/m);
+  assert.match(app, /^import \{ ljudstyrning, ljudText \} from '\.\/ljud\.js';$/m);   // S10g2: förut { startaLjud, pip }
   assert.doesNotMatch(app, /AudioContext/);
   assert.doesNotMatch(app, /pip\([^)]*PIP\.start/);
   assert.doesNotMatch(app, /function pip\(/);
@@ -159,15 +160,15 @@ test('app.js: allt ljud via ljud.js, startpipet inte längre via Web Audio', () 
 /* K5f (Pers beslut A): ett enda pip vid start – startklippet. Första fasens pip spelas
    inte i startaPass; senare pip kommer som förut från pipar() i steg. */
 test('app.js: startaPass spelar exakt ett pip – startklippet via startaLjud, inget fas-pip', () => {
-  assert.equal(kropp.match(/startaLjud\(/g)?.length, 1, 'startaLjud en gång');
+  assert.equal(kropp.match(/ljud\.starta\(/g)?.length, 1, 'ljud.starta en gång');   // S10g2: förut startaLjud(
   assert.equal(kropp.match(/\bpip\(/g), null, 'pip(...) i startaPass');
   assert.doesNotMatch(kropp, /PIP\.fas/, 'fasens pip i startaPass');
 });
 
 test('app.js: senare pip kommer från pipar() i steg, alla via Web Audio på samma ac', () => {
   const steg = app.slice(app.indexOf('\nfunction steg(f) {\n'), app.indexOf('\n}\n', app.indexOf('\nfunction steg(f) {\n')));
-  assert.ok(steg.includes('for (const p of pipar(fore, kor.s, kor.ctx)) pip(ac, p);'));
-  assert.equal(app.match(/\bpip\(ac, /g)?.length, 1, 'enda Web Audio-anropet är i steg');
+  assert.ok(steg.includes('for (const p of pipar(fore, kor.s, kor.ctx)) ljud.pip(p);'));   // S10g2: förut pip(ac, p)
+  assert.equal(app.match(/\bljud\.pip\(/g)?.length, 1, 'enda pipet är i steg');   // S10g2: förut /\bpip\(ac, /
 });
 
 test('PIP-tabellen är oförändrad (v2:s toner)', () => {

@@ -45,8 +45,9 @@ const lagen = new WeakMap();
     tystLage PÅ (standard, som v21): ljudsessionen blir 'playback', startpipet spelas som <audio> och
     AudioContext skapas (eller återanvänds) och återupptas.
     tystLage AV (S9f): inget <audio>-klipp, ljudsessionen 'auto' (musik från andra appar fortsätter) och
-    startpipet via Web Audio på den återupptagna AudioContext. */
-export function startaLjud(env, ton, ac = null, { tystLage = true } = {}) {
+    startpipet via Web Audio på den återupptagna AudioContext.
+    nytt (S10g2): den givna AudioContext stängs alltid och en ny skapas, även med oförändrat läge. */
+export function startaLjud(env, ton, ac = null, { tystLage = true, nytt = false } = {}) {
   try { if (env.navigator && env.navigator.audioSession) env.navigator.audioSession.type = tystLage ? 'playback' : 'auto'; } catch { /* stöds inte */ }
   if (tystLage) try {
     const url = env.URL.createObjectURL(new env.Blob([wavPip(ton)], { type: 'audio/wav' }));
@@ -55,7 +56,7 @@ export function startaLjud(env, ton, ac = null, { tystLage = true } = {}) {
     const p = a.play();
     if (p && p.catch) p.catch(() => pip(ac, ton));
   } catch { /* inget <audio> */ }
-  if (ac && lagen.has(ac) && lagen.get(ac) !== tystLage) {
+  if (ac && (nytt || (lagen.has(ac) && lagen.get(ac) !== tystLage))) {
     try { const c = ac.close && ac.close(); if (c && c.catch) c.catch(() => {}); } catch { /* redan stängd */ }
     ac = null;
   }
@@ -67,4 +68,78 @@ export function startaLjud(env, ton, ac = null, { tystLage = true } = {}) {
   } catch { ac = ac || null; }
   if (!tystLage) pip(ac, ton);
   return ac;
+}
+
+/* S10g2 (D79 "5"): ljudet under ett pass. Bakgrund 2026-12-28: inga pip i hörlurarna, inte ens startpipet, medan
+   musiken gick; misstanken (inte bevisad) är att AudioContext återanvändes från ett tidigare pass och att iOS
+   stängt av det. Varje start av pass ger därför ett nytt AudioContext (synkront i klicket), det stängs när
+   slutpipet spelats färdigt, och ett AudioContext som inte går väcks vid pip och knapptryck. Ett pip spelas bara
+   när AudioContext går – annars skulle det spelas i efterhand när det återupptas. Står currentTime still mellan
+   två pip går ljudet inte, fast läget säger running: då skapas ett nytt vid nästa knapptryck (bara ett klick får
+   starta ljud på iOS). Valet Pip även i tyst läge gäller som förut (startaLjud). */
+const STILLA_MS = 500, MARGINAL_MS = 200;
+const LAGETEXT = { running: 'igång', suspended: 'vilande', interrupted: 'avbrutet', closed: 'stängt', stilla: 'står still', inget: 'inget ljud' };
+
+const stangAc = x => { try { const c = x && x.close && x.close(); if (c && c.catch) c.catch(() => {}); } catch { /* redan stängd */ } };
+const aterupptaAc = x => { try { const r = x.resume && x.resume(); if (r && r.catch) r.catch(() => {}); } catch { /* inget ljud */ } };
+const standardVanta = (f, ms) => { const t = setTimeout(f, ms); if (t && t.unref) t.unref(); return t; };
+
+/** Ljudet för passen. tid, vanta och rensa kan bytas i test. → {starta, pip, avsluta, vakna, status} */
+export function ljudstyrning(env, { tid = () => Date.now(), vanta = standardVanta, rensa = t => clearTimeout(t) } = {}) {
+  let ac = null, tyst = true, timer = null, senast = null, stilla = false, status = null;
+  const notera = () => { status.lage = stilla ? 'stilla' : ac ? ac.state : 'inget'; };
+
+  /** I klicket som startar passet: det gamla ljudet stängs (även en väntande stängning) och ett nytt skapas. */
+  function starta(ton, { tystLage = true } = {}) {
+    if (timer !== null) { rensa(timer); timer = null; }
+    tyst = tystLage; senast = null; stilla = false;
+    ac = startaLjud(env, ton, ac, { tystLage, nytt: true });
+    status = { lage: 'inget', forsok: 0, senastPip: tid() };
+    notera();
+    return ac;
+  }
+
+  /** Vid knapptryck och när sidan blir synlig. */
+  function vakna() {
+    if (!ac || !status) return;
+    if (stilla) {
+      stangAc(ac);
+      ac = null;
+      try { const AC = env.AudioContext || env.webkitAudioContext; if (AC) { ac = new AC(); lagen.set(ac, tyst); aterupptaAc(ac); } } catch { ac = null; }
+      stilla = false; senast = null; status.forsok++;
+    } else if (ac.state !== 'running' && ac.state !== 'closed') {
+      aterupptaAc(ac);
+      status.forsok++;
+    }
+    notera();
+  }
+
+  function spela(ton) {
+    if (!ac || !status) return;
+    if (ac.state !== 'running') { vakna(); return; }   // försenat pip spelas inte i efterhand
+    const nu = tid();
+    if (stilla || (senast && ac.currentTime === senast.ct && nu - senast.ms >= STILLA_MS)) { stilla = true; notera(); return; }
+    pip(ac, ton);
+    senast = { ct: ac.currentTime, ms: nu };
+    status.senastPip = nu;
+    notera();
+  }
+
+  /** När passet är slut: stäng när slutpipet (ton) spelats färdigt – inte om ett nytt pass startats under tiden. */
+  function avsluta(ton) {
+    if (!ac) return;
+    const x = ac;
+    if (timer !== null) rensa(timer);
+    timer = vanta(() => { timer = null; if (ac === x) { stangAc(x); ac = null; } }, Math.round(ton.len * 1000) + MARGINAL_MS);
+  }
+
+  return { starta, pip: spela, avsluta, vakna, status: () => (status ? { ...status } : null) };
+}
+
+/** Raden under Mer om senaste passets ljud: läge, antal återstarter, klockslag för senaste pip. Inga adresser,
+    token eller passnamn. */
+export function ljudText(st, klockslag = ms => new Date(ms).toTimeString().slice(0, 8)) {
+  if (!st) return '';
+  const forsok = `${st.forsok} ${st.forsok === 1 ? 'återstart' : 'återstarter'}`;
+  return `Senaste passets ljud: ${LAGETEXT[st.lage] ?? st.lage} · ${forsok} · senaste pip ${st.senastPip === null ? '–' : klockslag(st.senastPip)}`;
 }
