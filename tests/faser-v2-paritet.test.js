@@ -21,6 +21,7 @@ function projektion(faser, lage) {
   const ut = [];
   let block = -1, st = 0;
   for (const f of faser) {
+    if (f.byte) continue;   // S10c3 (D79 "3"): bytet efter uppvärmningen finns inte i v2 – avvikelse, förut ingen sådan fas
     if (f.segTyp === 'intervall') ut.push({ type: 'warm', dur: f.dur_s });
     else if (lage === 'hiit' && f.typ === 'amrap') ut.push({ type: 'amrap', dur: f.dur_s, block: ++block });
     else if (lage === 'hiit') ut.push({ type: 'run', block });

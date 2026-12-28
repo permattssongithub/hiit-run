@@ -99,9 +99,10 @@ test('total: icke-pausad tid, mm:ss; spår med status och löpfärg; klart', () 
   const p = kor(s, tick(10.4), { typ: 'paus', t: 10.4 }, { typ: 'fortsatt', t: 100 }, tick(105.6));
   const v = visning(p, ctx);
   assert.deepStrictEqual([v.total, v.totText], [16, '00:16']);
-  assert.deepStrictEqual(v.track, [{ run: false, status: 'now' }, { run: false, status: '' }, { run: true, status: '' }, { run: false, status: '' }, { run: true, status: '' }]);
+  // S10c3 (D79 "3"): bytet efter uppvärmningen är fas 2 i spåret (förut 5 faser)
+  assert.deepStrictEqual(v.track, [{ run: false, status: 'now' }, { run: false, status: '' }, { run: false, status: '' }, { run: true, status: '' }, { run: false, status: '' }, { run: true, status: '' }]);
   const h = kor(s, { typ: 'hoppa', t: 1 });
-  assert.deepStrictEqual(visning(h, ctx).track.map(x => x.status), ['done', 'now', '', '', '']);
+  assert.deepStrictEqual(visning(h, ctx).track.map(x => x.status), ['done', 'now', '', '', '', '']);
   const slut = kor(s, { typ: 'avsluta', t: 7 });
   assert.deepStrictEqual(visning(slut, ctx), { klart: true, total: 7, totText: '00:07' });
 });
@@ -119,9 +120,9 @@ const VARIANTER = (bas, forslag, v2id) => [
 for (const [namn, pass, arV2] of VARIANTER(HIIT, 'hiit-run', 'v2-hiit-run')) {
   test(`K5c2 HIIT&Run, ${namn}: ${arV2 ? 'v2:s' : 'generiska'} texter, färger och resultatrader`, () => {
     const { s, ctx } = kla(pass);
-    const lop = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'hoppa', t: 2 });
+    const lop = kor(s, { typ: 'hoppa', t: 1 }, { typ: 'hoppa', t: 2 }, { typ: 'hoppa', t: 3 });   // S10c3: uppvärmning, bytet, block 1
     const v = visning(lop, ctx), u = visning(s, ctx);
-    const rader = resultatrader(kor(lop, { typ: 'klar', t: 3 }), ctx).map(r => r.label);
+    const rader = resultatrader(kor(lop, { typ: 'klar', t: 4 }), ctx).map(r => r.label);
     if (arV2) {
       assert.deepStrictEqual([u.lap, u.fas, u.hint, u.farg], ['Start', 'Uppvärmning', 'Rörlighet, lätt jogg, teknik', 'warm']);
       assert.deepStrictEqual([v.lap, v.fas, v.vad, v.farg], ['Varv 1 av 2', 'Löpning', [{ fore: '', text: '800 m' }], 'run']);

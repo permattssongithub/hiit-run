@@ -17,7 +17,7 @@ export function genomkor(pass, ovningar, kon = 'herr') {
     const f = s.faser[s.idx];
     if (f.resultat === 'summa' && !(f.seg in s.summa)) h({ typ: 'summa', varde: 7 });
     if (f.typ === 'amrap') { h({ typ: 'varv', t }); if (f.dur_s === undefined) h({ typ: 'segmentKlar', t }); }
-    else if (f.typ === 'upprakning' || f.typ === 'lucka') h({ typ: 'klar', t });
+    else if (f.typ === 'upprakning' || f.typ === 'lucka' || f.byte) h({ typ: 'klar', t });
   }
   if (!s.klart) throw new Error(`${pass.id}: tar inte slut`);
   return { vyer, rader: resultatrader(s, ctx) };

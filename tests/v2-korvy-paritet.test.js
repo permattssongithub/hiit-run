@@ -4,7 +4,9 @@
    Klockan står still i båda (tick-paritet gäller inte, D9). Kända avvikelser normaliseras på v2-sidan
    och räknas: (1) v2 skriver "Nästa: station N" för en namnlös station, v3 "Station N";
    (2) work 0: v2 "0 reps", v3 "max" (D8); (3) sek-station räknar ned i v3 (⚑5) – sedan S10c (D73) heter knappen Klar → som i v2, ingen avvikelse;
-   (4) sammanfattningen för en namnlös station: v2 "N. Station", v3 "N. Station N". */
+   (4) sammanfattningen för en namnlös station: v2 "N. Station", v3 "N. Station N";
+   (5) S10c3 (D79 "3"): efter uppvärmningen väntar v3 på Starta (bytet) – skärmen hoppas över och fasen
+   räknas inte i spåret. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,13 +29,13 @@ function skarmV3(s, ctx) {
     lap: v.lap, fas: v.fas, spec: v.spec, hint: v.hint, next: knappar(s).nasta.text,
     what: v.vad.map(r => (r.fore ? `<div><span>${r.fore}</span> ${esc(r.text)}</div>` : `<div>${esc(r.text)}</div>`)).join(''),
     farg: `var(--${v.farg})`, raknare: v.raknare !== null,
-    track: v.track.map(x => `<i class="${x.run ? 'run ' : ''}${x.status}"></i>`).join(''),
+    track: v.track.filter((x, i) => !s.faser[i].byte).map(x => `<i class="${x.run ? 'run ' : ''}${x.status}"></i>`).join(''),
   };
 }
 
 /* Kör läget i båda och jämför. → antal normaliserade avvikelser per sort. */
 function jamfor(d, fall) {
-  const avvik = [0, 0, 0, 0];
+  const avvik = [0, 0, 0, 0, 0];
   const v2 = korV2(JSON.stringify(d), varvFor);
   const pass = migrera(JSON.stringify(d), { schema, ovningar: ovningsfil }).pass.find(p => p.id === (d.mode === 'hiit' ? PASS_ID.hiit : PASS_ID.dd));
   const ctx = { pass, ovningar };
@@ -48,6 +50,7 @@ function jamfor(d, fall) {
     assert.deepStrictEqual(skarmV3(s, ctx), vantat, `${fall}, fas ${i} (${v.typ})`);
     if (s.faser[s.idx].typ === 'amrap') for (let k = 0; k < varvFor(s.logg.filter(l => l.amrap).length); k++) s = tryck(s, 'varv', 0);
     s = tryck(s, 'nasta', 0);
+    if (s.faser[s.idx]?.byte) { s = tryck(s, 'nasta', 0); avvik[4]++; }
   });
   assert.equal(s.klart, true, `${fall}: v3 slut samtidigt som v2`);
   const loggV2 = v2.logg.map(r => {
@@ -69,13 +72,15 @@ test('K1-fallen och v2-standardläget: körvyn och sammanfattningen som i v2', (
     { cfg: { warm: 0, laps: 1, amrap: 1.5, dist: 0 }, blocks: [[{ reps: 8, name: 'Thrusters' }]] },
     { cfg: { warm: 0, laps: 10, amrap: 4, dist: 400 }, blocks: block(seedad(99), 10) },
   ];
-  const summa = [0, 0, 0, 0];
+  const summa = [0, 0, 0, 0, 0];
   for (const f of fall) for (const scfg of [{ warm: 5, journey: 'Löpning', dist: 400, div: 'm' }, { warm: 0, journey: '', dist: 400, div: 'f' }, { warm: 0, journey: 'Rodd', dist: 250, div: 'm' }])
     for (const mode of ['hiit', 'stations']) for (const stations of [st, []])
       jamfor({ mode, ...f, scfg, stations }, `${mode} ${JSON.stringify(f.cfg)} ${JSON.stringify(scfg)} ${stations.length}`).forEach((n, i) => { summa[i] += n; });
   /* Stationsläget med listan st körs 3 cfg × 3 scfg = 9 gånger, var och en med en namnlös station med
-     work 0 (avvikelse 2 och 4) och en sek-station (3, sedan S10c ingen avvikelse: 0). "Nästa: station N" kräver journey: 2 av 3 scfg → 6. */
-  assert.deepStrictEqual(summa, [6, 9, 0, 9]);
+     work 0 (avvikelse 2 och 4) och en sek-station (3, sedan S10c ingen avvikelse: 0). "Nästa: station N" kräver journey: 2 av 3 scfg → 6.
+     Bytet (5) kommer när uppvärmningen finns: hiit med warm 5 (1 cfg × 3 scfg × 2 stationslistor) och stationer
+     med warm 5 (3 cfg × 1 scfg × 2) → 12; tomma stationer blir ddStations, så blocket efter finns alltid. */
+  assert.deepStrictEqual(summa, [6, 9, 0, 9, 12]);   // förut [6, 9, 0, 9]
 });
 
 /* Samma generator och frön som tests/v2-orakel.test.js (slumpaLage); blocken dras ur ett eget frö. */

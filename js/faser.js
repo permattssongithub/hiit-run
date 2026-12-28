@@ -45,9 +45,20 @@ function valjAlternativ(o, seg, r, val, fel) {
   return { ...rest, id, ursprung: o.id };
 }
 
+/* S10c3 (D79 "3"): uppvärmning = passets första block när det är intervall eller fortime, 1 varv, alla rader i s,
+   blocket inte slutar med vila (rad eller vila_efter_s), nästa block inte börjar med vila och det finns ett block efter. */
+export function arUppvarmning(pass) {
+  const [g, nasta] = pass.segment ?? [];
+  const ov = g?.ovningar ?? [];
+  return nasta !== undefined && (g.typ === 'intervall' || g.typ === 'fortime') && (g.varv ?? 1) === 1 && ov.length > 0
+    && ov.every(o => o.enhet === 's') && ov.at(-1).id !== 'vila' && g.vila_efter_s === undefined
+    && nasta.ovningar?.[0]?.id !== 'vila';
+}
+
 /** → {faser, fel}. val = {kon: 'herr'|'dam', tempo: {övnings-id: tempo}, alternativ: {"seg/rad": id}}. Vid fel är faser tom. */
 export function bygg(pass, val = {}) {
   const faser = [], fel = [];
+  const byte = arUppvarmning(pass);
   const ny = (f) => faser.push({ nr: faser.length, ...f });
   (pass.segment ?? []).forEach((s, seg) => {
     const gem = { seg, segTyp: s.typ, segNamn: s.namn, resultat: s.resultat ?? STANDARDRESULTAT[s.typ] };
@@ -76,6 +87,8 @@ export function bygg(pass, val = {}) {
         });
     }
     if (s.vila_efter_s !== undefined) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', dur_s: Math.ceil(s.vila_efter_s), ovningar: [] });
+    /* S10c3: bytet efter uppvärmningen – vila utan längd som räknar upp och väntar på knappen. */
+    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, ovningar: [] });
   });
   for (const nyckel of Object.keys(val.alternativ ?? {})) {
     const [seg, r] = nyckel.split('/').map(Number);
@@ -156,6 +169,7 @@ const radenFran = (s, g) => s.faser.filter(x => x.seg === g.seg && x.rad === g.r
 
 function andraFas(s, falt, steg) {
   const f = s.faser[s.idx];
+  if (f.byte) return s;   // S10c3: inga + och − under bytet
   if (falt === 'vila') {
     if (!arVila(f) || f.segTyp === 'emom') return s;
     const v = Math.max(0, aktuellt(s, f.nr).dur_s + steg * VILA_STEG);
@@ -268,6 +282,7 @@ export function hantera(s, h) {
     case 'paus': return { ...s, pausad: true };
     case 'hoppa': return stang(s, 'hoppad');
     case 'klar':
+      if (f.byte) return stang(s, 'klar');   // S10c3: Starta → efter bytet
       if (f.typ === 'upprakning' || f.typ === 'nedrakning') return stang(s, 'klar');
       if (f.typ === 'lucka') return { ...s, utford: true };
       if (f.typ === 'amrap') {

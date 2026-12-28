@@ -110,7 +110,7 @@ test('egen övning: radens namn', () => {
 
 test('Deadly Dozens Journey: "Nästa: …" i spec oförändrad, inget nasta-fält', () => {
   const dd = BIB.pass.find(p => p.id === 'deadly-dozen');
-  const { s, ctx } = i(dd, 1);
+  const { s, ctx } = i(dd, 2);   // S10c3: fas 1 är bytet efter uppvärmningen (förut i(dd, 1))
   const v = visning(s, ctx);
   assert.equal(v.fas, 'Journey');
   assert.match(v.spec, /^Nästa: /);

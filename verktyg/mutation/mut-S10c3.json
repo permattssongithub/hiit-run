@@ -1,0 +1,17 @@
+[
+ {"kor": "node", "namn": "S10c3: inget byte", "fil": "js/faser.js", "fran": "  const byte = arUppvarmning(pass);", "till": "  const byte = false;"},
+ {"kor": "node", "namn": "S10c3: byte efter varje segment", "fil": "js/faser.js", "fran": "    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, ovningar: [] });", "till": "    if (byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, ovningar: [] });"},
+ {"kor": "node", "namn": "S10c3: bytet har en längd", "fil": "js/faser.js", "fran": "    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, ovningar: [] });", "till": "    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, dur_s: 60, ovningar: [] });"},
+ {"kor": "node", "namn": "S10c3: bytet räknar som en övning", "fil": "js/faser.js", "fran": "    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'vila', byte: true, ovningar: [] });", "till": "    if (seg === 0 && byte) ny({ ...gem, varv: null, varvAv, rad: null, typ: 'upprakning', byte: true, ovningar: [] });"},
+ {"kor": "node", "namn": "S10c3: ett block räcker", "fil": "js/faser.js", "fran": "  return nasta !== undefined && (g.typ", "till": "  return (g.typ"},
+ {"kor": "node", "namn": "S10c3: emom godtas", "fil": "js/faser.js", "fran": "(g.typ === 'intervall' || g.typ === 'fortime')", "till": "g.typ !== 'amrap'"},
+ {"kor": "node", "namn": "S10c3: flera varv godtas", "fil": "js/faser.js", "fran": "(g.varv ?? 1) === 1", "till": "true"},
+ {"kor": "node", "namn": "S10c3: tomt block godtas", "fil": "js/faser.js", "fran": " && ov.length > 0\n", "till": "\n"},
+ {"kor": "node", "namn": "S10c3: bara första raden i s", "fil": "js/faser.js", "fran": "ov.every(o => o.enhet === 's')", "till": "ov[0].enhet === 's'"},
+ {"kor": "node", "namn": "S10c3: vilorad sist godtas", "fil": "js/faser.js", "fran": " && ov.at(-1).id !== 'vila'", "till": ""},
+ {"kor": "node", "namn": "S10c3: vila_efter_s godtas", "fil": "js/faser.js", "fran": " && g.vila_efter_s === undefined", "till": ""},
+ {"kor": "node", "namn": "S10c3: nästa block får börja med vila", "fil": "js/faser.js", "fran": "\n    && nasta.ovningar?.[0]?.id !== 'vila';", "till": ";"},
+ {"kor": "node", "namn": "S10c3: + och − under bytet", "fil": "js/faser.js", "fran": "  if (f.byte) return s;   // S10c3: inga + och − under bytet\n", "till": ""},
+ {"kor": "node", "namn": "S10c3: Klar avslutar inte bytet", "fil": "js/faser.js", "fran": "      if (f.byte) return stang(s, 'klar');   // S10c3: Starta → efter bytet\n", "till": ""},
+ {"kor": "node", "namn": "S10c3: Klar på bytet loggas som hoppad", "fil": "js/faser.js", "fran": "      if (f.byte) return stang(s, 'klar');", "till": "      if (f.byte) return stang(s, 'hoppad');"}
+]

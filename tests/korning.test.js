@@ -39,7 +39,7 @@ function korMedVisning(pass, kon, fall) {
     const f = s.faser[s.idx];
     if (f.resultat === 'summa' && !(f.seg in s.summa)) h({ typ: 'summa', varde: 7 });
     if (f.typ === 'amrap') { h({ typ: 'varv', t }); if (f.dur_s === undefined) h({ typ: 'segmentKlar', t }); }
-    else if (f.typ === 'upprakning' || f.typ === 'lucka') h({ typ: 'klar', t });
+    else if (f.typ === 'upprakning' || f.typ === 'lucka' || f.byte) h({ typ: 'klar', t });
   }
   assert.equal(s.klart, true, `${fall}: passet tar slut`);
   assert.deepStrictEqual(visning(s, ctx), { klart: true, total: Math.floor(s.total + 1e-9), totText: visning(s, ctx).totText }, fall);

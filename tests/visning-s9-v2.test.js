@@ -26,11 +26,19 @@ function fas(pass, villkor) {
   return { s, ctx: { pass, ovningar: OV }, f: s.faser[s.idx] };
 }
 const v2Delar = (p, kon) => { const r = genomkor(p, OV, kon); return { vyer: unika(r.vyer.map(v2Del)), rader: r.rader }; };
+/* S10c3 (D79 "3"): fixturen är oförändrad; bytet efter uppvärmningen läggs till här – en generisk vilovy direkt
+   efter uppvärmningen och ett tecken (vila, inte löpning) på plats 2 i förloppsraden. Sammanfattningen oförändrad. */
+const medByte = fix => {
+  const spar = t => `${t[0]}-${t.slice(1)}`;
+  const vyer = fix.vyer.map(v => (v.track === undefined ? v : { ...v, track: spar(v.track) }));
+  vyer.splice(1, 0, { lap: 'Vila', fas: 'Vila', vad: [], spec: '', hint: 'Vila', farg: 'warm', track: vyer[0].track });
+  return { ...fix, vyer };
+};
 
 test('originalen och deras kopior ger exakt dagens texter, förloppsrad och sammanfattning', () => {
   for (const p of [HIIT, DD]) for (const kon of ['herr', 'dam']) {
-    assert.deepStrictEqual(v2Delar(p, kon), FIX[`${p.id} ${kon}`], `${p.id} ${kon}`);
-    assert.deepStrictEqual(v2Delar(kopia(p), kon), FIX[`${p.id} ${kon}`], `kopia av ${p.id} ${kon}`);
+    assert.deepStrictEqual(v2Delar(p, kon), medByte(FIX[`${p.id} ${kon}`]), `${p.id} ${kon}`);
+    assert.deepStrictEqual(v2Delar(kopia(p), kon), medByte(FIX[`${p.id} ${kon}`]), `kopia av ${p.id} ${kon}`);
   }
 });
 
@@ -77,7 +85,7 @@ test('Per 4: Deadly Dozen-kopia med vilorad 60 s – vila med Nästa, inte "60 m
 test('vila efter ett segment i båda kopiorna: ingen krasch, generisk vila med Nästa', () => {
   for (const [orig, seg] of [[HIIT, 1], [HIIT, 2], [DD, 0]]) {   // S10c2: [DD, 1] borta – vilan sist i passet stryks
     const p = kopia(orig, q => { q.segment[seg].vila_efter_s = 60; return q; });
-    const { s, ctx, f } = fas(p, x => x.typ === 'vila');
+    const { s, ctx, f } = fas(p, x => x.typ === 'vila' && !x.byte);   // S10c3: inte bytet efter uppvärmningen
     assert.equal(v2Fas(p, f), null);
     const v = visning(s, ctx);
     assert.equal(v.fas, 'Vila');

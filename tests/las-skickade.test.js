@@ -43,7 +43,7 @@ test('mätningen: ett migrerat v2-pass körs med kalla mina och id v2-hiit-run o
     if (s.klart) break;
     const f = s.faser[s.idx];
     if (f.typ === 'amrap') { s = hantera(s, { typ: 'varv', t }); if (f.dur_s === undefined) s = hantera(s, { typ: 'segmentKlar', t }); }
-    else if (f.typ === 'upprakning' || f.typ === 'lucka') s = hantera(s, { typ: 'klar', t });
+    else if (f.typ === 'upprakning' || f.typ === 'lucka' || f.byte) s = hantera(s, { typ: 'klar', t });
   }
   assert.equal(s.klart, true);
   const startMs = Date.UTC(2027, 4, 1, 5, 0);
