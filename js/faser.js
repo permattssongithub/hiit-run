@@ -89,11 +89,98 @@ export function bygg(pass, val = {}) {
 /* Passmotorn, del 2: tillståndsmaskinen. Ren: tid (sekunder, monoton) kommer in med varje
    händelse, och förfluten tid räknas ur skillnaden mellan händelserna (D9). Tid bakåt flyttar
    inte klockan; pausad tid räknas inte. hantera() returnerar ett nytt tillstånd. Händelser:
-   tick, klar, hoppa, varv, segmentKlar, summa, paus, fortsatt, avsluta.
-   D10: i amrap stegar klar en övning (klar på sista ger varv+1), varv ger varv+1, och båda
+   tick, klar, hoppa, varv, segmentKlar, summa, paus, fortsatt, avsluta, andra (S10c).
+   klar på en nedräkning stänger den med avslut klar (D73). D10: i amrap stegar klar en övning (klar på sista ger varv+1), varv ger varv+1, och båda
    nollställer övningarna vid nytt varv; amrap avslutas av tiden, hoppa eller segmentKlar. */
 
 const giltigTid = t => typeof t === 'number' && Number.isFinite(t);
+
+/* S10c (D78): ändringar under passet och rättningar. Det faktiska värdet ligger i s.faktiskt[nr]
+   ({kg, mangd, vila}); planen i faserna ändras aldrig. kg null = ingen vikt. */
+const rund = v => Math.round(v * 100) / 100;
+const KG_MAX = 1000, MANGD_MAX = 1e6, VILA_STEG = 15;
+const arVila = f => f.typ === 'vila' || f.ovningar[0]?.id === 'vila';
+const utanReglage = f => f.typ === 'amrap' || f.ovningar[0]?.id === 'uppvarmning';
+
+/** Nästa vikt efter ett steg (±1): skivstång 2,5 kg, övriga 1 kg; ≤ 0 ⇒ null (ingen vikt); högst 1000.
+    Utan vikt ger + forsta (senast loggade), annars 20 kg för skivstång och 5 kg för övriga.
+    undefined = ingen ändring (Kroppsvikt, eller − utan vikt). */
+export function stegKg(redskap, nu, steg, forsta) {
+  if (redskap === 'Kroppsvikt') return undefined;
+  if (nu === null || nu === undefined) return steg > 0 ? forsta ?? (redskap === 'Skivstång' ? 20 : 5) : undefined;
+  const v = rund(nu + steg * (redskap === 'Skivstång' ? 2.5 : 1));
+  return v <= 0 ? null : Math.min(v, KG_MAX);
+}
+
+/* Steget för en mängd: m 10 under 100 och annars 50, s 5 under 300 och annars 60 (nedåt räknas gränsen
+   till det lägre steget: 100 − ⇒ 90, 100 + ⇒ 150). */
+const STEG = { reps: () => 1, kcal: () => 1, m: (v, upp) => ((upp ? v < 100 : v <= 100) ? 10 : 50), s: (v, upp) => ((upp ? v < 300 : v <= 300) ? 5 : 60) };
+
+/** Nästa mängd efter ett steg (±1), minst min (1 under passet, 0 vid rättning), högst 1 000 000.
+    undefined = ingen ändring (max, partner, eller inget värde att utgå från). */
+export function stegMangd(enhet, nu, steg, { min = 1 } = {}) {
+  const f = STEG[enhet];
+  if (!f || nu === null || nu === undefined) return undefined;
+  return Math.min(Math.max(rund(nu + steg * f(nu, steg > 0)), min), MANGD_MAX);
+}
+
+/** Det som gäller för fasen nr: {kg, mangd, dur_s} – det faktiska om det finns, annars planen. */
+export function aktuellt(s, nr) {
+  const f = s.faser[nr], ov = f.ovningar[0] ?? {}, fa = s.faktiskt?.[nr] ?? {};
+  return { kg: 'kg' in fa ? fa.kg : ov.kg ?? null, mangd: 'mangd' in fa ? fa.mangd : ov.mangd ?? null, dur_s: fa.vila ?? f.dur_s };
+}
+
+/** Första + på ett set utan mängd: planen; max i reps senast loggade antal, annars 10; annars null. */
+export function forstaMangd(s, nr) {
+  const ov = s.faser[nr].ovningar[0] ?? {};
+  if (typeof ov.mangd === 'number') return ov.mangd;
+  if (ov.enhet === 'max' && ov.max_enhet === 'reps') return s.senastLogg?.[ov.id]?.mangd ?? 10;
+  return null;
+}
+
+const satt = (s, nrs, falt, v) => {
+  const faktiskt = { ...s.faktiskt };
+  for (const nr of nrs) faktiskt[nr] = { ...faktiskt[nr], [falt]: v };
+  return { ...s, faktiskt };
+};
+/* Fasen och senare varv av samma rad (samma segment och rad). */
+const radenFran = (s, g) => s.faser.filter(x => x.seg === g.seg && x.rad === g.rad && x.nr >= g.nr).map(x => x.nr);
+
+function andraFas(s, falt, steg) {
+  const f = s.faser[s.idx];
+  if (falt === 'vila') {
+    if (!arVila(f) || f.segTyp === 'emom') return s;
+    const v = Math.max(0, aktuellt(s, f.nr).dur_s + steg * VILA_STEG);
+    const ny = satt(s, f.typ === 'vila' ? [f.nr] : radenFran(s, f), 'vila', v);
+    return v <= s.fasTid ? stang(ny, 'tid') : ny;
+  }
+  if (falt !== 'kg' && falt !== 'mangd') return s;
+  const g = arVila(f) ? s.faser.slice(s.idx + 1).find(x => !arVila(x)) : f;
+  if (!g || utanReglage(g)) return s;
+  const ov = g.ovningar[0], nu = aktuellt(s, g.nr)[falt];
+  const v = falt === 'kg'
+    ? stegKg(ov.redskap ?? s.redskap?.[ov.id], nu, steg, s.senastLogg?.[ov.id]?.kg)
+    : ov.enhet === 's' ? undefined : stegMangd(ov.enhet, nu, steg);
+  return v === undefined ? s : satt(s, radenFran(s, g), falt, v);
+}
+
+/** Rättning av ett stängt set (bara det setet), utanför hantera så att D12 står: även efter avslut.
+    falt kg (null eller 0 < kg ≤ 1000, inte Kroppsvikt) eller mangd (null eller 0–1 000 000, inte partner).
+    AMRAP och vila rättas inte. Ogiltigt ⇒ samma tillstånd. */
+export function ratta(s, { nr, falt, varde }) {
+  const f = s.faser[nr];
+  if (!f || !s.logg.some(l => l.nr === nr) || f.typ === 'amrap' || arVila(f)) return s;
+  const ov = f.ovningar[0];
+  const tal = typeof varde === 'number' && Number.isFinite(varde);
+  if (falt === 'kg') {
+    if ((ov.redskap ?? s.redskap?.[ov.id]) === 'Kroppsvikt') return s;
+    if (varde !== null && !(tal && varde > 0 && varde <= KG_MAX)) return s;
+  } else if (falt === 'mangd') {
+    if (ov.enhet === 'partner') return s;
+    if (varde !== null && !(tal && varde >= 0 && varde <= MANGD_MAX)) return s;
+  } else return s;
+  return satt(s, [nr], falt, varde);
+}
 
 function gaIn(s, idx) {
   const f = s.faser[idx];
@@ -125,7 +212,8 @@ function framTill(s, t) {
   while (delta > 0 && !s.klart) {
     const f = s.faser[s.idx];
     const vila = f.typ === 'vila';
-    const fasRest = f.dur_s === undefined ? Infinity : f.dur_s - s.fasTid;
+    const dur = aktuellt(s, f.nr).dur_s;
+    const fasRest = dur === undefined ? Infinity : dur - s.fasTid;
     const segRest = !vila && f.segCap_s !== undefined ? f.segCap_s - s.segTid : Infinity;
     const passRest = s.passCap_s !== undefined ? s.passCap_s - s.total : Infinity;
     const rest = Math.min(fasRest, segRest, passRest);
@@ -140,9 +228,10 @@ function framTill(s, t) {
   return s;
 }
 
-/** opt.timecap_s = passets timecap (bygg() lämnar den i sitt utdata). */
-export function starta(faser, t, { timecap_s } = {}) {
-  return gaIn({ faser, idx: 0, fasTid: 0, segTid: 0, total: 0, passCap_s: timecap_s, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false }, 0);
+/** opt.timecap_s = passets timecap (bygg() lämnar den i sitt utdata). opt.senast = {övnings-id: {kg?, mangd?}}
+    ur loggen, läst före passet; opt.redskap = {övnings-id: övningens standardredskap} (S10c). */
+export function starta(faser, t, { timecap_s, senast = {}, redskap = {} } = {}) {
+  return gaIn({ faser, idx: 0, fasTid: 0, segTid: 0, total: 0, passCap_s: timecap_s, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false, faktiskt: {}, senastLogg: senast, redskap }, 0);
 }
 
 export function hantera(s, h) {
@@ -154,6 +243,13 @@ export function hantera(s, h) {
     return { ...s, summa: { ...s.summa, [seg]: h.varde } };
   }
   if (!giltigTid(h.t)) return s;
+  if (h.typ === 'andra') {
+    if (h.steg !== 1 && h.steg !== -1) return s;
+    const fram = framTill(s, h.t);
+    if (fram.klart || fram.pausad) return s;
+    const ny = andraFas(fram, h.falt, h.steg);
+    return ny === fram ? s : ny;   // en ändring som inte gör något är ingen händelse
+  }
   s = framTill(s, h.t);
   if (s.klart) return s;
   if (h.typ === 'fortsatt') return s.pausad ? { ...s, pausad: false, senast: Math.max(s.senast, h.t) } : s;
@@ -164,7 +260,7 @@ export function hantera(s, h) {
     case 'paus': return { ...s, pausad: true };
     case 'hoppa': return stang(s, 'hoppad');
     case 'klar':
-      if (f.typ === 'upprakning') return stang(s, 'klar');
+      if (f.typ === 'upprakning' || f.typ === 'nedrakning') return stang(s, 'klar');
       if (f.typ === 'lucka') return { ...s, utford: true };
       if (f.typ === 'amrap') {
         const n = s.amrap.ovningar + 1;

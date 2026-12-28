@@ -3,7 +3,7 @@
    knappar(); texterna, färgen, räknaren, spåret och sammanfattningen ska vara desamma.
    Klockan står still i båda (tick-paritet gäller inte, D9). Kända avvikelser normaliseras på v2-sidan
    och räknas: (1) v2 skriver "Nästa: station N" för en namnlös station, v3 "Station N";
-   (2) work 0: v2 "0 reps", v3 "max" (D8); (3) sek-station räknar ned i v3 (⚑5): Hoppa över;
+   (2) work 0: v2 "0 reps", v3 "max" (D8); (3) sek-station räknar ned i v3 (⚑5) – sedan S10c (D73) heter knappen Klar → som i v2, ingen avvikelse;
    (4) sammanfattningen för en namnlös station: v2 "N. Station", v3 "N. Station N". */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -45,7 +45,6 @@ function jamfor(d, fall) {
     delete vantat.typ;
     if (/^Nästa: station \d+$/.test(vantat.spec)) { vantat.spec = vantat.spec.replace('station', 'Station'); avvik[0]++; }
     if (v.typ === 'labour' && /^0 \S+/.test(vantat.spec)) { vantat.spec = vantat.spec.replace(/^0 \S+/, 'max'); avvik[1]++; }
-    if (v.typ === 'labour' && s.faser[s.idx]?.typ === 'nedrakning') { vantat.next = 'Hoppa över'; avvik[2]++; }
     assert.deepStrictEqual(skarmV3(s, ctx), vantat, `${fall}, fas ${i} (${v.typ})`);
     if (s.faser[s.idx].typ === 'amrap') for (let k = 0; k < varvFor(s.logg.filter(l => l.amrap).length); k++) s = tryck(s, 'varv', 0);
     s = tryck(s, 'nasta', 0);
@@ -75,8 +74,8 @@ test('K1-fallen och v2-standardläget: körvyn och sammanfattningen som i v2', (
     for (const mode of ['hiit', 'stations']) for (const stations of [st, []])
       jamfor({ mode, ...f, scfg, stations }, `${mode} ${JSON.stringify(f.cfg)} ${JSON.stringify(scfg)} ${stations.length}`).forEach((n, i) => { summa[i] += n; });
   /* Stationsläget med listan st körs 3 cfg × 3 scfg = 9 gånger, var och en med en namnlös station med
-     work 0 (avvikelse 2 och 4) och en sek-station (3). "Nästa: station N" kräver journey: 2 av 3 scfg → 6. */
-  assert.deepStrictEqual(summa, [6, 9, 9, 9]);
+     work 0 (avvikelse 2 och 4) och en sek-station (3, sedan S10c ingen avvikelse: 0). "Nästa: station N" kräver journey: 2 av 3 scfg → 6. */
+  assert.deepStrictEqual(summa, [6, 9, 0, 9]);
 });
 
 /* Samma generator och frön som tests/v2-orakel.test.js (slumpaLage); blocken dras ur ett eget frö. */

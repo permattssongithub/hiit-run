@@ -1,6 +1,7 @@
 /* Körvyns knappar och pip (K5). Ren modul: ingen DOM, ingen klocka (t kommer in som argument).
    Knapp → motorhändelse per fastyp, med v2:s texter:
-     uppräkning   Klar →      → klar          nedräkning   Hoppa över → hoppa
+     uppräkning   Klar →      → klar          nedräkning   Klar →      → klar (D73; vila- och
+                                               uppvärmningsrader: Hoppa över → hoppa, D78 T2)
      amrap m. tid Hoppa över → hoppa          amrap u. tid Klar →     → segmentKlar
      lucka        Klar ✓      → klar (utförd; luckan slutar på tid)
      vila         Hoppa över → hoppa
@@ -17,7 +18,9 @@ function nastaFor(s) {
     case 'upprakning': return { text: KLAR, aktiv: true, handelse: 'klar' };
     case 'amrap': return f.dur_s === undefined ? { text: KLAR, aktiv: true, handelse: 'segmentKlar' } : { text: HOPPA, aktiv: true, handelse: 'hoppa' };
     case 'lucka': return { text: UTFORD, aktiv: !s.utford, handelse: 'klar' };
-    default: return { text: HOPPA, aktiv: true, handelse: 'hoppa' };   // nedräkning och vila
+    case 'nedrakning':
+      return ['vila', 'uppvarmning'].includes(f.ovningar[0]?.id) ? { text: HOPPA, aktiv: true, handelse: 'hoppa' } : { text: KLAR, aktiv: true, handelse: 'klar' };
+    default: return { text: HOPPA, aktiv: true, handelse: 'hoppa' };   // vila efter ett block
   }
 }
 
@@ -32,8 +35,9 @@ export function knappar(s) {
   };
 }
 
-/** Knapptryck vid tiden t → nytt tillstånd. En inaktiv knapp ger samma tillstånd tillbaka. */
-export function tryck(s, knapp, t) {
+/** Knapptryck vid tiden t → nytt tillstånd. En inaktiv knapp ger samma tillstånd tillbaka.
+    'andra' skickar {falt, steg} till motorn (S10c). */
+export function tryck(s, knapp, t, extra = {}) {
   const k = knappar(s);
   const h = (x, typ) => hantera(x, { typ, t });
   switch (knapp) {
@@ -48,6 +52,8 @@ export function tryck(s, knapp, t) {
       return h(s, s.pausad ? 'fortsatt' : 'paus');
     case 'sluta':
       return k.sluta.aktiv ? h(s, 'avsluta') : s;
+    case 'andra':
+      return hantera(s, { typ: 'andra', t, falt: extra.falt, steg: extra.steg });
     default:
       return s;
   }

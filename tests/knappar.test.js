@@ -23,10 +23,10 @@ test('uppräkning: Klar → skickar klar; +Varv inaktiv och utan verkan', () => 
   assert.equal(tryck(s, 'varv', 12), s);
 });
 
-test('nedräkning: Hoppa över skickar hoppa', () => {
+test('nedräkning: Klar → skickar klar (S10c, D73)', () => {
   const { s } = kla(P({ typ: 'intervall', ovningar: [{ id: 'burpees', mangd: 30, enhet: 's' }, { id: 'burpees', mangd: 5, enhet: 'reps' }] }));
-  assert.deepStrictEqual(vy(knappar(s)), ['Hoppa över', true, false, 'Paus', true]);
-  assert.deepStrictEqual(logg(tryck(s, 'nasta', 4)), [[0, 'hoppad']]);
+  assert.deepStrictEqual(vy(knappar(s)), ['Klar →', true, false, 'Paus', true]);
+  assert.deepStrictEqual(logg(tryck(s, 'nasta', 4)), [[0, 'klar']]);
 });
 
 test('amrap med tid: Hoppa över → hoppa, + Varv → varv; amrap utan tid: Klar → → segmentKlar', () => {

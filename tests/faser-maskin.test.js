@@ -44,7 +44,7 @@ test('klar avslutar upprakning och loggar tiden', () => {
   assert.equal(s.klart, true);
   assert.deepStrictEqual(logg(s), [[0, 42.5, 'klar'], [1, 57.5, 'klar']]);
   const ned = kor(starta(faser(NED), 0), { typ: 'klar', t: 5 });
-  assert.deepStrictEqual([fas(ned), ned.fasTid, ned.logg], [0, 5, []]);   // klar ignoreras i nedräkning
+  assert.deepStrictEqual(logg(ned), [[0, 5, 'klar']]);   // S10c (D73): klar stänger nedräkningen med den tid som kördes
 });
 
 test('hoppa avslutar valfri fas', () => {
