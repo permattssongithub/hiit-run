@@ -26,7 +26,7 @@ test('två pass i rad, väckning vid knapptryck och raden under Mer', { timeout:
   assert.ok(await vantaTills(() => kort.onclick));
   await vanta(50);
   const $ = id => d.$(id);
-  assert.equal($('ljudStatus').hidden, true, 'inget pass ännu');
+  assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /<p class="sub" id="ljudStatus" hidden><\/p>/, 'dold tills ett pass startats');
 
   kort.onclick(); $('go').onclick();
   const ac1 = env.kontexter.at(-1);

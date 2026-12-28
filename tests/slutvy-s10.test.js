@@ -159,6 +159,8 @@ test('slutHtml: sammanfattningen, AMRAP-rutan, rubrik med tid, setknappar med kl
     + '<div class="reglage"><button class="steg" data-falt="mangd" data-steg="-1" disabled>−</button><span>ej gjort</span><button class="steg" data-falt="mangd" data-steg="1">+</button></div></div></div>'
     + '<div class="slutblock"><div class="slutrubrik">Intervall</div><div class="slutovning"><div class="slutnamn">B</div><div class="slutset"><button class="setk" data-nr="9">40 s</button></div></div></div>');
   assert.equal(slutHtml({ sammanfattning: [], block: [] }), '');
+  const farlig = slutHtml({ sammanfattning: [], block: [{ seg: 0, rubrik: 'R', tid: null, ovningar: [{ seg: 0, rad: 0, namn: 'N', set: [{ nr: 0, text: '1<b>', gjord: true }], reglage: null }] }] });
+  assert.ok(!farlig.includes('<b>'), 'setets text escapas');
 });
 
 test('alla bibliotekspass × avbrutet efter några set: modellen utan NaN och undefined, varje set går att välja', () => {
@@ -182,4 +184,21 @@ test('alla bibliotekspass × avbrutet efter några set: modellen utan NaN och un
       assert.ok(!/NaN|undefined/.test(JSON.stringify(rad.reglage)));
     }
   }
+});
+
+/* Granskningen 2026-12-28: AMRAP-block med resultat ingen eller summa visade "undefined varv", och ett block som heter
+   som sin enda övning visade namnet två gånger. */
+test('AMRAP utan resultatet varv visar varven ur loggen; blockets namn upprepas inte när det är övningens', () => {
+  const pass = { id: 'egen-g', namn: 'G', segment: [
+    { typ: 'amrap', tid_s: 300, resultat: 'ingen', ovningar: [{ id: 'burpees', mangd: 10, enhet: 'reps' }, { id: 'pull-ups', mangd: 5, enhet: 'reps' }] },
+    { typ: 'intervall', namn: 'Pull-ups', varv: 2, ovningar: [{ id: 'pull-ups', mangd: 5, enhet: 'reps' }] },
+    { typ: 'fortime', namn: 'Burpees', ovningar: [{ id: 'burpees', mangd: 10, enhet: 'reps' }] },
+    { typ: 'intervall', namn: 'Pull-ups', ovningar: [{ id: 'pull-ups', mangd: 5, enhet: 'reps' }, { id: 'burpees', mangd: 10, enhet: 'reps' }] }] };
+  let s = start(pass);
+  for (const [typ, t] of [['varv', 60], ['klar', 100], ['segmentKlar', 300], ['klar', 320], ['klar', 340], ['klar', 400], ['klar', 420], ['klar', 440]]) s = hantera(s, { typ, t });
+  const m = slutvy(utkast(s), { pass, ovningar: OV }), h = slutHtml(m);
+  assert.equal(m.block[0].amrap, '5 min AMRAP · 1 varv + 1');
+  assert.deepStrictEqual(m.block.slice(1).map(b => [b.rubrik, b.tid]), [[null, null], [null, '1:00'], ['Pull-ups', null]]);
+  assert.ok(h.includes('<div class="slutblock"><div class="slutovning"><div class="slutnamn">Pull-ups</div>'));
+  assert.ok(h.includes('<div class="slutblock"><div class="slutrubrik">1:00</div>'));
 });

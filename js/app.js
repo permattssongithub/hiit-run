@@ -57,7 +57,7 @@ let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = nul
 let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVal
 
 /* ---------- Ljud och skärm ---------- */
-/* Ljudet (K5e, S10g2): ljudstyrning skapar ett nytt AudioContext i varje klick som startar ett pass och stänger
+/* Ljudet (K5e, S10g2): ljudstyrning skapar ett nytt ljud i varje klick som startar ett pass och stänger
    det när slutpipet spelats färdigt; knapptryck och synlig sida väcker det (D79 "5"). */
 let ljud = null;
 let pipTyst = false;   // S9f (D72 "b"): Pip även i tyst läge, inläst vid start och när den ändras; av från början
@@ -688,6 +688,7 @@ function slutTryck(e) {
     const nr = Number(b.dataset.nr);
     slutVald = slutVald === nr ? null : nr;
     ritaSlut();
+    if (slutVald !== null) $('#slutLista .reglage:last-child')?.scrollIntoView?.({ block: 'nearest' });   // − och + ska synas även för ett set långt ned
     return;
   }
   if (!b.dataset.falt || slutVald === null) return;

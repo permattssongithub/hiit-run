@@ -61,6 +61,6 @@ test('S9b: index.html har raden i körvyn, dold från början, och [hidden] döl
 
 test('S9b: app.js har ingen egen wake-hantering kvar – allt via skarm.js', () => {
   const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
-  assert.ok(!/wakeLock|vakna\(/.test(k));
+  assert.ok(!/wakeLock|(?<!ljud\?\.)vakna\(/.test(k));
   assert.match(k, /import \{ skapaSkarm \} from '\.\/skarm\.js';/);
 });

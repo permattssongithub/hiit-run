@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { dom, element, repoFetch, miljo, vanta, vantaTills } from './hjalp/k9ui.js';
 import { klockaIsar, medPass } from './hjalp/s9.js';
 import { oppna as oppnaLogg } from '../js/logglagring.js';
-import { oppna as oppnaUtkast } from '../js/utkastlagring.js';
+import { oppna as oppnaUtkast, sparaVidStart } from '../js/utkastlagring.js';
+import { IDBObjectStore } from 'fake-indexeddb';
 
 const PASS = { id: 'egen-slut10', namn: 'Slut', segment: [{ typ: 'intervall', varv: 2, ovningar: [{ id: 'bankpress', mangd: 5, enhet: 'reps', kg: 77.5 }, { id: 'pull-ups', mangd: 6, enhet: 'reps' }] }] };
 const knapp = dataset => ({ target: { closest: () => ({ dataset, disabled: false }) } });
@@ -92,12 +93,31 @@ test('slutvyn: set, val, rättning i utkastet, Spara inte/Behåll/Kasta, Spara p
   assert.equal((await ut.hamta()).lage, 'tom');
   await $('again').onclick();
   assert.equal(d.skarm(), 'skal');
+
+  /* 7. Sparandet i loggen misslyckas: ingen post, men utkastet står kvar och sparas vid nästa start (granskningen 2026-12-28). */
+  korPass();
+  assert.ok(await vantaTills(async () => (await ut.hamta()).lage === 'ok'));
+  const add = IDBObjectStore.prototype.add;
+  IDBObjectStore.prototype.add = function (...x) { if (this.name === 'logg') throw new Error('fullt'); return add.apply(this, x); };
+  try { await $('sparaPass').onclick(); } finally { IDBObjectStore.prototype.add = add; }
+  assert.equal((await lg.allaKorningar()).length, 1, 'ingen ny post');
+  const kvar = await ut.hamta();
+  assert.equal(kvar.lage, 'ok', 'utkastet står kvar');
+  const ovningar = JSON.parse(readFileSync(new URL('../pass/ovningar.json', import.meta.url), 'utf8')).ovningar;
+  assert.deepStrictEqual(await sparaVidStart({ utkastlagring: ut, logglagring: lg, ovningar }), { lage: 'sparad' });
+  assert.ok((await lg.allaKorningar()).some(p => p.korning_id === kvar.utkast.korning_id));
+});
+
+test('källtexten: reglaget rullas fram när ett set väljs långt ned i listan', () => {
+  const k = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.ok(k.includes("if (slutVald !== null) $('#slutLista .reglage:last-child')?.scrollIntoView?.({ block: 'nearest' });"));
 });
 
 test('källtexten: slutvyns markup, knapparna längst ned och listan rullar', () => {
   const h = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const done = h.slice(h.indexOf('<section id="done"'), h.indexOf('</section>', h.indexOf('<section id="done"')));
   assert.ok(done.includes('<p class="sub" id="slutHint" hidden>Tryck på ett set för att rätta. Blå set är ändrade.</p>'));
+  assert.ok(done.includes('<div class="slutlista" id="slutLista" hidden></div>'), 'listan finns');
   assert.ok(done.indexOf('id="slutLista"') < done.indexOf('id="slutKnappar"'), 'knapparna efter listan');
   assert.ok(done.includes('<button class="pill ghost" id="sparaInte">Spara inte</button><button class="start" id="sparaPass">Spara pass</button>'));
   assert.ok(done.includes('<button class="pill ghost" id="behall">Behåll passet</button><button class="start fara" id="kastaPass">Kasta passet</button>'));

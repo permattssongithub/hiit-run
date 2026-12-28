@@ -55,7 +55,8 @@ export function slutvy(utkast, ctx = {}, { vald = null } = {}) {
     if (f0.typ === 'amrap') {
       if (!v2 && poster.length) {
         const rubrik = f0.dur_s !== undefined ? `${tal(f0.dur_s / 60)} min AMRAP` : 'AMRAP';
-        block.push({ seg: r.seg, amrap: `${rubrik} · ${r.varv} varv${r.ovningar > 0 ? ` + ${r.ovningar}` : ''}` });
+        const a = poster.findLast(l => l.amrap).amrap;   // ur loggen: resultat har varv bara när blockets resultat är varv
+        block.push({ seg: r.seg, amrap: `${rubrik} · ${a.varv} varv${a.ovningar > 0 ? ` + ${a.ovningar}` : ''}` });
       }
       continue;
     }
@@ -70,7 +71,9 @@ export function slutvy(utkast, ctx = {}, { vald = null } = {}) {
       if (post.nr === vald) rad.reglage = reglageRader(s, post.nr);
     }
     if (!rader.size) continue;
-    block.push({ seg: r.seg, rubrik: f0.segNamn ?? TYPTEXT[f0.segTyp], tid: r.resultat === 'tid' ? mss(Math.floor(r.tid_s)) : null, ovningar: [...rader.values()] });
+    const namn = f0.segNamn ?? TYPTEXT[f0.segTyp], ensam = rader.size === 1 && [...rader.values()][0].namn;
+    const samma = ensam && ensam.toLowerCase() === namn.toLowerCase();   // blocket heter som sin enda övning: namnet en gång
+    block.push({ seg: r.seg, rubrik: samma ? null : namn, tid: r.resultat === 'tid' ? mss(Math.floor(r.tid_s)) : null, ovningar: [...rader.values()] });
   }
   return { sammanfattning: v2 ? resultatrader(s, ctx) : [], block };
 }
@@ -85,5 +88,5 @@ const ovningHtml = o => `<div class="slutovning"><div class="slutnamn">${esc(o.n
 export function slutHtml(m) {
   return sammanfattningHtml(m.sammanfattning) + m.block.map(b => (b.amrap !== undefined
     ? `<div class="slutblock"><div class="slutamrap">${esc(b.amrap)}</div></div>`
-    : `<div class="slutblock"><div class="slutrubrik">${esc(b.rubrik)}${b.tid ? ` · ${esc(b.tid)}` : ''}</div>${b.ovningar.map(ovningHtml).join('')}</div>`)).join('');
+    : `<div class="slutblock">${b.rubrik || b.tid ? `<div class="slutrubrik">${[b.rubrik, b.tid].filter(Boolean).map(esc).join(' · ')}</div>` : ''}${b.ovningar.map(ovningHtml).join('')}</div>`)).join('');
 }
