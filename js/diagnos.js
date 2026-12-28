@@ -50,6 +50,9 @@ export async function starta(env = globalThis) {
      blir fälten null – exporten fungerar ändå. */
   let logglagring = null;
   try { logglagring = await (await import('./logglagring.js')).oppna(env.indexedDB); } catch { logglagring = null; }
+  /* S10f (T6): återställningen vägrar när ett avslutat pass väntar i suffr-utkast; går den inte att öppna vägrar den också. */
+  let utkastlagring = null;
+  try { utkastlagring = await (await import('./utkastlagring.js')).oppna(env.indexedDB); } catch { utkastlagring = null; }
 
   const uppdatera = async () => {
     if (k3 && lagring) {
@@ -87,7 +90,7 @@ export async function starta(env = globalThis) {
         }
         if (!env.confirm(at.fragaText(last.sammanfattning))) return;
         const { begarBestandig } = await import('./lagring.js');
-        const r = await at.aterstall({ text, lasKalla, lagring, logglagring, storage: env.localStorage, begarBestandig: () => begarBestandig(env.navigator) });
+        const r = await at.aterstall({ text, lasKalla, lagring, logglagring, utkastlagring, storage: env.localStorage, begarBestandig: () => begarBestandig(env.navigator) });
         env.alert?.(at.resultatText(r));
         /* S9h: app.js läser in inställningarna igen (Pip även i tyst läge gäller direkt). */
         if (r.ok) { try { env.document.dispatchEvent?.(new Event('suffr-aterstalld')); } catch { /* gäller efter omstart */ } }

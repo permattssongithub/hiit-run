@@ -30,6 +30,7 @@ const FILES = [
   './js/kontroll-resultat.js',
   './js/kontroll-set.js',
   './js/utfort.js',
+  './js/utkastlagring.js',
   './js/logg.js',
   './js/loggvy.js',
   './js/sok.js',

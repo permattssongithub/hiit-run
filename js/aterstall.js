@@ -58,12 +58,19 @@ export async function lasAterstallning(text) {
 
 /** Tom-kontrollen (D35). → null när appen är tom, annars den första icke-tomma källan:
     'hiitrun2' | 'pass' | 'meta' | 'logg' | 'tempo', eller 'lagring' om något inte går att läsa.
-    S9h: 'pip' när den enda posten i tempo är inställningen Pip även i tyst läge (den finns bara när valet är på). */
-export async function tomOrsak({ lasKalla, lagring, logglagring }) {
+    S9h: 'pip' när den enda posten i tempo är inställningen Pip även i tyst läge (den finns bara när valet är på).
+    S10f (T6): 'utkast' när ett avslutat pass väntar på att sparas i suffr-utkast (även oläsbart); utkastlagring
+    utelämnad = ingen kontroll (som förut), null eller läsfel = 'lagring'. */
+export async function tomOrsak({ lasKalla, lagring, logglagring, utkastlagring }) {
   let raw;
   try { raw = lasKalla(); } catch { return 'lagring'; }
   if (raw !== null && raw !== undefined) return 'hiitrun2';
   if (!lagring || !logglagring) return 'lagring';
+  if (utkastlagring !== undefined) {
+    let u;
+    try { u = await utkastlagring.hamta(); } catch { return 'lagring'; }
+    if (u.lage !== 'tom') return 'utkast';
+  }
   let h3, lg;
   try { h3 = await lagring.dumpa(); lg = await logglagring.dumpa(); } catch { return 'lagring'; }
   if (h3.pass.length) return 'pass';
@@ -104,10 +111,10 @@ function taBort(db, lager) {
     → begarBestandig. Misslyckas en skrivning tas det återställningen lagt till bort igen.
     → {ok: true, sammanfattning, bestandig} | {ok: false, kod, fel} | {ok: false, vagran}
       | {ok: false, kod: 'skrivning', fel, stadat}. vidSteg(namn) anropas efter varje databas (tester). */
-export async function aterstall({ text, lasKalla, lagring, logglagring, storage, begarBestandig = async () => null, vidSteg = () => {} }) {
+export async function aterstall({ text, lasKalla, lagring, logglagring, utkastlagring, storage, begarBestandig = async () => null, vidSteg = () => {} }) {
   let last;
   try { last = await lasAterstallning(text); } catch (e) { return { ok: false, kod: e?.kod ?? 'json', fel: String(e?.message ?? e) }; }
-  const orsak = await tomOrsak({ lasKalla, lagring, logglagring });
+  const orsak = await tomOrsak({ lasKalla, lagring, logglagring, utkastlagring });
   if (orsak) return { ok: false, vagran: orsak };
   const d = last.data;
   const skrivna = [];
@@ -139,6 +146,7 @@ const KALLTEXT = {
   logg: 'loggposter finns redan (logg)',
   tempo: 'tempo eller enhetsval finns redan (tempo)',
   pip: 'Pip även i tyst läge är på (tempo) – stäng av den under Mer och försök igen',
+  utkast: 'Ett pass väntar på att sparas – öppna appen igen',
   lagring: 'lagringen går inte att läsa (lagring)',
 };
 

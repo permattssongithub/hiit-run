@@ -31,6 +31,7 @@ import { skapaKo, aktivera, testaAnslutning, nastaForsok, antalSkickaNu } from '
 import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
 import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt, RAD_TOM } from './dagens.js';
 import { kandidater, koppla as kopplaTitel, valLista, sparaVal, titelNyckel } from './koppling.js';
+import { oppna as oppnaUtkast, sparaVidStart, UTKAST_TEXT } from './utkastlagring.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => kor.klocka.las();   // S9a (D72): passets klocka, bara under en körning
@@ -40,6 +41,7 @@ let bib = { pass: [], ovningar: [] }, lagring = null, mina = [], fast = null, se
 let valt = null;          // {kalla: 'mina'|'bib', pass, slump?} – slump = det slumpade passet (K9, D61), sparas aldrig
 let kor = null;           // {s, klocka, ctx, timer, pass: {kalla, id, namn}, startMs, paus, avslut?}
 let loggDb = null;        // suffr-logg (K6); null om den inte går att öppna
+let utkastDb = null;      // suffr-utkast (S10f); null om den inte går att öppna
 let red = null;           // K7 editorn: {utkast, ny, post?, gammal?, kon, last}
 let skickade = new Set();  // K8 (D49): id för låsta egna pass; null = loggen kunde inte läsas ⇒ alla låsta
 let konfigDb = null, ko = null, koTimer = null;   // K8: suffr-synk, kön och backoff-timern
@@ -746,11 +748,26 @@ async function lasPip() {
   $('#pipTyst').checked = pipTyst;
 }
 
+/* S10f (D78 tillägg 2–3): ett avslutat pass som inte sparades (appen stängdes i slutvyn) sparas som det är innan
+   listorna, Hem och kön. Får aldrig hindra starten: högst 3 s, fel ger bara den fasta texten under Mer. */
+async function sparaUtkastVidStart() {
+  try { utkastDb = await oppnaUtkast(); } catch { utkastDb = null; }
+  let timer;
+  const grans = new Promise(ok => { timer = setTimeout(() => ok({ lage: 'fel' }), 3000); });
+  const r = await Promise.race([sparaVidStart({ utkastlagring: utkastDb, logglagring: loggDb, ovningar: bib.ovningar }), grans]);
+  clearTimeout(timer);
+  const rad = $('#utkastStatus');
+  if (!rad) return;
+  rad.textContent = UTKAST_TEXT[r.lage] ?? '';
+  rad.hidden = !UTKAST_TEXT[r.lage];
+}
+
 async function starta2() {
   koppla();
   try { bib = await laddaBibliotek(); } catch { /* listan blir tom */ }
   try { lagring = await oppna(); } catch { lagring = null; }
   try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
+  await sparaUtkastVidStart();
   await lasPip();
   await lasMina();
   ritaListor();
