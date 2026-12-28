@@ -201,7 +201,9 @@ export function ratta(s, { nr, falt, varde }) {
     if (ov.enhet === 'partner') return s;
     if (varde !== null && !(tal && varde >= 0 && varde <= MANGD_MAX)) return s;
   } else return s;
-  return satt(s, [nr], falt, varde);
+  const ny = satt(s, [nr], falt, varde);
+  /* S10d: en rättad mängd gäller setet även när det inte blev gjort (utfort.js); en ändring under passet gör det inte. */
+  return falt === 'mangd' && !(s.rattade ?? []).includes(nr) ? { ...ny, rattade: [...(s.rattade ?? []), nr] } : ny;
 }
 
 function gaIn(s, idx) {
