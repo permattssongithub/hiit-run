@@ -29,12 +29,12 @@ test('no-way-out: 1 fortime × 4 varv × 4 rader = 16 faser, stege per varv, tim
     stege.flatMap((m, v) => [[v, 0, 'upprakning', 'wall-balls', m], [v, 1, 'upprakning', 'push-ups', m], [v, 2, 'upprakning', 'air-squats', m], [v, 3, 'upprakning', 'rodd', 1000]]));
 });
 
-test('nelson: 1 emom × 6 varv × 5 rader = 30 luckor à 60 s, kg herr 9 / dam 6', () => {
+test('nelson: 1 emom × 6 varv × 5 rader = 30 luckor à 60 s, den sista (vila) struken, kg herr 9 / dam 6', () => {
   const herr = bygg(hamta('nelson')).faser, dam = bygg(hamta('nelson'), { kon: 'dam' }).faser;
-  assert.equal(herr.length, 30);
+  assert.equal(herr.length, 29);   // S10c2 (D79 "2"): viloluckan sist i passet stryks (förut 30)
   const id = ['wall-balls', 'burpee-broad-jumps', 'skierg', 'lunges', 'vila'];
   assert.deepStrictEqual(herr.map(f => [f.varv, f.rad, f.typ, f.dur_s, f.ovningar[0].id]),
-    [0, 1, 2, 3, 4, 5].flatMap(v => id.map((x, r) => [v, r, 'lucka', 60, x])));
+    [0, 1, 2, 3, 4, 5].flatMap(v => id.map((x, r) => [v, r, 'lucka', 60, x])).slice(0, 29));
   assert.deepStrictEqual([herr[0].ovningar[0].kg, dam[0].ovningar[0].kg, herr[5].ovningar[0].kg], [9, 6, 9]);
 });
 

@@ -27,9 +27,7 @@ test('S9c: #nasta visas under vilan med nästa set och döljs utanför vila', { 
   d.$('next').onclick();   // Hoppa över vilan → bänkpress varv 2
   assert.equal(d.$('nasta').hidden, true);
   assert.equal(d.$('nasta').textContent, '');
-  d.$('next').onclick();
-  assert.equal(d.$('nasta').textContent, 'Sista vilan');
-  d.$('next').onclick();   // hoppa över sista vilan → klart
+  d.$('next').onclick();   // Klar på sista setet → klart (S10c2: vilan sist i passet stryks; förut "Sista vilan")
   assert.ok(await vantaTills(() => d.skarm() === 'done'));
 });
 

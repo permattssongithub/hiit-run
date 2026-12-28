@@ -75,14 +75,16 @@ test('Per 4: Deadly Dozen-kopia med vilorad 60 s – vila med Nästa, inte "60 m
 });
 
 test('vila efter ett segment i båda kopiorna: ingen krasch, generisk vila med Nästa', () => {
-  for (const [orig, seg] of [[HIIT, 1], [HIIT, 2], [DD, 0], [DD, 1]]) {
+  for (const [orig, seg] of [[HIIT, 1], [HIIT, 2], [DD, 0]]) {   // S10c2: [DD, 1] borta – vilan sist i passet stryks
     const p = kopia(orig, q => { q.segment[seg].vila_efter_s = 60; return q; });
     const { s, ctx, f } = fas(p, x => x.typ === 'vila');
     assert.equal(v2Fas(p, f), null);
     const v = visning(s, ctx);
     assert.equal(v.fas, 'Vila');
-    assert.ok(v.nasta.startsWith('Nästa: ') || v.nasta === 'Sista vilan');
+    assert.ok(v.nasta.startsWith('Nästa: '));
   }
+  const sist = kopia(DD, q => { q.segment[1].vila_efter_s = 60; return q; });
+  assert.ok(!bygg(sist, {}).faser.some(x => x.typ === 'vila'), 'vila efter sista segmentet stryks');
 });
 
 test('EMOM i en HIIT&Run-kopia: generisk, inte "Löpning"', () => {

@@ -93,11 +93,14 @@ test('EMOM-vilolucka visar nästa lucka', () => {
   assert.equal(nastaText(s, ctx), 'Nästa: Burpees · varv 2 av 2 · 12 reps');
 });
 
-test('ingen fas efter vilan: "Sista vilan"; vilorad sist och vila_efter sist', () => {
+test('ingen fas efter vilan: "Sista vilan" bara i ett pass av enbart vila (S10c2: vila sist i passet stryks)', () => {
   const p = P({ typ: 'intervall', ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }, { id: 'vila', mangd: 60, enhet: 's' }] });
-  assert.equal(nastaText(i(p, 1).s, i(p, 1).ctx), 'Sista vilan');
+  assert.equal(bygg(p).faser.length, 1);
   const q = P({ typ: 'fortime', vila_efter_s: 60, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }] });
-  assert.equal(nastaText(i(q, 1).s, i(q, 1).ctx), 'Sista vilan');
+  assert.equal(bygg(q).faser.length, 1);
+  const r = P({ typ: 'intervall', vila_efter_s: 30, ovningar: [{ id: 'vila', mangd: 60, enhet: 's' }] });
+  assert.equal(nastaText(i(r, 1).s, i(r, 1).ctx), 'Sista vilan');
+  assert.equal(nastaText(i(r, 0).s, i(r, 0).ctx), 'Sista vilan');
 });
 
 test('egen övning: radens namn', () => {

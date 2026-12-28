@@ -78,8 +78,9 @@ test('de 7 vårpassen på plats 22–28 i bibliotek.json, exakt enligt facit', (
 });
 
 test('faserna: antal räknat för hand, inga fel för herr och dam', () => {
-  const ANTAL = { 'var27-a-overkropp': 33, 'var27-b-ben-och-bal': 38, 'var27-c-grepp-bar-handstaende': 42,
-    'var27-c-fran-v3': 30, 'var27-d-lopintervaller': 19, 'var27-e-langpass': 1, 'var27-daglig-5-min': 1 };
+  // S10c2 (D79 "2"): vilan sist i passet stryks – var27-b 38 → 37, var27-d 19 → 18
+  const ANTAL = { 'var27-a-overkropp': 33, 'var27-b-ben-och-bal': 37, 'var27-c-grepp-bar-handstaende': 42,
+    'var27-c-fran-v3': 30, 'var27-d-lopintervaller': 18, 'var27-e-langpass': 1, 'var27-daglig-5-min': 1 };
   for (const [id, n] of Object.entries(ANTAL)) for (const kon of ['herr', 'dam']) {
     const r = bygg(hamta(id), { kon });
     assert.deepEqual(r.fel, [], `${id} ${kon}`);

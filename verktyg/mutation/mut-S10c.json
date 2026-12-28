@@ -39,7 +39,7 @@
  {"kor": "node", "namn": "S10c: ratta kg 0", "fil": "js/faser.js", "fran": "tal && varde > 0 && varde <= KG_MAX", "till": "tal && varde >= 0 && varde <= KG_MAX"},
  {"kor": "node", "namn": "S10c: ratta negativ mängd", "fil": "js/faser.js", "fran": "tal && varde >= 0 && varde <= MANGD_MAX", "till": "tal && varde <= MANGD_MAX"},
  {"kor": "node", "namn": "S10c: ratta mängd på partner", "fil": "js/faser.js", "fran": "    if (ov.enhet === 'partner') return s;\n", "till": ""},
- {"kor": "node", "namn": "S10c: starta utan senast", "fil": "js/faser.js", "fran": "faktiskt: {}, senastLogg: senast, redskap }", "till": "faktiskt: {}, senastLogg: {}, redskap }"},
+ {"kor": "node", "namn": "S10c: starta utan senast", "fil": "js/faser.js", "fran": "faktiskt: {}, senastLogg: senast, redskap, strukna }", "till": "faktiskt: {}, senastLogg: {}, redskap, strukna }"},
  {"kor": "node", "namn": "S10c: knappar: uppvärmningen får Klar", "fil": "js/knappar.js", "fran": "['vila', 'uppvarmning'].includes", "till": "['vila'].includes"},
  {"kor": "node", "namn": "S10c: knappar: nedräkning Hoppa över", "fil": "js/knappar.js", "fran": ": { text: KLAR, aktiv: true, handelse: 'klar' };\n    default:", "till": ": { text: HOPPA, aktiv: true, handelse: 'hoppa' };\n    default:"},
  {"kor": "node", "namn": "S10c: knappar: andra skickas inte", "fil": "js/knappar.js", "fran": "      return hantera(s, { typ: 'andra', t, falt: extra.falt, steg: extra.steg });", "till": "      return s;"}

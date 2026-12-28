@@ -28,7 +28,7 @@ const ERG = { typ: 'intervall', varv: 2, ovningar: [
 test('alternativ byter id till tillåtet alternativ', () => {
   const { faser, fel } = bygg(pass(ERG), { alternativ: { '0/0': 'rodd' }, tempo: { rodd: 120 } });
   assert.deepStrictEqual(fel, []);
-  assert.deepStrictEqual(faser.map(f => f.ovningar[0].id), ['rodd', 'vila', 'rodd', 'vila']);
+  assert.deepStrictEqual(faser.map(f => f.ovningar[0].id), ['rodd', 'vila', 'rodd']);   // S10c2: vilan sist stryks
   assert.deepStrictEqual(faser[0].ovningar[0], { id: 'rodd', ursprung: 'skierg', mangd: 500, enhet: 'm', partner: false, alternativ: ['rodd', 'cykel'], tempo_s: 120, tempoKalla: 'sparat' });
   const utan = bygg(pass(ERG)).faser[0].ovningar[0];
   assert.deepStrictEqual([utan.id, utan.namn, utan.tempo_s, utan.ursprung], ['skierg', 'Hård ski', 110, undefined]);

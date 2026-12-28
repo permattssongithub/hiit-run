@@ -34,7 +34,7 @@ test('tick: nedräkning byter fas, gles tick hoppar flera faser rätt', () => {
   assert.deepStrictEqual(logg(s), [[0, 30, 'tid'], [1, 10, 'tid'], [2, 30, 'tid'], [3, 10, 'tid']]);
   s = kor(s, { typ: 'tick', t: 999 });
   assert.equal(s.klart, true);
-  assert.equal(s.total, 120);
+  assert.equal(s.total, 110);   // S10c2 (D79 "2"): vilan sist i passet stryks (förut 120)
 });
 
 test('klar avslutar upprakning och loggar tiden', () => {

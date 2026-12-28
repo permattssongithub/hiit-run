@@ -1,0 +1,13 @@
+[
+ {"kor": "node", "namn": "S10c2: bara en vilofas stryks", "fil": "js/faser.js", "fran": "  while (n > 0 && vilaSist(faser[n - 1])) n--;", "till": "  if (n > 0 && vilaSist(faser[n - 1])) n--;"},
+ {"kor": "node", "namn": "S10c2: inget stryks", "fil": "js/faser.js", "fran": "  const strukna = n > 0 && !fel.length ? faser.splice(n) : [];", "till": "  const strukna = [];"},
+ {"kor": "node", "namn": "S10c2: pass av bara vila töms", "fil": "js/faser.js", "fran": "  const strukna = n > 0 && !fel.length ? faser.splice(n) : [];", "till": "  const strukna = !fel.length ? faser.splice(n) : [];"},
+ {"kor": "node", "namn": "S10c2: stryker även vid fel", "fil": "js/faser.js", "fran": "  const strukna = n > 0 && !fel.length ? faser.splice(n) : [];", "till": "  const strukna = n > 0 ? faser.splice(n) : [];"},
+ {"kor": "node", "namn": "S10c2: amrap sist stryks", "fil": "js/faser.js", "fran": "const vilaSist = f => f.typ !== 'amrap' && arVila(f);", "till": "const vilaSist = arVila;"},
+ {"kor": "node", "namn": "S10c2: bara vila_efter_s stryks", "fil": "js/faser.js", "fran": "const vilaSist = f => f.typ !== 'amrap' && arVila(f);", "till": "const vilaSist = f => f.typ === 'vila';"},
+ {"kor": "node", "namn": "S10c2: bara vilorader stryks", "fil": "js/faser.js", "fran": "const vilaSist = f => f.typ !== 'amrap' && arVila(f);", "till": "const vilaSist = f => f.typ !== 'amrap' && f.ovningar[0]?.id === 'vila';"},
+ {"kor": "node", "namn": "S10c2: strukna lämnas inte ut", "fil": "js/faser.js", "fran": "  if (strukna.length) ut.strukna = strukna;\n", "till": ""},
+ {"kor": "node", "namn": "S10c2: starta glömmer strukna", "fil": "js/faser.js", "fran": "faktiskt: {}, senastLogg: senast, redskap, strukna }, 0);", "till": "faktiskt: {}, senastLogg: senast, redskap, strukna: [] }, 0);"},
+ {"kor": "node", "namn": "S10c2: ovningarFalt utan strukna", "fil": "js/resultat.js", "fran": "  for (const f of [...s.faser, ...(s.strukna ?? [])]) {", "till": "  for (const f of s.faser) {"},
+ {"kor": "node", "namn": "S10c2: strukna raderna först", "fil": "js/resultat.js", "fran": "  for (const f of [...s.faser, ...(s.strukna ?? [])]) {", "till": "  for (const f of [...(s.strukna ?? []), ...s.faser]) {"}
+]

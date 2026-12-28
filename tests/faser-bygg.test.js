@@ -54,11 +54,11 @@ test('bygg emom: varv × luckor à intervall_s, max = resten av luckan', () => {
     { id: 'vila', mangd: 60, enhet: 's' },
   ] }));
   assert.deepStrictEqual(fel, []);
-  assert.deepStrictEqual(faser.map(kort), [
+  assert.deepStrictEqual(faser.map(kort), [   // S10c2 (D79 "2"): viloluckan sist i passet stryks
     ['lucka', 0, 0, 0, 60], ['lucka', 0, 0, 1, 60], ['lucka', 0, 0, 2, 60],
-    ['lucka', 0, 1, 0, 60], ['lucka', 0, 1, 1, 60], ['lucka', 0, 1, 2, 60],
+    ['lucka', 0, 1, 0, 60], ['lucka', 0, 1, 1, 60],
   ]);
-  assert.deepStrictEqual(faser.map(f => f.ovningar[0].mangd ?? f.ovningar[0].enhet), [10, 'max', 60, 12, 'max', 60]);
+  assert.deepStrictEqual(faser.map(f => f.ovningar[0].mangd ?? f.ovningar[0].enhet), [10, 'max', 60, 12, 'max']);
 });
 
 test('bygg intervall: s ned, m/reps/kcal upp', () => {

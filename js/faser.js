@@ -81,7 +81,14 @@ export function bygg(pass, val = {}) {
     const [seg, r] = nyckel.split('/').map(Number);
     if (!pass.segment?.[seg]?.ovningar?.[r]) fel.push({ kod: 'otillatet-alternativ', seg, rad: r, text: `segment ${seg + 1}, rad ${r + 1}: finns inte` });
   }
+  /* S10c2 (D79 "2"): vila sist i passet körs inte – avslutande vilofaser (rader med id vila och vila_efter_s,
+     även flera i rad) stryks; består passet bara av vila står allt kvar. De strukna följer med som strukna,
+     så att vilaraden står kvar i kuvertet med planens varv (resultat.js ovningarFalt). */
+  let n = faser.length;
+  while (n > 0 && vilaSist(faser[n - 1])) n--;
+  const strukna = n > 0 && !fel.length ? faser.splice(n) : [];
   const ut = fel.length ? { faser: [], fel } : { faser, fel };
+  if (strukna.length) ut.strukna = strukna;
   if (pass.timecap_s !== undefined) ut.timecap_s = pass.timecap_s;
   return ut;
 }
@@ -100,6 +107,7 @@ const giltigTid = t => typeof t === 'number' && Number.isFinite(t);
 const rund = v => Math.round(v * 100) / 100;
 const KG_MAX = 1000, MANGD_MAX = 1e6, VILA_STEG = 15;
 const arVila = f => f.typ === 'vila' || f.ovningar[0]?.id === 'vila';
+const vilaSist = f => f.typ !== 'amrap' && arVila(f);
 const utanReglage = f => f.typ === 'amrap' || f.ovningar[0]?.id === 'uppvarmning';
 
 /** Nästa vikt efter ett steg (±1): skivstång 2,5 kg, övriga 1 kg; ≤ 0 ⇒ null (ingen vikt); högst 1000.
@@ -230,8 +238,8 @@ function framTill(s, t) {
 
 /** opt.timecap_s = passets timecap (bygg() lämnar den i sitt utdata). opt.senast = {övnings-id: {kg?, mangd?}}
     ur loggen, läst före passet; opt.redskap = {övnings-id: övningens standardredskap} (S10c). */
-export function starta(faser, t, { timecap_s, senast = {}, redskap = {} } = {}) {
-  return gaIn({ faser, idx: 0, fasTid: 0, segTid: 0, total: 0, passCap_s: timecap_s, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false, faktiskt: {}, senastLogg: senast, redskap }, 0);
+export function starta(faser, t, { timecap_s, senast = {}, redskap = {}, strukna = [] } = {}) {
+  return gaIn({ faser, idx: 0, fasTid: 0, segTid: 0, total: 0, passCap_s: timecap_s, senast: t, pausad: false, klart: false, logg: [], summa: {}, amrap: null, utford: false, faktiskt: {}, senastLogg: senast, redskap, strukna }, 0);
 }
 
 export function hantera(s, h) {

@@ -93,7 +93,7 @@ test('klara: klar och egen tid räknas; hoppad, avbruten och cap räknas inte', 
   const p = { id: 'p', namn: 'P', segment: [
     { typ: 'intervall', varv: 3, ovningar: [{ id: 'burpees', mangd: 5, enhet: 'reps' }, { id: 'vila', mangd: 10, enhet: 's' }] },
   ] };
-  // varv 1: Klar, vilan går ut; varv 2: hoppa, hoppa; varv 3: Klar, avbryt i vilan
+  // varv 1: Klar, vilan går ut; varv 2: hoppa, hoppa; varv 3: Klar – vilan sist är struken (S10c2), passet är slut
   const s = kor(p, [['klar', 5], ['tick', 15], ['hoppa', 16], ['hoppa', 17], ['klar', 20], ['avsluta', 22]]);
   assert.equal(rad(s, 0, 0).klara, 2);
   assert.equal(rad(s, 0, 1).klara, 1);

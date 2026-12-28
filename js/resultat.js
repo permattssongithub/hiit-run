@@ -93,7 +93,8 @@ function klaraFor(s, f, r) {
 
 export function ovningarFalt(s, ovningar) {
   const rader = new Map();
-  for (const f of s.faser) {
+  /* S10c2: vila sist i passet som strukits (faser.js bygg) står kvar som rad med planens varv. */
+  for (const f of [...s.faser, ...(s.strukna ?? [])]) {
     for (const o of f.ovningar ?? []) {
       const r = ARAD(f, o), nyckel = `${f.seg}/${r}`;
       if (!rader.has(nyckel)) rader.set(nyckel, { f, o, r, varden: [] });
