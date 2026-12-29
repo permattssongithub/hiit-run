@@ -72,7 +72,7 @@ function jamfor(pass, med, tSlut, { utan = bara(med), pausUtan = 0 } = {}) {
   assert.deepStrictEqual(kb.segment, ka.segment);
   assert.deepStrictEqual([kb.start, kb.total_tid_s, kb.avslut, kb.appversion], [ka.start, ka.total_tid_s, ka.avslut, 'syntetisk-v24']);
   assert.equal(ka.paus_s, pausUtan);
-  assert.equal(kb.paus_s, pausUtan + b.gapMs / 1000, 'den stängda tiden är paus');
+  assert.equal(kb.paus_s, Math.floor(pausUtan + b.gapMs / 1000), 'den stängda tiden är paus (hela sekunder)');
   assert.equal(pb.klamt.slutMs, pa.klamt.slutMs + b.gapMs);
   return { ka, kb };
 }

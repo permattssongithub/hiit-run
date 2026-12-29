@@ -57,5 +57,6 @@ test('midnatt under ett pass: inget ändras, ingen hämtning; efter passet visar
 
   await $('again').onclick();
   assert.equal(d.skarm(), 'skal');
-  assert.ok(await vantaTills(() => $('dagens').innerHTML.includes('Inget pass fäst')), 'Hem visar den nya dagen');
+  assert.ok(await vantaTills(() => fetch.test.length === 2 && $('dagensRad').textContent === 'Inget pass planerat i dag'), 'Hem visar den nya dagen');
+  assert.ok(!$('dagens').innerHTML.includes('data-k="bib:nelson"'), 'gårdagens fästning syns inte');
 });
