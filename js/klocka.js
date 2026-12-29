@@ -6,9 +6,10 @@
 
 export const TROSKEL_MS = 2000;
 
-/** → {las()}: passets tid i sekunder sedan klockan skapades (0 vid första avläsningen). */
-export function skapaKlocka({ perf = () => performance.now(), datum = () => Date.now(), troskelMs = TROSKEL_MS } = {}) {
-  let p = perf(), d = datum(), ms = 0;
+/** → {las()}: passets tid i sekunder sedan klockan skapades (startS vid första avläsningen). S11 (D81): startS är
+    klockans sparade värde när ett pass fortsätter efter att appen stängts; annars 0. */
+export function skapaKlocka({ perf = () => performance.now(), datum = () => Date.now(), troskelMs = TROSKEL_MS, startS = 0 } = {}) {
+  let p = perf(), d = datum(), ms = startS * 1000;
   return {
     las() {
       const p2 = perf(), d2 = datum();

@@ -17,15 +17,16 @@ export function vikter(rader) {
   return (rader ?? []).filter(r => typeof r.kg === 'number').map(r => ({ seg: r.seg, rad: r.rad, id: r.id, kg: r.kg, antal: r.antal ?? 1 }));
 }
 
-/** kor = {s, pass: {kalla, id, namn}, startMs, paus: {pausMs, sedan}, slumpade?}. → {kor, utkast, ny}:
-    utkast = {korning_id, klamt, appversion, pass, s, slumpade?}, null vid felstart; kor.utkast sätts. */
+/** kor = {s, pass: {kalla, id, namn}, startMs, paus: {pausMs, sedan}, slumpade?, appversion?}. → {kor, utkast, ny}:
+    utkast = {korning_id, klamt, appversion, pass, s, slumpade?}, null vid felstart; kor.utkast sätts.
+    S11 (D81): kor.appversion (den passet startades med) går före appversion, även när passet fortsatt efter en ny version. */
 export function utkastVidSlut(kor, { slutMs, tMs, uuid, appversion }) {
   if (kor.utkast !== undefined) return { kor, utkast: kor.utkast, ny: false };
   const oppen = kor.paus?.sedan ?? null;
   const pausMs = (kor.paus?.pausMs ?? 0) + (oppen !== null && Number.isFinite(tMs) ? Math.max(0, tMs - oppen) : 0);
   const klamt = klam({ startMs: kor.startMs, slutMs, tickS: kor.s.total, pausMs });
   if (arFelstart(klamt.total)) return { kor: { ...kor, utkast: null }, utkast: null, ny: true };
-  const utkast = { korning_id: uuid(), klamt, appversion, pass: kor.pass, s: kor.s, ...(kor.slumpade ? { slumpade: kor.slumpade } : {}) };
+  const utkast = { korning_id: uuid(), klamt, appversion: kor.appversion ?? appversion, pass: kor.pass, s: kor.s, ...(kor.slumpade ? { slumpade: kor.slumpade } : {}) };
   return { kor: { ...kor, utkast }, utkast, ny: true };
 }
 
