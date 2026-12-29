@@ -9,8 +9,9 @@ import { readFileSync } from 'node:fs';
 const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const stil = index.slice(index.indexOf('<style>'), index.indexOf('</style>'));
 const MARK = '/* ---------- SUFFR ---------- */';
-/* S10g (D79 "4"): #run har fått samma höjd (förut: '#skal,#detalj,#redigera,#done{height:…}', utan körvyn). */
-const REGEL = '#skal,#detalj,#redigera,#done,#run{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}';
+/* S10g (D79 "4"): #run har fått samma höjd (förut: '#skal,#detalj,#redigera,#done{height:…}', utan körvyn).
+   S11 (D81): frågan #fortsatt likaså (förut: '#skal,#detalj,#redigera,#done,#run{height:…}'). */
+const REGEL = '#skal,#detalj,#redigera,#done,#run,#fortsatt{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}';
 
 test('D63: höjdregeln finns exakt en gång, direkt efter SUFFR-markeringen', () => {
   assert.equal(stil.split(REGEL).length - 1, 1, 'regeln finns exakt en gång');
@@ -22,7 +23,7 @@ test('D63, D79: selektorn är exakt de fyra SUFFR-vyerna och körvyn; båda inse
   const rader = stil.split('\n').filter(r => r.includes('safe-area-inset-top') && r.includes('100dvh'));
   assert.deepEqual(rader, [REGEL]);
   const sel = REGEL.slice(0, REGEL.indexOf('{')).split(',');
-  assert.deepEqual(sel, ['#skal', '#detalj', '#redigera', '#done', '#run']);   // förut: utan '#run'
+  assert.deepEqual(sel, ['#skal', '#detalj', '#redigera', '#done', '#run', '#fortsatt']);   // förut: utan '#run'; S11: förut utan '#fortsatt'
   assert.deepEqual(stil.split('\n').filter(r => /#run[^{]*\{[^}]*height/.test(r)), [REGEL], 'bara den här höjdregeln för #run');   // förut: ingen höjdregel för #run
 });
 

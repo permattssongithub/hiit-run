@@ -164,7 +164,7 @@ export async function sparaVidStart({ utkastlagring, logglagring, ovningar }) {
     sparade tiden och skrivs som aktuellt i samma transaktion (korning_id dras här, en gång), och anroparen kör då
     sparaVidStart en gång till; under 60 s aktiv tid tas det bort utan post. Kastar aldrig.
     → {lage: 'tom' | 'olasbar' | 'avslutad' | 'borttagen' | 'vantar' | 'fel'} | {lage: 'fraga', post, text}. */
-export async function startPagaende({ utkastlagring, nuMs, uuid, ovningar }) {
+export async function startPagaende({ utkastlagring, nuMs, uuid = () => crypto.randomUUID(), ovningar }) {
   try {
     const { lage, post } = await utkastlagring.hamtaPagaende();
     if (lage !== 'ok') return { lage };

@@ -85,7 +85,7 @@ test('S10g: index.html – klockraden med −15/+15, rutorna i .mid, måtten, #r
   const stil = h.slice(h.indexOf('<style>'), h.indexOf('</style>'));
   assert.ok(stil.includes('\n.ctrl{flex:none;display:flex;gap:10px;padding:16px 14px 20px}\n'), 'nedre safe area bara i body');
   assert.ok(!/\.ctrl\{[^}]*safe-area/.test(stil));
-  assert.ok(stil.includes('#skal,#detalj,#redigera,#done,#run{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}'));
+  assert.ok(stil.includes('#skal,#detalj,#redigera,#done,#run,#fortsatt{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}'));   // S11: förut '…,#done,#run{height:…}'
   assert.ok(stil.includes('\n.reglage .steg{width:56px;height:56px;'), 'vikt- och mängdknappar 56 px');
   assert.ok(stil.includes('\n.reglage{display:flex;align-items:center;gap:10px;min-height:56px}\n'));
   assert.ok(stil.includes('\n.reglage + .reglage,.forrarad + .reglage{margin-top:8px}\n'), 'luft mellan raderna');

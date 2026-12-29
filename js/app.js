@@ -35,6 +35,8 @@ import { kanSlumpas, slumpaPass, slumpadeFalt } from './slumpa.js';
 import { idagLokal, hamtaDagens, hemVy, skaHamta, dagensHtml, valHtml, synligaVal, fastIdag, msTillMidnatt, RAD_TOM } from './dagens.js';
 import { kandidater, koppla as kopplaTitel, valLista, sparaVal, titelNyckel } from './koppling.js';
 import { oppna as oppnaUtkast, sparaVidStart, UTKAST_TEXT } from './utkastlagring.js';
+import { startPagaende, PAGAENDE_TEXT } from './utkastlagring.js';
+import { pagaendePost, fortsattKor, avslutaVidSparad, skaSkrivas } from './pagaende.js';
 
 const $ = s => document.querySelector(s);
 const nu = () => kor.klocka.las();   // S9a (D72): passets klocka, bara under en körning
@@ -55,6 +57,8 @@ let schema = null;        // pass/schema.json, läses när ett pass sparas förs
 let borttagna = [];       // K7 d: id för förslag borttagna ur listan (meta borttagna_forslag, D37)
 let dagensSvar = null, dagensForsok = null, dagensVal = {}, dagensValTitel = null, dagensHamtar = false, dagensIgen = false;   // S4 (D64); S8b: titelNyckel för den öppna valistan
 let valRitad = null;   // S8b (D69): {titel, sig} för det som står i #dagensVal
+let pagaendeKoll = 'pagar';   // S11 (D81): startkontrollens svar ('pagar' tills den svarat; då ersätter ett nytt pass en gammal post)
+let fragad = null;            // S11: det pågående passet i frågan Fortsätt/Avsluta
 
 /* ---------- Ljud och skärm ---------- */
 /* Ljudet (K5e, S10g2): ljudstyrning skapar ett nytt ljud i varje klick som startar ett pass och stänger
@@ -608,6 +612,7 @@ function steg(f) {
   for (const p of pipar(fore, kor.s, kor.ctx)) ljud.pip(p);
   if (kor.s.klart) { ljud.avsluta(PIP.slut); slut(); } else rita();
   ritaLjud();
+  if (skaSkrivas(fore, kor.s, { tryck: !tickar, nuMs: Date.now(), senastMs: kor.skrivenMs ?? 0 })) skrivPagaende();   // S11 (D81)
 }
 /* S10g2: raden under Mer om senaste passets ljud. */
 function ritaLjud() {
@@ -615,7 +620,8 @@ function ritaLjud() {
   $('#ljudStatus').textContent = t;
   $('#ljudStatus').hidden = !t;
 }
-const tick = () => steg(s => hantera(s, { typ: 'tick', t: nu() }));
+let tickar = false;   // S11: en tick är inget knapptryck
+const tick = () => { tickar = true; try { steg(s => hantera(s, { typ: 'tick', t: nu() })); } finally { tickar = false; } };
 
 function startaPass() {
   skrivOmAllaTempo();
@@ -637,35 +643,42 @@ function startaPass() {
   kor = { s: starta(b.faser, klocka.las(), { ...b, senast: senastLogg, redskap: redskapAv() }), klocka, ctx: { pass: p, ovningar: bib.ovningar }, timer: null,
     pass: { kalla: valt.slump ? 'mina' : valt.kalla, id: p.id, namn: p.namn }, startMs: startDatum.getTime(), paus: NY_PAUS,
     ...(valt.slump ? { slumpade: slumpadeFalt(p) } : {}) };
+  Object.assign(kor, { id: `${startDatum.getTime()}-${Math.random().toString(36).slice(2)}`, appversion: APPVERSION, skrivenMs: 0 });   // S11 (D81): körningens id (inget korning_id) och versionen den startades med
   ljud ??= ljudstyrning(window);
   ljud.starta(PIP.start, { tystLage: pipTyst });
   ritaLjud();
   visa('run'); skarm.pa();
   rita();
   kor.timer = setInterval(tick, 250);
+  skrivPagaende();   // S11 (D81): vid start
 }
 
 /* S10h (D78 "6", "7"; D27): passets slut drar korning_id, start, slut, total och paus en gång (utkastVidSlut) och
    skriver utkastet; slutvyn visar alla set och rättningarna skrivs i utkastet. Spara pass bygger kuvertet en gång
    (sparaUtkast), sparar posten och tar sedan bort utkastet; Spara inte frågar först. Felstart (D16): inget utkast,
-   vyn Klart med sammanfattningen och Tillbaka som förut. */
-function slut() {
+   vyn Klart med sammanfattningen och Tillbaka som förut. S11 (D81): vid = {slutMs} när passet avslutas efter frågan
+   (den sparade tiden; klockan står där); utkastet skrivs och det pågående passet tas bort i samma transaktion, och
+   vid felstart tas det pågående passet bort. */
+function slut(vid = null) {
   const slutDatum = new Date();
   clearInterval(kor.timer); kor.timer = null; skarm.av();
+  if (vid) slutDatum.setTime(vid.slutMs);   // S11: Avsluta efter frågan – den sparade tiden
   const r = utkastVidSlut(kor, { slutMs: slutDatum.getTime(), tMs: nu() * 1000, uuid: () => crypto.randomUUID(), appversion: APPVERSION });
   kor = r.kor;
   if (r.ny && r.utkast) skrivUtkast();
   if (valt?.slump) valt = null;   // D61: det slumpade passet finns inte i någon lista
+  if (r.ny && !r.utkast && utkastDb) utkastDb.taBortPagaende(kor.id).catch(() => { /* ett oläsbart eller kvarstående skrivs över av nästa pass */ });
   slutVald = null; kastaFraga = false;
   $('#totalTime').textContent = visning(kor.s, kor.ctx).totText;
   ritaSlut();
   visa('done');
 }
 
-/* Utkastet skrivs i turordning (utkastlagring.js): en senare rättning sparas aldrig före en tidigare. */
+/* Utkastet skrivs i turordning (utkastlagring.js): en senare rättning sparas aldrig före en tidigare.
+   S11: med borttagningen av körningens pågående pass i samma transaktion, så att båda aldrig finns samtidigt. */
 function skrivUtkast() {
   if (!utkastDb || !kor?.utkast) return;
-  utkastDb.skriv(kor.utkast).catch(() => { /* står kvar som förut; nästa skrivning eller start försöker igen */ });
+  utkastDb.avsluta(kor.utkast, kor.id).catch(() => { /* står kvar som förut; nästa skrivning eller start försöker igen */ });
 }
 
 function ritaSlut() {
@@ -727,6 +740,86 @@ async function kastaPass() {
 }
 
 async function tillHem() { kor = null; await lasMina(); ritaListor(); visa('skal'); hamtaDagensPass(); }   // S8b (D69): utan await – skalet visas direkt, spärren avgör
+
+/* ---------- Pågående pass (S11, D81) ---------- */
+/* Det pågående passet skrivs i turordning (utkastlagring.js) vid start, knapptryck, fasbyte, när sidan döljs och
+   högst var 15:e sekund; ett misslyckat skrivande stör aldrig passet. Startade passet innan startkontrollen svarat
+   ersätter det en gammal post (Per: det nya gäller); annars skrivs en annan körnings läsbara post aldrig över. */
+function skrivPagaende() {
+  if (!utkastDb || !kor || kor.s.klart || kor.utkast !== undefined) return;
+  kor.skrivenMs = Date.now();
+  const post = pagaendePost(kor, { klockaS: nu(), sparadMs: kor.skrivenMs });
+  utkastDb.skrivPagaende(post, { ersatt: pagaendeKoll === 'pagar' }).catch(() => { /* nästa skrivning försöker igen */ });
+}
+
+/* Frågan före Hem: "Namn pågår – Bänkpress, varv 3 av 4" med Fortsätt och Avsluta. */
+function visaFraga(r) {
+  fragad = r.post;
+  $('#fortsattText').textContent = r.text;
+  visa('fortsatt');
+}
+
+/* Fortsätt (klick): klockan från det sparade värdet, tiden sedan sparandet i pausen (pagaende.js); trycket startar
+   ljudet (nytt i klicket, D79 "5") och skärmlåset. */
+function fortsattPass() {
+  const post = fragad;
+  if (!post || kor) return;
+  fragad = null;
+  const r = fortsattKor(post, { nuMs: Date.now() });
+  forraOppen = false; forraFas = -1;
+  kor = { ...r.kor, klocka: skapaKlocka({ startS: r.klockaS }), ctx: { pass: post.passdata, ovningar: bib.ovningar }, timer: null, skrivenMs: 0 };
+  if (!ljud) ljud = ljudstyrning(window);
+  ljud.starta(PIP.start, { tystLage: pipTyst === true });
+  ritaLjud();
+  skarm.pa(); visa('run');
+  rita();
+  skrivPagaende();
+  kor.timer = setInterval(tick, 250);
+}
+
+/* Avsluta: passet avslutas vid den sparade tiden, inte nu; sedan Klart som vanligt. */
+function avslutaFragad() {
+  const post = fragad;
+  if (!post || kor) return;
+  fragad = null;
+  const a = avslutaVidSparad(post);
+  kor = { ...a.kor, klocka: { las: () => a.tMs / 1000 }, ctx: { pass: post.passdata, ovningar: bib.ovningar }, timer: null };   // klockan står vid den sparade tiden
+  slut({ slutMs: a.slutMs });
+}
+
+function pagaendeRad(lage) {
+  const rad = $('#pagaendeStatus');
+  if (!rad) return;
+  rad.textContent = PAGAENDE_TEXT[lage] ?? '';
+  rad.hidden = !PAGAENDE_TEXT[lage];
+}
+
+/* Ett pass över 3 timmar har just skrivits som aktuellt: det sparas direkt (Per: aktuellt och ett gammalt pagaende
+   ger två poster efter en start). */
+async function sparaAvslutatPagaende() {
+  const r = await sparaVidStart({ logglagring: loggDb, utkastlagring: utkastDb, ovningar: bib.ovningar });
+  $('#utkastStatus').textContent = UTKAST_TEXT[r.lage] ?? '';
+  $('#utkastStatus').hidden = !UTKAST_TEXT[r.lage];
+}
+
+/* S11 (D81): efter startsparandet, före Hem. Får aldrig hindra starten: högst 3 s. Kommer svaret senare visas
+   frågan då, om inget pass har startats – har ett nytt pass startat gäller det nya. → svaret med frågan, annars null. */
+async function pagaendeVidStart() {
+  pagaendeKoll = 'pagar';
+  const klar = startPagaende({ utkastlagring: utkastDb, nuMs: Date.now(), ovningar: bib.ovningar }).then(async r => {
+    pagaendeKoll = r.lage;
+    if (r.lage === 'avslutad') await sparaAvslutatPagaende();
+    pagaendeRad(r.lage);
+    return r;
+  });
+  let vakt;
+  const sent = new Promise(ok => { vakt = setTimeout(() => ok(null), 3000); });
+  const r = await Promise.race([klar, sent]);
+  clearTimeout(vakt);
+  if (r) return r.lage === 'fraga' ? r : null;
+  klar.then(x => { if (x.lage === 'fraga' && !kor) visaFraga(x); });
+  return null;
+}
 
 /* ---------- Synk (K8, D45–D52) ---------- */
 /* F6: adresser och token visas aldrig – fälten töms efter Spara, statusraden visar bara läget och
@@ -860,6 +953,7 @@ function koppla() {
     if (varde === undefined) return;
     kor.s = ratta(kor.s, { nr: f.nr, falt: b.dataset.falt, varde });
     rita();
+    skrivPagaende();   // S11: knapptryck
   });
   $('#again').onclick = tillHem;
   $('#slutLista').onclick = slutTryck;
@@ -874,6 +968,12 @@ function koppla() {
     ritaLjud();
   });
   document.addEventListener('suffr-aterstalld', () => { lasPip(); });
+  /* S11 (D81): när sidan döljs skrivs det pågående passet, efter en tick. */
+  const doljs = () => { if (!kor || kor.s.klart) return; tick(); skrivPagaende(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) doljs(); });
+  globalThis.addEventListener?.('pagehide', doljs);
+  $('#fortsattKnapp').onclick = fortsattPass;
+  $('#avslutaKnapp').onclick = avslutaFragad;
   $('#pipTyst').onchange = async () => {
     pipTyst = $('#pipTyst').checked === true;
     try { await loggDb?.sparaPip(pipTyst); } catch { /* värdet gäller ändå tills appen startas om */ }
@@ -907,6 +1007,8 @@ async function starta2() {
   try { lagring = await oppna(); } catch { lagring = null; }
   try { loggDb = await oppnaLogg(); } catch { loggDb = null; }
   await sparaUtkastVidStart();
+  const fragan = await pagaendeVidStart();   // S11: före Hem
+  if (fragan) visaFraga(fragan);
   await lasPip();
   await lasMina();
   ritaListor();
