@@ -54,13 +54,13 @@ function tempoText(t) {
 }
 
 /* S10i (D78): set för set ur postens lokala fält ovningar (samma rader som kuvertets, D75): "Bänkpress: 5 × 77,5 ·
-   4 × 77,5 · 5 × 75 kg" – kg efter det sista setet med vikt, hoppade set "hoppat", reps utan enhet, tid i s under
+   4 × 77,5 · 5 × 75 kg" – kg efter det sista setet med vikt, set som inte är gjorda "ej gjort" (D80, som i slutvyn), reps utan enhet, tid i s under
    2 min och annars m:ss, meter med tiden, annan enhet med vikt "med 24 kg". Vila och rader utan set (AMRAP, ej nådda)
    visas inte. Per sida och antal står inte i raden. */
 const komma = x => String(Number(Number(x).toFixed(2))).replace('.', ',');
 const sTid = t => (t < 120 ? `${komma(t)} s` : tidText(t));
 function setText(rad, x) {
-  if (!x.gjord) return 'hoppat';
+  if (!x.gjord) return 'ej gjort';
   if (x.mangd === null) return rad.enhet === 'partner' ? 'partner' : 'max';
   const enhet = rad.enhet === 'max' ? rad.max_enhet : rad.enhet;
   if (enhet === 'reps') return x.kg !== undefined ? `${komma(x.mangd)} × ${komma(x.kg)}` : komma(x.mangd);

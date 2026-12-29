@@ -1,5 +1,5 @@
 [
- {"kor": "node", "namn": "S10i: hoppat visas som mängd", "fil": "js/loggvy.js", "fran": "  if (!x.gjord) return 'hoppat';\n", "till": ""},
+ {"kor": "node", "namn": "S10i: ej gjort visas som mängd", "fil": "js/loggvy.js", "fran": "  if (!x.gjord) return 'ej gjort';\n", "till": ""},
  {"kor": "node", "namn": "S10i: partner som max", "fil": "js/loggvy.js", "fran": "return rad.enhet === 'partner' ? 'partner' : 'max';", "till": "return 'max';"},
  {"kor": "node", "namn": "S10i: max_enhet ignoreras", "fil": "js/loggvy.js", "fran": "  const enhet = rad.enhet === 'max' ? rad.max_enhet : rad.enhet;\n  if (enhet === 'reps')", "till": "  const enhet = rad.enhet;\n  if (enhet === 'reps')"},
  {"kor": "node", "namn": "S10i: reps utan vikt", "fil": "js/loggvy.js", "fran": "return x.kg !== undefined ? `${komma(x.mangd)} × ${komma(x.kg)}` : komma(x.mangd);", "till": "return komma(x.mangd);"},
@@ -7,7 +7,7 @@
  {"kor": "node", "namn": "S10i: meter utan tid", "fil": "js/loggvy.js", "fran": "`${komma(x.mangd)} m (${tidText(x.tid_s)})`", "till": "`${komma(x.mangd)} m`"},
  {"kor": "node", "namn": "S10i: vikt saknas på annat än reps", "fil": "js/loggvy.js", "fran": "  return x.kg !== undefined ? `${bas} med ${komma(x.kg)} kg` : bas;", "till": "  return bas;"},
  {"kor": "node", "namn": "S10i: kg efter varje set", "fil": "js/loggvy.js", "fran": "  if (sista >= 0) delar[sista] += ' kg';", "till": "  if (sista >= 0) delar.forEach((d, i) => { if (rad.set[i].kg !== undefined && rad.set[i].gjord) delar[i] += ' kg'; });"},
- {"kor": "node", "namn": "S10i: kg efter sista setet även när det är hoppat", "fil": "js/loggvy.js", "fran": "rad.set.findLastIndex(x => x.gjord && x.mangd !== null && x.kg !== undefined)", "till": "rad.set.findLastIndex(x => x.kg !== undefined)"},
+ {"kor": "node", "namn": "S10i: kg efter sista setet även när det inte är gjort", "fil": "js/loggvy.js", "fran": "rad.set.findLastIndex(x => x.gjord && x.mangd !== null && x.kg !== undefined)", "till": "rad.set.findLastIndex(x => x.kg !== undefined)"},
  {"kor": "node", "namn": "S10i: kg-suffix även utan reps", "fil": "js/loggvy.js", "fran": "  const sista = reps ? rad.set", "till": "  const sista = true ? rad.set"},
  {"kor": "node", "namn": "S10i: kg avrundat till en decimal", "fil": "js/loggvy.js", "fran": "const komma = x => String(Number(Number(x).toFixed(2))).replace('.', ',');", "till": "const komma = x => String(Number(Number(x).toFixed(1))).replace('.', ',');"},
  {"kor": "node", "namn": "S10i: id i stället för namn", "fil": "js/loggvy.js", "fran": "  return `${rad.namn ?? rad.id}: ${delar.join(' · ')}`;", "till": "  return `${rad.id}: ${delar.join(' · ')}`;"},

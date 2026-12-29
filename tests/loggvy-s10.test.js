@@ -1,6 +1,6 @@
 /* S10i (D78; prompten för S10, F "Loggen"): den utfällda posten visar varje övning set för set ur postens lokala fält
    ovningar (samma rader som kuvertets, D75), t.ex. "Bänkpress: 5 × 77,5 · 4 × 77,5 · 5 × 75 · 5 × 75 kg"; hoppade set
-   syns som "hoppat". Raderna står efter segmentraderna och de slumpade blocken och före Tempo; vikterna står redan i
+   syns som "ej gjort" (D80, som i slutvyn; förut "hoppat"). Raderna står efter segmentraderna och de slumpade blocken och före Tempo; vikterna står redan i
    seten, så raden Vikter faller bort. Vila och AMRAP (inga set) visas inte. Äldre poster (utan set) visas som i dag. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,12 +32,12 @@ test('set för set med kg sist; blandade set med och utan vikt; egen övning med
 test('hoppade set, tid i s och m:ss, max, rader utan set visas inte', () => {
   const [r] = loggRader([fran('rattat-avbruten')], NU, OV);
   assert.deepStrictEqual(r.set, [
-    'Pull-ups: 5 · 4 · hoppat',
+    'Pull-ups: 5 · 4 · ej gjort',
     'Syntetisk sidohållning: 30 s · 22,5 s',
     'Dead hang: 48,6 s · 41,2 s',
     'Armhävningar: 24 · max',
     'SkiErg: 12:00',
-    'Rodd: hoppat',
+    'Rodd: ej gjort',
   ]);
 });
 
@@ -66,7 +66,7 @@ test('kcal, partner, vikt på annat än reps, kg före ett hoppat sista set; per
     'Rodd: 15 kcal · 12,5 kcal',
     'Wall balls: partner',
     'Farmers carry: 100 m (0:50) med 24 kg',
-    'Marklyft: 5 × 100 kg · hoppat',
+    'Marklyft: 5 × 100 kg · ej gjort',
     'Utfall: 10 × 12 kg',
     'Curl: 8 × 11,25 kg',
   ]);
@@ -93,7 +93,7 @@ test('äldre poster som i dag: utan ovningar, eller med rader utan set, inget f�
   }
 });
 
-test('en post ur passmotorn: ett hoppat set syns som hoppat (samma uppgifter som kuvertet)', () => {
+test('en post ur passmotorn: ett hoppat set syns som ej gjort (samma uppgifter som kuvertet)', () => {
   const pass = { id: 'egen-l', namn: 'L', segment: [{ typ: 'intervall', varv: 3, ovningar: [{ id: 'bankpress', mangd: 5, enhet: 'reps', kg: 77.5 }] }] };
   const b = bygg(pass, { kon: 'herr' });
   let s = starta(b.faser, 0, b);
@@ -102,5 +102,5 @@ test('en post ur passmotorn: ett hoppat set syns som hoppat (samma uppgifter som
   const u = utkastVidSlut(kor, { slutMs: Date.UTC(2027, 2, 1, 6) + 90000, tMs: 0, uuid: () => 'k-l', appversion: 'syntetisk-v23' });
   const { post: p } = sparaUtkast(u.kor, { ovningar: OV });
   assert.ok(p, 'posten byggd');
-  assert.deepStrictEqual(loggRader([p], NU, OV)[0].set, ['Bänkpress: 5 × 77,5 · hoppat · 5 × 77,5 kg']);
+  assert.deepStrictEqual(loggRader([p], NU, OV)[0].set, ['Bänkpress: 5 × 77,5 · ej gjort · 5 × 77,5 kg']);
 });
