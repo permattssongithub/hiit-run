@@ -19,5 +19,6 @@
  {"kor": "node", "namn": "S9f: sparaPip godtar allt", "fil": "js/logglagring.js", "fran": "sparaPip: pa => (typeof pa === 'boolean' ?", "till": "sparaPip: pa => (true ?"},
  {"kor": "node", "namn": "S9f: sparaPip utan global:-nyckel", "fil": "js/logglagring.js", "fran": "export const PIP_NYCKEL = 'global:pip';", "till": "export const PIP_NYCKEL = 'pip';"},
  {"kor": "node", "namn": "S9f: texten under inställningen saknas", "fil": "index.html", "fran": "      <p class=\"sub\">Behövs bara utan hörlurar. Musik från andra appar stannar när passet startar.</p>\n", "till": ""},
- {"kor": "node", "namn": "S9f: inställningen förkryssad", "fil": "index.html", "fran": "<input type=\"checkbox\" id=\"pipTyst\">", "till": "<input type=\"checkbox\" id=\"pipTyst\" checked>"}
+ {"kor": "node", "namn": "S9f: inställningen förkryssad", "fil": "index.html", "fran": "<input type=\"checkbox\" id=\"pipTyst\">", "till": "<input type=\"checkbox\" id=\"pipTyst\" checked>"},
+ {"kor": "node", "namn": "S9f: standardvärdet i startaLjud blir AV", "fil": "js/ljud.js", "fran": "{ tystLage = true, nytt = false } = {}", "till": "{ tystLage = false, nytt = false } = {}"}
 ]

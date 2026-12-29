@@ -1,6 +1,6 @@
 [
  {"kor":"node","namn":">= blir > vid fasslut","fil":"js/faser.js","fran":"if (steg < rest) break;","till":"if (steg <= rest) break;"},
- {"kor":"node","namn":"bara en fas per tick","fil":"js/faser.js","fran":"while (delta > 0 && !s.klart) {","till":"if (delta > 0 && !s.klart) {"},
+ {"kor":"node","namn":"bara en fas per tick","fil":"js/faser.js","fran":"    else s = stang(s, 'tid');\n","till":"    else s = stang(s, 'tid');\n    delta = 0;\n"},
  {"kor": "node", "namn": "Klar ignoreras i upprakning", "fil": "js/faser.js", "fran": "if (f.typ === 'upprakning' || f.typ === 'nedrakning') return stang(s, 'klar');", "till": "if (f.typ === 'nedrakning') return stang(s, 'klar');"},
  {"kor":"node","namn":"klar på sista övningen räknar inte upp varvet","fil":"js/faser.js","fran":"n >= f.ovningar.length ? { varv: s.amrap.varv + 1, ovningar: 0 }","till":"n >= f.ovningar.length ? { varv: s.amrap.varv, ovningar: 0 }"},
  {"kor":"node","namn":"ovningar nollställs inte vid +Varv","fil":"js/faser.js","fran":"amrap: { varv: s.amrap.varv + 1, ovningar: 0 } } : s;","till":"amrap: { varv: s.amrap.varv + 1, ovningar: s.amrap.ovningar } } : s;"},

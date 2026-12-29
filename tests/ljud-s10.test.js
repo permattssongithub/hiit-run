@@ -189,3 +189,11 @@ test('standardtimern håller inte processen vid liv (unref)', () => {
   assert.equal(unref, 1);
   assert.equal(ms, PIP.slut.len * 1000 + 200);
 });
+
+/* S10i1: körning 2 på 1d9fb02 – standardvärdet i ljudstyrning.starta prövades inte (mut-S9f överlevde). */
+test('starta utan val: Pip även i tyst läge på (standard, som v21) – klippet spelas och ljudsessionen blir playback', () => {
+  const { env, s } = styr();
+  s.starta(PIP.start);
+  assert.deepStrictEqual(typer(env), ['blob', 'url', 'audio', 'play', 'ac', 'resume']);
+  assert.equal(env.navigator.audioSession.type, 'playback');
+});
