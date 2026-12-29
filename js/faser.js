@@ -133,6 +133,13 @@ export function stegKg(redskap, nu, steg, forsta) {
   return v <= 0 ? null : Math.min(v, KG_MAX);
 }
 
+/** S11d (D82): raden har ingen vikt att ändra – Kroppsvikt, eller ergometer (redskap Maskin: rodd, skierg, cykel)
+    utan vikt i passet. Har passet en vikt på en Maskin-rad gäller den som förut. */
+export function utanVikt(s, ov) {
+  const redskap = ov.redskap ?? s.redskap?.[ov.id];
+  return redskap === 'Kroppsvikt' || (redskap === 'Maskin' && typeof ov.kg !== 'number');
+}
+
 /* Steget för en mängd: m 10 under 100 och annars 50, s 5 under 300 och annars 60 (nedåt räknas gränsen
    till det lägre steget: 100 − ⇒ 90, 100 + ⇒ 150). */
 const STEG = { reps: () => 1, kcal: () => 1, m: (v, upp) => ((upp ? v < 100 : v <= 100) ? 10 : 50), s: (v, upp) => ((upp ? v < 300 : v <= 300) ? 5 : 60) };
@@ -181,13 +188,13 @@ function andraFas(s, falt, steg) {
   if (!g || utanReglage(g)) return s;
   const ov = g.ovningar[0], nu = aktuellt(s, g.nr)[falt];
   const v = falt === 'kg'
-    ? stegKg(ov.redskap ?? s.redskap?.[ov.id], nu, steg, s.senastLogg?.[ov.id]?.kg)
+    ? utanVikt(s, ov) ? undefined : stegKg(ov.redskap ?? s.redskap?.[ov.id], nu, steg, s.senastLogg?.[ov.id]?.kg)
     : ov.enhet === 's' ? undefined : stegMangd(ov.enhet, nu, steg);
   return v === undefined ? s : satt(s, radenFran(s, g), falt, v);
 }
 
 /** Rättning av ett stängt set (bara det setet), utanför hantera så att D12 står: även efter avslut.
-    falt kg (null eller 0 < kg ≤ 1000, inte Kroppsvikt) eller mangd (null eller 0–1 000 000, inte partner).
+    falt kg (null eller 0 < kg ≤ 1000, inte Kroppsvikt eller ergometer utan vikt i passet) eller mangd (null eller 0–1 000 000, inte partner).
     AMRAP och vila rättas inte. Ogiltigt ⇒ samma tillstånd. */
 export function ratta(s, { nr, falt, varde }) {
   const f = s.faser[nr];
@@ -195,7 +202,7 @@ export function ratta(s, { nr, falt, varde }) {
   const ov = f.ovningar[0];
   const tal = typeof varde === 'number' && Number.isFinite(varde);
   if (falt === 'kg') {
-    if ((ov.redskap ?? s.redskap?.[ov.id]) === 'Kroppsvikt') return s;
+    if (utanVikt(s, ov)) return s;   // S11d: även ergometer utan vikt i passet
     if (varde !== null && !(tal && varde > 0 && varde <= KG_MAX)) return s;
   } else if (falt === 'mangd') {
     if (ov.enhet === 'partner') return s;

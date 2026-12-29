@@ -8,7 +8,7 @@
  {"kor": "node", "namn": "S10h: meter utan tid", "fil": "js/slutvy.js", "fran": "`${komma(set.mangd)} m · ${mss(set.tid_s)}`", "till": "`${komma(set.mangd)} m`"},
  {"kor": "node", "namn": "S10h: vikt saknas på annat än reps", "fil": "js/slutvy.js", "fran": "  return kg ? `${bas} · ${kg} kg` : bas;", "till": "  return bas;"},
  {"kor": "node", "namn": "S10h: max_enhet ignoreras", "fil": "js/slutvy.js", "fran": "const enhetAv = ov => (ov.enhet === 'max' ? ov.max_enhet : ov.enhet);", "till": "const enhetAv = ov => ov.enhet;"},
- {"kor": "node", "namn": "S10h: kg-rad för Kroppsvikt", "fil": "js/slutvy.js", "fran": "  if ((ov.redskap ?? s.redskap?.[ov.id]) !== 'Kroppsvikt') {", "till": "  if (true) {"},
+ {"kor": "node", "namn": "S10h: kg-rad för Kroppsvikt", "fil": "js/slutvy.js", "fran": "  if (!utanVikt(s, ov)) {   // S11d (D82): inte Kroppsvikt, inte ergometer utan vikt i passet", "till": "  if (true) {"},
  {"kor": "node", "namn": "S10h: mängdrad för partner", "fil": "js/slutvy.js", "fran": "  if (ov.enhet !== 'partner')\n    rader.push", "till": "  if (true)\n    rader.push"},
  {"kor": "node", "namn": "S10h: − utan steg", "fil": "js/slutvy.js", "fran": "minus: andras('mangd', -1, set.mangd), plus", "till": "minus: true, plus"},
  {"kor": "node", "namn": "S10h: + utan steg", "fil": "js/slutvy.js", "fran": "plus: andras('kg', 1, kg) });", "till": "plus: true });"},

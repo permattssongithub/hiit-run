@@ -1,0 +1,12 @@
+[
+ {"kor": "node", "namn": "S11d: Maskin utan vikt får kg-raden", "fil": "js/faser.js", "fran": "  return redskap === 'Kroppsvikt' || (redskap === 'Maskin' && typeof ov.kg !== 'number');", "till": "  return redskap === 'Kroppsvikt';"},
+ {"kor": "node", "namn": "S11d: Maskin med vikt i passet tappar kg-raden", "fil": "js/faser.js", "fran": "(redskap === 'Maskin' && typeof ov.kg !== 'number')", "till": "(redskap === 'Maskin')"},
+ {"kor": "node", "namn": "S11d: radens eget redskap räknas inte", "fil": "js/faser.js", "fran": "  const redskap = ov.redskap ?? s.redskap?.[ov.id];\n  return redskap === 'Kroppsvikt' ||", "till": "  const redskap = s.redskap?.[ov.id];\n  return redskap === 'Kroppsvikt' ||"},
+ {"kor": "node", "namn": "S11d: + under passet ger ergometern vikt", "fil": "js/faser.js", "fran": "    ? utanVikt(s, ov) ? undefined : stegKg(ov.redskap", "till": "    ? stegKg(ov.redskap"},
+ {"kor": "node", "namn": "S11d: ratta ger ergometern vikt", "fil": "js/faser.js", "fran": "    if (utanVikt(s, ov)) return s;   // S11d: även ergometer utan vikt i passet\n", "till": "    if ((ov.redskap ?? s.redskap?.[ov.id]) === 'Kroppsvikt') return s;\n"},
+ {"kor": "node", "namn": "S11d: rattaSteg ger ergometern vikt", "fil": "js/utfort.js", "fran": "  if (falt === 'kg') return utanVikt(s, ov) ? undefined : stegKg(", "till": "  if (falt === 'kg') return stegKg("},
+ {"kor": "node", "namn": "S11d: körvyn och rutan Nästa visar Ingen vikt på ergometern", "fil": "js/visning.js", "fran": "  if (!utanVikt(s, ov))   // S11d (D82): inte Kroppsvikt, inte ergometer utan vikt i passet\n    ut.push", "till": "  if (redskap !== 'Kroppsvikt')\n    ut.push"},
+ {"kor": "node", "namn": "S11d: Förra setet visar Ingen vikt på ergometern", "fil": "js/visning.js", "fran": "  if (!utanVikt(s, ov)) {   // S11d (D82)\n    const kg", "till": "  if ((ov.redskap ?? s.redskap?.[ov.id]) !== 'Kroppsvikt') {\n    const kg"},
+ {"kor": "node", "namn": "S11d: slutvyn visar Ingen vikt på ergometern", "fil": "js/slutvy.js", "fran": "  if (!utanVikt(s, ov)) {   // S11d (D82): inte Kroppsvikt, inte ergometer utan vikt i passet", "till": "  if ((ov.redskap ?? s.redskap?.[ov.id]) !== 'Kroppsvikt') {"},
+ {"kor": "node", "namn": "S11d: Gäller … även utan något att ändra", "fil": "js/visning.js", "fran": "    galler: rader.some(r => r.minus || r.plus) ?", "till": "    galler: rader.length ?"}
+]

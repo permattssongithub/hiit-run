@@ -5,7 +5,7 @@
    utan knappar; vila och bytet visas inte. HIIT&Run och Deadly Dozen behåller dagens sammanfattning (D15) överst
    och seten under; deras AMRAP-block står redan i sammanfattningen. Rättningen själv: ratta (faser.js) med värdet
    ur rattaSteg (utfort.js); tiderna ändras aldrig. */
-import { resultat } from './faser.js';
+import { resultat, utanVikt } from './faser.js';
 import { setFor, rattaSteg } from './utfort.js';
 import { v2Fas, resultatrader, TYPTEXT, tal, namnPa, komma, kgText, radHtml } from './visning.js';
 import { esc } from './v2/logik.js';
@@ -29,12 +29,12 @@ function setText(ov, set) {
   return kg ? `${bas} · ${kg} kg` : bas;
 }
 
-/** − och + för det valda setet nr: kg (inte Kroppsvikt) och mängd (inte partner), med rättningens steg. */
+/** − och + för det valda setet nr: kg (inte Kroppsvikt eller ergometer utan vikt) och mängd (inte partner), med rättningens steg. */
 function reglageRader(s, nr) {
   const post = s.logg.findLast(l => l.nr === nr);
   const ov = s.faser[nr].ovningar[0], set = setFor(s, post), rader = [];
   const andras = (falt, steg, nu) => { const v = rattaSteg(s, nr, falt, steg); return v !== undefined && v !== nu; };
-  if ((ov.redskap ?? s.redskap?.[ov.id]) !== 'Kroppsvikt') {
+  if (!utanVikt(s, ov)) {   // S11d (D82): inte Kroppsvikt, inte ergometer utan vikt i passet
     const kg = set.kg ?? null;
     rader.push({ falt: 'kg', text: kgText(kg), minus: andras('kg', -1, kg), plus: andras('kg', 1, kg) });
   }

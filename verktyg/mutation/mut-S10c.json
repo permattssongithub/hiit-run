@@ -35,7 +35,7 @@
  {"kor": "node", "namn": "S10c: klar ignoreras i nedräkning", "fil": "js/faser.js", "fran": "f.typ === 'upprakning' || f.typ === 'nedrakning'", "till": "f.typ === 'upprakning'"},
  {"kor": "node", "namn": "S10c: ratta på ett set som pågår", "fil": "js/faser.js", "fran": "if (!f || !s.logg.some(l => l.nr === nr) || ", "till": "if (!f || "},
  {"kor": "node", "namn": "S10c: ratta på vila", "fil": "js/faser.js", "fran": "f.typ === 'amrap' || arVila(f)) return s;\n  const ov", "till": "f.typ === 'amrap') return s;\n  const ov"},
- {"kor": "node", "namn": "S10c: ratta kg på Kroppsvikt", "fil": "js/faser.js", "fran": "    if ((ov.redskap ?? s.redskap?.[ov.id]) === 'Kroppsvikt') return s;\n", "till": ""},
+ {"kor": "node", "namn": "S10c: ratta kg på Kroppsvikt", "fil": "js/faser.js", "fran": "    if (utanVikt(s, ov)) return s;   // S11d: även ergometer utan vikt i passet\n", "till": ""},
  {"kor": "node", "namn": "S10c: ratta kg 0", "fil": "js/faser.js", "fran": "tal && varde > 0 && varde <= KG_MAX", "till": "tal && varde >= 0 && varde <= KG_MAX"},
  {"kor": "node", "namn": "S10c: ratta negativ mängd", "fil": "js/faser.js", "fran": "tal && varde >= 0 && varde <= MANGD_MAX", "till": "tal && varde <= MANGD_MAX"},
  {"kor": "node", "namn": "S10c: ratta mängd på partner", "fil": "js/faser.js", "fran": "    if (ov.enhet === 'partner') return s;\n", "till": ""},

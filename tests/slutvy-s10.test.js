@@ -87,7 +87,7 @@ test('valt set: ljust, − och + under övningen; rättning med steget; ej gjort
     { falt: 'kg', text: '77,5 kg', minus: true, plus: true }, { falt: 'mangd', text: '5 reps', minus: true, plus: true }]);
   const ski = slutvy(utkast(s), ctx).block[1].ovningar[1].set[0].nr;
   assert.deepStrictEqual(slutvy(utkast(s), ctx, { vald: ski }).block[1].ovningar[1].reglage,
-    [{ falt: 'kg', text: 'Ingen vikt', minus: false, plus: true }, { falt: 'mangd', text: '40 s', minus: true, plus: true }], 'tid rättas i slutvyn (T4 gäller bara under passet)');
+    [{ falt: 'mangd', text: '40 s', minus: true, plus: true }], 'tid rättas i slutvyn (T4 gäller bara under passet); SkiErg utan vikt: ingen kg-rad (S11d, D82)');   // förut även { falt: 'kg', text: 'Ingen vikt', minus: false, plus: true } först
   assert.equal(rattaSteg(s, ski, 'mangd', 1), 45);
   const lang = ratta(s, { nr: ski, falt: 'mangd', varde: 900 });
   assert.equal(slutvy(utkast(lang), ctx).block[1].ovningar[1].set[0].text, '15 min');

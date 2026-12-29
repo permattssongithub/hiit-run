@@ -8,7 +8,7 @@
 import { fmt, esc } from './v2/logik.js';
 import { tillMinKm, tillMin500 } from './tempo.js';
 import { forslagsId } from './lista.js';
-import { mangdFor, aktuellt, stegKg, stegMangd } from './faser.js';
+import { mangdFor, aktuellt, stegKg, stegMangd, utanVikt } from './faser.js';
 import { setFor, rattaSteg } from './utfort.js';
 
 const V2 = { hiit: 'hiit-run', dd: 'deadly-dozen' };
@@ -173,7 +173,7 @@ export function nastaText(s, ctx = {}) {
 
 /* S10g (D78, skissen B): reglagen i körvyn. Ändringarna går till motorn (hantera andra, faser.js); rättningen av
    förra setet går till ratta med värdet ur rattaSteg (utfort.js). Raderna följer motorns regler, så att en knapp
-   som syns alltid gör något: kg inte för Kroppsvikt, utan vikt bara +; mängd inte för partner, − och + bara för
+   som syns alltid gör något: kg inte för Kroppsvikt eller ergometer utan vikt i passet (S11d, D82), utan vikt bara +; mängd inte för partner, − och + bara för
    reps, m och kcal (T4: inte tid, max eller partner under passet). Inget reglage i AMRAP, uppvärmning och bytet. */
 const utanReglage = f => f.typ === 'amrap' || f.ovningar[0]?.id === 'uppvarmning';
 const UNDER_PASSET = ['reps', 'm', 'kcal'];
@@ -182,7 +182,7 @@ export const kgText = (kg, antal) => (kg === null || kg === undefined ? 'Ingen v
 
 function raderFor(s, g) {
   const ov = g.ovningar[0], a = aktuellt(s, g.nr), redskap = ov.redskap ?? s.redskap?.[ov.id], ut = [];
-  if (redskap !== 'Kroppsvikt')
+  if (!utanVikt(s, ov))   // S11d (D82): inte Kroppsvikt, inte ergometer utan vikt i passet
     ut.push({ falt: 'kg', text: kgText(a.kg, ov.antal), minus: stegKg(redskap, a.kg, -1) !== undefined, plus: stegKg(redskap, a.kg, 1, s.senastLogg?.[ov.id]?.kg) !== a.kg });
   if (ov.enhet !== 'partner') {
     const kan = UNDER_PASSET.includes(ov.enhet) && typeof a.mangd === 'number';
@@ -217,9 +217,9 @@ const setText = (ov, set) => {
 function forraFor(s) {
   const post = s.logg.findLast(l => !arVila(s.faser[l.nr]));
   if (!post || utanReglage(s.faser[post.nr])) return null;
-  const nr = post.nr, ov = s.faser[nr].ovningar[0], set = setFor(s, post), redskap = ov.redskap ?? s.redskap?.[ov.id], rader = [];
+  const nr = post.nr, ov = s.faser[nr].ovningar[0], set = setFor(s, post), rader = [];
   const andras = (falt, steg, nu) => { const v = rattaSteg(s, nr, falt, steg); return v !== undefined && v !== nu; };
-  if (redskap !== 'Kroppsvikt') {
+  if (!utanVikt(s, ov)) {   // S11d (D82)
     const kg = set.kg ?? null;
     rader.push({ falt: 'kg', text: kgText(kg), minus: andras('kg', -1, kg), plus: andras('kg', 1, kg) });
   }

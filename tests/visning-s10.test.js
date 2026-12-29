@@ -99,7 +99,7 @@ test('mängd: m och kcal med steg, tid, max och partner utan − och + (T4); par
   assert.deepStrictEqual(rad(kor(s, ['andra', 1, { falt: 'mangd', steg: 1 }])).map(r => r.text), ['450 m']);
   const s1 = kor(s, ['klar', 100]);
   assert.deepStrictEqual(rad(s1), [{ falt: 'mangd', text: '15 kcal', minus: true, plus: true }]);
-  assert.deepStrictEqual(reglage(s1, ctx).ruta.rader.map(r => r.falt), ['kg', 'mangd'], 'Maskin: kg-raden finns (Ingen vikt)');
+  assert.deepStrictEqual(reglage(s1, ctx).ruta.rader.map(r => r.falt), ['mangd'], 'Maskin utan vikt i passet: ingen kg-rad (S11d, D82)');   // förut ['kg', 'mangd'], 'Maskin: kg-raden finns (Ingen vikt)'
   const s2 = kor(s1, ['klar', 150]);
   assert.deepStrictEqual(rad(s2), [{ falt: 'mangd', text: '15 min', minus: false, plus: false }]);
   const s3 = kor(s2, ['klar', 300]);
@@ -142,7 +142,7 @@ test('förra setet: tid, mätt tid i minuter, ej gjort, max; rättning med steg,
   const p = P({ typ: 'intervall', varv: 2, ovningar: [{ id: 'skierg', mangd: 900, enhet: 's' }, VILA, { id: 'push-ups', enhet: 'max', max_enhet: 'reps' }, VILA, { id: 'lopning', mangd: 400, enhet: 'm' }, VILA] });
   const { s, ctx } = start(p, { 'push-ups': { mangd: 18 } });
   const a = kor(s, ['klar', 720]);
-  assert.deepStrictEqual(reglage(a, ctx).forra, { nr: 0, text: 'Förra setet: 12 min', rader: [{ falt: 'kg', text: 'Ingen vikt', minus: false, plus: true }, { falt: 'mangd', text: '12 min', minus: false, plus: false }] });
+  assert.deepStrictEqual(reglage(a, ctx).forra, { nr: 0, text: 'Förra setet: 12 min', rader: [{ falt: 'mangd', text: '12 min', minus: false, plus: false }] });   // S11d (D82): förut även { falt: 'kg', text: 'Ingen vikt', minus: false, plus: true } först
   const b = kor(a, ['tick', 870], ['klar', 900]);
   assert.deepStrictEqual(reglage(b, ctx).forra.rader[0], { falt: 'mangd', text: 'max', minus: false, plus: true }, 'max reps utan antal');
   assert.equal(reglage(b, ctx).forra.text, 'Förra setet: max');
