@@ -87,6 +87,7 @@ export function miljoS11(idb) {
   m.navigator.wakeLock = las.wakeLock;
   const ur = klockaIsar(NU);
   const riktig = globalThis.setInterval;   // passets klocka får inte hålla processen vid liv när ett assert faller
-  globalThis.setInterval = (...a) => { const x = riktig(...a); x.unref?.(); return x; };
-  return { d, kort, m, ljud, las, ur, fonster, $: id => d.$(id) };
+  let tyst = false;   // S11g: tysta(true) håller inne tickarna, så att en skrivning bara kan komma ur klicket
+  globalThis.setInterval = (f, ms) => { const x = riktig(() => { if (!tyst) f(); }, ms); x.unref?.(); return x; };
+  return { d, kort, m, ljud, las, ur, fonster, tysta: v => { tyst = v; }, $: id => d.$(id) };
 }

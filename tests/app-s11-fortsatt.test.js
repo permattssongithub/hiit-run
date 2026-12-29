@@ -15,7 +15,7 @@ test('frågan före Hem, Fortsätt: klockan där den var, stängd tid som paus, 
   const idb = await medPass([PASS]);
   const post = pagaende({ handelser: [['klar', 5], ['tick', 15]], klockaS: 80, sparadMs: NU - 600000 });
   await forbered(idb, { post });
-  const { d, kort, ljud, las, ur, $ } = miljoS11(idb);
+  const { d, kort, ljud, las, ur, tysta, $ } = miljoS11(idb);
   await import('../js/app.js');
   assert.ok(await vantaTills(() => d.skarm() === 'fortsatt'), 'frågan visas');
   assert.equal($('fortsattText').textContent, 'Syntetisk pågår – Bänkpress, varv 2 av 2');
@@ -23,6 +23,7 @@ test('frågan före Hem, Fortsätt: klockan där den var, stängd tid som paus, 
   assert.equal(d.skarm(), 'fortsatt', 'Hem visas inte förrän frågan är besvarad');
   assert.deepStrictEqual([ljud.kontexter.length, las.begaran.length], [0, 0]);
 
+  tysta(true);   // S11g: skrivningen ska komma ur klicket, inte ur en tick
   $('fortsattKnapp').onclick();
   assert.equal(d.skarm(), 'run');
   assert.equal(ljud.kontexter.length, 1, 'nytt ljud i klicket');
@@ -32,6 +33,7 @@ test('frågan före Hem, Fortsätt: klockan där den var, stängd tid som paus, 
     const p = (await ut.hamtaPagaende()).post;
     return p?.id === post.id && p.klockaS === 80 && p.sparadMs === NU && p.paus.pausMs === 600000;
   }), 'skrivs direkt: samma körning, klockan där den var, den stängda tiden som paus');
+  tysta(false);
   $('fortsattKnapp').onclick();   // ett andra tryck gör ingenting
   assert.equal(ljud.kontexter.length, 1);
 

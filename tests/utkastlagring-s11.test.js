@@ -229,6 +229,7 @@ test('avslutaGammal: har posten bytts sedan den lästes (ett nytt pass har start
   assert.equal(await u.avslutaGammal(gammal, utkast()), 'tom');
   assert.deepStrictEqual([await u.hamta(), (await u.hamtaPagaende()).post], [{ lage: 'tom' }, ny]);
   assert.equal(await u.avslutaGammal({ ...ny, sparadMs: 1 }, utkast()), 'tom', 'samma id men annan sparad tid');
+  assert.equal(await u.avslutaGammal({ ...ny, id: 'annan' }, utkast()), 'tom', 'annat id men samma sparade tid');
   assert.equal((await u.hamtaPagaende()).post.id, 'ny');
 });
 

@@ -23,7 +23,8 @@ test('skrivtillfällena, slutet i samma transaktion, felstart, Spara inte och et
   const m = miljo({ idb, d, fetch: repoFetch() });
   const ur = klockaIsar();
   const riktig = globalThis.setInterval;
-  globalThis.setInterval = (...a) => { const x = riktig(...a); x.unref?.(); return x; };
+  let tyst = false;   // S11g: inga tickar, så att den första skrivningen bara kan komma ur starten
+  globalThis.setInterval = (f, ms) => { const x = riktig(() => { if (!tyst) f(); }, ms); x.unref?.(); return x; };
   await import('../js/app.js');
   assert.ok(await vantaTills(() => kort.onclick));
   await vanta(50);
@@ -35,6 +36,7 @@ test('skrivtillfällena, slutet i samma transaktion, felstart, Spara inte och et
 
   /* Start: posten med allt som behövs utan passlistan. */
   const t0 = ur.nu();
+  tyst = true;
   kort.onclick(); $('go').onclick();
   assert.equal(d.skarm(), 'run');
   await vantaPost(p => p.klockaS === 0, 'skriven vid start');
@@ -43,6 +45,7 @@ test('skrivtillfällena, slutet i samma transaktion, felstart, Spara inte och et
     [{ kalla: 'mina', id: PASS.id, namn: PASS.namn }, PASS, t0, t0, APPVERSION, { pausMs: 0, sedan: null }]);
   assert.equal(typeof forsta.id, 'string');
   assert.equal(forsta.s.idx, 0);
+  tyst = false;
 
   ur.fram(5); $('next').onclick();
   await vantaPost(p => p.klockaS === 5 && p.s.idx === 1, 'knapptryck (Klar)');
