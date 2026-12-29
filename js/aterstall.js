@@ -60,7 +60,8 @@ export async function lasAterstallning(text) {
     'hiitrun2' | 'pass' | 'meta' | 'logg' | 'tempo', eller 'lagring' om något inte går att läsa.
     S9h: 'pip' när den enda posten i tempo är inställningen Pip även i tyst läge (den finns bara när valet är på).
     S10f (T6): 'utkast' när ett avslutat pass väntar på att sparas i suffr-utkast (även oläsbart); utkastlagring
-    utelämnad = ingen kontroll (som förut), null eller läsfel = 'lagring'. */
+    utelämnad = ingen kontroll (som förut), null eller läsfel = 'lagring'.
+    S11 (D81): 'pagaende' när ett pågående pass finns i suffr-utkast (även oläsbart). */
 export async function tomOrsak({ lasKalla, lagring, logglagring, utkastlagring }) {
   let raw;
   try { raw = lasKalla(); } catch { return 'lagring'; }
@@ -70,6 +71,9 @@ export async function tomOrsak({ lasKalla, lagring, logglagring, utkastlagring }
     let u;
     try { u = await utkastlagring.hamta(); } catch { return 'lagring'; }
     if (u.lage !== 'tom') return 'utkast';
+    let g;
+    try { g = await utkastlagring.hamtaPagaende(); } catch { return 'lagring'; }
+    if (g.lage !== 'tom') return 'pagaende';
   }
   let h3, lg;
   try { h3 = await lagring.dumpa(); lg = await logglagring.dumpa(); } catch { return 'lagring'; }
@@ -147,6 +151,7 @@ const KALLTEXT = {
   tempo: 'tempo eller enhetsval finns redan (tempo)',
   pip: 'Pip även i tyst läge är på (tempo) – stäng av den under Mer och försök igen',
   utkast: 'Ett pass väntar på att sparas – öppna appen igen',
+  pagaende: 'Ett pass pågår – öppna appen och fortsätt eller avsluta det',
   lagring: 'lagringen går inte att läsa (lagring)',
 };
 
