@@ -7272,6 +7272,95 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hyrox-day-229",
+      "namn": "Hyrox Day 229",
+      "taggar": [
+        "hyrox",
+        "löpning"
+      ],
+      "timecap_s": 3600,
+      "segment": [
+        {
+          "typ": "fortime",
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "lopning",
+              "mangd": 1000,
+              "enhet": "m"
+            },
+            {
+              "id": "wall-balls",
+              "mangd": 100,
+              "enhet": "reps"
+            },
+            {
+              "id": "lopning",
+              "mangd": 2000,
+              "enhet": "m"
+            },
+            {
+              "id": "burpee-broad-jumps",
+              "mangd": 100,
+              "enhet": "m"
+            },
+            {
+              "id": "lopning",
+              "mangd": 3000,
+              "enhet": "m"
+            },
+            {
+              "id": "sandbag-lunges",
+              "mangd": 100,
+              "enhet": "m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wall-balls-of-pain",
+      "namn": "Wall balls of pain",
+      "taggar": [
+        "hyrox",
+        "stege"
+      ],
+      "segment": [
+        {
+          "typ": "fortime",
+          "varv": 10,
+          "resultat": "tid",
+          "ovningar": [
+            {
+              "id": "wall-balls",
+              "mangd": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ],
+              "enhet": "reps",
+              "kg": {
+                "herr": 6,
+                "dam": 4
+              }
+            },
+            {
+              "id": "burpees",
+              "mangd": 10,
+              "enhet": "reps"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

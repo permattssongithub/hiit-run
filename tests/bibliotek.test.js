@@ -14,13 +14,13 @@ test('hämtar exakt schema, övningar och bibliotek med relativa vägar', async 
   assert.deepStrictEqual([...logg].sort(), ['pass/bibliotek.json', 'pass/ovningar.json', 'pass/schema.json']);
 });
 
-test('de riktiga filerna: 93 pass, 76 övningar, 0 fel', async () => {
+test('de riktiga filerna: 95 pass, 76 övningar, 0 fel', async () => {
   const r = await laddaBibliotek(fejk());
-  assert.equal(r.pass.length, 93);
-  assert.equal(r.antal, 93);
+  assert.equal(r.pass.length, 95);
+  assert.equal(r.antal, 95);
   assert.equal(r.ovningar.length, 76);
   assert.deepStrictEqual(r.fel, []);
-  assert.equal(diagnosText(r), 'Bibliotek: 93 pass · 0 fel');
+  assert.equal(diagnosText(r), 'Bibliotek: 95 pass · 0 fel');
 });
 
 test('ett trasigt pass hoppas över och rapporteras, resten laddas', async () => {

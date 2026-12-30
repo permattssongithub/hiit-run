@@ -1,6 +1,6 @@
 /* S5 (D66): alla pass i bibliotek.json (antalet räknas ur filen) × herr/dam körs till slut som en användare
    (tick var 3:e s, Klar, Varv, summa); varje text i körvyn och sammanfattningen saknar NaN och undefined,
-   och kuvertet godkänns av kontrolleraResultat och ryms (MAX_BYTE). Talen 93/76 låses i bibliotek.test.js. */
+   och kuvertet godkänns av kontrolleraResultat och ryms (MAX_BYTE). Talen 95/76 låses i bibliotek.test.js. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
