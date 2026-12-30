@@ -12,6 +12,9 @@
 // stoppar provet med kod 1. --utan-baslinje hoppar över den. Varje node-mutant körs först mot urvalet
 // (urval.mjs); FÄLLD där är slutligt ("| js |"), annars avgör hela sviten ("| js hela |"). Slutraden får
 // " · U i urvalet, H med hela sviten" sist (py-mutanter räknas med hela sviten).
+// S13 (D85): syntaxfel(repo, mutanter) (syntax.mjs) räknas ut en gång före första mutanten. En mutant med
+// syntaxfel skrivs "SYNTAXFEL | namn | meddelande", räknas i slutraden ("F syntaxfel") och ger kod 1; ingen
+// baslinje, reservfil, ändrad fil eller testkörning för den, och den räknas inte som fälld.
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, relative, resolve } from 'node:path';
@@ -19,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { ersatt } from './matcha.mjs';
 import { bedom } from './bedom.mjs';
 import { urvalFor, behoverHela, fallandeFiler } from './urval.mjs';
+import { syntaxfel } from './syntax.mjs';
 
 const TEST_TIMEOUT_MS = Number(process.env.MUTERA2_TEST_TIMEOUT_MS) || 30000;
 const KOR_TIMEOUT_MS = Number(process.env.MUTERA2_KOR_TIMEOUT_MS) || 600000;
@@ -95,9 +99,12 @@ function baslinje() {
   process.exit(1);
 }
 
-const raknat = { mutanter: 0, fallda: 0, timeout: 0, overlever: 0, oavgjorda: 0, saknas: 0, urval: 0, hela: 0 };
-for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
+const mutanter = JSON.parse(readFileSync(fil, 'utf8'));
+const sfel = syntaxfel(repo, mutanter);
+const raknat = { mutanter: 0, fallda: 0, timeout: 0, overlever: 0, oavgjorda: 0, saknas: 0, syntaxfel: 0, urval: 0, hela: 0 };
+for (const [i, m] of mutanter.entries()) {
   raknat.mutanter++;
+  if (sfel[i] !== null) { console.log(`SYNTAXFEL | ${m.namn} | ${sfel[i]}`); raknat.syntaxfel++; process.exitCode = 1; continue; }
   const p = join(repo, m.fil), orig = readFileSync(p), text = orig.toString('utf8');
   const { text: muterad, n } = ersatt(text, m.fran, m.till);
   if (n !== 1) { console.log(`!! ${m.namn}: ${n} förekomster`); raknat.saknas++; process.exitCode = 1; continue; }
@@ -128,4 +135,4 @@ for (const m of JSON.parse(readFileSync(fil, 'utf8'))) {
     if (!aterstall(p, reserv, orig, hash)) { console.log(`!! ${m.fil}: återställningen gav fel sha256; reservfilen står kvar`); process.exit(1); }
   }
 }
-console.log(`# ${raknat.mutanter} mutanter: ${raknat.fallda} fällda (varav ${raknat.timeout} på timeout), ${raknat.overlever} överlever, ${raknat.oavgjorda} oavgjorda, ${raknat.saknas} !! · ${raknat.urval} i urvalet, ${raknat.hela} med hela sviten`);
+console.log(`# ${raknat.mutanter} mutanter: ${raknat.fallda} fällda (varav ${raknat.timeout} på timeout), ${raknat.overlever} överlever, ${raknat.oavgjorda} oavgjorda, ${raknat.saknas} !!, ${raknat.syntaxfel} syntaxfel · ${raknat.urval} i urvalet, ${raknat.hela} med hela sviten`);

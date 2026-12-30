@@ -1,0 +1,14 @@
+[
+ {"kor":"node","namn":"S13: syntaxfel ger inte kod 1 i mutera2","fil":"verktyg/mutation/mutera2.mjs","fran":"raknat.syntaxfel++; process.exitCode = 1; continue; }","till":"raknat.syntaxfel++; continue; }"},
+ {"kor":"node","namn":"S13: syntaxfel saknas i slutraden","fil":"verktyg/mutation/mutera2.mjs","fran":"${raknat.saknas} !!, ${raknat.syntaxfel} syntaxfel · ","till":"${raknat.saknas} !! · "},
+ {"kor":"node","namn":"S13: syntaxfel räknas som fälld","fil":"verktyg/mutation/mutera2.mjs","fran":"raknat.syntaxfel++; process.exitCode = 1;","till":"raknat.fallda++; process.exitCode = 1;"},
+ {"kor":"node","namn":"S13: continue borttagen","fil":"verktyg/mutation/mutera2.mjs","fran":"raknat.syntaxfel++; process.exitCode = 1; continue; }","till":"raknat.syntaxfel++; process.exitCode = 1; }"},
+ {"kor":"node","namn":"S13: torr utan kod 1 vid syntaxfel","fil":"verktyg/mutation/torr.mjs","fran":"fel.length || syntax.length ? 1 : 0","till":"fel.length ? 1 : 0"},
+ {"kor":"node","namn":"S13: torr utan raden F syntaxfel","fil":"verktyg/mutation/torr.mjs","fran":"  console.log(`${syntax.length} syntaxfel`);\n","till":""},
+ {"kor":"node","namn":"S13: json kontrolleras inte","fil":"verktyg/mutation/syntax.mjs","fran":"if (ext === '.json') { JSON.parse(text); return null; }","till":"if (ext === '.json') return null;"},
+ {"kor":"node","namn":"S13: html kontrolleras inte","fil":"verktyg/mutation/syntax.mjs","fran":"if (ext === '.html') return htmlfel(vm, text);","till":"if (ext === '.html') return null;"},
+ {"kor":"node","namn":"S13: module i html som vanligt script","fil":"verktyg/mutation/syntax.mjs","fran":"if (typ === 'module') new vm.SourceTextModule(innehall);","till":"if (typ === 'module') new vm.Script(innehall);"},
+ {"kor":"node","namn":"S13: barnets felkod sväljs","fil":"verktyg/mutation/syntax.mjs","fran":"if (r.status !== 0) throw new Error(","till":"if (r.status !== 0) return mutanter.map(() => null);\n  if (false) throw new Error("},
+ {"kor":"node","namn":"S13: längdkontrollen borttagen","fil":"verktyg/mutation/syntax.mjs","fran":" || lista.length !== mutanter.length)","till":")"},
+ {"kor":"node","namn":"S13: python saknas ger null","fil":"verktyg/mutation/syntax.mjs","fran":"if (!existsSync(py)) return `python saknas","till":"if (!existsSync(py)) return null;\n  if (false) return `python saknas"}
+]

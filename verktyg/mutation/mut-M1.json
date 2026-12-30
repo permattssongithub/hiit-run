@@ -20,7 +20,7 @@
  {"kor": "node", "namn": "M1: ingen baslinje", "fil": "verktyg/mutation/mutera2.mjs", "fran": "if (typ === 'js' && !baslinjeKlar) baslinje();", "till": ""},
  {"kor": "node", "namn": "M1: omkörningen tar hela sviten", "fil": "verktyg/mutation/mutera2.mjs", "fran": "const om = fallandeFiler(r.stdout, resolve(repo)) ?? [];", "till": "const om = [];"},
  {"kor": "node", "namn": "M1: ingen omkörning av röd baslinje", "fil": "verktyg/mutation/mutera2.mjs", "fran": "if (b.utfall === 'ÖVERLEVER') {", "till": "if (false) {"},
- {"kor": "node", "namn": "M1: röd baslinje stoppar inte", "fil": "verktyg/mutation/mutera2.mjs", "fran": "  process.exit(1);\n}\n\nconst raknat", "till": "}\n\nconst raknat"},
+ {"kor": "node", "namn": "M1: röd baslinje stoppar inte", "fil": "verktyg/mutation/mutera2.mjs", "fran": "  process.exit(1);\n}\n\nconst mutanter", "till": "}\n\nconst mutanter"},
  {"kor": "node", "namn": "M1: urvalet körs inte", "fil": "verktyg/mutation/mutera2.mjs", "fran": "if (urval.length) bedomning = bedomNode(kornode(urval));", "till": ""},
  {"kor": "node", "namn": "M1: hela sviten bara vid tomt urval", "fil": "verktyg/mutation/mutera2.mjs", "fran": "hela = behoverHela({ urval, bedomning });", "till": "hela = urval.length === 0;"},
  {"kor": "node", "namn": "M1: markören js hela saknas", "fil": "verktyg/mutation/mutera2.mjs", "fran": "hela ? 'js hela' : 'js'", "till": "'js'"},

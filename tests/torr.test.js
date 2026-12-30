@@ -46,7 +46,7 @@ test('flera mutationsfiler summeras', () => {
 });
 
 test('kommandot: "N mutanter, M utan exakt en träff" och kod 1 vid fel, kod 0 utan', () => {
-  const r = rot({ 'js/a.js': 'a a b', 'mut/bra.json': mut(['b', 'js/a.js', 'b']), 'mut/dalig.json': mut(['a', 'js/a.js', 'a']) });
+  const r = rot({ 'js/a.js': 'a; a; b', 'mut/bra.json': mut(['b', 'js/a.js', 'b']), 'mut/dalig.json': mut(['a', 'js/a.js', 'a']) });
   try {
     const bra = spawnSync(process.execPath, [VERKTYG, r, join(r, 'mut', 'bra.json')], { encoding: 'utf8' });
     assert.match(bra.stdout, /^1 mutanter, 0 utan exakt en träff$/m);

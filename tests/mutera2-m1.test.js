@@ -190,7 +190,7 @@ test('grön baslinje; fälld i urvalet, fälld bara av hela sviten, överlever i
       'FÄLLD | js | fälls | a fäller 3',
       'FÄLLD | js hela | bara hela | b fäller 5',
       'ÖVERLEVER | js hela | överlever | ',
-      '# 3 mutanter: 2 fällda (varav 0 på timeout), 1 överlever, 0 oavgjorda, 0 !! · 1 i urvalet, 2 med hela sviten',
+      '# 3 mutanter: 2 fällda (varav 0 på timeout), 1 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 1 i urvalet, 2 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     // baslinje A+B; fälls: urval A; bara hela: urval A + hela A+B; överlever: urval A + hela A+B
@@ -214,7 +214,7 @@ test('tomt urval och verktyg/ går direkt till hela sviten; en testfil väljer s
       'ÖVERLEVER | js hela | verktyg | ',
       'FÄLLD | js | testfil | a fäller 3',
       'FÄLLD | js | hjälpfil | b fäller k 8',
-      '# 4 mutanter: 3 fällda (varav 0 på timeout), 1 överlever, 0 oavgjorda, 0 !! · 2 i urvalet, 2 med hela sviten',
+      '# 4 mutanter: 3 fällda (varav 0 på timeout), 1 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 2 i urvalet, 2 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     // baslinje A+B; tomt urval: hela A+B; verktyg: hela A+B (inget urval trots kommentaren); testfil: A; hjälpfil: B
@@ -230,7 +230,7 @@ test('urvalet ger felkod utan "not ok" (runnern dör direkt, utan väntan): hela
     assert.deepStrictEqual(rader(r), [
       '# baslinje grön',
       'FÄLLD | js hela | urval dör | b fäller 4',
-      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !! · 0 i urvalet, 1 med hela sviten',
+      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 0 i urvalet, 1 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     // baslinje A+B; urval A (runnern dör); hela A+B (markören finns, a går igenom, b fäller)
@@ -249,7 +249,7 @@ test('FÄLLD (timeout) i urvalet är slutligt: ingen körning av hela sviten', (
     assert.deepStrictEqual(rader(r), [
       '# baslinje grön',
       'FÄLLD (timeout) | js | hänger | a hänger vid 2',
-      '# 1 mutanter: 1 fällda (varav 1 på timeout), 0 överlever, 0 oavgjorda, 0 !! · 1 i urvalet, 0 med hela sviten',
+      '# 1 mutanter: 1 fällda (varav 1 på timeout), 0 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 1 i urvalet, 0 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     assert.deepStrictEqual(antal(r0.rot), { A: 2, B: 1 });
@@ -276,7 +276,7 @@ test('röd baslinje som går igenom vid omkörningen: "# baslinje grön efter om
     assert.deepStrictEqual(rader(r), [
       '# baslinje grön efter omkörning av tests/b.test.js',
       'FÄLLD | js | fälls | a fäller 3',
-      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !! · 1 i urvalet, 0 med hela sviten',
+      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 1 i urvalet, 0 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     // baslinje A+B, omkörning B, urval A
@@ -292,7 +292,7 @@ test('--utan-baslinje: ingen baslinje körs ("# baslinje hoppad"), och en röd s
     assert.deepStrictEqual(rader(r), [
       '# baslinje hoppad',
       'FÄLLD | js | fälls | a fäller 3',
-      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !! · 1 i urvalet, 0 med hela sviten',
+      '# 1 mutanter: 1 fällda (varav 0 på timeout), 0 överlever, 0 oavgjorda, 0 !!, 0 syntaxfel · 1 i urvalet, 0 med hela sviten',
     ]);
     assert.equal(r.status, 0);
     // bara urvalet: A en gång, B aldrig
